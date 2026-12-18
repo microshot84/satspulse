@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SatsPulse — Live Bitcoin Dashboard & AI Daily Briefing</title>
-  <meta name="description" content="Real-time Bitcoin price, Kimchi Premium, Fear & Greed Index, and automated AI daily market briefings in English, Korean, Japanese, and Chinese." />
+  <meta name="description" content="Real-time Bitcoin price, Kimchi Premium, Fear & Greed Index, and automated AI market briefings every 6 hours in English, Korean, Japanese, and Chinese." />
 
   <!-- Inline SVG Favicon (SatsPulse Mark) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='10' fill='%23FFF7ED'/%3E%3Ccircle cx='18' cy='18' r='11' stroke='%23F7931A' stroke-width='1.8' stroke-opacity='0.35'/%3E%3Ccircle cx='11.5' cy='19.5' r='1.7' fill='%23F7931A'/%3E%3Cpath d='M13.2 19.5H15L17.2 13.5L20.1 22L22.6 16.5L26 14' stroke='%23F7931A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='14' r='2' fill='%23FB923C'/%3E%3C/svg%3E" />
@@ -51,7 +51,7 @@
 
   <style>
     /* Smooth theme & surface transitions */
-    body, header, footer, section, div, button, article, aside {
+    body, header, footer, section, div, button, article, aside, a {
       transition: background-color 0.22s ease, border-color 0.22s ease, color 0.16s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -135,7 +135,7 @@
          style="background: radial-gradient(circle, #EA7818 0%, transparent 70%); animation-delay: -7s;"></div>
   </div>
 
-  <!-- ==================== STICKY HEADER (PRODUCTION-READY, ZERO WRAP) ==================== -->
+  <!-- ==================== STICKY GLASSMORPHIC HEADER ==================== -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-darkbg/85 border-b border-[#E5E7EB] dark:border-darkborder">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
@@ -146,9 +146,7 @@
             <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect width="36" height="36" rx="10" class="fill-[#FFF7ED] dark:fill-[#F7931A]/15" />
               <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.75" stroke-opacity="0.32" />
-              <!-- Subtle Satoshi Dot -->
               <circle cx="11.2" cy="19.5" r="1.6" fill="#F7931A" />
-              <!-- Upward Pulse Waveform -->
               <path d="M13 19.5H15L17.2 13.5L20.1 22L22.6 16.5L26 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               <circle cx="26" cy="14" r="2" fill="#FB923C" />
             </svg>
@@ -162,14 +160,14 @@
           </div>
         </div>
 
-        <!-- Center: Concise Single-Line Navigation -->
+        <!-- Center: Concise Single-Line Navigation (Zero Wrap) -->
         <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-7 shrink-0">
           <a href="#overview" data-i18n="navOverview" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-btc-deep dark:hover:text-btc-soft whitespace-nowrap shrink-0">대시보드</a>
           <a href="#briefing" data-i18n="navBriefing" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-btc-deep dark:hover:text-btc-soft whitespace-nowrap shrink-0">브리핑</a>
           <a href="#archive" data-i18n="navArchive" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-btc-deep dark:hover:text-btc-soft whitespace-nowrap shrink-0">아카이브</a>
         </nav>
 
-        <!-- Right: Compact 4-Language Switcher + Theme Toggle -->
+        <!-- Right: 4-Language Switcher + Light/Dark Toggle -->
         <div class="flex items-center gap-2 shrink-0">
           <div class="inline-flex items-center p-0.5 rounded-xl bg-gray-100 dark:bg-darkcard border border-[#E5E7EB] dark:border-darkborder shrink-0" role="group" aria-label="Language">
             <button data-lang="en" title="English" class="lang-btn px-2 py-1 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer">EN</button>
@@ -203,7 +201,7 @@
           비트코인 마켓 펄스
         </h1>
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400" data-i18n="heroSubtitle">
-          실시간 핵심 시세 지표와 매일 아침 자동 발행되는 AI 시황 브리핑.
+          실시간 핵심 시세 지표와 6시간마다 자동 발행되는 AI 시황 브리핑.
         </p>
       </div>
       <div class="inline-flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap shrink-0">
@@ -219,61 +217,61 @@
       <div class="kpi-card animate-fade-up bg-white dark:bg-darkcard rounded-2xl border border-[#E5E7EB] dark:border-darkborder p-5 shadow-xs hover:border-btc/35">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap shrink-0" data-i18n="kpiPrice">BTC / USD</span>
-          <span id="btc-change-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums whitespace-nowrap shrink-0 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
-            +2.45%
+          <span id="btc-change-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums whitespace-nowrap shrink-0 bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+            --
           </span>
         </div>
         <div class="mt-3">
           <div id="btc-price-usd" class="text-2xl sm:text-[26px] font-bold tracking-tight text-gray-900 dark:text-white tabular-nums transition-colors duration-300">
-            $96,420
+            --
           </div>
           <div id="btc-price-local" class="mt-1 text-xs font-medium text-gray-500 dark:text-gray-400 tabular-nums whitespace-nowrap">
-            ≈ ₩135,952,200 KRW
+            --
           </div>
         </div>
       </div>
 
-      <!-- KPI 2: 24h Price Range Bar + 24h Volume -->
+      <!-- KPI 2: 24h Price Range Bar -->
       <div class="kpi-card animate-fade-up bg-white dark:bg-darkcard rounded-2xl border border-[#E5E7EB] dark:border-darkborder p-5 shadow-xs hover:border-btc/35">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap shrink-0" data-i18n="kpiRange">24시간 변동폭</span>
-          <span id="btc-vol-24h" class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 tabular-nums whitespace-nowrap shrink-0">Vol $34.8B</span>
+          <span id="btc-vol-24h" class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 tabular-nums whitespace-nowrap shrink-0">--</span>
         </div>
         <div class="mt-4">
           <div class="relative w-full h-2 rounded-full bg-gray-100 dark:bg-gray-800">
-            <div id="range-bar-fill" class="h-full rounded-full bg-gradient-to-r from-btc/50 to-btc transition-all duration-500" style="width: 72%;"></div>
-            <div id="range-bar-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-btc border-2 border-white dark:border-darkcard shadow-xs transition-all duration-500" style="left: 72%;"></div>
+            <div id="range-bar-fill" class="h-full rounded-full bg-gradient-to-r from-btc/50 to-btc transition-all duration-500" style="width: 50%;"></div>
+            <div id="range-bar-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-btc border-2 border-white dark:border-darkcard shadow-xs transition-all duration-500" style="left: 50%;"></div>
           </div>
           <div class="mt-2.5 flex items-center justify-between text-xs tabular-nums">
             <div>
               <span class="text-[11px] text-gray-400 dark:text-gray-500 block whitespace-nowrap" data-i18n="lowLabel">저가</span>
-              <span id="btc-low-24h" class="font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">$93,850</span>
+              <span id="btc-low-24h" class="font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">--</span>
             </div>
             <div class="text-right">
               <span class="text-[11px] text-gray-400 dark:text-gray-500 block whitespace-nowrap" data-i18n="highLabel">고가</span>
-              <span id="btc-high-24h" class="font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">$97,180</span>
+              <span id="btc-high-24h" class="font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">--</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- KPI 3: Fear & Greed Index (Today + Yesterday Comparison) -->
+      <!-- KPI 3: Fear & Greed Index -->
       <div class="kpi-card animate-fade-up bg-white dark:bg-darkcard rounded-2xl border border-[#E5E7EB] dark:border-darkborder p-5 shadow-xs hover:border-btc/35">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap shrink-0" data-i18n="kpiFng">공포 · 탐욕 지수</span>
           <span id="fng-pill" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-btc/10 text-btc-deep dark:text-btc-soft border border-btc/20 whitespace-nowrap shrink-0">
-            탐욕
+            --
           </span>
         </div>
         <div class="mt-2.5 flex items-baseline justify-between gap-2 tabular-nums">
           <div class="flex items-baseline gap-1">
-            <span id="fng-value" class="text-2xl sm:text-[26px] font-bold tracking-tight text-gray-900 dark:text-white">68</span>
+            <span id="fng-value" class="text-2xl sm:text-[26px] font-bold tracking-tight text-gray-900 dark:text-white">--</span>
             <span class="text-xs text-gray-400 dark:text-gray-500">/ 100</span>
           </div>
-          <span id="fng-yesterday" class="text-[11px] font-medium text-gray-400 dark:text-gray-500 whitespace-nowrap">어제 64 (+4)</span>
+          <span id="fng-yesterday" class="text-[11px] font-medium text-gray-400 dark:text-gray-500 whitespace-nowrap"></span>
         </div>
         <div class="mt-2.5 w-full h-2 rounded-full bg-gradient-to-r from-rose-400/70 via-amber-400/80 to-emerald-500/80 relative">
-          <div id="fng-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white dark:bg-darkcard border-2 border-gray-900 dark:border-white shadow-xs transition-all duration-700" style="left: 68%;"></div>
+          <div id="fng-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white dark:bg-darkcard border-2 border-gray-900 dark:border-white shadow-xs transition-all duration-700" style="left: 50%;"></div>
         </div>
       </div>
 
@@ -284,21 +282,21 @@
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap shrink-0">김치프리미엄</span>
             <span id="kimp-pill" class="px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums whitespace-nowrap shrink-0 bg-btc/10 text-btc-deep dark:text-btc-soft border border-btc/20">
-              +1.82%
+              --
             </span>
           </div>
           <div class="mt-2.5 space-y-1 text-xs tabular-nums">
             <div class="flex items-center justify-between">
               <span class="text-gray-400 dark:text-gray-500 whitespace-nowrap">업비트 (KRW)</span>
-              <span id="kimp-upbit" class="font-bold text-gray-900 dark:text-white whitespace-nowrap">₩138,425,000</span>
+              <span id="kimp-upbit" class="font-bold text-gray-900 dark:text-white whitespace-nowrap">--</span>
             </div>
             <div class="flex items-center justify-between">
               <span class="text-gray-400 dark:text-gray-500 whitespace-nowrap">글로벌 환산</span>
-              <span id="kimp-global" class="font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">₩135,952,200</span>
+              <span id="kimp-global" class="font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">--</span>
             </div>
             <div class="flex items-center justify-between pt-1 border-t border-gray-100 dark:border-darkborder/70">
               <span class="text-gray-400 dark:text-gray-500 whitespace-nowrap">차액</span>
-              <span id="kimp-spread" class="font-semibold text-btc-deep dark:text-btc-soft whitespace-nowrap">+₩2,472,800</span>
+              <span id="kimp-spread" class="font-semibold text-btc-deep dark:text-btc-soft whitespace-nowrap">--</span>
             </div>
           </div>
         </div>
@@ -307,15 +305,15 @@
         <div id="card-dominance" class="hidden h-full flex flex-col justify-between">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 whitespace-nowrap shrink-0" data-i18n="kpiDom">BTC Dominance</span>
-            <span class="text-xs font-bold text-btc-deep dark:text-btc-soft whitespace-nowrap shrink-0">56.4%</span>
+            <span id="btc-dom-val" class="text-xs font-bold text-btc-deep dark:text-btc-soft tabular-nums whitespace-nowrap shrink-0">--</span>
           </div>
           <div class="mt-3">
             <div class="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-r from-btc/65 to-btc" style="width: 56.4%;"></div>
+              <div id="btc-dom-bar" class="h-full rounded-full bg-gradient-to-r from-btc/65 to-btc transition-all duration-700" style="width: 56%;"></div>
             </div>
             <div class="mt-2.5 flex items-center justify-between text-xs">
               <span class="text-gray-400 dark:text-gray-500 whitespace-nowrap" data-i18n="kpiDomShare">Market Cap Share</span>
-              <span class="font-semibold text-gray-900 dark:text-white tabular-nums whitespace-nowrap">$1.91T</span>
+              <span id="btc-dom-label" class="font-semibold text-gray-900 dark:text-white tabular-nums whitespace-nowrap">BTC</span>
             </div>
           </div>
         </div>
@@ -350,72 +348,14 @@
       </div>
     </section>
 
-    <!--
-      ==========================================================================
-      ADSENSE SLOT 1: HORIZONTAL LEADERBOARD (BELOW CHART)
-      애드센스 승인 후 이 div 안에 <ins class="adsbygoogle"> 코드를 삽입하세요.
-      비어 있는 동안에는 화면에서 공간을 차지하지 않고 자동으로 숨겨집니다.
-      ==========================================================================
-    -->
-    <div id="adsense-slot-leaderboard" class="adsense-slot w-full flex justify-center"></div>
-
-    <!-- ==================== SECTION 3: AI DAILY BRIEFING (2/3) + SIDEBAR (1/3) ==================== -->
-    <section id="briefing" aria-label="Daily AI Briefing" class="grid grid-cols-1 lg:grid-cols-3 gap-6 scroll-mt-20">
-
-      <!-- Left 2/3: Today's AI Daily Briefing -->
-      <article class="lg:col-span-2 bg-white dark:bg-darkcard rounded-2xl border border-[#E5E7EB] dark:border-darkborder overflow-hidden shadow-xs">
-        <div class="h-1 w-full bg-gradient-to-r from-btc/80 via-btc/35 to-transparent"></div>
-        <div class="p-6 sm:p-7">
-          <!-- Meta Badges -->
-          <div class="flex flex-wrap items-center gap-2 mb-3.5">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-btc/10 text-btc-deep dark:text-btc-soft border border-btc/20 whitespace-nowrap shrink-0">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-              </svg>
-              <span data-i18n="aiReportBadge">AI 일일 리포트</span>
-            </span>
-            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-darkbg text-gray-600 dark:text-gray-300 border border-[#E5E7EB] dark:border-darkborder whitespace-nowrap shrink-0" data-i18n="autoUpdateBadge">
-              매일 08:00 KST 자동 생성
-            </span>
-            <span id="today-sentiment-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
-              강세 모멘텀
-            </span>
-          </div>
-
-          <!-- Date & Headline -->
-          <div id="today-date" class="text-xs font-medium text-gray-400 dark:text-gray-500 mb-1">2026년 12월 18일</div>
-          <h2 id="today-headline" class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white leading-snug"></h2>
-
-          <!-- 3-Line Executive Summary -->
-          <div class="mt-5 p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-darkbg/70 border border-[#E5E7EB] dark:border-darkborder">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-btc-deep dark:text-btc-soft mb-3 whitespace-nowrap" data-i18n="execSummaryTitle">오늘의 핵심 3줄 요약</h3>
-            <ul id="today-summary-list" class="space-y-2.5 text-sm text-gray-700 dark:text-gray-200 leading-relaxed"></ul>
-        <!-- Timeframe Selector: 24H, 7D, 30D -->
-        <div class="inline-flex items-center p-1 rounded-xl bg-gray-100 dark:bg-darkbg border border-[#E5E7EB] dark:border-darkborder self-start sm:self-auto shrink-0">
-          <button data-tf="24H" class="tf-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">24H</button>
-          <button data-tf="7D" class="tf-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">7D</button>
-          <button data-tf="30D" class="tf-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">30D</button>
-        </div>
-      </div>
-
-      <!-- Responsive Interactive SVG Chart -->
-      <div id="chart-wrapper" class="relative w-full h-56 sm:h-64 select-none">
-        <svg id="btc-svg-chart" class="w-full h-full overflow-visible" viewBox="0 0 800 240" preserveAspectRatio="none"></svg>
-        <div id="chart-tooltip" class="pointer-events-none hidden absolute z-20 px-3 py-1.5 rounded-xl bg-gray-900/95 dark:bg-gray-800/95 text-white text-xs shadow-lg border border-btc/30 tabular-nums whitespace-nowrap -translate-x-1/2 -translate-y-full">
-          <div id="tooltip-time" class="text-[10px] text-gray-400"></div>
-          <div id="tooltip-price" class="font-bold text-sm text-white"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Google AdSense Slot 1: Below Chart (728x90 / Responsive) -->
-    <!-- 애드센스 승인 후 이 div 안에 <ins class="adsbygoogle"> 코드를 삽입하세요. 비어 있으면 자동 숨김 처리됩니다. -->
+    <!-- 승인 후 이 div 안에 <ins class="adsbygoogle"> 코드를 삽입하세요. 비어 있으면 자동 숨김 처리됩니다. -->
     <div id="adsense-slot-leaderboard" class="adsense-slot w-full flex justify-center"></div>
 
     <!-- ==================== SECTION 3: AI DAILY BRIEFING (2/3) + SIDEBAR (1/3) ==================== -->
     <section id="briefing" aria-label="Latest AI Briefing" class="grid grid-cols-1 lg:grid-cols-3 gap-6 scroll-mt-20">
 
-      <!-- Left 2/3: Featured Latest AI Briefing (or Honest Awaiting State) -->
+      <!-- Left 2/3: Featured Latest AI Briefing -->
       <article id="featured-briefing-card" class="lg:col-span-2 bg-white dark:bg-darkcard rounded-2xl border border-[#E5E7EB] dark:border-darkborder overflow-hidden shadow-xs">
         <div class="h-1 w-full bg-gradient-to-r from-btc/80 via-btc/35 to-transparent"></div>
         <div id="featured-briefing-body" class="p-6 sm:p-7">
@@ -423,45 +363,82 @@
         </div>
       </article>
 
-      <!-- Right 1/3: Key Price Levels Widget + Sidebar AdSense Slot -->
+      <!-- Right 1/3: Key Price Levels + Market Snapshot / Schedule Card + AdSense Slot 2 -->
       <aside class="space-y-5 flex flex-col">
+
+        <!-- Key Price Levels Widget (R2, R1, Live BTC, S1, S2) -->
         <div class="bg-white dark:bg-darkcard rounded-2xl border border-[#E5E7EB] dark:border-darkborder p-5 shadow-xs">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-sm font-bold text-gray-900 dark:text-white whitespace-nowrap" data-i18n="keyLevelsTitle">오늘의 핵심 가격대</h3>
-            <span class="text-[11px] font-medium text-btc-deep dark:text-btc-soft bg-btc/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">BTC/USDT</span>
+            <span class="text-[11px] font-medium text-btc-deep dark:text-btc-soft bg-btc/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">BTC/USD</span>
           </div>
-          <div class="space-y-2.5 text-xs tabular-nums">
-            <div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-darkborder/70">
-              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="levelRes">단기 저항선</span>
-              <span id="level-resistance" class="font-bold text-rose-600 dark:text-rose-400">--</span>
+          <div class="space-y-2 text-xs tabular-nums">
+            <div class="flex items-center justify-between py-1.5 border-b border-gray-100 dark:border-darkborder/70">
+              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="levelR2">2차 저항선 (R2)</span>
+              <span id="level-r2" class="font-bold text-rose-600 dark:text-rose-400">--</span>
             </div>
-            <div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-darkborder/70">
-              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="levelHigh24">24시간 고가</span>
-              <span id="level-high-24h" class="font-semibold text-gray-700 dark:text-gray-200">--</span>
+            <div class="flex items-center justify-between py-1.5 border-b border-gray-100 dark:border-darkborder/70">
+              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="levelR1">1차 저항선 (R1)</span>
+              <span id="level-r1" class="font-semibold text-rose-500 dark:text-rose-300">--</span>
             </div>
             <div class="flex items-center justify-between py-2.5 px-3 -mx-1 rounded-xl bg-btc/10 border border-btc/25">
               <span class="font-semibold text-btc-deep dark:text-btc-soft whitespace-nowrap" data-i18n="levelCurrent">현재가</span>
               <span id="level-current" class="font-bold text-btc-deep dark:text-btc-soft">--</span>
             </div>
-            <div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-darkborder/70">
-              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="levelLow24">24시간 저가</span>
-              <span id="level-low-24h" class="font-semibold text-gray-700 dark:text-gray-200">--</span>
+            <div class="flex items-center justify-between py-1.5 border-b border-gray-100 dark:border-darkborder/70">
+              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="levelS1">1차 지지선 (S1)</span>
+              <span id="level-s1" class="font-semibold text-emerald-500 dark:text-emerald-300">--</span>
             </div>
-            <div class="flex items-center justify-between py-2">
-              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="levelSup">단기 지지선</span>
-              <span id="level-support" class="font-bold text-emerald-600 dark:text-emerald-400">--</span>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="levelS2">2차 지지선 (S2)</span>
+              <span id="level-s2" class="font-bold text-emerald-600 dark:text-emerald-400">--</span>
             </div>
           </div>
         </div>
 
-        <!-- Google AdSense Slot 3: Sidebar (300x250) -->
+        <!-- Market Snapshot & Auto-Update Schedule Card -->
+        <div class="bg-white dark:bg-darkcard rounded-2xl border border-[#E5E7EB] dark:border-darkborder p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-gray-900 dark:text-white whitespace-nowrap" data-i18n="scheduleCardTitle">AI 자동 업데이트 현황</h3>
+            <button id="sidebar-refresh-btn" type="button" title="Refresh" class="p-1.5 rounded-lg border border-[#E5E7EB] dark:border-darkborder text-gray-500 dark:text-gray-400 hover:border-btc/50 hover:text-btc-deep dark:hover:text-btc-soft cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="lastBriefingLabel">최근 브리핑 발행</span>
+              <span id="sidebar-last-briefing" class="font-semibold text-gray-900 dark:text-white tabular-nums whitespace-nowrap">--</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="scheduleLabel">자동 발행 주기</span>
+              <span class="font-semibold text-btc-deep dark:text-btc-soft whitespace-nowrap" data-i18n="scheduleFreq">1일 4회 (6시간 간격)</span>
+            </div>
+            <div class="pt-2 border-t border-gray-100 dark:border-darkborder/70">
+              <div class="grid grid-cols-4 gap-1.5 text-center tabular-nums text-[11px] font-medium text-gray-600 dark:text-gray-300">
+                <span class="py-1 rounded-lg bg-gray-50 dark:bg-darkbg border border-[#E5E7EB]/80 dark:border-darkborder">02:10</span>
+                <span class="py-1 rounded-lg bg-gray-50 dark:bg-darkbg border border-[#E5E7EB]/80 dark:border-darkborder">08:10</span>
+                <span class="py-1 rounded-lg bg-gray-50 dark:bg-darkbg border border-[#E5E7EB]/80 dark:border-darkborder">14:10</span>
+                <span class="py-1 rounded-lg bg-gray-50 dark:bg-darkbg border border-[#E5E7EB]/80 dark:border-darkborder">20:10</span>
+              </div>
+              <p class="mt-2 text-[11px] text-gray-400 dark:text-gray-500 text-center">KST · CoinDesk · Cointelegraph · Decrypt</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google AdSense Slot 2: Sidebar (300x250) -->
         <!-- 승인 후 이 div 안에 사이드바 디스플레이 애드센스 코드를 삽입하세요. -->
         <div id="adsense-slot-sidebar" class="adsense-slot w-full flex justify-center"></div>
-      </aside>
 
+      </aside>
     </section>
 
-    <!-- ==================== SECTION 4: AUTOMATED BRIEFING ARCHIVE (3 ROWS = 9 DEFAULT + LOAD MORE) ==================== -->
+    <!-- Google AdSense Slot 3: Above Archive (Responsive Horizontal) -->
+    <!-- 승인 후 이 div 안에 가로형 반응형 애드센스 코드를 삽입하세요. -->
+    <div id="adsense-slot-archive" class="adsense-slot w-full flex justify-center"></div>
+
+    <!-- ==================== SECTION 4: AUTOMATED BRIEFING ARCHIVE (9 DEFAULT + LOAD MORE) ==================== -->
     <section id="archive" aria-label="Automated Briefing Archive" class="space-y-4 scroll-mt-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
@@ -506,7 +483,7 @@
         </nav>
       </div>
       <p class="mt-3.5 text-[11px] text-center sm:text-left text-gray-400 dark:text-gray-500 leading-relaxed" data-i18n="footerDisclaimerInline">
-        SatsPulse의 모든 시세 데이터(Binance · Upbit · Open Exchange Rates · Alternative.me)와 AI 일일 브리핑은 단순 정보 제공을 목적으로 자동 생성되며, 특정 자산에 대한 투자 권유나 재무적 조언이 아닙니다.
+        SatsPulse의 모든 시세 데이터(CoinGecko · Binance · Upbit · Open Exchange Rates · Alternative.me)와 AI 시황 브리핑은 단순 정보 제공을 목적으로 자동 생성되며, 특정 자산에 대한 투자 권유나 재무적 조언이 아닙니다.
       </p>
     </div>
   </footer>
@@ -526,7 +503,7 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     /**
-     * Application State (with localStorage persistence for lang & theme)
+     * Persisted User Preferences & Runtime State
      */
     const savedLang = localStorage.getItem('satspulse_lang');
     const savedTheme = localStorage.getItem('satspulse_theme');
@@ -537,7 +514,7 @@
       timeframe: '24H',
       secondsSinceUpdate: 0,
       archiveVisibleCount: 9, // 3 rows of 3 cards by default
-      briefingsData: null,    // Loaded strictly from ./data/briefings.json
+      briefingsData: null,    // Strictly loaded from ./data/briefings.json
       live: {
         priceUsd: null,
         change24h: null,
@@ -545,6 +522,7 @@
         high24h: null,
         vol24hUsd: null,
         upbitKrw: null,
+        btcDominance: null,
         fngValue: null,
         fngYesterday: null,
         fngClass: null
@@ -560,11 +538,12 @@
     const CHART_SERIES = {
       '24H': { labels: [], values: [] },
       '7D':  { labels: [], values: [] },
-      '30D': { labels: [], values: [] }
+      '30D': { labels: [], values: [] },
+      '90D': { labels: [], values: [] }
     };
 
     /**
-     * 4-Language UI Dictionary (Zero Fake/Dummy Briefings)
+     * 4-Language UI Dictionary (Zero Hardcoded Fake Briefings)
      */
     const I18N = {
       en: {
@@ -583,33 +562,38 @@
         kpiFng: 'Fear & Greed',
         fngYesterdayFmt: (y, diff) => `Prev ${y} (${diff >= 0 ? '+' : ''}${diff})`,
         kpiDom: 'BTC Dominance',
-        kpiDomShare: '24h Volume',
+        kpiDomShare: 'Market Cap Share',
         chartTitle: 'Price Trend',
         chartSubtitle: 'Interactive spot price history (USD)',
         aiReportBadge: 'AI Market Briefing',
-        autoUpdateBadge: 'Every 6h · Auto-Verified',
         execSummaryTitle: 'Key Highlights',
+        outlookTitle: 'Market Outlook & Key Watch',
         verifiedSourcesTitle: 'Verified News Sources',
         keyLevelsTitle: 'Key Price Levels',
-        levelRes: 'Resistance',
-        levelHigh24: '24h High',
-        levelCurrent: 'Current Price',
-        levelLow24: '24h Low',
-        levelSup: 'Support',
+        levelR2: 'Resistance 2 (R2)',
+        levelR1: 'Resistance 1 (R1)',
+        levelCurrent: 'Live Price',
+        levelS1: 'Support 1 (S1)',
+        levelS2: 'Support 2 (S2)',
+        scheduleCardTitle: 'AI Auto-Update Status',
+        lastBriefingLabel: 'Latest Briefing',
+        scheduleLabel: 'Auto Schedule',
+        scheduleFreq: '4× Daily (Every 6h)',
         archiveTitle: 'Briefing Archive',
         archiveSubtitle: 'Past automated AI briefings published every 6 hours.',
         archiveCountFmt: (n) => `${n} archived reports`,
-        loadMoreFmt: (rem) => `Load More Briefings (${rem} remaining)`,
+        loadMoreFmt: (rem) => `Load More (${rem} remaining)`,
         readReport: 'Read Report →',
-        emptyBriefingTitle: 'Awaiting First Automated Briefing',
-        emptyBriefingDesc: 'Automated AI briefings are scheduled every 6 hours (02:10, 08:10, 14:10, 20:10 KST). The first verified report will appear here shortly.',
+        emptyBriefingTitle: 'Waiting for the First Automated Briefing',
+        emptyBriefingDesc: 'Automated AI briefings run every 6 hours (02:10, 08:10, 14:10, 20:10 KST) using verified market data and crypto news RSS.',
         refreshBtn: 'Refresh',
-        emptyArchiveNote: 'Previous briefings accumulate here automatically every 6 hours as new reports are published.',
-        snapshotLabel: 'Market Snapshot at Publication',
+        singleArchiveNote: 'The first automated briefing is displayed above. Upcoming 6-hour briefings will accumulate here automatically.',
+        emptyArchiveNote: 'Archived briefings will accumulate here automatically every 6 hours.',
+        sentimentLabels: { bullish: 'Bullish', neutral: 'Neutral', bearish: 'Bearish' },
+        fngLabels: { 'Extreme Fear': 'Extreme Fear', 'Fear': 'Fear', 'Neutral': 'Neutral', 'Greed': 'Greed', 'Extreme Greed': 'Extreme Greed' },
         footerPrivacy: 'Privacy Policy',
         footerContact: 'Contact',
-        footerDisclaimerInline: 'All market data (Binance · CoinGecko · Upbit · Open Exchange Rates · Alternative.me) and AI briefings on SatsPulse are auto-generated for informational purposes only and do not constitute financial or investment advice.',
-        fngLabels: { 'Extreme Fear': 'Extreme Fear', 'Fear': 'Fear', 'Neutral': 'Neutral', 'Greed': 'Greed', 'Extreme Greed': 'Extreme Greed' },
+        footerDisclaimerInline: 'All market data (CoinGecko · Binance · Upbit · Open Exchange Rates · Alternative.me) and AI briefings on SatsPulse are auto-generated for informational purposes only and do not constitute financial or investment advice.',
         modals: {
           privacy: {
             title: 'Privacy Policy',
@@ -629,7 +613,7 @@
               },
               {
                 heading: '4. Third-Party Data Sources & External Links',
-                body: 'Real-time market indicators displayed on SatsPulse are fetched from public third-party APIs (Binance, CoinGecko, Upbit, Open Exchange Rates, and Alternative.me). Our site also links to external news sources. We are not responsible for the privacy practices of third-party services.'
+                body: 'Real-time market indicators displayed on SatsPulse are fetched from public third-party APIs (CoinGecko, Binance, Upbit, Open Exchange Rates, and Alternative.me). Our site also links to external news sources. We are not responsible for the privacy practices of third-party services.'
               },
               {
                 heading: '5. Children\'s Privacy',
@@ -668,33 +652,38 @@
         kpiFng: '공포 · 탐욕 지수',
         fngYesterdayFmt: (y, diff) => `어제 ${y} (${diff >= 0 ? '+' : ''}${diff})`,
         kpiDom: 'BTC 도미넌스',
-        kpiDomShare: '24시간 거래량',
+        kpiDomShare: '시가총액 비중',
         chartTitle: '가격 추세 차트',
         chartSubtitle: '기간별 비트코인 현물 가격 흐름 (USD)',
         aiReportBadge: 'AI 시황 브리핑',
-        autoUpdateBadge: '6시간마다 자동 발행',
         execSummaryTitle: '핵심 요약 포인트',
+        outlookTitle: '시장 전망 및 관전 포인트',
         verifiedSourcesTitle: '참고 뉴스 출처',
         keyLevelsTitle: '오늘의 핵심 가격대',
-        levelRes: '단기 저항선',
-        levelHigh24: '24시간 고가',
+        levelR2: '2차 저항선 (R2)',
+        levelR1: '1차 저항선 (R1)',
         levelCurrent: '현재가',
-        levelLow24: '24시간 저가',
-        levelSup: '단기 지지선',
+        levelS1: '1차 지지선 (S1)',
+        levelS2: '2차 지지선 (S2)',
+        scheduleCardTitle: 'AI 자동 업데이트 현황',
+        lastBriefingLabel: '최근 브리핑 발행',
+        scheduleLabel: '자동 발행 주기',
+        scheduleFreq: '1일 4회 (6시간 간격)',
         archiveTitle: '브리핑 아카이브',
         archiveSubtitle: '6시간마다 자동 발행된 지난 AI 시황 리포트를 클릭하여 확인하세요.',
         archiveCountFmt: (n) => `총 ${n}개의 아카이브`,
         loadMoreFmt: (rem) => `이전 브리핑 더 보기 (${rem}개 남음)`,
         readReport: '리포트 읽기 →',
         emptyBriefingTitle: '첫 번째 자동 브리핑 대기 중',
-        emptyBriefingDesc: '6시간마다(02:10, 08:10, 14:10, 20:10 KST) 실시간 시세와 주요 외신 뉴스를 기반으로 AI 브리핑이 자동 발행됩니다. 첫 번째 브리핑이 곧 업로드됩니다.',
+        emptyBriefingDesc: '6시간마다(02:10, 08:10, 14:10, 20:10 KST) 실시간 시세와 주요 외신 뉴스를 기반으로 AI 브리핑이 자동 발행됩니다.',
         refreshBtn: '새로고침',
+        singleArchiveNote: '첫 번째 자동 브리핑이 상단에 표시되어 있습니다. 다음 6시간 주기부터 이전 리포트들이 이곳에 자동으로 쌓입니다.',
         emptyArchiveNote: '새로운 브리핑이 6시간마다 발행되면 이전 리포트들이 이곳에 자동으로 쌓입니다.',
-        snapshotLabel: '발행 시점 시장 스냅샷',
+        sentimentLabels: { bullish: '강세', neutral: '중립', bearish: '약세' },
+        fngLabels: { 'Extreme Fear': '극단적 공포', 'Fear': '공포', 'Neutral': '중립', 'Greed': '탐욕', 'Extreme Greed': '극단적 탐욕' },
         footerPrivacy: '개인정보처리방침',
         footerContact: '문의하기',
-        footerDisclaimerInline: 'SatsPulse의 모든 시세 데이터(Binance · CoinGecko · Upbit · Open Exchange Rates · Alternative.me)와 AI 브리핑은 단순 정보 제공을 목적으로 자동 생성되며, 특정 자산에 대한 투자 권유나 재무적 조언이 아닙니다.',
-        fngLabels: { 'Extreme Fear': '극단적 공포', 'Fear': '공포', 'Neutral': '중립', 'Greed': '탐욕', 'Extreme Greed': '극단적 탐욕' },
+        footerDisclaimerInline: 'SatsPulse의 모든 시세 데이터(CoinGecko · Binance · Upbit · Open Exchange Rates · Alternative.me)와 AI 시황 브리핑은 단순 정보 제공을 목적으로 자동 생성되며, 특정 자산에 대한 투자 권유나 재무적 조언이 아닙니다.',
         modals: {
           privacy: {
             title: '개인정보처리방침',
@@ -714,7 +703,7 @@
               },
               {
                 heading: '4. 제3자 데이터 출처 및 외부 링크',
-                body: '본 사이트에 표시되는 실시간 시세 및 시장 지표는 Binance, CoinGecko, Upbit, Open Exchange Rates, Alternative.me 등 공개 API를 통해 제공됩니다. 외부 뉴스 링크를 통해 이동한 제3자 웹사이트의 정책은 해당 사이트를 따릅니다.'
+                body: '본 사이트에 표시되는 실시간 시세 및 시장 지표는 CoinGecko, Binance, Upbit, Open Exchange Rates, Alternative.me 등 공개 API를 통해 제공됩니다. 외부 뉴스 링크를 통해 이동한 제3자 웹사이트의 정책은 해당 사이트를 따릅니다.'
               },
               {
                 heading: '5. 아동의 개인정보 보호',
@@ -753,33 +742,38 @@
         kpiFng: '恐怖・強欲指数',
         fngYesterdayFmt: (y, diff) => `前日 ${y} (${diff >= 0 ? '+' : ''}${diff})`,
         kpiDom: 'BTCドミナンス',
-        kpiDomShare: '24時間出来高',
+        kpiDomShare: '時価総額シェア',
         chartTitle: '価格トレンド',
         chartSubtitle: '期間別ビットコイン現物価格推移 (USD)',
         aiReportBadge: 'AI市況ブリーフィング',
-        autoUpdateBadge: '6時間ごと自動生成',
         execSummaryTitle: '重要ポイント',
+        outlookTitle: '今後の見通し・注目点',
         verifiedSourcesTitle: '参照ニュースソース',
         keyLevelsTitle: '注目価格帯',
-        levelRes: 'レジスタンス',
-        levelHigh24: '24時間高値',
+        levelR2: '第2レジスタンス (R2)',
+        levelR1: '第1レジスタンス (R1)',
         levelCurrent: '現在価格',
-        levelLow24: '24時間安値',
-        levelSup: 'サポート',
+        levelS1: '第1サポート (S1)',
+        levelS2: '第2サポート (S2)',
+        scheduleCardTitle: 'AI自動更新ステータス',
+        lastBriefingLabel: '最新発行',
+        scheduleLabel: '更新頻度',
+        scheduleFreq: '1日4回 (6時間ごと)',
         archiveTitle: 'ブリーフィング・アーカイブ',
         archiveSubtitle: '6時間ごとに自動発行された過去のAI市況レポートを閲覧できます。',
         archiveCountFmt: (n) => `全${n}件のアーカイブ`,
-        loadMoreFmt: (rem) => `過去のブリーフィングをもっと見る (残り${rem}件)`,
+        loadMoreFmt: (rem) => `もっと見る (残り${rem}件)`,
         readReport: 'レポートを読む →',
         emptyBriefingTitle: '初回自動ブリーフィング待機中',
-        emptyBriefingDesc: '6時間ごと（02:10、08:10、14:10、20:10 KST）にリアルタイム価格と主要ニュースを基にしたAIブリーフィングが自動発行されます。まもなく最初のレポートが表示されます。',
+        emptyBriefingDesc: '6時間ごと（02:10、08:10、14:10、20:10 KST）にリアルタイム価格と主要ニュースを基にしたAIブリーフィングが自動発行されます。',
         refreshBtn: '更新',
+        singleArchiveNote: '初回の自動ブリーフィングが上部に表示されています。次回以降の更新分からここに自動蓄積されます。',
         emptyArchiveNote: '6時間ごとに新しいレポートが発行されると、過去のブリーフィングがここに自動的に蓄積されます。',
-        snapshotLabel: '発行時点のマーケットスナップショット',
+        sentimentLabels: { bullish: '強気', neutral: '中立', bearish: '弱気' },
+        fngLabels: { 'Extreme Fear': '極度の恐怖', 'Fear': '恐怖', 'Neutral': '中立', 'Greed': '強欲', 'Extreme Greed': '極度の強欲' },
         footerPrivacy: 'プライバシーポリシー',
         footerContact: 'お問い合わせ',
-        footerDisclaimerInline: 'SatsPulseの市場データ（Binance・CoinGecko・Upbit・Open Exchange Rates・Alternative.me）およびAIブリーフィングは情報提供のみを目的として自動生成されており、投資助言ではありません。',
-        fngLabels: { 'Extreme Fear': '極度の恐怖', 'Fear': '恐怖', 'Neutral': '中立', 'Greed': '強欲', 'Extreme Greed': '極度の強欲' },
+        footerDisclaimerInline: 'SatsPulseの市場データ（CoinGecko・Binance・Upbit・Open Exchange Rates・Alternative.me）およびAIブリーフィングは情報提供のみを目的として自動生成されており、投資助言ではありません。',
         modals: {
           privacy: {
             title: 'プライバシーポリシー',
@@ -799,7 +793,7 @@
               },
               {
                 heading: '4. 第三者データソースおよび外部リンク',
-                body: '当サイトの市場データはBinance、CoinGecko、Upbit、Open Exchange Rates、Alternative.me等の公開APIから取得しています。外部リンク先サイトのポリシーについては各サイトをご確認ください。'
+                body: '当サイトの市場データはCoinGecko、Binance、Upbit、Open Exchange Rates、Alternative.me等の公開APIから取得しています。外部リンク先サイトのポリシーについては各サイトをご確認ください。'
               },
               {
                 heading: '5. お子様のプライバシー',
@@ -838,33 +832,38 @@
         kpiFng: '恐惧与贪婪',
         fngYesterdayFmt: (y, diff) => `昨日 ${y} (${diff >= 0 ? '+' : ''}${diff})`,
         kpiDom: 'BTC 市占率',
-        kpiDomShare: '24小时成交',
+        kpiDomShare: '市值占比',
         chartTitle: '价格趋势图',
         chartSubtitle: '比特币现货历史价格走势 (USD)',
         aiReportBadge: 'AI 市场简报',
-        autoUpdateBadge: '每 6 小时自动生成',
         execSummaryTitle: '核心要点',
+        outlookTitle: '后市展望与关注重点',
         verifiedSourcesTitle: '参考新闻来源',
         keyLevelsTitle: '关键价位',
-        levelRes: '短期阻力位',
-        levelHigh24: '24小时最高',
+        levelR2: '第二阻力位 (R2)',
+        levelR1: '第一阻力位 (R1)',
         levelCurrent: '当前价格',
-        levelLow24: '24小时最低',
-        levelSup: '短期支撑位',
+        levelS1: '第一支撑位 (S1)',
+        levelS2: '第二支撑位 (S2)',
+        scheduleCardTitle: 'AI 自动更新状态',
+        lastBriefingLabel: '最新简报',
+        scheduleLabel: '更新周期',
+        scheduleFreq: '每日 4 次 (每 6 小时)',
         archiveTitle: '历史简报归档',
         archiveSubtitle: '点击查看每 6 小时自动发布的历史 AI 市场简报。',
         archiveCountFmt: (n) => `共 ${n} 篇归档简报`,
-        loadMoreFmt: (rem) => `加载更多简报 (剩余 ${rem} 篇)`,
+        loadMoreFmt: (rem) => `加载更多 (剩余 ${rem} 篇)`,
         readReport: '阅读报告 →',
         emptyBriefingTitle: '等待首篇自动简报生成',
-        emptyBriefingDesc: '系统每 6 小时（02:10、08:10、14:10、20:10 KST）基于实时行情与主流媒体新闻自动生成 AI 简报，首篇经核验的报告即将发布。',
+        emptyBriefingDesc: '系统每 6 小时（02:10、08:10、14:10、20:10 KST）基于实时行情与主流媒体新闻自动生成 AI 简报。',
         refreshBtn: '刷新',
+        singleArchiveNote: '首篇自动简报已展示在上方，后续每 6 小时发布的报告将自动归档于此。',
         emptyArchiveNote: '随着系统每 6 小时自动发布新报告，历史简报将自动归档显示于此。',
-        snapshotLabel: '发布时市场快照',
+        sentimentLabels: { bullish: '看涨', neutral: '中性', bearish: '看跌' },
+        fngLabels: { 'Extreme Fear': '极度恐惧', 'Fear': '恐惧', 'Neutral': '中性', 'Greed': '贪婪', 'Extreme Greed': '极度贪婪' },
         footerPrivacy: '隐私政策',
         footerContact: '联系我们',
-        footerDisclaimerInline: 'SatsPulse 提供的所有行情数据（Binance · CoinGecko · Upbit · Open Exchange Rates · Alternative.me）与 AI 简报均为自动生成，仅供参考，不构成任何投资或财务建议。',
-        fngLabels: { 'Extreme Fear': '极度恐惧', 'Fear': '恐惧', 'Neutral': '中性', 'Greed': '贪婪', 'Extreme Greed': '极度贪婪' },
+        footerDisclaimerInline: 'SatsPulse 提供的所有行情数据（CoinGecko · Binance · Upbit · Open Exchange Rates · Alternative.me）与 AI 简报均为自动生成，仅供参考，不构成任何投资或财务建议。',
         modals: {
           privacy: {
             title: '隐私政策',
@@ -884,7 +883,7 @@
               },
               {
                 heading: '4. 第三方数据源与外部链接',
-                body: '本站实时行情数据来源于 Binance、CoinGecko、Upbit、Open Exchange Rates、Alternative.me 等公开 API，并包含外部新闻链接。外部网站的隐私政策受其各自条款约束。'
+                body: '本站实时行情数据来源于 CoinGecko、Binance、Upbit、Open Exchange Rates、Alternative.me 等公开 API，并包含外部新闻链接。外部网站的隐私政策受其各自条款约束。'
               },
               {
                 heading: '5. 儿童隐私保护',
@@ -909,7 +908,7 @@
     };
 
     /**
-     * Formatting & Sanitization Helpers
+     * Formatting & Defensive Schema Helpers
      */
     function escapeHtml(str) {
       return String(str ?? '')
@@ -949,26 +948,91 @@
       return `≈ ${fx.symbol}${Math.round(usd * fx.rate).toLocaleString('en-US')} ${fx.code}`;
     }
 
-    function getSentimentClasses(sentimentText) {
-      const s = String(sentimentText || '').toLowerCase();
-      if (s.includes('bull') || s.includes('강세') || s.includes('強気') || s.includes('看涨')) {
-        return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400';
+    /**
+     * Extract localized content safely from briefing object (100% synced with generate_briefing.mjs)
+     */
+    function getLocalizedBriefing(b, lang) {
+      return (b.content && (b.content[lang] || b.content.en)) || b[lang] || b.en || {};
+    }
+
+    function getSessionLabel(b, lang) {
+      return (b.session && (b.session[lang] || b.session.en)) || '';
+    }
+
+    function getSentimentMeta(sentimentKey, lang) {
+      const key = String(sentimentKey || 'neutral').toLowerCase();
+      const labels = I18N[lang].sentimentLabels;
+      if (key === 'bullish') {
+        return {
+          label: labels.bullish,
+          cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border border-emerald-500/20'
+        };
       }
-      if (s.includes('bear') || s.includes('caut') || s.includes('약세') || s.includes('경계') || s.includes('弱気') || s.includes('警戒') || s.includes('看跌') || s.includes('谨慎')) {
-        return 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400';
+      if (key === 'bearish') {
+        return {
+          label: labels.bearish,
+          cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400 border border-rose-500/20'
+        };
       }
-      return 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300';
+      return {
+        label: labels.neutral,
+        cls: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border border-amber-500/20'
+      };
     }
 
     /**
-     * Render KPI Cards & Key Levels Sidebar
+     * Render verified clickable news sources (used in both Latest Briefing & Archive Modal)
+     */
+    function renderSourcesBlock(sources, titleText) {
+      const list = Array.isArray(sources) ? sources : [];
+      if (list.length === 0) return '';
+      return `
+        <div class="mt-6 pt-5 border-t border-gray-100 dark:border-darkborder/70">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">${escapeHtml(titleText)}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${list.map(s => {
+              const outlet = s.source || s.name || 'News';
+              const title = s.title || s.url || 'Source';
+              const url = s.url || '#';
+              return `
+                <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+                   class="group flex items-start justify-between gap-2.5 p-3 rounded-xl bg-gray-50/90 dark:bg-darkbg/70 border border-[#E5E7EB] dark:border-darkborder hover:border-btc/50">
+                  <div class="min-w-0">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-btc/10 text-btc-deep dark:text-btc-soft mb-1">${escapeHtml(outlet)}</span>
+                    <div class="text-xs font-medium text-gray-700 dark:text-gray-200 group-hover:text-btc-deep dark:group-hover:text-btc-soft leading-snug line-clamp-2">${escapeHtml(title)}</div>
+                  </div>
+                  <svg class="w-3.5 h-3.5 text-gray-400 group-hover:text-btc shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Render KPI Cards & Key Levels Sidebar (uses latest.market as baseline so cards are never blank)
      */
     function renderMetrics(tickDirection = null) {
+      const latest = state.briefingsData?.briefings?.[0];
+      const snap = latest?.market || {};
+      const kl = latest?.keyLevels || {};
       const d = state.live;
       const t = I18N[state.lang];
 
+      const priceUsd = d.priceUsd ?? snap.btcUsd ?? null;
+      const change24h = d.change24h ?? snap.change24h ?? null;
+      const upbitKrw = d.upbitKrw ?? snap.upbitKrw ?? null;
+      const usdKrwRate = state.fx.KRW || snap.usdKrwRate || 1410;
+      const fngValue = d.fngValue ?? snap.fearGreedValue ?? null;
+      const fngClass = d.fngClass ?? snap.fearGreedLabel ?? null;
+      const btcDom = d.btcDominance ?? snap.btcDominance ?? null;
+
+      // Price USD + Tick Flash
       const priceEl = document.getElementById('btc-price-usd');
-      priceEl.textContent = formatUsd(d.priceUsd);
+      priceEl.textContent = formatUsd(priceUsd);
       if (tickDirection) {
         priceEl.classList.remove('tick-up', 'tick-down');
         void priceEl.offsetWidth;
@@ -976,46 +1040,50 @@
         setTimeout(() => priceEl.classList.remove('tick-up', 'tick-down'), 650);
       }
 
-      document.getElementById('btc-price-local').textContent = formatLocal(d.priceUsd, state.lang);
-      document.getElementById('level-current').textContent = formatUsd(d.priceUsd);
-      document.getElementById('level-high-24h').textContent = formatUsd(d.high24h);
-      document.getElementById('level-low-24h').textContent = formatUsd(d.low24h);
+      document.getElementById('btc-price-local').textContent = formatLocal(priceUsd, state.lang);
+      document.getElementById('level-current').textContent = formatUsd(priceUsd);
 
-      // Key Levels Support / Resistance from latest briefing snapshot if available, else fallback to 24h range
-      const latestSnap = state.briefingsData?.briefings?.[0]?.marketSnapshot;
-      const resVal = latestSnap?.resistanceUsd ?? (d.high24h ? Math.round((d.high24h * 1.01) / 100) * 100 : null);
-      const supVal = latestSnap?.supportUsd ?? (d.low24h ? Math.round((d.low24h * 0.99) / 100) * 100 : null);
-      document.getElementById('level-resistance').textContent = formatUsd(resVal);
-      document.getElementById('level-support').textContent = formatUsd(supVal);
+      // Key Levels (R2, R1, S1, S2) from latest.keyLevels or auto-calculated
+      const r2 = kl.resistance2 ?? (priceUsd ? Math.round((priceUsd * 1.04) / 500) * 500 : null);
+      const r1 = kl.resistance1 ?? (priceUsd ? Math.round((priceUsd * 1.02) / 500) * 500 : null);
+      const s1 = kl.support1 ?? (priceUsd ? Math.round((priceUsd * 0.98) / 500) * 500 : null);
+      const s2 = kl.support2 ?? (priceUsd ? Math.round((priceUsd * 0.96) / 500) * 500 : null);
 
-      // 24h change pill
+      document.getElementById('level-r2').textContent = formatUsd(r2);
+      document.getElementById('level-r1').textContent = formatUsd(r1);
+      document.getElementById('level-s1').textContent = formatUsd(s1);
+      document.getElementById('level-s2').textContent = formatUsd(s2);
+
+      // 24h Change Pill
       const badge = document.getElementById('btc-change-pill');
-      if (typeof d.change24h === 'number') {
-        const pos = d.change24h >= 0;
-        badge.textContent = `${pos ? '+' : ''}${d.change24h.toFixed(2)}%`;
+      if (typeof change24h === 'number') {
+        const pos = change24h >= 0;
+        badge.textContent = `${pos ? '+' : ''}${change24h.toFixed(2)}%`;
         badge.className = `inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums whitespace-nowrap shrink-0 ${
           pos ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
               : 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
         }`;
       }
 
-      // 24h range & volume
-      document.getElementById('btc-vol-24h').textContent = d.vol24hUsd ? `Vol ${formatCompactUsd(d.vol24hUsd)}` : '--';
-      document.getElementById('btc-low-24h').textContent = formatUsd(d.low24h);
-      document.getElementById('btc-high-24h').textContent = formatUsd(d.high24h);
-      if (d.priceUsd && d.low24h && d.high24h) {
-        const pct = Math.min(Math.max(((d.priceUsd - d.low24h) / Math.max(d.high24h - d.low24h, 1)) * 100, 4), 98);
+      // 24h Range & Volume
+      const low24 = d.low24h ?? (priceUsd ? Math.round(priceUsd * 0.985) : null);
+      const high24 = d.high24h ?? (priceUsd ? Math.round(priceUsd * 1.015) : null);
+      document.getElementById('btc-vol-24h').textContent = d.vol24hUsd ? `Vol ${formatCompactUsd(d.vol24hUsd)}` : '24H Spot';
+      document.getElementById('btc-low-24h').textContent = formatUsd(low24);
+      document.getElementById('btc-high-24h').textContent = formatUsd(high24);
+      if (priceUsd && low24 && high24) {
+        const pct = Math.min(Math.max(((priceUsd - low24) / Math.max(high24 - low24, 1)) * 100, 4), 98);
         document.getElementById('range-bar-fill').style.width = `${pct.toFixed(1)}%`;
         document.getElementById('range-bar-marker').style.left = `${pct.toFixed(1)}%`;
       }
 
       // Fear & Greed
-      if (typeof d.fngValue === 'number') {
-        document.getElementById('fng-value').textContent = d.fngValue;
-        document.getElementById('fng-marker').style.left = `${Math.min(Math.max(d.fngValue, 3), 97)}%`;
-        document.getElementById('fng-pill').textContent = t.fngLabels[d.fngClass] || d.fngClass || '--';
+      if (typeof fngValue === 'number') {
+        document.getElementById('fng-value').textContent = fngValue;
+        document.getElementById('fng-marker').style.left = `${Math.min(Math.max(fngValue, 3), 97)}%`;
+        document.getElementById('fng-pill').textContent = t.fngLabels[fngClass] || fngClass || '--';
         if (typeof d.fngYesterday === 'number') {
-          const diff = d.fngValue - d.fngYesterday;
+          const diff = fngValue - d.fngYesterday;
           document.getElementById('fng-yesterday').textContent = t.fngYesterdayFmt(d.fngYesterday, diff);
         }
       }
@@ -1025,14 +1093,23 @@
       document.getElementById('card-kimchi').classList.toggle('hidden', !isKo);
       document.getElementById('card-dominance').classList.toggle('hidden', isKo);
 
-      if (isKo && d.priceUsd && d.upbitKrw) {
-        const globalKrw = d.priceUsd * state.fx.KRW;
-        const spread = d.upbitKrw - globalKrw;
-        const kimpPct = (spread / Math.max(globalKrw, 1)) * 100;
-        document.getElementById('kimp-pill').textContent = `${kimpPct >= 0 ? '+' : ''}${kimpPct.toFixed(2)}%`;
-        document.getElementById('kimp-upbit').textContent = formatKrw(d.upbitKrw);
-        document.getElementById('kimp-global').textContent = formatKrw(globalKrw);
-        document.getElementById('kimp-spread').textContent = `${spread >= 0 ? '+' : '-'}${formatKrw(Math.abs(spread))}`;
+      if (isKo) {
+        const globalKrw = priceUsd ? priceUsd * usdKrwRate : snap.btcKrwGlobal;
+        if (upbitKrw && globalKrw) {
+          const spread = upbitKrw - globalKrw;
+          const kimpPct = (spread / Math.max(globalKrw, 1)) * 100;
+          document.getElementById('kimp-pill').textContent = `${kimpPct >= 0 ? '+' : ''}${kimpPct.toFixed(2)}%`;
+          document.getElementById('kimp-upbit').textContent = formatKrw(upbitKrw);
+          document.getElementById('kimp-global').textContent = formatKrw(globalKrw);
+          document.getElementById('kimp-spread').textContent = `${spread >= 0 ? '+' : '-'}${formatKrw(Math.abs(spread))}`;
+        } else if (typeof snap.kimchiPremium === 'number') {
+          document.getElementById('kimp-pill').textContent = `${snap.kimchiPremium >= 0 ? '+' : ''}${snap.kimchiPremium.toFixed(2)}%`;
+        }
+      } else {
+        if (typeof btcDom === 'number') {
+          document.getElementById('btc-dom-val').textContent = `${btcDom.toFixed(1)}%`;
+          document.getElementById('btc-dom-bar').style.width = `${Math.min(Math.max(btcDom, 5), 100)}%`;
+        }
       }
     }
 
@@ -1166,8 +1243,8 @@
     }
 
     /**
-     * Render Featured Latest AI Briefing & 3-Row (9 default) Archive Grid + Load More
-     * Strictly uses ./data/briefings.json — never fabricates dummy reports.
+     * Render Featured Latest Briefing & 3-Row (9 default) Archive Grid
+     * 100% synced with scripts/generate_briefing.mjs JSON schema
      */
     function renderBriefings() {
       const t = I18N[state.lang];
@@ -1176,11 +1253,13 @@
       const archiveCountBadge = document.getElementById('archive-count-badge');
       const loadMoreWrap = document.getElementById('archive-load-more-wrap');
       const loadMoreLabel = document.getElementById('archive-load-more-label');
+      const sidebarLastEl = document.getElementById('sidebar-last-briefing');
 
       const list = state.briefingsData?.briefings || [];
 
-      // Case 1: No automated briefings yet -> Honest, clean awaiting state
+      // Case 1: Empty / Awaiting first briefing
       if (list.length === 0) {
+        sidebarLastEl.textContent = '--';
         featuredBody.innerHTML = `
           <div class="py-10 sm:py-12 flex flex-col items-center justify-center text-center max-w-lg mx-auto">
             <div class="w-12 h-12 rounded-2xl bg-btc/10 border border-btc/20 flex items-center justify-center text-btc-deep dark:text-btc-soft mb-4">
@@ -1212,34 +1291,24 @@
 
       // Case 2: Render briefings[0] as Featured Latest Briefing
       const latest = list[0];
-      const tr = latest.translations?.[state.lang] || latest.translations?.en || {};
-      const bulletsHtml = (tr.bullets || []).map(b => `
+      const loc = getLocalizedBriefing(latest, state.lang);
+      const sessionText = getSessionLabel(latest, state.lang);
+      const sent = getSentimentMeta(latest.sentiment, state.lang);
+      const snap = latest.market || {};
+
+      sidebarLastEl.textContent = `${latest.date || ''} ${latest.timeKst || ''}`.trim() || '--';
+
+      const highlights = Array.isArray(loc.highlights) ? loc.highlights : [];
+      const highlightsHtml = highlights.map(item => `
         <li class="flex items-start gap-2.5">
           <span class="mt-2 w-1.5 h-1.5 rounded-full bg-btc shrink-0"></span>
-          <span>${escapeHtml(b)}</span>
+          <span>${escapeHtml(item)}</span>
         </li>
       `).join('');
 
-      const paragraphsHtml = String(tr.body || '')
-        .split(/\n\s*\n/)
-        .filter(Boolean)
-        .map(p => `<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${escapeHtml(p.trim())}</p>`)
-        .join('');
-
-      const sourcesHtml = (latest.sources || []).length > 0 ? `
-        <div class="mt-6 pt-5 border-t border-gray-100 dark:border-darkborder/70">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">${escapeHtml(t.verifiedSourcesTitle)}</h3>
-          <div class="flex flex-wrap gap-2">
-            ${latest.sources.map(src => `
-              <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs bg-gray-50 dark:bg-darkbg border border-[#E5E7EB] dark:border-darkborder text-gray-700 dark:text-gray-300 hover:border-btc/50 hover:text-btc-deep dark:hover:text-btc-soft">
-                <span class="font-semibold text-btc-deep dark:text-btc-soft">${escapeHtml(src.outlet)}</span>
-                <span class="text-gray-300 dark:text-gray-600">·</span>
-                <span class="truncate max-w-[220px] sm:max-w-[300px]">${escapeHtml(src.title)}</span>
-              </a>
-            `).join('')}
-          </div>
-        </div>
-      ` : '';
+      const snapPriceBadge = typeof snap.btcUsd === 'number'
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-gray-100 dark:bg-darkbg text-gray-700 dark:text-gray-200 border border-[#E5E7EB] dark:border-darkborder whitespace-nowrap shrink-0">BTC ${formatUsd(snap.btcUsd)}${typeof snap.change24h === 'number' ? ` (${snap.change24h >= 0 ? '+' : ''}${snap.change24h.toFixed(2)}%)` : ''}</span>`
+        : '';
 
       featuredBody.innerHTML = `
         <div class="flex flex-wrap items-center gap-2 mb-3.5">
@@ -1247,39 +1316,58 @@
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
             </svg>
-            <span>${escapeHtml(t.aiReportBadge)}</span>
+            <span>${escapeHtml(sessionText || t.aiReportBadge)}</span>
           </span>
-          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-darkbg text-gray-600 dark:text-gray-300 border border-[#E5E7EB] dark:border-darkborder whitespace-nowrap shrink-0">
-            ${escapeHtml(latest.date)} · ${escapeHtml(latest.timeKst || '')}${tr.sessionLabel ? ' · ' + escapeHtml(tr.sessionLabel) : ''}
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-darkbg text-gray-600 dark:text-gray-300 border border-[#E5E7EB] dark:border-darkborder whitespace-nowrap shrink-0 tabular-nums">
+            ${escapeHtml(latest.date || '')}${latest.timeKst ? ' · ' + escapeHtml(latest.timeKst) : ''}
           </span>
-          ${tr.sentiment ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ${getSentimentClasses(tr.sentiment)}">${escapeHtml(tr.sentiment)}</span>` : ''}
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ${sent.cls}">
+            ${escapeHtml(sent.label)}
+          </span>
+          ${snapPriceBadge}
         </div>
 
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white leading-snug">${escapeHtml(tr.title)}</h2>
-        ${tr.summary ? `<p class="mt-2.5 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${escapeHtml(tr.summary)}</p>` : ''}
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white leading-snug">
+          ${escapeHtml(loc.title || t.aiReportBadge)}
+        </h2>
 
-        ${bulletsHtml ? `
+        ${loc.summary ? `
+          <p class="mt-3 text-sm sm:text-[15px] text-gray-600 dark:text-gray-300 leading-relaxed">
+            ${escapeHtml(loc.summary)}
+          </p>
+        ` : ''}
+
+        ${highlightsHtml ? `
           <div class="mt-5 p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-darkbg/70 border border-[#E5E7EB] dark:border-darkborder">
             <h3 class="text-xs font-bold uppercase tracking-wider text-btc-deep dark:text-btc-soft mb-3 whitespace-nowrap">${escapeHtml(t.execSummaryTitle)}</h3>
-            <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-200 leading-relaxed">${bulletsHtml}</ul>
+            <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-200 leading-relaxed">${highlightsHtml}</ul>
           </div>
         ` : ''}
 
-        <!-- Google AdSense Slot 2: Mid-Briefing In-Article -->
-        <div id="adsense-slot-in-article" class="adsense-slot my-5"></div>
+        ${loc.outlook ? `
+          <div class="mt-5 p-4 sm:p-5 rounded-xl bg-btc/[0.06] dark:bg-btc/[0.09] border border-btc/25">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-btc-deep dark:text-btc-soft mb-1.5 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              </svg>
+              <span>${escapeHtml(t.outlookTitle)}</span>
+            </h3>
+            <p class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">${escapeHtml(loc.outlook)}</p>
+          </div>
+        ` : ''}
 
-        <div class="mt-5 space-y-3.5">${paragraphsHtml}</div>
-        ${sourcesHtml}
+        ${renderSourcesBlock(latest.sources, t.verifiedSourcesTitle)}
       `;
 
-      // Case 3: Render Archive (briefings.slice(1)) — 9 items default (3 rows) + Load More (+6)
+      // Case 3: Archive Grid (briefings.slice(1)) — 9 default + Load More (+6)
       const archiveItems = list.slice(1);
       if (archiveItems.length === 0) {
         archiveCountBadge.classList.add('hidden');
         loadMoreWrap.classList.add('hidden');
         archiveGrid.innerHTML = `
-          <div class="col-span-full rounded-2xl border border-dashed border-[#E5E7EB] dark:border-darkborder p-6 text-center text-xs text-gray-400 dark:text-gray-500">
-            ${escapeHtml(t.emptyArchiveNote)}
+          <div class="col-span-full rounded-2xl border border-dashed border-[#E5E7EB] dark:border-darkborder bg-white/60 dark:bg-darkcard/40 p-6 text-center text-xs text-gray-500 dark:text-gray-400">
+            ${escapeHtml(t.singleArchiveNote)}
           </div>
         `;
         return;
@@ -1290,26 +1378,28 @@
 
       const visibleItems = archiveItems.slice(0, state.archiveVisibleCount);
       archiveGrid.innerHTML = visibleItems.map((item, idx) => {
-        const atr = item.translations?.[state.lang] || item.translations?.en || {};
-        const snap = item.marketSnapshot || {};
-        const chg = typeof snap.change24h === 'number'
-          ? `<span class="${snap.change24h >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${snap.change24h >= 0 ? '+' : ''}${snap.change24h.toFixed(2)}%</span>`
+        const aloc = getLocalizedBriefing(item, state.lang);
+        const asess = getSessionLabel(item, state.lang);
+        const asent = getSentimentMeta(item.sentiment, state.lang);
+        const asnap = item.market || {};
+        const chg = typeof asnap.change24h === 'number'
+          ? `<span class="${asnap.change24h >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${asnap.change24h >= 0 ? '+' : ''}${asnap.change24h.toFixed(2)}%</span>`
           : '';
 
         return `
           <article data-archive-idx="${idx}" class="archive-card group bg-white dark:bg-darkcard rounded-2xl border border-[#E5E7EB] dark:border-darkborder p-5 hover:border-btc/45 cursor-pointer flex flex-col justify-between shadow-xs kpi-card">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500 whitespace-nowrap truncate">
-                  ${escapeHtml(item.date)} · ${escapeHtml(item.timeKst || '')}${atr.sessionLabel ? ' · ' + escapeHtml(atr.sessionLabel) : ''}
+                <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500 whitespace-nowrap truncate tabular-nums">
+                  ${escapeHtml(item.date || '')}${item.timeKst ? ' · ' + escapeHtml(item.timeKst) : ''}${asess ? ' · ' + escapeHtml(asess) : ''}
                 </span>
-                ${atr.sentiment ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 ${getSentimentClasses(atr.sentiment)}">${escapeHtml(atr.sentiment)}</span>` : ''}
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 ${asent.cls}">${escapeHtml(asent.label)}</span>
               </div>
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white group-hover:text-btc-deep dark:group-hover:text-btc-soft leading-snug line-clamp-2">${escapeHtml(atr.title)}</h3>
-              <p class="mt-2 text-xs text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">${escapeHtml(atr.summary || '')}</p>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white group-hover:text-btc-deep dark:group-hover:text-btc-soft leading-snug line-clamp-2">${escapeHtml(aloc.title || '')}</h3>
+              <p class="mt-2 text-xs text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">${escapeHtml(aloc.summary || '')}</p>
             </div>
             <div class="mt-4 pt-3 border-t border-gray-100 dark:border-darkborder/70 flex items-center justify-between text-xs tabular-nums">
-              <span class="font-semibold text-gray-700 dark:text-gray-200">${formatUsd(snap.btcUsd)} ${chg}</span>
+              <span class="font-semibold text-gray-700 dark:text-gray-200">${formatUsd(asnap.btcUsd)} ${chg}</span>
               <span class="font-semibold text-btc-deep dark:text-btc-soft whitespace-nowrap">${escapeHtml(t.readReport)}</span>
             </div>
           </article>
@@ -1372,7 +1462,7 @@
     }
 
     /**
-     * Modals (Archive Reader / Privacy Policy / Contact)
+     * Modals (Archive Detail / Privacy Policy / Contact)
      */
     const modalOverlay = document.getElementById('modal-overlay');
     const modalContent = document.getElementById('modal-content');
@@ -1393,45 +1483,27 @@
     function openArchiveModal(item) {
       if (!item) return;
       const t = I18N[state.lang];
-      const tr = item.translations?.[state.lang] || item.translations?.en || {};
-      const snap = item.marketSnapshot || {};
+      const loc = getLocalizedBriefing(item, state.lang);
+      const sess = getSessionLabel(item, state.lang);
+      const sent = getSentimentMeta(item.sentiment, state.lang);
+      const snap = item.market || {};
 
-      const bulletsHtml = (tr.bullets || []).map(b => `
+      const highlights = Array.isArray(loc.highlights) ? loc.highlights : [];
+      const highlightsHtml = highlights.map(b => `
         <li class="flex items-start gap-2">
           <span class="mt-2 w-1.5 h-1.5 rounded-full bg-btc shrink-0"></span>
           <span>${escapeHtml(b)}</span>
         </li>
       `).join('');
 
-      const paragraphsHtml = String(tr.body || '')
-        .split(/\n\s*\n/)
-        .filter(Boolean)
-        .map(p => `<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${escapeHtml(p.trim())}</p>`)
-        .join('');
-
-      const sourcesHtml = (item.sources || []).length > 0 ? `
-        <div class="mt-5 pt-4 border-t border-gray-100 dark:border-darkborder">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2.5">${escapeHtml(t.verifiedSourcesTitle)}</h4>
-          <div class="flex flex-wrap gap-2">
-            ${item.sources.map(src => `
-              <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs bg-gray-50 dark:bg-darkbg border border-[#E5E7EB] dark:border-darkborder text-gray-700 dark:text-gray-300 hover:border-btc/50 hover:text-btc-deep dark:hover:text-btc-soft">
-                <span class="font-semibold text-btc-deep dark:text-btc-soft">${escapeHtml(src.outlet)}</span>
-                <span>·</span>
-                <span class="truncate max-w-[240px]">${escapeHtml(src.title)}</span>
-              </a>
-            `).join('')}
-          </div>
-        </div>
-      ` : '';
-
       openModal(`
         <div class="pr-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-btc/10 text-btc-deep dark:text-btc-soft border border-btc/20">${escapeHtml(t.aiReportBadge)}</span>
-            ${tr.sentiment ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getSentimentClasses(tr.sentiment)}">${escapeHtml(tr.sentiment)}</span>` : ''}
-            <span class="text-xs text-gray-400">${escapeHtml(item.date)} · ${escapeHtml(item.timeKst || '')}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-btc/10 text-btc-deep dark:text-btc-soft border border-btc/20">${escapeHtml(sess || t.aiReportBadge)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${sent.cls}">${escapeHtml(sent.label)}</span>
+            <span class="text-xs text-gray-400 tabular-nums">${escapeHtml(item.date || '')}${item.timeKst ? ' · ' + escapeHtml(item.timeKst) : ''}</span>
           </div>
-          <h2 class="text-xl font-bold text-gray-900 dark:text-white leading-snug">${escapeHtml(tr.title)}</h2>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white leading-snug">${escapeHtml(loc.title || '')}</h2>
         </div>
 
         <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 rounded-xl bg-gray-50 dark:bg-darkbg/70 border border-[#E5E7EB] dark:border-darkborder text-xs tabular-nums">
@@ -1441,15 +1513,23 @@
           <div><span class="text-[10px] text-gray-400 block">KIMP</span><span class="font-bold text-btc-deep dark:text-btc-soft">${typeof snap.kimchiPremium === 'number' ? (snap.kimchiPremium >= 0 ? '+' : '') + snap.kimchiPremium.toFixed(2) + '%' : '--'}</span></div>
         </div>
 
-        ${bulletsHtml ? `
+        ${loc.summary ? `<p class="mt-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${escapeHtml(loc.summary)}</p>` : ''}
+
+        ${highlightsHtml ? `
           <div class="mt-4 p-4 rounded-xl bg-gray-50 dark:bg-darkbg/70 border border-[#E5E7EB] dark:border-darkborder">
             <h3 class="text-xs font-bold uppercase tracking-wider text-btc-deep dark:text-btc-soft mb-2.5">${escapeHtml(t.execSummaryTitle)}</h3>
-            <ul class="space-y-2 text-sm text-gray-700 dark:text-gray-200 leading-relaxed">${bulletsHtml}</ul>
+            <ul class="space-y-2 text-sm text-gray-700 dark:text-gray-200 leading-relaxed">${highlightsHtml}</ul>
           </div>
         ` : ''}
 
-        <div class="mt-4 space-y-3">${paragraphsHtml}</div>
-        ${sourcesHtml}
+        ${loc.outlook ? `
+          <div class="mt-4 p-4 rounded-xl bg-btc/[0.06] dark:bg-btc/[0.09] border border-btc/25">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-btc-deep dark:text-btc-soft mb-1">${escapeHtml(t.outlookTitle)}</h4>
+            <p class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">${escapeHtml(loc.outlook)}</p>
+          </div>
+        ` : ''}
+
+        ${renderSourcesBlock(item.sources, t.verifiedSourcesTitle)}
       `);
     }
 
@@ -1557,18 +1637,42 @@
     }
 
     /**
-     * Fetch Historical Price Chart (Binance Klines -> CoinGecko Fallback)
+     * Fetch Historical Price Chart (CoinGecko Primary -> Binance Klines Fallback)
      */
     async function fetchChartHistory(tf) {
-      const binanceCfg = {
+      const daysMap = { '24H': '1', '7D': '7', '30D': '30', '90D': '90' };
+      const binanceMap = {
         '24H': { interval: '1h', limit: 24 },
         '7D':  { interval: '6h', limit: 28 },
-        '30D': { interval: '1d', limit: 30 }
-      }[tf];
+        '30D': { interval: '1d', limit: 30 },
+        '90D': { interval: '3d', limit: 30 }
+      };
 
-      // 1. Primary: Binance Klines
+      // 1. Primary: CoinGecko Market Chart
       try {
-        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${binanceCfg.interval}&limit=${binanceCfg.limit}`);
+        const res = await fetch(`https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=${daysMap[tf]}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.prices) && data.prices.length >= 4) {
+            const step = Math.max(1, Math.floor(data.prices.length / 30));
+            const sampled = data.prices.filter((_, i) => i % step === 0 || i === data.prices.length - 1);
+            CHART_SERIES[tf] = {
+              labels: sampled.map(p => {
+                const dt = new Date(p[0]);
+                return tf === '24H' ? dt.toTimeString().slice(0, 5) : `${dt.getMonth() + 1}/${dt.getDate()}`;
+              }),
+              values: sampled.map(p => Math.round(p[1]))
+            };
+            renderSvgChart(true);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // 2. Fallback: Binance Klines
+      try {
+        const cfg = binanceMap[tf];
+        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${cfg.interval}&limit=${cfg.limit}`);
         if (res.ok) {
           const rows = await res.json();
           if (Array.isArray(rows) && rows.length >= 4) {
@@ -1578,28 +1682,6 @@
                 return tf === '24H' ? dt.toTimeString().slice(0, 5) : `${dt.getMonth() + 1}/${dt.getDate()}`;
               }),
               values: rows.map(r => Math.round(parseFloat(r[4])))
-            };
-            renderSvgChart(true);
-            return;
-          }
-        }
-      } catch (e) {}
-
-      // 2. Fallback: CoinGecko Market Chart
-      try {
-        const days = tf === '24H' ? '1' : tf === '7D' ? '7' : '30';
-        const res = await fetch(`https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=${days}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.prices) && data.prices.length >= 4) {
-            const step = Math.max(1, Math.floor(data.prices.length / 28));
-            const sampled = data.prices.filter((_, i) => i % step === 0 || i === data.prices.length - 1);
-            CHART_SERIES[tf] = {
-              labels: sampled.map(p => {
-                const dt = new Date(p[0]);
-                return tf === '24H' ? dt.toTimeString().slice(0, 5) : `${dt.getMonth() + 1}/${dt.getDate()}`;
-              }),
-              values: sampled.map(p => Math.round(p[1]))
             };
             renderSvgChart(true);
           }
@@ -1712,8 +1794,13 @@
         applyTheme(state.theme === 'light' ? 'dark' : 'light');
       });
 
+      document.getElementById('sidebar-refresh-btn').addEventListener('click', () => {
+        fetchBriefingsJson();
+        fetchLiveAPIs();
+      });
+
       document.getElementById('archive-load-more-btn').addEventListener('click', () => {
-        state.archiveVisibleCount += 6; // Reveal 2 more rows (6 cards)
+        state.archiveVisibleCount += 6;
         renderBriefings();
       });
 
@@ -1737,8 +1824,8 @@
       fetchLiveAPIs();
       fetchChartHistory('24H');
 
-      // Refresh live market APIs every 15 seconds
-      setInterval(fetchLiveAPIs, 15000);
+      // Refresh live market APIs every 20 seconds
+      setInterval(fetchLiveAPIs, 20000);
       setInterval(() => {
         state.secondsSinceUpdate += 1;
         updateTickStatusText();
