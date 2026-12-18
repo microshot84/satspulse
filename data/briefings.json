@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-18T15:30:44.004Z",
+  "updatedAt": "2026-12-18T17:36:56.989Z",
   "briefings": [
     {
       "id": "2026-12-19-dawn",
       "date": "2026-12-19",
-      "timeKst": "00:30 KST",
-      "publishedAt": "2026-12-18T15:30:44.004Z",
+      "timeKst": "02:36 KST",
+      "publishedAt": "2026-12-18T17:36:56.989Z",
       "session": {
         "en": "US Session Wrap",
         "ko": "심야 · 미국장",
@@ -14,25 +14,31 @@
       },
       "sentiment": "bearish",
       "market": {
-        "btcUsd": 45123,
-        "change24h": -0.48,
-        "btcKrwGlobal": 60597842,
-        "upbitKrw": 61270000,
+        "btcUsd": 45507,
+        "change24h": -1.48,
+        "btcKrwGlobal": 61113534,
+        "upbitKrw": 61954000,
         "usdKrwRate": 1343,
-        "kimchiPremium": 1.11,
-        "btcJpy": 7297013,
-        "btcCny": 302589,
-        "btcDominance": 53,
+        "kimchiPremium": 1.38,
+        "btcJpy": 7357881,
+        "btcCny": 305163,
+        "btcDominance": 53.1,
         "fearGreedValue": 10,
         "fearGreedLabel": "Extreme Fear"
       },
       "keyLevels": {
-        "resistance2": 46000,
-        "resistance1": 45500,
+        "resistance2": 47000,
+        "resistance1": 46000,
         "support1": 45000,
-        "support2": 40000
+        "support2": 44000
       },
       "sources": [
+        {
+          "source": "Decrypt",
+          "title": "Bitcoin Whale Moves $23 Million in BTC After 15 Years of Dormancy",
+          "url": "https://decrypt.co/385375/bitcoin-whale-moves-23-million-btc-15-years-dormancy",
+          "publishedAt": "2026-12-18T17:08:44.000Z"
+        },
         {
           "source": "Cointelegraph",
           "title": "Here’s what happened in crypto today",
@@ -50,54 +56,48 @@
           "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
           "url": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
           "publishedAt": "2026-12-18T13:18:36.000Z"
-        },
-        {
-          "source": "Decrypt",
-          "title": "Why Bitcoin's $40K Zone Is 'A Level to Watch Rather Than a Line to Defend'",
-          "url": "https://decrypt.co/385365/why-bitcoins-40k-zone-is-a-level-to-watch-rather-than-a-line-to-defend",
-          "publishedAt": "2026-12-18T12:55:58.000Z"
         }
       ],
       "content": {
         "en": {
-          "title": "Bitcoin Trades Near $45,123 Amid Extreme Market Fear",
-          "summary": "Bitcoin traded modestly lower at $45,123, down 0.48% over 24 hours, as extreme fear gripped the market with a reading of 10. Macro pressures and subdued sentiment continue to weigh on price action near the $40K technical zone.",
+          "title": "Bitcoin Slips to $45,507 as Market Sentiment Plunges to Extreme Fear",
+          "summary": "Bitcoin traded down 1.48% over the past 24 hours to $45,507 amid cautious sentiment across global risk assets. The Fear & Greed Index fell to an Extreme Fear reading of 10 as broader crypto markets struggle for momentum. Despite market pressure, spot prices are rebounding off recent intraday lows alongside modest equities strength.",
           "highlights": [
-            "Bitcoin holds near $45,123 with a 0.48% 24-hour decline.",
-            "Market sentiment remains deeply depressed at an Extreme Fear score of 10.",
-            "Developers unveiled the 'Waystone' quantum-era upgrade plan to enhance security."
+            "Bitcoin trades at $45,507 with a 24-hour decline of 1.48%",
+            "Market sentiment drops to Extreme Fear with an index value of 10",
+            "Bitcoin dominance holds at 53.1% while a dormant 15-year whale moved $23 million in BTC"
           ],
-          "outlook": "Traders are closely monitoring the $40,000 zone as a key structural level while the broader market digests ongoing macro and regulatory developments."
+          "outlook": "Traders are closely watching immediate support around $45,000, with resistance stationed near $46,000. A break below $45,000 could bring the wider $40,000 zone into focus."
         },
         "ko": {
-          "title": "비트코인, 극단적 공포 속 45,123달러 부근 소폭 하락세 기록",
-          "summary": "비트코인은 24시간 전 대비 0.48% 하락한 45,123달러를 기록 중이며, 공포·탐욕 지수가 10으로 극단적 공포 상태를 보이고 있습니다. 킴치 프리미엄은 1.11%를 기록하며 국내 시장에서 소폭의 프리미엄이 유지되고 있습니다.",
+          "title": "비트코인 4만 5,507달러로 1.48% 하락… 극단적 공포 속 4만 5천 달러 지지선 테스트",
+          "summary": "비트코인이 24시간 동안 1.48% 하락하며 45,507달러(업비트 기준 6,195만 4,000원)에 거래되고 있습니다. 공포·탐욕 지수가 10까지 떨어지며 극단적 공포 구간에 진입한 가운데, 국내 시장의 김치프리미엄은 1.38%를 유지하고 있습니다. 글로벌 증시 반등세와 함께 저점 매수세가 유입되며 낙폭을 다소 만회하는 양상입니다.",
           "highlights": [
-            "비트코인 24시간 기준 0.48% 하락한 45,123달러 거래 중.",
-            "공포·탐욕 지수 10으로 시장 내 극단적 공포 심리 지속.",
-            "개발진, 양자 보안 업그레이드 플랜 '웨이스톤(Waystone)' 공개."
+            "비트코인 45,507달러 기록하며 24시간 대비 1.48% 하락",
+            "국내 거래소 김치프리미엄 1.38% 형성 및 공포·탐욕 지수 10(극단적 공포)",
+            "15년 휴면 고래의 2,300만 달러 규모 이동 등 시장 경계감 지속"
           ],
-          "outlook": "주요 지지선인 40,000달러 부근의 가격 방어 여부와 거시경제 흐름을 주시해야 합니다."
+          "outlook": "단기적으로는 45,000달러 지지 여부가 핵심이며, 반등 시 46,000달러 저항선 돌파 여부를 주목해야 합니다."
         },
         "ja": {
-          "title": "極度の恐怖感の中、ビットコインは45,123ドル近辺で推移",
-          "summary": "ビットコインは24時間比0.48%安の45,123ドルで推移し、市場心理を示す恐怖貪欲指数は10の「極度の恐怖」を示しています。開発陣による量子耐性アップグレード「Waystone」の発表などが注目を集めています。",
+          "title": "ビットコインは45,507ドルへ軟化、市場心理は「極度の恐怖」に沈む",
+          "summary": "ビットコインは過去24時間で1.48%下落し、45,507ドル（約735.7万円）で推移しています。恐怖＆強欲指数は10まで低下し「極度の恐怖」を示す一方、株式市場の底堅さに支えられ安値圏からの買い戻しも見られます。ドミナンスは53.1%を維持しつつ、慎重な取引環境が続いています。",
           "highlights": [
-            "ビットコインは45,123ドル、24時間比0.48%下落で取引。",
-            "恐怖貪欲指数は10を記録し、市場全体でリスク回避姿勢が継続。",
-            "開発者が量子時代への備えとして「Waystone」アップグレード計画を発表。"
+            "ビットコインは前日比1.48%安の45,507ドルで推移",
+            "恐怖＆強欲指数は10を記録し市場は極度の恐怖状態",
+            "15年間休眠していたクジラによる2,300万ドル相当の送金を確認"
           ],
-          "outlook": "40,000ドル近辺の重要ゾーンにおける値動きと、今後の市場全体の方向性に注目が集まっています。"
+          "outlook": "当面は直近の節目である45,000ドルのサポート防衛と、46,000ドル台のレジスタンス突破が意識されます。"
         },
         "zh": {
-          "title": "比特币微跌至45,123美元，市场情绪处于极度恐惧",
-          "summary": "比特币现报45,123美元，24小时内下跌0.48%，恐惧与贪婪指数跌至10的极度恐惧水平。市场在年末之际继续消化宏观压力及开发者发布的量子时代升级计划。",
+          "title": "比特币回落至45,507美元 市场情绪滑入极度恐慌区间",
+          "summary": "比特币过去24小时下跌1.48%，现报45,507美元（约合305,163元人民币）。恐慌与贪婪指数跌至10的极度恐慌读数，整体市场风险偏好明显受到抑制。不过在美股小幅反弹带动下，币价已自日内低点小幅回升，比特币市值占比维持在53.1%。",
           "highlights": [
-            "比特币价格报45,123美元，24小时跌幅0.48%。",
-            "市场情绪低迷，恐惧与贪婪指数维持在10的极度恐惧状态。",
-            "开发者推出名为'Waystone'的修订版量子时代升级计划以提升安全性。"
+            "比特币报45,507美元，24小时跌幅为1.48%",
+            "恐慌与贪婪指数降至10，深陷极度恐慌区域",
+            "休眠15年的远古巨鲸转移价值2,300万美元的比特币"
           ],
-          "outlook": "交易员正密切关注40,000美元关键支撑区域的表现，以及宏观经济走势带来的进一步影响。"
+          "outlook": "市场目前重点关注45,000美元整数支撑位的有效性，上方首要阻力位见于46,000美元。"
         }
       }
     }
