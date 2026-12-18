@@ -1,6 +1,106 @@
 {
-  "updatedAt": "2026-12-18T17:36:56.989Z",
+  "updatedAt": "2026-12-18T23:29:54.958Z",
   "briefings": [
+    {
+      "id": "2026-12-19-morning",
+      "date": "2026-12-19",
+      "timeKst": "08:29 KST",
+      "publishedAt": "2026-12-18T23:29:54.958Z",
+      "session": {
+        "en": "Morning Briefing",
+        "ko": "아침 브리핑",
+        "ja": "朝のブリーフィング",
+        "zh": "早间简报"
+      },
+      "sentiment": "neutral",
+      "market": {
+        "btcUsd": 45662,
+        "change24h": 1.03,
+        "btcKrwGlobal": 61321691,
+        "upbitKrw": 61927000,
+        "usdKrwRate": 1343,
+        "kimchiPremium": 0.99,
+        "btcJpy": 7386108,
+        "btcCny": 306193,
+        "btcDominance": 53,
+        "fearGreedValue": 10,
+        "fearGreedLabel": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 46500,
+        "resistance1": 46000,
+        "support1": 45000,
+        "support2": 44500
+      },
+      "sources": [
+        {
+          "source": "Cointelegraph",
+          "title": "Here’s what happened in crypto today",
+          "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "publishedAt": "2026-12-18T21:58:56.000Z"
+        },
+        {
+          "source": "Decrypt",
+          "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
+          "url": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea",
+          "publishedAt": "2026-12-18T21:36:02.000Z"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
+          "url": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "publishedAt": "2026-12-18T21:09:22.000Z"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "SEC staff grants relief for Bullish, Equiniti stock tokenization",
+          "url": "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "publishedAt": "2026-12-18T20:42:03.000Z"
+        }
+      ],
+      "content": {
+        "en": {
+          "title": "Bitcoin Reclaims $45K Amid Macro Shifts and Regulatory Updates",
+          "summary": "Bitcoin trades at $45,662, up 1.03% over 24 hours, reclaiming the $45K level despite Japan raising interest rates to a 31-year high. Market sentiment remains locked in Extreme Fear with a reading of 10, while regulatory milestones and miner developments shape the broader ecosystem.",
+          "highlights": [
+            "Bitcoin reclaims $45,662, gaining 1.03% on the 24-hour timeframe.",
+            "Japan raises interest rates to a 31-year high alongside BTC price recovery.",
+            "Market sentiment persists at Extreme Fear with a Fear & Greed index score of 10."
+          ],
+          "outlook": "Traders are closely watching $45,000 support and $46,000 resistance to gauge the next directional breakout."
+        },
+        "ko": {
+          "title": "비트코인, 4만 5천 달러선 회복 속 극단적 공포 심리 지속",
+          "summary": "비트코인은 24시간 전 대비 1.03% 상승한 45,662달러를 기록하며 4만 5천 달러선을 회복했습니다. 일본의 31년 만의 금리 인상 발표에도 불구하고 가격이 반등한 가운데, 국내 시장에서는 0.99%의 김치 프리미엄이 관측되며 시장 공포 지수는 10으로 극단적 공포 상태를 유지하고 있습니다.",
+          "highlights": [
+            "비트코인 24시간 전 대비 1.03% 상승한 45,662달러 기록",
+            "일본 금리 31년 만에 최고치 인상 속 비트코인 4만 5천 달러선 탈환",
+            "김치 프리미엄 0.99% 형성 및 공포·탐욕 지수 10(극단적 공포) 지속"
+          ],
+          "outlook": "단기적으로 45,000달러 지지선과 46,000달러 저항선을 중심으로 한 공방전이 주목됩니다."
+        },
+        "ja": {
+          "title": "ビットコインが4万5千ドルを回復、日本利上げのなか堅調推移",
+          "summary": "ビットコインは24時間比1.03%高の45,662ドルで取引され、4万5千ドル台を回復しました。日本が31年ぶりの高水準へ利上げを実施するなかでの価格上昇となり、市場心理は極度の恐怖（数値10）を継続しています。",
+          "highlights": [
+            "ビットコインは45,662ドルで24時間比1.03%の上昇",
+            "日本が31年ぶり高水準へ金利を引き上げるなか、4万5千ドル台を奪還",
+            "恐怖強欲指数は10の「極度の恐怖」水準を維持"
+          ],
+          "outlook": "45,000ドルのサポートと46,000ドルのレジスタンスを抜け出せるかどうかが当面の焦点となります。"
+        },
+        "zh": {
+          "title": "比特币收复4.5万美元关口，市场情绪维持极度恐慌",
+          "summary": "比特币报45,662美元，24小时上涨1.03%，在 日本将利率上调至31年来新高的背景下重新收复4.5万美元。当前市场情绪指数维持在10的极度恐慌水平，多空博弈仍在继续。",
+          "highlights": [
+            "比特币24小时上涨1.03%，报45,662美元",
+            "日本上调利率至31年高位期间，比特币成功收复4.5万美元",
+            "恐慌与贪婪指数停留在10的极度恐慌区间"
+          ],
+          "outlook": "交易员正密切关注45,000美元支撑位以及46,000美元阻力位的得失情况。"
+        }
+      }
+    },
     {
       "id": "2026-12-19-dawn",
       "date": "2026-12-19",
