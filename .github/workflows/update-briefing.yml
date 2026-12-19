@@ -3,9 +3,8 @@ name: Update SatsPulse AI Briefing
 on:
   schedule:
     # 하루 4회 실행 (한국시간 02:10, 08:10, 14:10, 20:10 = UTC 17:10, 23:10, 05:10, 11:10)
-    # 정각(00분)은 전 세계 작업이 몰려 지연될 수 있어 10분으로 설정
     - cron: '10 5,11,17,23 * * *'
-  workflow_dispatch: # GitHub 화면에서 수동으로 즉시 테스트 실행 버튼 활성화
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -27,14 +26,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/generate_briefing.mjs
 
-      - name: Commit and push updated briefings.json
+      - name: Commit and push updated briefings.json and sitemap.xml
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/briefings.json
+          git add data/briefings.json sitemap.xml
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: update Bitcoin AI briefing [skip ci-check]"
+            git commit -m "chore: update Bitcoin AI briefing & sitemap [skip ci-check]"
             git push
           fi
