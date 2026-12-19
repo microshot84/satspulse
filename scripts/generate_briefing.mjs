@@ -7,7 +7,9 @@ if (!API_KEY) {
   process.exit(1);
 }
 
+const SITE_URL = 'https://satspulse.net';
 const DATA_FILE = path.join('data', 'briefings.json');
+const SITEMAP_FILE = 'sitemap.xml';
 const MAX_BRIEFINGS = 60; // 최근 15일치(1일 4회 × 15일) 보관
 
 const RSS_FEEDS = [
@@ -22,7 +24,7 @@ async function fetchJson(url, timeoutMs = 12000) {
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'SatsPulseBot/1.0 (+https://satspulse.microshot84.workers.dev)' }
+      headers: { 'User-Agent': `SatsPulseBot/1.0 (+${SITE_URL})` }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return await res.json();
@@ -37,7 +39,7 @@ async function fetchText(url, timeoutMs = 12000) {
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'SatsPulseBot/1.0 (+https://satspulse.microshot84.workers.dev)' }
+      headers: { 'User-Agent': `SatsPulseBot/1.0 (+${SITE_URL})` }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return await res.text();
@@ -155,7 +157,7 @@ async function collectMarketData() {
     console.warn('Fear & Greed fetch skipped:', e.message);
   }
 
-  // 6) 업비트 KRW 시세 + 환율 ➔ 김치프리미엄 계산
+  // 6) 업비트 KRW 시세 + 환율 -> 김치프리미엄 계산
   let upbitKrw = null;
   let usdKrwRate = null;
   let kimchiPremium = null;
@@ -203,7 +205,6 @@ async function collectNews() {
     if (r.status === 'fulfilled') allItems.push(...r.value);
   }
 
-  // 중복 제거 및 최신순 정렬
   const seen = new Set();
   const unique = allItems
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
@@ -214,12 +215,9 @@ async function collectNews() {
       return true;
     });
 
-  // 비트코인/거시경제 관련 뉴스 우선 선별
   const btcRegex = /bitcoin|btc|etf|satoshi|halving|miner|fed|fomc|inflation|crypto|sec|microstrategy|strategy|blackrock/i;
   const prioritized = unique.filter((item) => btcRegex.test(item.title));
-  const selected = (prioritized.length >= 4 ? prioritized : unique).slice(0, 8);
-
-  return selected;
+  return (prioritized.length >= 4 ? prioritized : unique).slice(0, 8);
 }
 
 function getKstMeta(now = new Date()) {
@@ -369,18 +367,33 @@ REQUIRED JSON SCHEMA:
   throw lastError || new Error('All Gemini models failed');
 }
 
+function updateSitemap(publishedAtIso) {
+  const cleanTimestamp = publishedAtIso.replace(/\.\d{3}Z$/, 'Z');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SITE_URL}/</loc>
+    <lastmod>${cleanTimestamp}</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`;
+  fs.writeFileSync(SITEMAP_FILE, xml, 'utf8');
+}
+
 async function main() {
-  console.log('1/4 Collecting live Bitcoin market data...');
+  console.log('1/5 Collecting live Bitcoin market data...');
   const market = await collectMarketData();
   console.log('Market snapshot:', market);
 
-  console.log('2/4 Collecting verified crypto news RSS...');
+  console.log('2/5 Collecting verified crypto news RSS...');
   const news = await collectNews();
   console.log(`Collected ${news.length} verified headlines.`);
 
   const kstMeta = getKstMeta();
 
-  console.log('3/4 Generating 4-language briefing via Gemini API...');
+  console.log('3/5 Generating 4-language briefing via Gemini API...');
   const aiResult = await generateWithGemini(market, news, kstMeta);
 
   const newEntry = {
@@ -406,7 +419,7 @@ async function main() {
     }
   };
 
-  console.log('4/4 Updating data/briefings.json...');
+  console.log('4/5 Updating data/briefings.json...');
   fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
 
   let existing = { updatedAt: kstMeta.publishedAt, briefings: [] };
@@ -428,7 +441,11 @@ async function main() {
   };
 
   fs.writeFileSync(DATA_FILE, JSON.stringify(updated, null, 2) + '\n', 'utf8');
-  console.log(`Done! Saved briefing "${newEntry.id}" (total: ${updated.briefings.length}).`);
+
+  console.log('5/5 Updating sitemap.xml...');
+  updateSitemap(kstMeta.publishedAt);
+
+  console.log(`Done! Saved briefing "${newEntry.id}" & updated sitemap.xml (total: ${updated.briefings.length}).`);
 }
 
 main().catch((err) => {
