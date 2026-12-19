@@ -1,33 +1,33 @@
 {
-  "updatedAt": "2026-12-19T05:37:33.623Z",
+  "updatedAt": "2026-12-19T06:45:14.727Z",
   "briefings": [
     {
       "id": "2026-12-19-afternoon",
       "date": "2026-12-19",
-      "timeKst": "14:37 KST",
-      "publishedAt": "2026-12-19T05:37:33.623Z",
+      "timeKst": "15:45 KST",
+      "publishedAt": "2026-12-19T06:45:14.727Z",
       "session": {
         "en": "Asia-EU Midday",
         "ko": "오후 브리핑",
         "ja": "午後のブリーフィング",
         "zh": "午间简报"
       },
-      "sentiment": "bullish",
+      "sentiment": "neutral",
       "market": {
-        "btcUsd": 46967,
-        "change24h": 4.93,
-        "btcKrwGlobal": 63121663,
-        "upbitKrw": 63697000,
+        "btcUsd": 47041,
+        "change24h": 5,
+        "btcKrwGlobal": 63221116,
+        "upbitKrw": 63791000,
         "usdKrwRate": 1344,
-        "kimchiPremium": 0.91,
-        "btcJpy": 7597116,
-        "btcCny": 314941,
+        "kimchiPremium": 0.9,
+        "btcJpy": 7609102,
+        "btcCny": 315437,
         "btcDominance": 53.4,
         "fearGreedValue": 12,
         "fearGreedLabel": "Extreme Fear"
       },
       "keyLevels": {
-        "resistance2": 48000,
+        "resistance2": 48500,
         "resistance1": 47500,
         "support1": 46500,
         "support2": 45000
@@ -60,44 +60,44 @@
       ],
       "content": {
         "en": {
-          "title": "Bitcoin Rebounds 4.93% to $46,967 Amid Persistent Extreme Fear",
-          "summary": "Bitcoin climbed 4.93% over the past 24 hours to trade at $46,967, solidifying its recovery after reclaiming the $45,000 milestone. The rebound comes against macro developments, including Japan raising interest rates to a 31-year high and Texas adopting new grid fees for miners. Despite positive price action, market sentiment remains cautious, with the Crypto Fear & Greed Index registering 12 (Extreme Fear).",
+          "title": "Bitcoin Climbs 5% to $47,041 Despite Ongoing Extreme Fear Sentiment",
+          "summary": "Bitcoin gained 5% over the past 24 hours to reach $47,041, extending its recovery above recent baseline levels. The rebound occurs alongside notable macro developments, including Japan raising interest rates, while the Fear & Greed Index remains deeply suppressed at 12 (Extreme Fear). Market dominance stands firm at 53.4% as institutional and infrastructure headlines unfold.",
           "highlights": [
-            "Bitcoin advanced 4.93% in 24 hours to $46,967 with market dominance at 53.4%.",
-            "Market sentiment remains deeply defensive with the Fear & Greed Index at 12 (Extreme Fear).",
-            "Price momentum holds firm above $45,000 despite macro tightening pressures from Japan."
+            "BTC trades at $47,041 following a 5% gain over the last 24 hours.",
+            "The Crypto Fear & Greed Index remains at 12 ('Extreme Fear'), signaling persistent market caution.",
+            "Bitcoin dominance holds steady at 53.4% amid regional policy shifts and regulatory licensing updates."
           ],
-          "outlook": "Bulls face immediate overhead resistance at $47,500 and $48,000, while failure to sustain momentum leaves primary support at $46,500 followed by the $45,000 reclaimed base."
+          "outlook": "Market participants are watching immediate resistance between $47,500 and $48,500, with key support anchored at $46,500 and the recently reclaimed $45,000 mark."
         },
         "ko": {
-          "title": "비트코인, 극단적 공포 속 4.93% 반등하며 46,967달러 기록",
-          "summary": "비트코인이 24시간 동안 4.93% 상승하여 46,967달러(업비트 기준 63,697,000원)에 도달했습니다. 일본의 31년 만의 금리 인상 발표 속에서도 45,000달러 선을 성공적으로 탈환하며 기술적 반등세를 유지하고 있습니다. 다만 공포·탐욕 지수는 여전히 12(극단적 공포)에 머물러 있으며, 국내 시장의 김치프리미엄은 0.91% 수준을 나타내고 있습니다.",
+          "title": "비트코인, 극단적 공포 속 5% 반등해 47,000달러 돌파",
+          "summary": "비트코인이 24시간 동안 5% 상승하며 47,041달러(업비트 기준 6,379만 1,000원)에 도달했습니다. 공포·탐욕 지수가 12로 여전히 '극단적 공포' 구간에 위치해 있으나, 일본의 금리 인상 등 주요 거시 이슈 속에서 가격 회복세를 보이고 있습니다. 국내 시장의 김치프리미엄은 0.9% 수준으로 안정적인 흐름을 유지하고 있습니다.",
           "highlights": [
-            "BTC 24시간 4.93% 상승한 46,967달러 기록, 업비트 가격은 63,697,000원.",
-            "국내 김치프리미엄은 0.91% 기록, 글로벌 대비 소폭 프리미엄 유지.",
-            "공포·탐욕 지수는 12(극단적 공포)로 단기 반등에도 투자 심리는 신중론 우세."
+            "BTC, 24시간 동안 5% 상승하며 47,041달러 기록",
+            "국내 거래소 김치프리미엄은 0.9%로 비교적 안정적인 수준 유지",
+            "공포·탐욕 지수는 12(극단적 공포)로 여전히 강한 시장 경계감 상존"
           ],
-          "outlook": "상방으로는 47,500달러와 48,000달러 저항선 돌파 여부가 단기 추세를 결정할 것이며, 하방 지지선은 46,500달러 및 주요 지지선인 45,000달러에 위치합니다."
+          "outlook": "단기 상방 저항선인 47,500달러와 48,500달러 돌파 여부가 주목되며, 하방으로는 46,500달러 및 45,000달러가 핵심 지지선으로 관측됩니다."
         },
         "ja": {
-          "title": "ビットコインは4.93%反発し46,967ドル、市場は依然極度の恐怖",
-          "summary": "ビットコインは過去24時間で4.93%反発し、46,967ドル（約7,597,116円）で推移しています。日銀による31年ぶりの利上げ決定などマクロ要因が意識される中、45,000ドルの節目を奪還しました。しかし、暗号資産の恐怖・強欲指数は「12（極度の恐怖）」にとどまっており、市場心理は依然として慎重姿勢を崩していません。",
+          "title": "ビットコインが5%反発し4万7000ドル台を回復、極度の恐怖続く",
+          "summary": "ビットコインは過去24時間で5%上昇し、47,041ドル（約761万円）まで回復しました。日銀による利上げなどマクロ環境の変動が続く中、反発を見せたものの、恐怖・強欲指数は依然として12（極度の恐怖）を示しています。市場ドミナンスは53.4%を維持しており、全体としては慎重な地合いが継続しています。",
           "highlights": [
-            "BTCは前日比4.93%高の46,967ドルへ上昇、ドミナンスは53.4%を維持。",
-            "恐怖・強欲指数は12（極度の恐怖）を示し、自律反発局面でも警戒感が持続。",
-            "45,000ドルの奪還を受け、目先は47,000ドル台後半の定着が焦点。"
+            "BTCは過去24時間で5%上昇し、47,041ドル（7,609,102円）で推移",
+            "恐怖・強欲指数は12（極度の恐怖）にとどまり、市場の警戒感は継続",
+            "ビットコインの市場シェア（ドミナンス）は53.4%を維持"
           ],
-          "outlook": "上値目処として47,500ドルおよび48,000ドルのレジスタンスが意識される一方、反落時の主要下値支持線は46,500ドルと45,000ドルです。"
+          "outlook": "今後は直近の上値抵抗線となる47,500ドルおよび48,500ドルと、下値支持線となる46,500ドルや45,000ドルの攻防が注目されます。"
         },
         "zh": {
-          "title": "比特币反弹4.93%站上46967美元 极度恐慌情绪仍存",
-          "summary": "比特币在过去24小时内上涨4.93%，现报46,967美元，在重新收复45,000美元关口后延续反弹行情。尽管日本央行加息至31年高位给宏观环境带来不确定性，但多头动能仍支撑价格回升。与此同时，加密市场恐慌与贪婪指数仍处12（极度恐慌），显示整体情绪依旧偏向防御。",
+          "title": "比特币24小时上涨5%重回47,000美元上方",
+          "summary": "比特币在过去24小时内上涨5%，现报47,041美元（约合人民币315,437元）。尽管市场情绪指数仍处于12的“极度恐慌”区间，但盘面在日本加息等宏观动态与监管消息中展现出反弹动能。当前比特币市值占比为53.4%，整体仍处在谨慎修复阶段。",
           "highlights": [
-            "BTC 24小时上涨4.93%至46,967美元，比特币市场主导率报53.4%。",
-            "市场恐慌与贪婪指数仅为12（极度恐慌），反弹中场外资金仍具防范意识。",
-            "价格重回45,000美元上方，短期技术结构呈现初步修复态势。"
+            "比特币24小时内上涨5%，当前报价为47,041美元",
+            "恐惧与贪婪指数仅为12（极度恐慌），整体市场情绪仍显压抑",
+            "比特币市占率维持在53.4%，多空双方围绕关键技术关口博弈"
           ],
-          "outlook": "后市上方阻力位于47,500美元与48,000美元区间，下方关键支撑则关注46,500美元以及此前收复的45,000美元支撑位。"
+          "outlook": "后续需重点关注47,500美元与48,500美元附近的阻力强度，下方46,500美元及此前收复的45,000美元将提供关键支撑。"
         }
       }
     },
