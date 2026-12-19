@@ -623,6 +623,268 @@
     .scale-fill.ref { background: #D97706; }
     .footnote { margin: 12px 0 0; font-size: 11px; color: var(--text-soft); line-height: 1.55; }
 
+    /* ==================== INTERACTIVE TOOLS (SATS CONVERTER & SIMULATOR) ==================== */
+    .sp-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .sp-tool-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sp-tool-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sp-tool-select {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      max-width: 100%;
+      transition: border-color 0.15s ease;
+    }
+    .sp-tool-select:focus { border-color: var(--btc); }
+    .sp-tool-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sp-tool-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .sp-tool-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sp-tool-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sp-tool-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--btc-deep);
+    }
+    .sp-tool-input-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .sp-tool-input-box:focus-within {
+      border-color: var(--btc);
+      background: var(--bg-card);
+    }
+    .sp-tool-input-box.is-sats {
+      background: var(--btc-tint);
+      border-color: var(--btc-border);
+    }
+    .sp-tool-input-box.is-sats:focus-within {
+      border-color: var(--btc);
+    }
+    .sp-tool-input-box input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .sp-tool-input-box.is-sats input {
+      color: var(--btc-deep);
+      font-size: 18px;
+    }
+    .sp-tool-unit {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+    .sp-tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .sp-tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .sp-tool-chip:hover {
+      border-color: var(--btc-border);
+      color: var(--btc-deep);
+    }
+    .sp-tool-chip.active {
+      background: var(--btc);
+      border-color: var(--btc);
+      color: #FFFFFF;
+    }
+    .sp-tool-chip-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.78;
+    }
+    .sp-tool-chip.active .sp-tool-chip-sub {
+      opacity: 0.94;
+    }
+    .sp-tool-slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sp-tool-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .sp-tool-slider-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--btc-deep);
+    }
+    .sp-tool-range {
+      width: 100%;
+      accent-color: var(--btc);
+      cursor: pointer;
+      margin: 2px 0;
+    }
+    .sp-tool-result {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .sp-tool-result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sp-tool-big-price {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--btc-deep);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .sp-tool-local-price {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .sp-tool-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sp-tool-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+    }
+    .sp-tool-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+    .sp-tool-bar-fill-cur {
+      height: 100%;
+      border-radius: 999px;
+      background: #64748B;
+      transition: width 0.35s ease;
+    }
+    .sp-tool-holding {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .sp-tool-holding-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .sp-tool-holding-input {
+      width: 78px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      outline: none;
+    }
+    .sp-tool-holding-input:focus { border-color: var(--btc); }
+    .sp-tool-holding-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
     /* ==================== BRIEFING 2-COLUMN ==================== */
     .briefing-layout {
       display: grid;
@@ -929,14 +1191,19 @@
       .briefing-layout { grid-template-columns: 1fr; }
       .archive-grid { grid-template-columns: repeat(2, 1fr); }
       .duel-grid { grid-template-columns: 1fr; }
+      .sp-tools-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 13px; }
     }
-    @media (max-width: 720px) {
+    @media (max-width: 780px) {
       .nav-links { display: none; }
       .hide-sm { display: none; }
       .archive-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .kpi-grid { grid-template-columns: 1fr; }
+      .sp-tool-row-2 { grid-template-columns: 1fr; }
+      .sp-tool-big-price { font-size: 22px; }
       .container { padding: 0 14px; }
       .card-pad { padding: 16px; }
       .live-pill { display: none; }
@@ -968,6 +1235,7 @@
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="#overview" data-i18n="navOverview">대시보드</a>
         <a href="#marketcap" data-i18n="navMarketCap">시총 순위</a>
+        <a href="#tools" data-i18n="navTools">계산기</a>
         <a href="#briefing" data-i18n="navBriefing">브리핑</a>
         <a href="#archive" data-i18n="navArchive">뉴스 아카이브</a>
       </nav>
@@ -1205,6 +1473,144 @@
         </p>
       </section>
 
+      <!-- SECTION 2.5: INTERACTIVE TOOLS (SATS CONVERTER & MARKET CAP SIMULATOR) -->
+      <section id="tools" style="scroll-margin-top: 80px;" aria-label="SatsPulse Interactive Tools">
+        <div class="sp-tools-grid">
+
+          <!-- Tool 1: Sats Reality Converter -->
+          <article class="card card-pad sp-tool-card">
+            <div class="sp-tool-head">
+              <div>
+                <h2 class="section-title" data-i18n="convTitle">Sats 체감 변환기</h2>
+                <p class="section-sub" data-i18n="convSub">1 BTC = 100,000,000 Sats (사토시)</p>
+              </div>
+              <select id="sp-conv-currency" class="sp-tool-select" aria-label="Currency">
+                <option value="KRW">KRW (₩)</option>
+                <option value="USD">USD ($)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="CNY">CNY (¥)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+
+            <div class="sp-tool-meta">
+              <span id="sp-sats-rate-badge" class="pill pill-orange tabular">--</span>
+              <span class="status-meta tabular">
+                <span class="live-dot"></span>
+                <span id="sp-tool-live-btc">BTC $--</span>
+              </span>
+            </div>
+
+            <div class="sp-tool-row-2">
+              <div class="sp-tool-field">
+                <label class="sp-tool-label" for="sp-conv-fiat">
+                  <span data-i18n="convFiatLabel">법정화폐</span>
+                </label>
+                <div class="sp-tool-input-box">
+                  <input id="sp-conv-fiat" type="number" inputmode="decimal" min="0" step="any" value="100000" />
+                  <span id="sp-conv-fiat-unit" class="sp-tool-unit">KRW</span>
+                </div>
+              </div>
+
+              <div class="sp-tool-field">
+                <label class="sp-tool-label" for="sp-conv-btc">
+                  <span>BTC</span>
+                </label>
+                <div class="sp-tool-input-box">
+                  <input id="sp-conv-btc" type="number" inputmode="decimal" min="0" step="0.0001" placeholder="0" />
+                  <span class="sp-tool-unit">BTC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sp-tool-field">
+              <label class="sp-tool-label" for="sp-conv-sats">
+                <span data-i18n="convSatsLabel">변환된 사토시 (Sats)</span>
+                <span id="sp-conv-sats-hint" class="sp-tool-hint">--</span>
+              </label>
+              <div class="sp-tool-input-box is-sats">
+                <input id="sp-conv-sats" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+                <span class="sp-tool-unit" style="color: var(--btc-deep);">Sats</span>
+              </div>
+            </div>
+
+            <div class="sp-tool-field" style="margin-top: auto;">
+              <span class="sp-tool-label" data-i18n="convItemsLabel">오늘의 일상 물가 (클릭 시 자동 계산)</span>
+              <div id="sp-conv-items" class="sp-tool-chips"></div>
+            </div>
+          </article>
+
+          <!-- Tool 2: Market Cap Target Price Simulator -->
+          <article class="card card-pad sp-tool-card">
+            <div class="sp-tool-head">
+              <div>
+                <h2 class="section-title" data-i18n="simTitle">시총 기반 목표가 시뮬레이터</h2>
+                <p class="section-sub" data-i18n="simSub">글로벌 자산 시총 도달 비율에 따른 1 BTC 예상 가격</p>
+              </div>
+              <select id="sp-sim-asset-select" class="sp-tool-select" aria-label="Benchmark Asset"></select>
+            </div>
+
+            <div class="sp-tool-field">
+              <span class="sp-tool-label" data-i18n="simQuickLabel">주요 비교 자산 (위 시총 표 클릭 시 자동 연동)</span>
+              <div id="sp-sim-quick-chips" class="sp-tool-chips"></div>
+            </div>
+
+            <div class="sp-tool-slider-wrap">
+              <div class="sp-tool-slider-head">
+                <span data-i18n="simRatioLabel">목표 시총 도달 비율</span>
+                <span id="sp-sim-ratio-val" class="sp-tool-slider-val">100%</span>
+              </div>
+              <input id="sp-sim-slider" class="sp-tool-range" type="range" min="10" max="200" step="5" value="100" aria-label="Target Market Cap Ratio" />
+              <div class="sp-tool-chips" id="sp-sim-ratio-presets">
+                <button type="button" class="sp-tool-chip" data-sim-ratio="25">25%</button>
+                <button type="button" class="sp-tool-chip" data-sim-ratio="50">50%</button>
+                <button type="button" class="sp-tool-chip active" data-sim-ratio="100">100%</button>
+                <button type="button" class="sp-tool-chip" data-sim-ratio="150">150%</button>
+                <button type="button" class="sp-tool-chip" data-sim-ratio="200">200%</button>
+              </div>
+            </div>
+
+            <div class="sp-tool-result">
+              <div class="sp-tool-result-top">
+                <div>
+                  <div style="font-size: 11px; font-weight: 700; color: var(--text-muted);" data-i18n="simImpliedLabel">예상 1 BTC 가격</div>
+                  <div id="sp-sim-price-usd" class="sp-tool-big-price tabular">$--</div>
+                  <div id="sp-sim-price-local" class="sp-tool-local-price tabular">--</div>
+                </div>
+                <span id="sp-sim-mult-pill" class="pill pill-gray tabular">--</span>
+              </div>
+
+              <div class="sp-tool-bars">
+                <div class="sp-tool-bar-item">
+                  <div class="sp-tool-bar-meta tabular">
+                    <span data-i18n="simCurMcapLabel">현재 BTC 시총</span>
+                    <strong id="sp-sim-cur-mcap">--</strong>
+                  </div>
+                  <div class="bar-track"><div id="sp-sim-bar-cur" class="sp-tool-bar-fill-cur" style="width: 0%;"></div></div>
+                </div>
+                <div class="sp-tool-bar-item">
+                  <div class="sp-tool-bar-meta tabular">
+                    <span id="sp-sim-target-label">--</span>
+                    <strong id="sp-sim-target-mcap">--</strong>
+                  </div>
+                  <div class="bar-track"><div id="sp-sim-bar-target" class="bar-fill" style="width: 0%;"></div></div>
+                </div>
+              </div>
+
+              <div class="sp-tool-holding">
+                <label class="sp-tool-holding-left" for="sp-sim-holding-btc">
+                  <span data-i18n="simHoldingLabel">내 보유량</span>
+                  <input id="sp-sim-holding-btc" class="sp-tool-holding-input" type="number" inputmode="decimal" min="0" step="0.01" value="0.1" />
+                  <span>BTC →</span>
+                </label>
+                <span id="sp-sim-holding-val" class="sp-tool-holding-val tabular">--</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
       <!-- SECTION 3: AI MARKET BRIEFING + SIDEBAR -->
       <section id="briefing" class="briefing-layout" style="scroll-margin-top: 80px;">
         <!-- Main Briefing -->
@@ -1340,9 +1746,20 @@
       { symbol: 'COPPER', name: { en: 'Copper (Annual Supply Est.)', ko: '구리 (연간 공급 추정치)', ja: '銅 (年間供給推計)', zh: '铜 (年供应估值)' }, cat: 'metal', capB: 235 }
     ];
 
+    const QUICK_SIM_SYMBOLS = ['GOLD', 'AAPL', 'NVDA', 'MSFT', 'SILVER', 'MUSK', 'COPPER'];
+    const EVERYDAY_ITEMS = [
+      { id: 'coffee', usd: 4.5, icon: '☕', name: { en: 'Coffee', ko: '아메리카노', ja: 'コーヒー', zh: '美式咖啡' } },
+      { id: 'burger', usd: 11,  icon: '🍔', name: { en: 'Burger Meal', ko: '버거 세트', ja: 'バーガーセット', zh: '汉堡套餐' } },
+      { id: 'pods',   usd: 249, icon: '🎧', name: { en: 'Earbuds', ko: '무선 이어폰', ja: 'イヤホン', zh: '无线耳机' } },
+      { id: 'phone',  usd: 999, icon: '📱', name: { en: 'Smartphone', ko: '스마트폰', ja: 'スマホ', zh: '智能手机' } }
+    ];
+    const LANG_DEFAULT_CUR = { ko: 'KRW', en: 'USD', ja: 'JPY', zh: 'CNY' };
+    const CUR_SYMBOLS = { KRW: '₩', USD: '$', JPY: '¥', CNY: '¥', EUR: '€' };
+    const DEFAULT_FIAT_BY_CUR = { KRW: 100000, USD: 100, JPY: 10000, CNY: 500, EUR: 100 };
+
     const I18N = {
       en: {
-        navOverview: 'Overview', navMarketCap: 'Market Cap', navBriefing: 'Briefing', navArchive: 'Archive',
+        navOverview: 'Overview', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefing', navArchive: 'Archive',
         heroTitle: 'Bitcoin Market Pulse',
         heroSubtitle: 'Real-time market metrics, global asset rankings, and automated AI briefings every 6 hours.',
         liveLabel: 'LIVE', cachedLabel: 'LOADING',
@@ -1367,6 +1784,12 @@
         colRank: 'Rank', colAsset: 'Asset', colCat: 'Type', colMcap: 'Market Cap', colScale: 'Relative Scale', colVsBtc: 'vs. BTC',
         catMap: { crypto: 'Crypto', metal: 'Metal', stock: 'Stock', ref: 'Reference' },
         mcapFootnote: '* Copper is an industrial metal without vault supply; shown as estimated annual global refined copper supply value ($235B). Elon Musk ($949.6B) is an estimated reference figure.',
+        convTitle: 'Sats Reality Converter', convSub: '1 BTC = 100,000,000 Sats (Satoshis)',
+        convFiatLabel: 'Fiat Amount', convSatsLabel: 'Converted Satoshis (Sats)', convItemsLabel: 'Everyday Prices in Sats (Click to test)',
+        simTitle: 'Market Cap Price Simulator', simSub: 'Implied 1 BTC price based on target asset market cap ratio',
+        simQuickLabel: 'Quick Benchmarks (Synced with table above)', simRatioLabel: 'Target Market Cap Ratio',
+        simImpliedLabel: 'Implied 1 BTC Price', simCurMcapLabel: 'Current BTC Cap', simHoldingLabel: 'My Holding',
+        simSurpassed: 'Already Surpassed',
         aiBadge: 'AI Market Briefing', highlightsTitle: 'Key Highlights', outlookTitle: 'Market Outlook', sourcesTitle: 'Verified News Sources',
         waitTitle: 'Awaiting First Automated Briefing',
         waitDesc: 'Automated AI briefings update every 6 hours (02:10, 08:10, 14:10, 20:10 KST) using verified live data and crypto news RSS.',
@@ -1399,7 +1822,7 @@
         }
       },
       ko: {
-        navOverview: '대시보드', navMarketCap: '시총 순위', navBriefing: '브리핑', navArchive: '뉴스 아카이브',
+        navOverview: '대시보드', navMarketCap: '시총 순위', navTools: '계산기', navBriefing: '브리핑', navArchive: '뉴스 아카이브',
         heroTitle: '비트코인 마켓 펄스',
         heroSubtitle: '실시간 핵심 시세 지표, 글로벌 자산 시총 순위, 6시간마다 자동 발행되는 AI 브리핑.',
         liveLabel: 'LIVE', cachedLabel: '연결 중',
@@ -1424,6 +1847,12 @@
         colRank: '순위', colAsset: '자산', colCat: '분류', colMcap: '시가총액', colScale: '상대 규모', colVsBtc: 'BTC 대비',
         catMap: { crypto: '암호화폐', metal: '금속', stock: '주식', ref: '참고 지표' },
         mcapFootnote: '* 구리(Copper)는 산업용 금속으로 금고 비축 시총이 없어 연간 글로벌 정련 구리 공급 가치 추정치($235B)를 표기했습니다. 일론 머스크 순자산($949.6B)은 참고용 추정치입니다.',
+        convTitle: 'Sats 체감 변환기', convSub: '1 BTC = 100,000,000 Sats (사토시)',
+        convFiatLabel: '법정화폐', convSatsLabel: '변환된 사토시 (Sats)', convItemsLabel: '오늘의 일상 물가 (클릭 시 자동 계산)',
+        simTitle: '시총 기반 목표가 시뮬레이터', simSub: '글로벌 자산 시총 도달 비율에 따른 1 BTC 예상 가격',
+        simQuickLabel: '주요 비교 자산 (위 시총 표 클릭 시 자동 연동)', simRatioLabel: '목표 시총 도달 비율',
+        simImpliedLabel: '예상 1 BTC 가격', simCurMcapLabel: '현재 BTC 시총', simHoldingLabel: '내 보유량',
+        simSurpassed: '이미 추월',
         aiBadge: 'AI 시황 브리핑', highlightsTitle: '핵심 요약 포인트', outlookTitle: '시장 전망 및 관전 포인트', sourcesTitle: '참고 뉴스 출처',
         waitTitle: '첫 번째 자동 브리핑 대기 중',
         waitDesc: '6시간마다(02:10, 08:10, 14:10, 20:10 KST) 실시간 시세와 주요 외신 뉴스를 기반으로 AI 브리핑이 자동 발행됩니다.',
@@ -1456,7 +1885,7 @@
         }
       },
       ja: {
-        navOverview: '概要', navMarketCap: '時価総額', navBriefing: 'ブリーフィング', navArchive: 'アーカイブ',
+        navOverview: '概要', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navArchive: 'アーカイブ',
         heroTitle: 'ビットコイン・マーケットパルス',
         heroSubtitle: 'リアルタイム価格指標、世界資産時価総額ランキング、6時間ごとのAIブリーフィング。',
         liveLabel: 'LIVE', cachedLabel: '読込中',
@@ -1481,6 +1910,12 @@
         colRank: '順位', colAsset: '資産', colCat: '分類', colMcap: '時価総額', colScale: '相対規模', colVsBtc: 'BTC比',
         catMap: { crypto: '暗号資産', metal: '金属', stock: '株式', ref: '参考指標' },
         mcapFootnote: '* 銅(Copper)は産業用金属のため、世界の年間精錬銅供給価値の推計($235B)を表示しています。イーロン・マスク($949.6B)は参考推計値です。',
+        convTitle: 'Sats 体感コンバーター', convSub: '1 BTC = 100,000,000 Sats (サトシ)',
+        convFiatLabel: '法定通貨', convSatsLabel: '換算サトシ (Sats)', convItemsLabel: '身近な物の価格 (クリックで自動計算)',
+        simTitle: '時価総額 目標価格シミュレーター', simSub: '世界資産の時価総額に到達した場合の 1 BTC 予想価格',
+        simQuickLabel: '主要比較資産 (上の表クリックで自動連動)', simRatioLabel: '目標時価総額の割合',
+        simImpliedLabel: '予想 1 BTC 価格', simCurMcapLabel: '現在のBTC時価総額', simHoldingLabel: '保有量',
+        simSurpassed: 'すでに上回っています',
         aiBadge: 'AI市況ブリーフィング', highlightsTitle: '重要ポイント', outlookTitle: '今後の見通し', sourcesTitle: '参照ニュースソース',
         waitTitle: '初回自動ブリーフィング待機中',
         waitDesc: '6時間ごと（02:10、08:10、14:10、20:10 KST）にリアルタイム価格と主要ニュースを基にしたAIブリーフィングが自動発行されます。',
@@ -1513,7 +1948,7 @@
         }
       },
       zh: {
-        navOverview: '总览', navMarketCap: '市值排行', navBriefing: '市场简报', navArchive: '新闻归档',
+        navOverview: '总览', navMarketCap: '市值排行', navTools: '工具', navBriefing: '市场简报', navArchive: '新闻归档',
         heroTitle: '比特币市场脉搏',
         heroSubtitle: '实时核心价格指标、全球资产市值排行与每 6 小时自动生成的 AI 市场简报。',
         liveLabel: 'LIVE', cachedLabel: '加载中',
@@ -1538,6 +1973,12 @@
         colRank: '排名', colAsset: '资产', colCat: '类别', colMcap: '总市值', colScale: '相对规模', colVsBtc: '对比 BTC',
         catMap: { crypto: '加密货币', metal: '金属', stock: '股票', ref: '参考指标' },
         mcapFootnote: '* 铜为工业金属，无金库囤积市值，此处按全球精炼铜年供应估值 ($235B) 列示。马斯克净资产 ($949.6B) 为估算参考值。',
+        convTitle: 'Sats 体感换算器', convSub: '1 BTC = 100,000,000 Sats (聪)',
+        convFiatLabel: '法定货币', convSatsLabel: '换算聪数 (Sats)', convItemsLabel: '日常物价参考 (点击自动计算)',
+        simTitle: '市值目标价模拟器', simSub: '当比特币达到全球资产市值比例时的 1 BTC 预测价格',
+        simQuickLabel: '主要对标资产 (点击上方表格自动联动)', simRatioLabel: '目标市值比例',
+        simImpliedLabel: '预计 1 BTC 价格', simCurMcapLabel: '当前 BTC 市值', simHoldingLabel: '我的持仓',
+        simSurpassed: '当前已超越',
         aiBadge: 'AI 市场简报', highlightsTitle: '核心要点', outlookTitle: '后市展望', sourcesTitle: '参考新闻来源',
         waitTitle: '等待首篇自动简报生成',
         waitDesc: '系统每 6 小时（02:10、08:10、14:10、20:10 KST）基于实时行情与主流媒体新闻自动生成 AI 简报。',
@@ -1578,8 +2019,10 @@
       try { localStorage.setItem(key, val); } catch (e) {}
     }
 
+    const initialLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
+
     const state = {
-      lang: ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko',
+      lang: initialLang,
       theme: safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light',
       tf: '24H',
       isLive: false,
@@ -1590,6 +2033,14 @@
       newsCat: 'all',
       archVisible: 9,
       briefingsData: null,
+      tools: {
+        initialized: false,
+        currency: LANG_DEFAULT_CUR[initialLang] || 'KRW',
+        convSource: 'fiat',
+        activeItemId: null,
+        simSymbol: 'GOLD',
+        simRatio: 100
+      },
       live: {
         priceUsd: null,
         change24h: null,
@@ -1610,6 +2061,33 @@
     const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
     const fmtKrw = (n) => '₩' + Math.round(n).toLocaleString('en-US');
     const fmtCapB = (b) => b >= 1000 ? '$' + (b / 1000).toFixed(2) + 'T' : '$' + b.toFixed(1) + 'B';
+
+    function getFxRate(cur) {
+      if (cur === 'USD') return 1;
+      return state.fx[cur] || 1;
+    }
+
+    function fmtCur(val, cur, maxDec) {
+      const sym = CUR_SYMBOLS[cur] || '$';
+      const dec = maxDec != null ? maxDec : ((cur === 'USD' || cur === 'EUR') ? 2 : 0);
+      return sym + Number(val).toLocaleString('en-US', { maximumFractionDigits: dec });
+    }
+
+    function fmtLocalReadable(usdVal, cur) {
+      const rate = getFxRate(cur);
+      const localVal = usdVal * rate;
+      const base = fmtCur(localVal, cur, 0);
+      if (cur === 'KRW' && localVal >= 1e8) {
+        return `≈ ${base} (약 ${(localVal / 1e8).toFixed(1)}억 원)`;
+      }
+      if (cur === 'JPY' && localVal >= 1e8) {
+        return `≈ ${base} (約 ${(localVal / 1e8).toFixed(2)}億円)`;
+      }
+      if (cur === 'CNY' && localVal >= 1e4) {
+        return `≈ ${base} (约 ${(localVal / 1e4).toFixed(1)}万元)`;
+      }
+      return `≈ ${base} ${cur}`;
+    }
 
     function fmtLocal(usd, lang) {
       const map = { ko: ['₩', 'KRW', state.fx.KRW], ja: ['¥', 'JPY', state.fx.JPY], zh: ['¥', 'CNY', state.fx.CNY], en: ['€', 'EUR', state.fx.EUR] };
@@ -1640,10 +2118,23 @@
         b.classList.toggle('active', b.getAttribute('data-lang') === lang);
       });
 
+      const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
+      if (!state.tools.initialized || state.tools.lastLang !== lang) {
+        state.tools.initialized = true;
+        state.tools.lastLang = lang;
+        state.tools.currency = nextCur;
+        state.tools.activeItemId = null;
+        state.tools.convSource = 'fiat';
+        $('sp-conv-currency').value = nextCur;
+        $('sp-conv-fiat-unit').textContent = nextCur;
+        $('sp-conv-fiat').value = DEFAULT_FIAT_BY_CUR[nextCur] || 100;
+      }
+
       updateStatusText();
       renderMetrics();
       renderChart();
       renderMarketCap();
+      renderTools(true);
       renderBriefing();
       renderArchive();
     }
@@ -2046,10 +2537,185 @@
           const sym = tr.getAttribute('data-sym');
           if (sym && sym !== 'BTC') {
             state.flipSymbol = sym;
+            state.tools.simSymbol = sym;
             renderMarketCap();
+            renderTools(false);
           }
         });
       });
+    }
+
+    // ==================== INTERACTIVE TOOLS (CONVERTER & SIMULATOR) ====================
+    function syncConverterInputs(source, skipActiveCheck) {
+      const pUsd = state.live.priceUsd;
+      const cur = state.tools.currency;
+      const fiatEl = $('sp-conv-fiat');
+      const btcEl = $('sp-conv-btc');
+      const satsEl = $('sp-conv-sats');
+      const hintEl = $('sp-conv-sats-hint');
+
+      if (pUsd == null || pUsd <= 0) {
+        hintEl.textContent = '--';
+        return;
+      }
+
+      const priceLocal = pUsd * getFxRate(cur);
+      const active = skipActiveCheck ? null : document.activeElement;
+      let satsNum = 0;
+
+      if (source === 'fiat') {
+        const raw = parseFloat(fiatEl.value);
+        const fiat = Number.isFinite(raw) && raw > 0 ? raw : 0;
+        const btc = fiat / priceLocal;
+        satsNum = btc > 0 ? Math.round(btc * 1e8) : 0;
+        if (active !== btcEl) btcEl.value = btc > 0 ? Number(btc.toFixed(8)) : '';
+        if (active !== satsEl) satsEl.value = satsNum > 0 ? satsNum : '';
+      } else if (source === 'btc') {
+        const raw = parseFloat(btcEl.value);
+        const btc = Number.isFinite(raw) && raw > 0 ? raw : 0;
+        const fiat = btc * priceLocal;
+        satsNum = btc > 0 ? Math.round(btc * 1e8) : 0;
+        if (active !== fiatEl) fiatEl.value = btc > 0 ? ((cur === 'USD' || cur === 'EUR') ? fiat.toFixed(2) : Math.round(fiat)) : '';
+        if (active !== satsEl) satsEl.value = satsNum > 0 ? satsNum : '';
+      } else if (source === 'sats') {
+        const raw = parseFloat(satsEl.value);
+        satsNum = Number.isFinite(raw) && raw > 0 ? Math.round(raw) : 0;
+        const btc = satsNum / 1e8;
+        const fiat = btc * priceLocal;
+        if (active !== btcEl) btcEl.value = satsNum > 0 ? Number(btc.toFixed(8)) : '';
+        if (active !== fiatEl) fiatEl.value = satsNum > 0 ? ((cur === 'USD' || cur === 'EUR') ? fiat.toFixed(2) : Math.round(fiat)) : '';
+      }
+
+      hintEl.textContent = `${satsNum.toLocaleString('en-US')} Sats`;
+    }
+
+    function renderTools(rebuildSelect) {
+      const t = I18N[state.lang];
+      const pUsd = state.live.priceUsd;
+      const cur = state.tools.currency;
+      const rate = getFxRate(cur);
+
+      $('sp-conv-currency').value = cur;
+      $('sp-conv-fiat-unit').textContent = cur;
+      $('sp-tool-live-btc').textContent = pUsd != null ? `BTC ${fmtUsd(pUsd)}` : 'BTC $--';
+
+      // Rate badge (e.g., ₩1,000 ≈ 740 Sats)
+      if (pUsd != null && pUsd > 0) {
+        const baseUnit = cur === 'KRW' ? 1000 : (cur === 'JPY' ? 100 : (cur === 'CNY' ? 10 : 1));
+        const satsPerUnit = Math.round((baseUnit / (pUsd * rate)) * 1e8);
+        $('sp-sats-rate-badge').textContent = `${fmtCur(baseUnit, cur, 0)} ≈ ${satsPerUnit.toLocaleString('en-US')} Sats`;
+      } else {
+        $('sp-sats-rate-badge').textContent = '--';
+      }
+
+      // Everyday item chips
+      $('sp-conv-items').innerHTML = EVERYDAY_ITEMS.map((item) => {
+        const label = item.name[state.lang] || item.name.en;
+        const satsTxt = (pUsd != null && pUsd > 0)
+          ? `${Math.round((item.usd / pUsd) * 1e8).toLocaleString('en-US')} Sats`
+          : '--';
+        const activeCls = state.tools.activeItemId === item.id ? ' active' : '';
+        return `<button type="button" class="sp-tool-chip${activeCls}" data-everyday-id="${esc(item.id)}">${item.icon} ${esc(label)} <span class="sp-tool-chip-sub">${satsTxt}</span></button>`;
+      }).join('');
+
+      document.querySelectorAll('#sp-conv-items [data-everyday-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = EVERYDAY_ITEMS.find((x) => x.id === btn.getAttribute('data-everyday-id'));
+          if (!item) return;
+          state.tools.activeItemId = item.id;
+          state.tools.convSource = 'fiat';
+          const localVal = item.usd * getFxRate(state.tools.currency);
+          $('sp-conv-fiat').value = (state.tools.currency === 'USD' || state.tools.currency === 'EUR')
+            ? Number(localVal.toFixed(2))
+            : Math.round(localVal);
+          renderTools(false);
+        });
+      });
+
+      syncConverterInputs(state.tools.convSource, false);
+
+      // Simulator asset select dropdown (all 17 benchmarks synced with table)
+      const selEl = $('sp-sim-asset-select');
+      if (rebuildSelect || !selEl.options.length) {
+        selEl.innerHTML = ASSET_BENCHMARKS.map((a) => {
+          const nm = a.name[state.lang] || a.name.en;
+          return `<option value="${esc(a.symbol)}">${esc(nm)} (${fmtCapB(a.capB)})</option>`;
+        }).join('');
+      }
+      selEl.value = state.tools.simSymbol;
+
+      // Quick benchmark chips
+      $('sp-sim-quick-chips').innerHTML = QUICK_SIM_SYMBOLS.map((sym) => {
+        const asset = ASSET_BENCHMARKS.find((a) => a.symbol === sym);
+        if (!asset) return '';
+        const nm = asset.name[state.lang] || asset.name.en;
+        const activeCls = state.tools.simSymbol === sym ? ' active' : '';
+        return `<button type="button" class="sp-tool-chip${activeCls}" data-sim-sym="${esc(sym)}">${esc(nm)}</button>`;
+      }).join('');
+
+      document.querySelectorAll('#sp-sim-quick-chips [data-sim-sym]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sym = btn.getAttribute('data-sim-sym');
+          if (!sym) return;
+          state.tools.simSymbol = sym;
+          state.flipSymbol = sym;
+          renderMarketCap();
+          renderTools(false);
+        });
+      });
+
+      // Ratio slider & preset buttons
+      $('sp-sim-slider').value = state.tools.simRatio;
+      $('sp-sim-ratio-val').textContent = `${state.tools.simRatio}%`;
+      document.querySelectorAll('#sp-sim-ratio-presets [data-sim-ratio]').forEach((b) => {
+        b.classList.toggle('active', Number(b.getAttribute('data-sim-ratio')) === state.tools.simRatio);
+      });
+
+      // Simulator calculation
+      const targetAsset = ASSET_BENCHMARKS.find((a) => a.symbol === state.tools.simSymbol) || ASSET_BENCHMARKS[0];
+      const targetName = targetAsset.name[state.lang] || targetAsset.name.en;
+      const targetCapB = targetAsset.capB * (state.tools.simRatio / 100);
+      const impliedUsd = (targetCapB * 1e9) / BTC_SUPPLY;
+
+      $('sp-sim-target-label').textContent = `${targetName} (${state.tools.simRatio}%)`;
+      $('sp-sim-target-mcap').textContent = fmtCapB(targetCapB);
+      $('sp-sim-price-usd').textContent = fmtUsd(impliedUsd);
+
+      const fallbackLocalByLang = { ko: 'KRW', ja: 'JPY', zh: 'CNY', en: 'EUR' };
+      const localCur = cur === 'USD' ? (fallbackLocalByLang[state.lang] || 'EUR') : cur;
+      $('sp-sim-price-local').textContent = fmtLocalReadable(impliedUsd, localCur);
+
+      const rawHold = parseFloat($('sp-sim-holding-btc').value);
+      const holdingBtc = Number.isFinite(rawHold) && rawHold > 0 ? rawHold : 0;
+      const holdingValLocal = holdingBtc * impliedUsd * getFxRate(cur);
+      const holdDec = (cur === 'USD' || cur === 'EUR') ? (holdingValLocal > 0 && holdingValLocal < 1000 ? 2 : 0) : 0;
+      $('sp-sim-holding-val').textContent = fmtCur(holdingValLocal, cur, holdDec);
+
+      const multPill = $('sp-sim-mult-pill');
+      if (pUsd != null && pUsd > 0) {
+        const curCapB = (pUsd * BTC_SUPPLY) / 1e9;
+        const mult = impliedUsd / pUsd;
+        const pct = (mult - 1) * 100;
+
+        if (mult >= 1) {
+          multPill.className = 'pill pill-green tabular';
+          multPill.textContent = `▲ ${mult.toFixed(2)}x (+${Math.round(pct).toLocaleString('en-US')}%)`;
+        } else {
+          multPill.className = 'pill pill-red tabular';
+          multPill.textContent = `${mult.toFixed(2)}x · ${t.simSurpassed}`;
+        }
+
+        const maxCapB = Math.max(curCapB, targetCapB, 1);
+        $('sp-sim-cur-mcap').textContent = fmtCapB(curCapB);
+        $('sp-sim-bar-cur').style.width = `${Math.max(4, (curCapB / maxCapB) * 100).toFixed(1)}%`;
+        $('sp-sim-bar-target').style.width = `${Math.max(4, (targetCapB / maxCapB) * 100).toFixed(1)}%`;
+      } else {
+        multPill.className = 'pill pill-gray tabular';
+        multPill.textContent = '--';
+        $('sp-sim-cur-mcap').textContent = '--';
+        $('sp-sim-bar-cur').style.width = '0%';
+        $('sp-sim-bar-target').style.width = '100%';
+      }
     }
 
     function renderBriefing() {
@@ -2375,6 +3041,7 @@
       updateStatusText();
       renderMetrics(dir);
       renderMarketCap();
+      renderTools(false);
       renderChart();
 
       // 5분 이상 지난 차트 데이터는 자동 갱신
@@ -2427,6 +3094,7 @@
       ]);
 
       renderMetrics();
+      renderTools(false);
     }
 
     async function fetchBriefings() {
@@ -2469,6 +3137,52 @@
             document.querySelectorAll('[data-mcap-filter]').forEach((x) => x.classList.toggle('active', x === b));
             renderMarketCap();
           });
+        });
+
+        // Interactive Tools Event Listeners
+        $('sp-conv-fiat').addEventListener('input', () => {
+          state.tools.convSource = 'fiat';
+          state.tools.activeItemId = null;
+          document.querySelectorAll('#sp-conv-items .sp-tool-chip').forEach((c) => c.classList.remove('active'));
+          syncConverterInputs('fiat', false);
+        });
+        $('sp-conv-btc').addEventListener('input', () => {
+          state.tools.convSource = 'btc';
+          state.tools.activeItemId = null;
+          document.querySelectorAll('#sp-conv-items .sp-tool-chip').forEach((c) => c.classList.remove('active'));
+          syncConverterInputs('btc', false);
+        });
+        $('sp-conv-sats').addEventListener('input', () => {
+          state.tools.convSource = 'sats';
+          state.tools.activeItemId = null;
+          document.querySelectorAll('#sp-conv-items .sp-tool-chip').forEach((c) => c.classList.remove('active'));
+          syncConverterInputs('sats', false);
+        });
+        $('sp-conv-currency').addEventListener('change', (e) => {
+          state.tools.currency = e.target.value;
+          state.tools.activeItemId = null;
+          state.tools.convSource = 'fiat';
+          $('sp-conv-fiat').value = DEFAULT_FIAT_BY_CUR[state.tools.currency] || 100;
+          renderTools(false);
+        });
+        $('sp-sim-asset-select').addEventListener('change', (e) => {
+          state.tools.simSymbol = e.target.value;
+          state.flipSymbol = e.target.value;
+          renderMarketCap();
+          renderTools(false);
+        });
+        $('sp-sim-slider').addEventListener('input', (e) => {
+          state.tools.simRatio = Number(e.target.value);
+          renderTools(false);
+        });
+        document.querySelectorAll('#sp-sim-ratio-presets [data-sim-ratio]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.tools.simRatio = Number(btn.getAttribute('data-sim-ratio'));
+            renderTools(false);
+          });
+        });
+        $('sp-sim-holding-btc').addEventListener('input', () => {
+          renderTools(false);
         });
 
         document.querySelectorAll('[data-arch-view]').forEach((b) => {
