@@ -1,454 +1,335 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderBriefingPage, renderBriefingsHub } from './render_pages.mjs';
+import { buildSitemap } from './build_sitemap.mjs';
 
-const API_KEY = process.env.GEMINI_API_KEY;
-if (!API_KEY) {
-  console.error('ERROR: GEMINI_API_KEY secret is missing.');
+const ROOT_DIR = process.cwd();
+const DATA_FILE = path.join(ROOT_DIR, 'data', 'briefings.json');
+const MAX_BRIEFINGS = 120; // ~30 days of 6-hour briefings
+const MAX_STATIC_PAGES = 40; // Latest 40 briefings get dedicated SEO permalink pages
+
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+if (!GEMINI_API_KEY) {
+  console.error('[generate_briefing] Missing GEMINI_API_KEY environment variable.');
   process.exit(1);
 }
 
-const SITE_URL = 'https://satspulse.net';
-const DATA_FILE = path.join('data', 'briefings.json');
-const SITEMAP_FILE = 'sitemap.xml';
-const MAX_BRIEFINGS = 60; // 최근 15일치(1일 4회 × 15일) 보관
+const MODELS = [
+  process.env.GEMINI_MODEL,
+  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-2.5-flash-lite',
+].filter(Boolean);
 
 const RSS_FEEDS = [
-  { name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
-  { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss' },
-  { name: 'Decrypt', url: 'https://decrypt.co/feed' }
+  { source: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
+  { source: 'Cointelegraph', url: 'https://cointelegraph.com/rss' },
+  { source: 'Decrypt', url: 'https://decrypt.co/feed' },
+  { source: 'CNBC Markets', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
+  { source: 'CNBC Finance', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
 ];
 
-async function fetchJson(url, timeoutMs = 12000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: { 'User-Agent': `SatsPulseBot/1.0 (+${SITE_URL})` }
+    return await fetch(url, {
+      ...options,
+      signal: ctrl.signal,
+      headers: {
+        'User-Agent': 'SatsPulseBot/2.0 (+https://satspulse.net)',
+        ...(options.headers || {}),
+      },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    return await res.json();
   } finally {
     clearTimeout(timer);
   }
 }
 
-async function fetchText(url, timeoutMs = 12000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: { 'User-Agent': `SatsPulseBot/1.0 (+${SITE_URL})` }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    return await res.text();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function decodeHtml(str = '') {
-  return str
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/<[^>]+>/g, ' ')
+function decodeXmlEntities(str) {
+  return String(str || '')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;|&#8217;/g, "'")
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&#8217;|&#x2019;/g, "'")
+    .replace(/&#8216;|&#x2018;/g, "'")
     .replace(/&#8220;|&#8221;/g, '"')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/&#8211;|&#8212;/g, '-');
 }
 
-function parseRssItems(xml, sourceName) {
+async function fetchMarketSnapshot() {
+  const snap = { priceUsd: null, change24h: null, low24h: null, high24h: null, fngVal: null, fngClass: null };
+  for (const url of [
+    'https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT',
+    'https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT',
+  ]) {
+    try {
+      const r = await fetchWithTimeout(url, {}, 12000);
+      if (r.ok) {
+        const j = await r.json();
+        const p = parseFloat(j.lastPrice);
+        if (p > 0) {
+          snap.priceUsd = Math.round(p);
+          snap.change24h = Number(parseFloat(j.priceChangePercent).toFixed(2));
+          snap.low24h = Math.round(parseFloat(j.lowPrice));
+          snap.high24h = Math.round(parseFloat(j.highPrice));
+          break;
+        }
+      }
+    } catch {}
+  }
+  if (!snap.priceUsd) {
+    try {
+      const r = await fetchWithTimeout('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin', {}, 12000);
+      if (r.ok) {
+        const arr = await r.json();
+        const c = Array.isArray(arr) && arr[0];
+        if (c && c.current_price > 0) {
+          snap.priceUsd = Math.round(c.current_price);
+          snap.change24h = Number((c.price_change_percentage_24h || 0).toFixed(2));
+          snap.low24h = Math.round(c.low_24h || c.current_price * 0.98);
+          snap.high24h = Math.round(c.high_24h || c.current_price * 1.02);
+        }
+      }
+    } catch {}
+  }
+  try {
+    const r = await fetchWithTimeout('https://api.alternative.me/fng/?limit=1', {}, 12000);
+    if (r.ok) {
+      const j = await r.json();
+      if (j?.data?.[0]) {
+        snap.fngVal = parseInt(j.data[0].value, 10);
+        snap.fngClass = j.data[0].value_classification;
+      }
+    }
+  } catch {}
+  return snap;
+}
+
+function parseRssItems(xml, source) {
   const items = [];
-  const itemMatches = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
-  for (const block of itemMatches.slice(0, 12)) {
-    const titleMatch = block.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-    const linkMatch = block.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
-    const dateMatch = block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i);
-
-    const title = decodeHtml(titleMatch?.[1] || '');
-    const url = decodeHtml(linkMatch?.[1] || '');
-    const pubDateRaw = decodeHtml(dateMatch?.[1] || '');
-    const parsedDate = pubDateRaw ? new Date(pubDateRaw) : new Date();
-
-    if (title && url && url.startsWith('http')) {
-      items.push({
-        source: sourceName,
-        title,
-        url,
-        publishedAt: isNaN(parsedDate.getTime()) ? new Date().toISOString() : parsedDate.toISOString()
-      });
+  const matches = xml.match(/<(?:item|entry)\b[\s\S]*?<\/(?:item|entry)>/gi) || [];
+  for (const raw of matches.slice(0, 6)) {
+    const titleMatch = raw.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
+    const linkMatch =
+      raw.match(/<link[^>]*>(?:<!\[CDATA\[)?(https?:\/\/[^<\]]+)(?:\]\]>)?<\/link>/i) ||
+      raw.match(/<link[^>]+href=["'](https?:\/\/[^"']+)["']/i);
+    const title = decodeXmlEntities((titleMatch?.[1] || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+    const url = (linkMatch?.[1] || '').trim();
+    if (title && url && /^https?:\/\//i.test(url)) {
+      items.push({ source, title, url });
     }
   }
   return items;
 }
 
-async function collectMarketData() {
-  let btcUsd = null;
-  let change24h = null;
-  let btcKrwGlobal = null;
-  let btcJpy = null;
-  let btcCny = null;
-  let btcDominance = null;
-
-  // 1) CoinGecko 기본 시세
-  try {
-    const cg = await fetchJson(
-      'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw,jpy,cny&include_24hr_change=true'
-    );
-    if (cg?.bitcoin?.usd) {
-      btcUsd = Number(cg.bitcoin.usd);
-      change24h = Number((cg.bitcoin.usd_24h_change ?? 0).toFixed(2));
-      btcKrwGlobal = cg.bitcoin.krw ? Math.round(cg.bitcoin.krw) : null;
-      btcJpy = cg.bitcoin.jpy ? Math.round(cg.bitcoin.jpy) : null;
-      btcCny = cg.bitcoin.cny ? Math.round(cg.bitcoin.cny) : null;
-    }
-  } catch (e) {
-    console.warn('CoinGecko price fallback triggered:', e.message);
-  }
-
-  // 2) 폴백: Kraken API (미국 IP에서도 안정적)
-  if (!btcUsd) {
-    try {
-      const kraken = await fetchJson('https://api.kraken.com/0/public/Ticker?pair=XBTUSD');
-      const pair = Object.values(kraken?.result || {})[0];
-      if (pair?.c?.[0]) {
-        btcUsd = Math.round(Number(pair.c[0]));
-        const open = Number(pair.o || btcUsd);
-        change24h = Number((((btcUsd - open) / open) * 100).toFixed(2));
+async function fetchNewsSources() {
+  const results = await Promise.all(
+    RSS_FEEDS.map(async (f) => {
+      try {
+        const r = await fetchWithTimeout(f.url, {}, 10000);
+        if (!r.ok) return [];
+        const xml = await r.text();
+        return parseRssItems(xml, f.source);
+      } catch {
+        return [];
       }
-    } catch (e) {
-      console.warn('Kraken fallback failed:', e.message);
-    }
-  }
-
-  // 3) 최종 폴백: Coinbase API
-  if (!btcUsd) {
-    const cb = await fetchJson('https://api.coinbase.com/v2/prices/BTC-USD/spot');
-    btcUsd = Math.round(Number(cb?.data?.amount));
-    change24h = change24h ?? 0;
-  }
-
-  // 4) BTC 도미넌스
-  try {
-    const globalData = await fetchJson('https://api.coingecko.com/api/v3/global');
-    if (globalData?.data?.market_cap_percentage?.btc) {
-      btcDominance = Number(globalData.data.market_cap_percentage.btc.toFixed(1));
-    }
-  } catch (e) {
-    console.warn('Dominance fetch skipped:', e.message);
-  }
-
-  // 5) 공포·탐욕 지수
-  let fearGreedValue = null;
-  let fearGreedLabel = null;
-  try {
-    const fng = await fetchJson('https://api.alternative.me/fng/?limit=1');
-    const latest = fng?.data?.[0];
-    if (latest) {
-      fearGreedValue = Number(latest.value);
-      fearGreedLabel = latest.value_classification;
-    }
-  } catch (e) {
-    console.warn('Fear & Greed fetch skipped:', e.message);
-  }
-
-  // 6) 업비트 KRW 시세 + 환율 -> 김치프리미엄 계산
-  let upbitKrw = null;
-  let usdKrwRate = null;
-  let kimchiPremium = null;
-  try {
-    const [upbitRes, fxRes] = await Promise.all([
-      fetchJson('https://api.upbit.com/v1/ticker?markets=KRW-BTC'),
-      fetchJson('https://open.er-api.com/v6/latest/USD')
-    ]);
-    upbitKrw = Number(upbitRes?.[0]?.trade_price || 0) || null;
-    usdKrwRate = Number(fxRes?.rates?.KRW || 0) || null;
-    if (upbitKrw && usdKrwRate && btcUsd) {
-      const globalKrw = btcUsd * usdKrwRate;
-      kimchiPremium = Number((((upbitKrw - globalKrw) / globalKrw) * 100).toFixed(2));
-      btcKrwGlobal = Math.round(globalKrw);
-    }
-  } catch (e) {
-    console.warn('Kimchi premium calculation skipped:', e.message);
-  }
-
-  return {
-    btcUsd: Math.round(btcUsd),
-    change24h: change24h ?? 0,
-    btcKrwGlobal,
-    upbitKrw,
-    usdKrwRate: usdKrwRate ? Math.round(usdKrwRate) : null,
-    kimchiPremium,
-    btcJpy,
-    btcCny,
-    btcDominance,
-    fearGreedValue,
-    fearGreedLabel
-  };
-}
-
-async function collectNews() {
-  const results = await Promise.allSettled(
-    RSS_FEEDS.map(async (feed) => {
-      const xml = await fetchText(feed.url);
-      return parseRssItems(xml, feed.name);
     })
   );
-
-  const allItems = [];
-  for (const r of results) {
-    if (r.status === 'fulfilled') allItems.push(...r.value);
-  }
-
   const seen = new Set();
-  const unique = allItems
-    .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
-    .filter((item) => {
-      const key = item.title.toLowerCase().slice(0, 50);
-      if (seen.has(key)) return false;
+  const merged = [];
+  for (const list of results) {
+    for (const item of list) {
+      const key = item.title.toLowerCase();
+      if (seen.has(key)) continue;
       seen.add(key);
-      return true;
-    });
-
-  const btcRegex = /bitcoin|btc|etf|satoshi|halving|miner|fed|fomc|inflation|crypto|sec|microstrategy|strategy|blackrock/i;
-  const prioritized = unique.filter((item) => btcRegex.test(item.title));
-  return (prioritized.length >= 4 ? prioritized : unique).slice(0, 8);
+      merged.push(item);
+    }
+  }
+  return merged.slice(0, 12);
 }
 
-function getKstMeta(now = new Date()) {
-  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+function getKstInfo() {
+  const now = new Date();
+  const kst = new Date(now.getTime() + 9 * 3600 * 1000);
   const yyyy = kst.getUTCFullYear();
   const mm = String(kst.getUTCMonth() + 1).padStart(2, '0');
   const dd = String(kst.getUTCDate()).padStart(2, '0');
   const hh = kst.getUTCHours();
-  const min = String(kst.getUTCMinutes()).padStart(2, '0');
+  const mi = String(kst.getUTCMinutes()).padStart(2, '0');
+  const hhStr = String(hh).padStart(2, '0');
 
-  let slotKey = 'morning';
-  let sessionLabels = {
-    en: 'Morning Briefing',
-    ko: '아침 브리핑',
-    ja: '朝のブリーフィング',
-    zh: '早间简报'
-  };
-
-  if (hh >= 0 && hh < 6) {
-    slotKey = 'dawn';
-    sessionLabels = {
-      en: 'US Session Wrap',
-      ko: '심야 · 미국장',
-      ja: '深夜 · 米国市場',
-      zh: '凌晨 · 美盘快报'
-    };
-  } else if (hh >= 12 && hh < 18) {
-    slotKey = 'afternoon';
-    sessionLabels = {
-      en: 'Asia-EU Midday',
-      ko: '오후 브리핑',
-      ja: '午後のブリーフィング',
-      zh: '午间简报'
-    };
-  } else if (hh >= 18) {
-    slotKey = 'evening';
-    sessionLabels = {
-      en: 'EU-US Pre-Market',
-      ko: '저녁 브리핑',
-      ja: '夕方のブリーフィング',
-      zh: '晚间简报'
-    };
+  let session;
+  if (hh < 6) {
+    session = { en: 'US Close Briefing', ko: '미국장 마감 브리핑', ja: '米国市場クローズ速報', zh: '美股收盘简报' };
+  } else if (hh < 12) {
+    session = { en: 'Asia Morning Briefing', ko: '아시아 오전 브리핑', ja: 'アジア午前ブリーフィング', zh: '亚洲早盘简报' };
+  } else if (hh < 18) {
+    session = { en: 'Europe Open Briefing', ko: '유럽장 개장 브리핑', ja: '欧州市場オープン速報', zh: '欧盘开盘简报' };
+  } else {
+    session = { en: 'US Pre-Market Briefing', ko: '미국장 개장 전 브리핑', ja: '米国市場プレ速報', zh: '美股盘前简报' };
   }
 
   return {
-    id: `${yyyy}-${mm}-${dd}-${slotKey}`,
-    date: `${yyyy}-${mm}-${dd}`,
-    timeKst: `${String(hh).padStart(2, '0')}:${min} KST`,
     publishedAt: now.toISOString(),
-    slotKey,
-    sessionLabels
+    date: `${yyyy}-${mm}-${dd}`,
+    timeKst: `${hhStr}:${mi} KST`,
+    slug: `${yyyy}-${mm}-${dd}-${hhStr}${mi}`,
+    session,
   };
 }
 
-async function generateWithGemini(market, news, kstMeta) {
-  const models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-
-  const prompt = `
-You are the chief Bitcoin market analyst for SatsPulse, a clean, factual Bitcoin market dashboard.
-Generate a concise, high-signal market briefing in 4 languages (en, ko, ja, zh) based STRICTLY on the verified real-time market snapshot and news headlines below.
-
-CRITICAL RULES:
-1. NEVER invent prices, percentage changes, ETF inflow numbers, or news events that are not in the provided data.
-2. Reflect the exact BTC USD price ($${market.btcUsd.toLocaleString('en-US')}) and 24h change (${market.change24h}%) accurately.
-3. For Korean (ko), naturally mention the Kimchi Premium (${market.kimchiPremium !== null ? market.kimchiPremium + '%' : 'N/A'}) if available.
-4. Calculate realistic nearby technical keyLevels (support1, support2, resistance1, resistance2) as whole USD integers rounded to the nearest $500 around the current price $${market.btcUsd}.
-5. Keep tone objective, sharp, and financial-editorial (not hype, no investment advice).
-6. Return ONLY valid JSON matching the exact schema below.
-
-VERIFIED MARKET SNAPSHOT (${kstMeta.date} ${kstMeta.timeKst}):
-${JSON.stringify(market, null, 2)}
-
-VERIFIED RECENT NEWS HEADLINES:
-${news.map((n, i) => `${i + 1}. [${n.source}] ${n.title}`).join('\n')}
-
-REQUIRED JSON SCHEMA:
-{
-  "sentiment": "bullish" | "neutral" | "bearish",
-  "keyLevels": {
-    "resistance2": 0,
-    "resistance1": 0,
-    "support1": 0,
-    "support2": 0
-  },
-  "en": {
-    "title": "Concise 8-12 word English headline",
-    "summary": "2-3 sentences summarizing current price action and main drivers.",
-    "highlights": ["Takeaway 1", "Takeaway 2", "Takeaway 3"],
-    "outlook": "1-2 sentences on key levels and what traders are watching next."
-  },
-  "ko": {
-    "title": "자연스러운 한국어 시황 헤드라인 (25~40자)",
-    "summary": "현재 비트코인 가격 흐름과 핵심 배경을 정리한 2~3문장.",
-    "highlights": ["핵심 포인트 1", "핵심 포인트 2", "핵심 포인트 3"],
-    "outlook": "향후 주목해야 할 가격대와 시장 관전 포인트 1~2문장."
-  },
-  "ja": {
-    "title": "簡潔な日本語の市況見出し",
-    "summary": "現在のビットコイン価格動向と主な要因を2〜3文で要約。",
-    "highlights": ["ポイント1", "ポイント2", "ポイント3"],
-    "outlook": "注目すべき価格帯と今後の見通しを1〜2文で記載。"
-  },
-  "zh": {
-    "title": "简洁的中文比特币行情标题",
-    "summary": "用2至3句话总结当前价格走势与核心驱动因素。",
-    "highlights": ["要点1", "要点2", "要点3"],
-    "outlook": "用1至2句话说明关键价位与后续观察重点。"
-  }
+function extractJson(text) {
+  const cleaned = String(text || '').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end === -1) throw new Error('No JSON object found in Gemini response');
+  return JSON.parse(cleaned.slice(start, end + 1));
 }
-`.trim();
 
-  let lastError = null;
-  for (const model of models) {
+async function callGemini(prompt) {
+  let lastErr = null;
+  for (const model of MODELS) {
     try {
-      console.log(`Calling Gemini model: ${model}`);
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${API_KEY}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json'
-          }
-        })
-      });
-
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`${model} HTTP ${res.status}: ${errText.slice(0, 300)}`);
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+      const resPost = await fetchWithTimeout(
+        endpoint,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.35,
+              responseMimeType: 'application/json',
+              maxOutputTokens: 4096,
+            },
+          }),
+        },
+        60000
+      );
+      if (!resPost.ok) {
+        lastErr = new Error(`${model}: HTTP ${resPost.status} ${await resPost.text()}`);
+        continue;
       }
-
-      const data = await res.json();
-      let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      rawText = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-      const parsed = JSON.parse(rawText);
-
-      if (!parsed?.en?.title || !parsed?.ko?.title || !parsed?.ja?.title || !parsed?.zh?.title) {
-        throw new Error(`Incomplete multilingual JSON from ${model}`);
-      }
+      const data = await resPost.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+      const parsed = extractJson(rawText);
+      console.log(`[generate_briefing] Generated successfully via ${model}`);
       return parsed;
     } catch (err) {
-      console.warn(`Model ${model} failed:`, err.message);
-      lastError = err;
+      lastErr = err;
     }
   }
-  throw lastError || new Error('All Gemini models failed');
-}
-
-function updateSitemap(publishedAtIso) {
-  const cleanTimestamp = publishedAtIso.replace(/\.\d{3}Z$/, 'Z');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}/</loc>
-    <lastmod>${cleanTimestamp}</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
-`;
-  fs.writeFileSync(SITEMAP_FILE, xml, 'utf8');
+  throw lastErr || new Error('All Gemini models failed');
 }
 
 async function main() {
-  console.log('1/5 Collecting live Bitcoin market data...');
-  const market = await collectMarketData();
-  console.log('Market snapshot:', market);
+  const [snap, sources] = await Promise.all([fetchMarketSnapshot(), fetchNewsSources()]);
+  const kst = getKstInfo();
 
-  console.log('2/5 Collecting verified crypto news RSS...');
-  const news = await collectNews();
-  console.log(`Collected ${news.length} verified headlines.`);
+  const headlinesText = sources.length
+    ? sources.map((s, i) => `${i + 1}. [${s.source}] ${s.title}`).join('\n')
+    : 'No live RSS headlines fetched; analyze based on current spot price and Fear & Greed metrics.';
 
-  const kstMeta = getKstMeta();
+  const prompt = `You are the Chief Bitcoin & Macro Market Strategist for SatsPulse.net.
+Write an original, high-depth 6-hour market briefing in 4 languages (en, ko, ja, zh) using ONLY the verified data below.
+Do NOT invent fake prices or unverified news. Instead of shallow news summaries, follow a strict 3-stage analytical structure:
+Stage 1 (keyEvents): What specific Bitcoin/crypto catalyst or price action happened right now.
+Stage 2 (macroLink): How it connects to global macro (US Treasury yields, Fed rate expectations, USD/DXY, Nasdaq/tech equities, institutional ETF flows).
+Stage 3 (watchPoints): Concrete technical levels, upcoming triggers, or risk scenarios to monitor over the next 6-24 hours.
 
-  console.log('3/5 Generating 4-language briefing via Gemini API...');
-  const aiResult = await generateWithGemini(market, news, kstMeta);
+LIVE MARKET SNAPSHOT (${kst.date} ${kst.timeKst}):
+- BTC/USD Spot: ${snap.priceUsd ? '$' + snap.priceUsd.toLocaleString('en-US') : 'Unavailable'}
+- 24h Change: ${snap.change24h != null ? snap.change24h + '%' : 'Unavailable'}
+- 24h Range: ${snap.low24h ? '$' + snap.low24h : 'N/A'} ~ ${snap.high24h ? '$' + snap.high24h : 'N/A'}
+- Fear & Greed Index: ${snap.fngVal != null ? `${snap.fngVal}/100 (${snap.fngClass})` : 'Unavailable'}
+
+VERIFIED RECENT HEADLINES:
+${headlinesText}
+
+Return STRICT JSON matching this exact schema:
+{
+  "sentiment": "bullish" | "neutral" | "bearish",
+  "keyLevels": {
+    "resistance2": <number>,
+    "resistance1": <number>,
+    "support1": <number>,
+    "support2": <number>
+  },
+  "content": {
+    "ko": {
+      "title": "SEO 친화적 한국어 브리핑 제목 (45자 이내)",
+      "summary": "전체 흐름을 압축한 2~3문장 핵심 리드 문단",
+      "analysis": {
+        "keyEvents": "01 핵심 이벤트 분석 (2~3문장, 구체적 서술)",
+        "macroLink": "02 거시경제 연결고리: 금리·달러·나스닥·ETF 흐름과의 상관관계 (2~3문장)",
+        "watchPoints": "03 향후 6~24시간 관전 포인트 및 리스크 시나리오 (2~3문장)"
+      },
+      "highlights": ["핵심 포인트 1", "핵심 포인트 2", "핵심 포인트 3"],
+      "outlook": "투자 판단이 아닌 객관적 시장 전망 2~3문장"
+    },
+    "en": { "title": "...", "summary": "...", "analysis": { "keyEvents": "...", "macroLink": "...", "watchPoints": "..." }, "highlights": ["...", "...", "..."], "outlook": "..." },
+    "ja": { "title": "...", "summary": "...", "analysis": { "keyEvents": "...", "macroLink": "...", "watchPoints": "..." }, "highlights": ["...", "...", "..."], "outlook": "..." },
+    "zh": { "title": "...", "summary": "...", "analysis": { "keyEvents": "...", "macroLink": "...", "watchPoints": "..." }, "highlights": ["...", "...", "..."], "outlook": "..." }
+  }
+}`;
+
+  const ai = await callGemini(prompt);
+  const p = snap.priceUsd || 95000;
+  const round500 = (v) => Math.round(v / 500) * 500;
+  const keyLevels = {
+    resistance2: Number(ai?.keyLevels?.resistance2) || round500(p * 1.04),
+    resistance1: Number(ai?.keyLevels?.resistance1) || round500(p * 1.02),
+    support1: Number(ai?.keyLevels?.support1) || round500(p * 0.98),
+    support2: Number(ai?.keyLevels?.support2) || round500(p * 0.96),
+  };
 
   const newEntry = {
-    id: kstMeta.id,
-    date: kstMeta.date,
-    timeKst: kstMeta.timeKst,
-    publishedAt: kstMeta.publishedAt,
-    session: kstMeta.sessionLabels,
-    sentiment: aiResult.sentiment || 'neutral',
-    market,
-    keyLevels: aiResult.keyLevels || {
-      resistance2: Math.round((market.btcUsd * 1.04) / 500) * 500,
-      resistance1: Math.round((market.btcUsd * 1.02) / 500) * 500,
-      support1: Math.round((market.btcUsd * 0.98) / 500) * 500,
-      support2: Math.round((market.btcUsd * 0.96) / 500) * 500
-    },
-    sources: news.slice(0, 4),
-    content: {
-      en: aiResult.en,
-      ko: aiResult.ko,
-      ja: aiResult.ja,
-      zh: aiResult.zh
-    }
+    id: kst.slug,
+    slug: kst.slug,
+    permalink: `/briefings/${kst.slug}/`,
+    publishedAt: kst.publishedAt,
+    date: kst.date,
+    timeKst: kst.timeKst,
+    session: kst.session,
+    sentiment: ['bullish', 'neutral', 'bearish'].includes(ai.sentiment) ? ai.sentiment : 'neutral',
+    marketSnapshot: snap,
+    keyLevels,
+    sources: sources.slice(0, 6),
+    content: ai.content,
   };
 
-  console.log('4/5 Updating data/briefings.json...');
-  fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-
-  let existing = { updatedAt: kstMeta.publishedAt, briefings: [] };
+  let existing = { updatedAt: null, briefings: [] };
   if (fs.existsSync(DATA_FILE)) {
     try {
-      const raw = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-      if (Array.isArray(raw.briefings)) {
-        existing = raw;
-      }
-    } catch (e) {
-      console.warn('Could not parse existing briefings.json, starting fresh.');
-    }
+      const parsed = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+      if (parsed && Array.isArray(parsed.briefings)) existing = parsed;
+    } catch {}
   }
 
-  const filtered = existing.briefings.filter((b) => b.id !== newEntry.id);
-  const updated = {
-    updatedAt: kstMeta.publishedAt,
-    briefings: [newEntry, ...filtered].slice(0, MAX_BRIEFINGS)
-  };
+  const deduped = [newEntry, ...existing.briefings.filter((b) => (b.slug || b.id) !== newEntry.slug)].slice(0, MAX_BRIEFINGS);
+  const nextData = { updatedAt: kst.publishedAt, briefings: deduped };
 
-  fs.writeFileSync(DATA_FILE, JSON.stringify(updated, null, 2) + '\n', 'utf8');
+  fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
+  fs.writeFileSync(DATA_FILE, JSON.stringify(nextData, null, 2) + '\n', 'utf8');
+  console.log(`[generate_briefing] Saved data/briefings.json (${deduped.length} total).`);
 
-  console.log('5/5 Updating sitemap.xml...');
-  updateSitemap(kstMeta.publishedAt);
+  // Generate individual SEO static permalink pages for briefings that have slugs
+  const withSlugs = deduped.filter((b) => b.slug).slice(0, MAX_STATIC_PAGES);
+  for (let i = 0; i < withSlugs.length; i++) {
+    renderBriefingPage(withSlugs[i], withSlugs[i + 1] || null, withSlugs[i - 1] || null);
+  }
+  renderBriefingsHub(withSlugs);
+  console.log(`[generate_briefing] Rendered ${withSlugs.length} static briefing pages + hub.`);
 
-  console.log(`Done! Saved briefing "${newEntry.id}" & updated sitemap.xml (total: ${updated.briefings.length}).`);
+  buildSitemap();
 }
 
 main().catch((err) => {
-  console.error('Fatal error:', err);
+  console.error('[generate_briefing] Fatal error:', err);
   process.exit(1);
 });

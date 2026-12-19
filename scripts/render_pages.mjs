@@ -1,0 +1,682 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const SITE_URL = 'https://satspulse.net';
+const ROOT_DIR = process.cwd();
+const ADSENSE_CLIENT = 'ca-pub-8996860436632695';
+const NAVER_VERIFICATION = 'e79098995f21bea1d3910b74cd85fd2cdf889e6c';
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeJsonForScript(obj) {
+  return JSON.stringify(obj)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+function fmtUsd(n) {
+  if (typeof n !== 'number' || !Number.isFinite(n)) return '--';
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+
+const SHARED_CSS = `
+  :root {
+    --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
+    --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
+    --btc: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
+    --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
+    --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
+    --header-bg: rgba(255, 255, 255, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --radius-lg: 16px; --radius-md: 12px;
+    --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Inter', monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
+    --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
+    --btc: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
+    --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
+    --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
+    --header-bg: rgba(11, 14, 20, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+  a { color: inherit; text-decoration: none; }
+  button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+  .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-accent { color: var(--btc-deep); }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+  main { flex: 1; padding: 28px 0 56px; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
+  .breadcrumb a:hover { color: var(--btc-deep); }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pill-orange { background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-gray { background: var(--bg-subtle); color: var(--text-muted); }
+  .pill-blue { background: var(--blue-bg); color: var(--blue); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
+  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 24px; }
+  .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+  .stat-box small { display: block; font-size: 11px; color: var(--text-soft); font-weight: 600; }
+  .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; }
+  .prose-section { margin: 0 0 24px; }
+  .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; }
+  .step-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0 24px; }
+  .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .step-card.is-events { border-left: 3px solid var(--btc); }
+  .step-card.is-macro { border-left: 3px solid var(--blue); }
+  .step-card.is-watch { border-left: 3px solid var(--green); }
+  .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+  .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; }
+  .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
+  .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
+  .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
+  .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
+  .source-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-chip { display: inline-flex; gap: 6px; padding: 6px 10px; border-radius: 8px; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .source-chip b { color: var(--btc-deep); }
+  .nav-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
+  .btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .btn-primary { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .btn-primary:hover { opacity: 0.92; color: #FFFFFF; }
+  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+  .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .hub-card:hover { border-color: var(--btc-border); transform: translateY(-2px); }
+  .hub-card h2 { margin: 8px 0 6px; font-size: 16px; line-height: 1.4; }
+  .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
+  footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  @media (max-width: 720px) {
+    .card { padding: 20px 18px; }
+    h1 { font-size: 22px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .hub-grid { grid-template-columns: 1fr; }
+  }
+`;
+
+function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, clientScript }) {
+  const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  const jsonLdTags = (jsonLdList || [])
+    .map((obj) => `<script type="application/ld+json">${safeJsonForScript(obj)}</script>`)
+    .join('\n  ');
+
+  return `<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>
+  <title>${esc(title)}</title>
+  <meta name="naver-site-verification" content="${NAVER_VERIFICATION}" />
+  <link rel="canonical" href="${esc(canonicalUrl)}" />
+  <meta name="description" content="${esc(description)}" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="SatsPulse" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${esc(canonicalUrl)}" />
+  <meta property="og:image" content="${SITE_URL}/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
+  ${jsonLdTags}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>${SHARED_CSS}</style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="/" class="brand-link">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
+          <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
+          <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
+        </svg>
+        <span>Sats<span class="brand-accent">Pulse</span></span>
+      </a>
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한</button>
+          <button type="button" class="lang-btn" data-lang="ja">日</button>
+          <button type="button" class="lang-btn" data-lang="zh">中</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">◐</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      ${bodyHtml}
+    </div>
+  </main>
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a></span>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    'use strict';
+    function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch { return fb; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    let curTheme = safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light';
+    let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
+
+    function applyTheme(t) {
+      curTheme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      safeSet('sp_theme', t);
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
+    applyTheme(curTheme);
+
+    ${clientScript || ''}
+  })();
+  </script>
+</body>
+</html>
+`;
+}
+
+export function renderWeeklyPage(report, prevReport, nextReport) {
+  const slug = report.slug || report.weekId;
+  const canonicalPath = `/weekly/${slug}/`;
+  const ko = report.content?.ko || report.content?.en || {};
+  const title = `${ko.title || slug} | SatsPulse Weekly Digest`;
+  const description = ko.metaDescription || ko.executiveSummary || ko.subtitle || 'SatsPulse Weekly Bitcoin & Macro Deep-Dive Report';
+  const sk = report.sentiment || 'neutral';
+  const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
+
+  const stats = report.stats || {};
+  const chg = typeof stats.weeklyChangePct === 'number'
+    ? `${stats.weeklyChangePct >= 0 ? '+' : ''}${stats.weeklyChangePct.toFixed(2)}%`
+    : '--';
+
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: ko.title || slug,
+    description,
+    datePublished: report.publishedAt || new Date().toISOString(),
+    dateModified: report.publishedAt || new Date().toISOString(),
+    author: { '@type': 'Organization', name: 'SatsPulse' },
+    publisher: { '@type': 'Organization', name: 'SatsPulse', url: SITE_URL },
+    mainEntityOfPage: `${SITE_URL}${canonicalPath}`,
+    inLanguage: ['ko', 'en', 'ja', 'zh'],
+  };
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'SatsPulse', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Weekly Digest', item: `${SITE_URL}/weekly/` },
+      { '@type': 'ListItem', position: 3, name: (report.weekId || slug).toUpperCase(), item: `${SITE_URL}${canonicalPath}` },
+    ],
+  };
+  const jsonLdList = [articleLd, breadcrumbLd];
+  if (Array.isArray(ko.faq) && ko.faq.length) {
+    jsonLdList.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: ko.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
+
+  const sectionsHtml = (ko.sections || [])
+    .map((sec) => `<section class="prose-section"><h2>${esc(sec.heading)}</h2><p>${esc(sec.body)}</p></section>`)
+    .join('');
+
+  const takeawaysHtml = Array.isArray(ko.keyTakeaways) && ko.keyTakeaways.length
+    ? `<div class="takeaways"><h3 id="lbl-takeaways">핵심 5줄 요약</h3><ul id="rp-takeaways">${ko.keyTakeaways.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`
+    : '<div class="takeaways hidden"><h3 id="lbl-takeaways"></h3><ul id="rp-takeaways"></ul></div>';
+
+  const faqHtml = Array.isArray(ko.faq) && ko.faq.length
+    ? `<section><h2 id="lbl-faq" style="font-size:18px;margin:24px 0 12px;">주간 핵심 Q&amp;A</h2><div class="faq-list" id="rp-faq">${ko.faq.map((f) => `<div class="faq-item"><strong>Q. ${esc(f.q)}</strong><p>${esc(f.a)}</p></div>`).join('')}</div></section>`
+    : '<section class="hidden"><h2 id="lbl-faq"></h2><div class="faq-list" id="rp-faq"></div></section>';
+
+  const sourcesHtml = Array.isArray(report.topSources) && report.topSources.length
+    ? `<div class="sources"><h4 id="lbl-sources">주요 참고 출처</h4><div class="source-chips">${report.topSources.map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
+    : '';
+
+  const pagerHtml = `
+    <div class="nav-pager">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${prevReport ? `<a class="btn" href="/weekly/${esc(prevReport.slug || prevReport.weekId)}/">← ${esc((prevReport.weekId || '').toUpperCase())}</a>` : ''}
+        ${nextReport ? `<a class="btn" href="/weekly/${esc(nextReport.slug || nextReport.weekId)}/">${esc((nextReport.weekId || '').toUpperCase())} →</a>` : ''}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/weekly/">Weekly Archive</a>
+        <a class="btn btn-primary" href="/#tools">Live Dashboard &amp; Sats Tools →</a>
+      </div>
+    </div>`;
+
+  const bodyHtml = `
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">SatsPulse</a><span>/</span>
+      <a href="/weekly/">Weekly Digest</a><span>/</span>
+      <span class="mono">${esc((report.weekId || slug).toUpperCase())}</span>
+    </nav>
+    <article class="card">
+      <div class="meta-row">
+        <span class="pill pill-orange mono">${esc((report.weekId || slug).toUpperCase())}</span>
+        <span class="pill ${sc}" id="rp-sent">${esc(sk.toUpperCase())}</span>
+        <span class="pill pill-gray tabular">${esc(report.dateRange || '')}</span>
+        ${report.sourceCount ? `<span class="pill pill-blue tabular">${report.sourceCount} briefings</span>` : ''}
+      </div>
+      <h1 id="rp-title">${esc(ko.title || '')}</h1>
+      <p class="subtitle" id="rp-subtitle">${esc(ko.subtitle || '')}</p>
+      <div class="stats-grid tabular">
+        <div class="stat-box"><small>7D Return</small><strong>${esc(chg)}</strong></div>
+        <div class="stat-box"><small>Weekly High</small><strong>${esc(fmtUsd(stats.highPriceUsd))}</strong></div>
+        <div class="stat-box"><small>Weekly Low</small><strong>${esc(fmtUsd(stats.lowPriceUsd))}</strong></div>
+        <div class="stat-box"><small>Avg Fear &amp; Greed</small><strong>${stats.avgFng != null ? stats.avgFng + ' / 100' : '--'}</strong></div>
+      </div>
+      <div class="exec-box" id="rp-exec">${esc(ko.executiveSummary || '')}</div>
+      <div id="rp-sections">${sectionsHtml}</div>
+      ${takeawaysHtml}
+      ${faqHtml}
+      ${sourcesHtml}
+    </article>
+    ${pagerHtml}
+  `;
+
+  const clientScript = `
+    const REPORT_CONTENT = ${safeJsonForScript(report.content || {})};
+    const SENT_KEY = ${safeJsonForScript(sk)};
+    const LABELS = {
+      ko: { takeaways: '핵심 5줄 요약', faq: '주간 핵심 Q&A', sources: '주요 참고 출처', sent: { bullish: '강세', neutral: '중립', bearish: '약세' } },
+      en: { takeaways: 'Key Takeaways', faq: 'Weekly Q&A', sources: 'Verified Sources', sent: { bullish: 'Bullish', neutral: 'Neutral', bearish: 'Bearish' } },
+      ja: { takeaways: '重要ポイント5選', faq: '週間Q&A', sources: '主要ニュースソース', sent: { bullish: '強気', neutral: '中立', bearish: '弱気' } },
+      zh: { takeaways: '核心要点总结', faq: '本周问答 Q&A', sources: '参考新闻来源', sent: { bullish: '看涨', neutral: '中性', bearish: '看跌' } }
+    };
+    function escClient(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function applyLang(lang) {
+      curLang = lang;
+      document.documentElement.lang = lang;
+      safeSet('sp_lang', lang);
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      const loc = REPORT_CONTENT[lang] || REPORT_CONTENT.ko || REPORT_CONTENT.en || {};
+      const lb = LABELS[lang] || LABELS.ko;
+      document.getElementById('rp-sent').textContent = (lb.sent && lb.sent[SENT_KEY]) || SENT_KEY;
+      if (loc.title) document.getElementById('rp-title').textContent = loc.title;
+      if (loc.subtitle != null) document.getElementById('rp-subtitle').textContent = loc.subtitle;
+      if (loc.executiveSummary != null) document.getElementById('rp-exec').textContent = loc.executiveSummary;
+      if (Array.isArray(loc.sections)) {
+        document.getElementById('rp-sections').innerHTML = loc.sections.map((s) =>
+          '<section class="prose-section"><h2>' + escClient(s.heading) + '</h2><p>' + escClient(s.body) + '</p></section>'
+        ).join('');
+      }
+      if (Array.isArray(loc.keyTakeaways)) {
+        document.getElementById('lbl-takeaways').textContent = lb.takeaways;
+        document.getElementById('rp-takeaways').innerHTML = loc.keyTakeaways.map((x) => '<li>' + escClient(x) + '</li>').join('');
+      }
+      if (Array.isArray(loc.faq)) {
+        document.getElementById('lbl-faq').textContent = lb.faq;
+        document.getElementById('rp-faq').innerHTML = loc.faq.map((f) =>
+          '<div class="faq-item"><strong>Q. ' + escClient(f.q) + '</strong><p>' + escClient(f.a) + '</p></div>'
+        ).join('');
+      }
+      const srcLbl = document.getElementById('lbl-sources');
+      if (srcLbl) srcLbl.textContent = lb.sources;
+    }
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+    applyLang(curLang);
+  `;
+
+  const html = renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, clientScript });
+  const outDir = path.join(ROOT_DIR, 'weekly', slug);
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+}
+
+export function renderWeeklyHub(reports) {
+  const canonicalPath = '/weekly/';
+  const title = 'Weekly Bitcoin & Macro Deep-Dive Archive | SatsPulse';
+  const description = '매주 일요일 밤 자동 발행되는 비트코인 및 글로벌 거시경제 심층 결산 리포트 아카이브 (4개 국어 지원).';
+  const list = Array.isArray(reports) ? reports : [];
+
+  const cardsHtml = list.length
+    ? list.map((w) => {
+        const ko = w.content?.ko || w.content?.en || {};
+        const slug = w.slug || w.weekId;
+        const sk = w.sentiment || 'neutral';
+        const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
+        return `<a class="hub-card" href="/weekly/${esc(slug)}/">
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <span class="pill pill-orange mono">${esc((w.weekId || slug).toUpperCase())}</span>
+              <span class="pill ${sc}">${esc(sk.toUpperCase())}</span>
+            </div>
+            <h2>${esc(ko.title || slug)}</h2>
+            <p>${esc(ko.executiveSummary || ko.subtitle || '')}</p>
+          </div>
+          <div class="hub-foot">
+            <span class="tabular" style="color:var(--text-soft);">${esc(w.dateRange || '')}</span>
+            <span style="color:var(--btc-deep);font-weight:700;">Read Report →</span>
+          </div>
+        </a>`;
+      }).join('')
+    : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">
+         <p style="margin:0 0 12px;">첫 번째 주간 심층 리포트가 매주 일요일 밤(22:00 KST) 자동 발행됩니다.</p>
+         <a class="btn btn-primary" href="/">실시간 대시보드로 돌아가기 →</a>
+       </div>`;
+
+  const bodyHtml = `
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span>Weekly Digest Archive</span></nav>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1 style="margin:0 0 6px;">Weekly Bitcoin &amp; Macro Deep-Dive</h1>
+        <p class="subtitle" style="margin:0;">매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브</p>
+      </div>
+      <a class="btn btn-primary" href="/">← Live Dashboard</a>
+    </div>
+    <div class="hub-grid" id="hub-grid">${cardsHtml}</div>
+  `;
+
+  const compactData = list.map((w) => ({
+    slug: w.slug || w.weekId,
+    weekId: (w.weekId || '').toUpperCase(),
+    dateRange: w.dateRange || '',
+    sentiment: w.sentiment || 'neutral',
+    titles: { ko: w.content?.ko?.title, en: w.content?.en?.title, ja: w.content?.ja?.title, zh: w.content?.zh?.title },
+    descs: { ko: w.content?.ko?.executiveSummary, en: w.content?.en?.executiveSummary, ja: w.content?.ja?.executiveSummary, zh: w.content?.zh?.executiveSummary },
+  }));
+
+  const clientScript = `
+    const ITEMS = ${safeJsonForScript(compactData)};
+    function escClient(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function applyLang(lang) {
+      curLang = lang;
+      document.documentElement.lang = lang;
+      safeSet('sp_lang', lang);
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      if (!ITEMS.length) return;
+      document.getElementById('hub-grid').innerHTML = ITEMS.map((w) => {
+        const sc = w.sentiment === 'bullish' ? 'pill-green' : (w.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');
+        const title = (w.titles && (w.titles[lang] || w.titles.ko || w.titles.en)) || w.weekId;
+        const desc = (w.descs && (w.descs[lang] || w.descs.ko || w.descs.en)) || '';
+        return '<a class="hub-card" href="/weekly/' + escClient(w.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-orange mono">' + escClient(w.weekId) + '</span><span class="pill ' + sc + '">' + escClient(w.sentiment.toUpperCase()) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span class="tabular" style="color:var(--text-soft);">' + escClient(w.dateRange) + '</span><span style="color:var(--btc-deep);font-weight:700;">Read →</span></div></a>';
+      }).join('');
+    }
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+    applyLang(curLang);
+  `;
+
+  const html = renderShell({
+    title,
+    description,
+    canonicalPath,
+    jsonLdList: [{
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title,
+      url: `${SITE_URL}${canonicalPath}`,
+    }],
+    bodyHtml,
+    clientScript,
+  });
+  const outDir = path.join(ROOT_DIR, 'weekly');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+}
+
+export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
+  const slug = briefing.slug;
+  if (!slug) return;
+  const canonicalPath = `/briefings/${slug}/`;
+  const ko = briefing.content?.ko || briefing.content?.en || {};
+  const title = `${ko.title || slug} | SatsPulse AI Briefing`;
+  const description = ko.summary || 'SatsPulse 6-Hour Bitcoin & Macro AI Market Briefing';
+  const sk = briefing.sentiment || 'neutral';
+  const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
+
+  const an = ko.analysis || {};
+  const stepsHtml = (an.keyEvents || an.macroLink || an.watchPoints)
+    ? `<div class="step-grid" id="bp-steps">
+        ${an.keyEvents ? `<div class="step-card is-events"><h3>01 · 핵심 이벤트</h3><p>${esc(an.keyEvents)}</p></div>` : ''}
+        ${an.macroLink ? `<div class="step-card is-macro"><h3>02 · 거시경제 연결고리 (금리·달러·나스닥)</h3><p>${esc(an.macroLink)}</p></div>` : ''}
+        ${an.watchPoints ? `<div class="step-card is-watch"><h3>03 · 향후 관전 포인트</h3><p>${esc(an.watchPoints)}</p></div>` : ''}
+      </div>`
+    : '<div class="step-grid hidden" id="bp-steps"></div>';
+
+  const highlightsHtml = Array.isArray(ko.highlights) && ko.highlights.length
+    ? `<div class="takeaways"><h3 id="lbl-hl">핵심 요약 포인트</h3><ul id="bp-hl">${ko.highlights.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`
+    : '<div class="takeaways hidden"><h3 id="lbl-hl"></h3><ul id="bp-hl"></ul></div>';
+
+  const sourcesHtml = Array.isArray(briefing.sources) && briefing.sources.length
+    ? `<div class="sources"><h4 id="lbl-src">참고 뉴스 출처</h4><div class="source-chips">${briefing.sources.map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
+    : '';
+
+  const bodyHtml = `
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">SatsPulse</a><span>/</span>
+      <a href="/briefings/">Briefings</a><span>/</span>
+      <span class="mono">${esc(slug)}</span>
+    </nav>
+    <article class="card">
+      <div class="meta-row">
+        <span class="pill pill-orange" id="bp-sess">${esc(briefing.session?.ko || 'AI Briefing')}</span>
+        <span class="pill ${sc}" id="bp-sent">${esc(sk.toUpperCase())}</span>
+        <span class="pill pill-gray tabular">${esc(briefing.date || '')} ${esc(briefing.timeKst || '')}</span>
+      </div>
+      <h1 id="bp-title">${esc(ko.title || '')}</h1>
+      <p class="subtitle" id="bp-summary">${esc(ko.summary || '')}</p>
+      ${stepsHtml}
+      ${highlightsHtml}
+      <div class="exec-box" id="bp-outlook">${esc(ko.outlook || '')}</div>
+      ${sourcesHtml}
+    </article>
+    <div class="nav-pager">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${prevBriefing?.slug ? `<a class="btn" href="/briefings/${esc(prevBriefing.slug)}/">← Previous</a>` : ''}
+        ${nextBriefing?.slug ? `<a class="btn" href="/briefings/${esc(nextBriefing.slug)}/">Next →</a>` : ''}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/briefings/">All Briefings</a>
+        <a class="btn btn-primary" href="/">Live Dashboard →</a>
+      </div>
+    </div>
+  `;
+
+  const clientScript = `
+    const BP_CONTENT = ${safeJsonForScript(briefing.content || {})};
+    const BP_SESSION = ${safeJsonForScript(briefing.session || {})};
+    const SENT_KEY = ${safeJsonForScript(sk)};
+    const LABELS = {
+      ko: { s1: '01 · 핵심 이벤트', s2: '02 · 거시경제 연결고리 (금리·달러·나스닥)', s3: '03 · 향후 관전 포인트', hl: '핵심 요약 포인트', src: '참고 뉴스 출처', sent: { bullish: '강세', neutral: '중립', bearish: '약세' } },
+      en: { s1: '01 · Key Events', s2: '02 · Macro Linkage (Rates · USD · Nasdaq)', s3: '03 · Watch Points', hl: 'Key Highlights', src: 'Verified Sources', sent: { bullish: 'Bullish', neutral: 'Neutral', bearish: 'Bearish' } },
+      ja: { s1: '01 · 主要イベント', s2: '02 · マクロ連動 (金利・ドル・ナスダック)', s3: '03 · 今後の注目点', hl: '重要ポイント', src: '参照ニュースソース', sent: { bullish: '強気', neutral: '中立', bearish: '弱気' } },
+      zh: { s1: '01 · 核心事件', s2: '02 · 宏观联动 (利率·美元·纳指)', s3: '03 · 关注要点', hl: '核心要点', src: '参考新闻来源', sent: { bullish: '看涨', neutral: '中性', bearish: '看跌' } }
+    };
+    function escClient(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function applyLang(lang) {
+      curLang = lang;
+      document.documentElement.lang = lang;
+      safeSet('sp_lang', lang);
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      const loc = BP_CONTENT[lang] || BP_CONTENT.ko || BP_CONTENT.en || {};
+      const lb = LABELS[lang] || LABELS.ko;
+      document.getElementById('bp-sess').textContent = BP_SESSION[lang] || BP_SESSION.ko || 'AI Briefing';
+      document.getElementById('bp-sent').textContent = (lb.sent && lb.sent[SENT_KEY]) || SENT_KEY;
+      if (loc.title) document.getElementById('bp-title').textContent = loc.title;
+      if (loc.summary != null) document.getElementById('bp-summary').textContent = loc.summary;
+      if (loc.outlook != null) document.getElementById('bp-outlook').textContent = loc.outlook;
+      const an = loc.analysis;
+      const stEl = document.getElementById('bp-steps');
+      if (an && (an.keyEvents || an.macroLink || an.watchPoints)) {
+        stEl.classList.remove('hidden');
+        stEl.innerHTML =
+          (an.keyEvents ? '<div class="step-card is-events"><h3>' + escClient(lb.s1) + '</h3><p>' + escClient(an.keyEvents) + '</p></div>' : '') +
+          (an.macroLink ? '<div class="step-card is-macro"><h3>' + escClient(lb.s2) + '</h3><p>' + escClient(an.macroLink) + '</p></div>' : '') +
+          (an.watchPoints ? '<div class="step-card is-watch"><h3>' + escClient(lb.s3) + '</h3><p>' + escClient(an.watchPoints) + '</p></div>' : '');
+      }
+      if (Array.isArray(loc.highlights)) {
+        document.getElementById('lbl-hl').textContent = lb.hl;
+        document.getElementById('bp-hl').innerHTML = loc.highlights.map((x) => '<li>' + escClient(x) + '</li>').join('');
+      }
+      const srcEl = document.getElementById('lbl-src');
+      if (srcEl) srcEl.textContent = lb.src;
+    }
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+    applyLang(curLang);
+  `;
+
+  const html = renderShell({
+    title,
+    description,
+    canonicalPath,
+    jsonLdList: [{
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: ko.title || slug,
+      description,
+      datePublished: briefing.publishedAt || briefing.date || new Date().toISOString(),
+      author: { '@type': 'Organization', name: 'SatsPulse' },
+      publisher: { '@type': 'Organization', name: 'SatsPulse', url: SITE_URL },
+      mainEntityOfPage: `${SITE_URL}${canonicalPath}`,
+    }],
+    bodyHtml,
+    clientScript,
+  });
+
+  const outDir = path.join(ROOT_DIR, 'briefings', slug);
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+}
+
+export function renderBriefingsHub(briefings) {
+  const canonicalPath = '/briefings/';
+  const title = '6-Hour Bitcoin & Macro AI Briefings Archive | SatsPulse';
+  const description = '6시간마다 자동 발행되는 비트코인 · 거시경제 3단 구조화 AI 시황 브리핑 전체 아카이브.';
+  const list = (Array.isArray(briefings) ? briefings : []).filter((b) => b.slug);
+
+  const cardsHtml = list.length
+    ? list.slice(0, 60).map((b) => {
+        const ko = b.content?.ko || b.content?.en || {};
+        const sk = b.sentiment || 'neutral';
+        const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
+        return `<a class="hub-card" href="/briefings/${esc(b.slug)}/">
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <span class="pill pill-gray tabular">${esc(b.date || '')} ${esc(b.timeKst || '')}</span>
+              <span class="pill ${sc}">${esc(sk.toUpperCase())}</span>
+            </div>
+            <h2>${esc(ko.title || b.slug)}</h2>
+            <p>${esc(ko.summary || '')}</p>
+          </div>
+          <div class="hub-foot">
+            <span style="color:var(--text-soft);">${esc(b.session?.ko || 'AI Briefing')}</span>
+            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+          </div>
+        </a>`;
+      }).join('')
+    : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">
+         <p style="margin:0 0 12px;">새로운 6시간 주기 브리핑이 발행되면 개별 아카이브 페이지가 자동으로 쌓입니다.</p>
+         <a class="btn btn-primary" href="/">실시간 대시보드로 돌아가기 →</a>
+       </div>`;
+
+  const bodyHtml = `
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span>Briefings Archive</span></nav>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1 style="margin:0 0 6px;">6-Hour AI Briefings Archive</h1>
+        <p class="subtitle" style="margin:0;">핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/weekly/">Weekly Digest</a>
+        <a class="btn btn-primary" href="/">← Live Dashboard</a>
+      </div>
+    </div>
+    <div class="hub-grid" id="bp-hub-grid">${cardsHtml}</div>
+  `;
+
+  const compactBriefings = list.slice(0, 60).map((b) => ({
+    slug: b.slug,
+    date: `${b.date || ''} ${b.timeKst || ''}`.trim(),
+    sentiment: b.sentiment || 'neutral',
+    session: b.session || {},
+    titles: { ko: b.content?.ko?.title, en: b.content?.en?.title, ja: b.content?.ja?.title, zh: b.content?.zh?.title },
+    descs: { ko: b.content?.ko?.summary, en: b.content?.en?.summary, ja: b.content?.ja?.summary, zh: b.content?.zh?.summary },
+  }));
+
+  const html = renderShell({
+    title,
+    description,
+    canonicalPath,
+    jsonLdList: [{
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title,
+      url: `${SITE_URL}${canonicalPath}`,
+    }],
+    bodyHtml,
+    clientScript: `
+      const BP_ITEMS = ${safeJsonForScript(compactBriefings)};
+      function escClient(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+      function applyLang(lang) {
+        curLang = lang;
+        document.documentElement.lang = lang;
+        safeSet('sp_lang', lang);
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+        if (!BP_ITEMS.length) return;
+        document.getElementById('bp-hub-grid').innerHTML = BP_ITEMS.map((b) => {
+          const sc = b.sentiment === 'bullish' ? 'pill-green' : (b.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');
+          const title = (b.titles && (b.titles[lang] || b.titles.ko || b.titles.en)) || b.slug;
+          const desc = (b.descs && (b.descs[lang] || b.descs.ko || b.descs.en)) || '';
+          const sess = (b.session && (b.session[lang] || b.session.ko || b.session.en)) || 'AI Briefing';
+          return '<a class="hub-card" href="/briefings/' + escClient(b.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-gray tabular">' + escClient(b.date) + '</span><span class="pill ' + sc + '">' + escClient(b.sentiment.toUpperCase()) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span style="color:var(--text-soft);">' + escClient(sess) + '</span><span style="color:var(--btc-deep);font-weight:700;">Read →</span></div></a>';
+        }).join('');
+      }
+      document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+      applyLang(curLang);
+    `,
+  });
+
+  const outDir = path.join(ROOT_DIR, 'briefings');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+}

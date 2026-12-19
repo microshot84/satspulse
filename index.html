@@ -954,6 +954,120 @@
       margin-top: 8px;
       flex-shrink: 0;
     }
+    /* 3-Step Structured Analysis (Key Events -> Macro Link -> Watch Points) */
+    .analysis-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .analysis-step {
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .analysis-step.is-events { border-top: 2px solid var(--btc); }
+    .analysis-step.is-macro { border-top: 2px solid var(--blue); }
+    .analysis-step.is-watch { border-top: 2px solid var(--green); }
+    .analysis-step-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--btc-tint);
+      color: var(--btc-deep);
+      flex-shrink: 0;
+    }
+    .analysis-step.is-macro .step-num { background: var(--blue-bg); color: var(--blue); }
+    .analysis-step.is-watch .step-num { background: var(--green-bg); color: var(--green); }
+    .analysis-step p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .briefing-permalink-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Weekly Deep-Dive Recap Card */
+    .weekly-spotlight {
+      padding: 20px 22px;
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--btc-tint) 100%);
+      border: 1px solid var(--btc-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .weekly-spotlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .weekly-spotlight-body {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .weekly-spotlight h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .weekly-spotlight p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .weekly-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .weekly-stats-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
     .outlook-box {
       margin-top: 18px;
       padding: 15px 18px;
@@ -1192,6 +1306,9 @@
       .archive-grid { grid-template-columns: repeat(2, 1fr); }
       .duel-grid { grid-template-columns: 1fr; }
       .sp-tools-grid { grid-template-columns: 1fr; }
+      .analysis-steps { grid-template-columns: 1fr; }
+      .weekly-spotlight-body { grid-template-columns: 1fr; }
+      .weekly-actions { flex-direction: row; flex-wrap: wrap; }
       .nav-links { gap: 14px; }
       .nav-links a { font-size: 13px; }
     }
@@ -1652,6 +1769,29 @@
         </aside>
       </section>
 
+      <!-- SECTION 3.5: WEEKLY DEEP-DIVE DIGEST SPOTLIGHT -->
+      <section id="weekly-digest" class="weekly-spotlight" style="scroll-margin-top: 80px;" aria-label="Weekly Deep-Dive Digest">
+        <div class="weekly-spotlight-top">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="pill pill-orange" data-i18n="weeklyBadge">주간 심층 리캡</span>
+            <span class="pill pill-gray tabular" id="weekly-latest-range">--</span>
+            <span class="pill pill-gray hidden" id="weekly-latest-sentiment">--</span>
+          </div>
+          <a href="./weekly/" class="status-meta" style="font-weight: 700; color: var(--btc-deep);" data-i18n="weeklyAllLink">전체 주간 리포트 →</a>
+        </div>
+        <div class="weekly-spotlight-body" id="weekly-spotlight-body">
+          <div>
+            <h3 id="weekly-latest-title" data-i18n="weeklyEmptyTitle">주간 비트코인 · 거시경제 심층 리캡 준비 중</h3>
+            <p id="weekly-latest-summary" data-i18n="weeklyEmptyDesc">매주 일요일 밤, 지난 7일간 누적된 6시간 브리핑 데이터를 종합 분석해 4개 국어 장문 결산 리포트와 개별 검색 페이지를 자동 발행합니다.</p>
+            <div class="weekly-stats-pills hidden" id="weekly-stats-pills"></div>
+          </div>
+          <div class="weekly-actions">
+            <a href="./weekly/" class="btn-primary" id="weekly-read-btn" data-i18n="weeklyReadBtn">주간 리포트 전문 읽기 →</a>
+            <a href="./briefings/" class="btn-outline" data-i18n="briefingsHubBtn">전체 브리핑 아카이브</a>
+          </div>
+        </div>
+      </section>
+
       <!-- SECTION 4: BITCOIN & MACRO NEWS ARCHIVE -->
       <section id="archive" style="scroll-margin-top: 80px;">
         <div class="section-head">
@@ -1662,6 +1802,7 @@
           <div class="tf-group">
             <button type="button" class="tf-btn active" data-arch-view="news" data-i18n="tabNews">뉴스 헤드라인</button>
             <button type="button" class="tf-btn" data-arch-view="briefings" data-i18n="tabBriefings">과거 브리핑</button>
+            <button type="button" class="tf-btn" data-arch-view="weekly" data-i18n="tabWeekly">주간 리캡</button>
           </div>
         </div>
 
@@ -1797,7 +1938,15 @@
         keyLevelsTitle: 'Key Price Levels', lvlR2: 'Resistance 2 (R2)', lvlR1: 'Resistance 1 (R1)', lvlNow: 'Live Price', lvlS1: 'Support 1 (S1)', lvlS2: 'Support 2 (S2)',
         schedTitle: 'Auto-Update Schedule', schedFreqLabel: 'Frequency', schedFreqVal: '4× Daily (Every 6h)', schedTimesLabel: 'Times (KST)', schedLastLabel: 'Last Updated',
         archiveTitle: 'Bitcoin & Macro News Archive', archiveSubtitle: 'Verified Bitcoin and macroeconomic headlines that move the market — without stale past prices.',
-        tabNews: 'News Headlines', tabBriefings: 'Past Briefings',
+        tabNews: 'News Headlines', tabBriefings: 'Past Briefings', tabWeekly: 'Weekly Digest',
+        stepEvents: 'Key Events', stepMacro: 'Macro Linkage (Rates·USD·Nasdaq)', stepWatch: 'Watch Points',
+        permalinkBtn: 'Open Full Report Page ↗',
+        weeklyBadge: 'Weekly Deep-Dive', weeklyAllLink: 'All Weekly Reports →',
+        weeklyEmptyTitle: 'Weekly Bitcoin & Macro Deep-Dive',
+        weeklyEmptyDesc: 'Every Sunday night, 7 days of 6-hour briefings are synthesized into an in-depth 4-language report with its own SEO permalink.',
+        weeklyReadBtn: 'Read Weekly Report →', briefingsHubBtn: 'Briefings Archive',
+        emptyWeekly: 'Weekly deep-dive reports are auto-published every Sunday night (22:00 KST).',
+        weeklyBriefingsCount: (n) => `${n} briefings synthesized`,
         catAll: 'All', catBtc: 'Bitcoin', catMacro: 'Macro & Economy', catEtf: 'ETF & Institutions',
         newsBadge: { btc: 'Bitcoin', macro: 'Macro', etf: 'ETF · Inst.' },
         readArticle: 'Read Article ↗', readReport: 'Read Report →',
@@ -1860,7 +2009,15 @@
         keyLevelsTitle: '오늘의 핵심 가격대', lvlR2: '2차 저항선 (R2)', lvlR1: '1차 저항선 (R1)', lvlNow: '현재가 (LIVE)', lvlS1: '1차 지지선 (S1)', lvlS2: '2차 지지선 (S2)',
         schedTitle: 'AI 자동 업데이트 현황', schedFreqLabel: '발행 주기', schedFreqVal: '1일 4회 (6시간 간격)', schedTimesLabel: '발행 시각 (KST)', schedLastLabel: '최근 발행',
         archiveTitle: '비트코인 · 거시경제 뉴스 아카이브', archiveSubtitle: '과거 가격 대신 시장을 움직인 비트코인 및 글로벌 경제 핵심 헤드라인을 모아봅니다.',
-        tabNews: '뉴스 헤드라인', tabBriefings: '과거 브리핑',
+        tabNews: '뉴스 헤드라인', tabBriefings: '과거 브리핑', tabWeekly: '주간 리캡',
+        stepEvents: '핵심 이벤트', stepMacro: '거시경제 연결고리 (금리·달러·나스닥)', stepWatch: '향후 관전 포인트',
+        permalinkBtn: '개별 리포트 페이지 보기 ↗',
+        weeklyBadge: '주간 심층 리캡', weeklyAllLink: '전체 주간 리포트 →',
+        weeklyEmptyTitle: '주간 비트코인 · 거시경제 심층 리캡 준비 중',
+        weeklyEmptyDesc: '매주 일요일 밤, 지난 7일간 누적된 6시간 브리핑 데이터를 종합 분석해 4개 국어 장문 결산 리포트와 개별 검색 페이지를 자동 발행합니다.',
+        weeklyReadBtn: '주간 리포트 전문 읽기 →', briefingsHubBtn: '전체 브리핑 아카이브',
+        emptyWeekly: '매주 일요일 밤(22:00 KST) 지난 7일간 브리핑을 종합한 주간 심층 리포트가 자동 발행됩니다.',
+        weeklyBriefingsCount: (n) => `브리핑 ${n}건 종합 분석`,
         catAll: '전체', catBtc: '비트코인', catMacro: '거시 · 경제', catEtf: 'ETF · 기관',
         newsBadge: { btc: '비트코인', macro: '거시경제', etf: 'ETF · 기관' },
         readArticle: '원문 보기 ↗', readReport: '리포트 읽기 →',
@@ -1923,7 +2080,15 @@
         keyLevelsTitle: '注目価格帯', lvlR2: '第2レジスタンス (R2)', lvlR1: '第1レジスタンス (R1)', lvlNow: '現在価格 (LIVE)', lvlS1: '第1サポート (S1)', lvlS2: '第2サポート (S2)',
         schedTitle: 'AI自動更新ステータス', schedFreqLabel: '更新頻度', schedFreqVal: '1日4回 (6時間ごと)', schedTimesLabel: '配信時刻 (KST)', schedLastLabel: '最新発行',
         archiveTitle: 'ビットコイン・マクロ経済ニュース', archiveSubtitle: '過去の価格ではなく、市場を動かしたビットコインおよび世界経済の主要見出しを整理しています。',
-        tabNews: 'ニュース見出し', tabBriefings: '過去ブリーフィング',
+        tabNews: 'ニュース見出し', tabBriefings: '過去ブリーフィング', tabWeekly: '週間リキャップ',
+        stepEvents: '主要イベント', stepMacro: 'マクロ連動 (金利・ドル・ナスダック)', stepWatch: '今後の注目点',
+        permalinkBtn: '個別レポートページを見る ↗',
+        weeklyBadge: '週間ディープリキャップ', weeklyAllLink: '週間レポート一覧 →',
+        weeklyEmptyTitle: '週間ビットコイン・マクロ経済総括レポート',
+        weeklyEmptyDesc: '毎週日曜夜、過去7日間の6時間ブリーフィングを統合分析し、4言語の長文レポートと個別SEOページを自動公開します。',
+        weeklyReadBtn: '週間レポート全文を読む →', briefingsHubBtn: 'ブリーフィング一覧',
+        emptyWeekly: '毎週日曜夜（22:00 KST）に週間総括レポートが自動公開されます。',
+        weeklyBriefingsCount: (n) => `ブリーフィング${n}件を統合分析`,
         catAll: 'すべて', catBtc: 'ビットコイン', catMacro: 'マクロ・経済', catEtf: 'ETF・機関',
         newsBadge: { btc: 'BTC', macro: 'マクロ', etf: 'ETF・機関' },
         readArticle: '記事を読む ↗', readReport: 'レポートを読む →',
@@ -1986,7 +2151,15 @@
         keyLevelsTitle: '关键价位', lvlR2: '第二阻力位 (R2)', lvlR1: '第一阻力位 (R1)', lvlNow: '当前价格 (LIVE)', lvlS1: '第一支撑位 (S1)', lvlS2: '第二支撑位 (S2)',
         schedTitle: 'AI 自动更新状态', schedFreqLabel: '更新周期', schedFreqVal: '每日 4 次 (每 6 小时)', schedTimesLabel: '发布时间 (KST)', schedLastLabel: '最新简报',
         archiveTitle: '比特币 · 宏观经济新闻归档', archiveSubtitle: '摒弃过时的历史币价，聚焦真正影响市场的比特币与全球宏观经济核心头条。',
-        tabNews: '新闻头条', tabBriefings: '历史简报',
+        tabNews: '新闻头条', tabBriefings: '历史简报', tabWeekly: '每周深评',
+        stepEvents: '核心事件', stepMacro: '宏观联动 (利率·美元·纳指)', stepWatch: '关注要点',
+        permalinkBtn: '查看独立报告页面 ↗',
+        weeklyBadge: '每周深度复盘', weeklyAllLink: '全部周报归档 →',
+        weeklyEmptyTitle: '每周比特币与宏观经济深度复盘',
+        weeklyEmptyDesc: '每周日晚间自动汇总过去 7 天的 6 小时简报数据，生成四语深度长文报告及独立 SEO 归档页面。',
+        weeklyReadBtn: '阅读完整周报 →', briefingsHubBtn: '全部简报归档',
+        emptyWeekly: '每周日晚间（22:00 KST）自动发布基于过去 7 天数据的深度周报。',
+        weeklyBriefingsCount: (n) => `综合分析 ${n} 篇简报`,
         catAll: '全部', catBtc: '比特币', catMacro: '宏观·经济', catEtf: 'ETF·机构',
         newsBadge: { btc: '比特币', macro: '宏观经济', etf: 'ETF·机构' },
         readArticle: '阅读原文 ↗', readReport: '阅读报告 →',
@@ -2033,6 +2206,7 @@
       newsCat: 'all',
       archVisible: 9,
       briefingsData: null,
+      weeklyData: null,
       tools: {
         initialized: false,
         currency: LANG_DEFAULT_CUR[initialLang] || 'KRW',
@@ -2136,6 +2310,7 @@
       renderMarketCap();
       renderTools(true);
       renderBriefing();
+      renderWeeklySpotlight();
       renderArchive();
     }
 
@@ -2747,6 +2922,15 @@
 
       $('sched-last').textContent = `${b.date || ''} ${b.timeKst || ''}`.trim();
 
+      const an = loc.analysis;
+      const analysisHtml = (an && (an.keyEvents || an.macroLink || an.watchPoints))
+        ? `<div class="analysis-steps">
+            ${an.keyEvents ? `<div class="analysis-step is-events"><div class="analysis-step-head"><span class="step-num">01</span><span>${esc(t.stepEvents)}</span></div><p>${esc(an.keyEvents)}</p></div>` : ''}
+            ${an.macroLink ? `<div class="analysis-step is-macro"><div class="analysis-step-head"><span class="step-num">02</span><span>${esc(t.stepMacro)}</span></div><p>${esc(an.macroLink)}</p></div>` : ''}
+            ${an.watchPoints ? `<div class="analysis-step is-watch"><div class="analysis-step-head"><span class="step-num">03</span><span>${esc(t.stepWatch)}</span></div><p>${esc(an.watchPoints)}</p></div>` : ''}
+          </div>`
+        : '';
+
       const highlightsHtml = Array.isArray(loc.highlights) && loc.highlights.length
         ? `<div class="highlights-box"><h3>${esc(t.highlightsTitle)}</h3><ul>${loc.highlights.map((h) => `<li><span class="bullet-dot"></span><span>${esc(h)}</span></li>`).join('')}</ul></div>`
         : '';
@@ -2759,6 +2943,14 @@
         ? `<div class="sources-wrap"><h4>${esc(t.sourcesTitle)}</h4><div class="source-chips">${b.sources.map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
         : '';
 
+      const permalinkUrl = b.permalink || (b.slug ? `./briefings/${b.slug}/` : '');
+      const permalinkHtml = permalinkUrl
+        ? `<div class="briefing-permalink-row">
+            <span style="font-size:12px;color:var(--text-soft);">Permalink: <code class="mono">${esc(permalinkUrl.replace(/^\./, ''))}</code></span>
+            <a class="btn-outline" href="${esc(permalinkUrl)}" style="padding:6px 12px;font-size:12px;">${esc(t.permalinkBtn)}</a>
+          </div>`
+        : '';
+
       box.innerHTML = `
         <div class="briefing-meta">
           <span class="pill pill-orange">${esc(sess)}</span>
@@ -2767,6 +2959,7 @@
         </div>
         <h2 class="briefing-title">${esc(loc.title || '')}</h2>
         <p class="briefing-summary">${esc(loc.summary || '')}</p>
+        ${analysisHtml}
         ${highlightsHtml}
         <div class="ad-slot" style="margin: 16px 0;" aria-label="Advertisement">
           <span class="ad-tag">${esc(t.adLabel)}</span>
@@ -2774,7 +2967,56 @@
         </div>
         ${outlookHtml}
         ${sourcesHtml}
+        ${permalinkHtml}
       `;
+    }
+
+    function renderWeeklySpotlight() {
+      const t = I18N[state.lang];
+      const reports = state.weeklyData && Array.isArray(state.weeklyData.reports) ? state.weeklyData.reports : [];
+      const rangeEl = $('weekly-latest-range');
+      const sentEl = $('weekly-latest-sentiment');
+      const titleEl = $('weekly-latest-title');
+      const summaryEl = $('weekly-latest-summary');
+      const statsEl = $('weekly-stats-pills');
+      const readBtn = $('weekly-read-btn');
+
+      if (!reports.length) {
+        rangeEl.textContent = 'Every Sun 22:00 KST';
+        sentEl.classList.add('hidden');
+        titleEl.textContent = t.weeklyEmptyTitle;
+        summaryEl.textContent = t.weeklyEmptyDesc;
+        statsEl.classList.add('hidden');
+        statsEl.innerHTML = '';
+        readBtn.setAttribute('href', './weekly/');
+        readBtn.textContent = t.weeklyAllLink;
+        return;
+      }
+
+      const w = reports[0];
+      const loc = (w.content && (w.content[state.lang] || w.content.en || w.content.ko)) || {};
+      const sk = w.sentiment || 'neutral';
+      const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
+
+      rangeEl.textContent = w.dateRange || w.weekId || '';
+      sentEl.textContent = t.sentimentMap[sk] || sk;
+      sentEl.className = `pill ${sc}`;
+      titleEl.textContent = loc.title || t.weeklyEmptyTitle;
+      summaryEl.textContent = loc.executiveSummary || loc.subtitle || '';
+
+      const pills = [];
+      if (w.weekId) pills.push(`<span class="pill pill-orange mono">${esc(w.weekId.toUpperCase())}</span>`);
+      if (w.sourceCount) pills.push(`<span class="pill pill-gray tabular">${esc(t.weeklyBriefingsCount(w.sourceCount))}</span>`);
+      if (w.stats && typeof w.stats.weeklyChangePct === 'number') {
+        const pos = w.stats.weeklyChangePct >= 0;
+        pills.push(`<span class="pill ${pos ? 'pill-green' : 'pill-red'} tabular">7D ${pos ? '+' : ''}${w.stats.weeklyChangePct.toFixed(2)}%</span>`);
+      }
+      statsEl.innerHTML = pills.join('');
+      statsEl.classList.toggle('hidden', !pills.length);
+
+      const href = w.permalink || (w.weekId ? `./weekly/${w.weekId}/` : './weekly/');
+      readBtn.setAttribute('href', href);
+      readBtn.textContent = t.weeklyReadBtn;
     }
 
     function classifyNews(title) {
@@ -2841,6 +3083,41 @@
         const rem = filtered.length - visible.length;
         lmWrap.classList.toggle('hidden', rem <= 0);
         if (rem > 0) lmBtn.textContent = t.loadMore(rem);
+      } else if (state.archView === 'weekly') {
+        const reports = state.weeklyData && Array.isArray(state.weeklyData.reports) ? state.weeklyData.reports : [];
+        if (!reports.length) {
+          grid.innerHTML = `<div class="card card-pad" style="grid-column: 1 / -1; text-align:center; color:var(--text-muted); font-size:13px;">${esc(t.emptyWeekly)}</div>`;
+          lmWrap.classList.add('hidden');
+          return;
+        }
+
+        const visible = reports.slice(0, state.archVisible);
+        grid.innerHTML = visible.map((w) => {
+          const loc = (w.content && (w.content[state.lang] || w.content.en || w.content.ko)) || {};
+          const sk = w.sentiment || 'neutral';
+          const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
+          const href = w.permalink || (w.weekId ? `./weekly/${w.weekId}/` : './weekly/');
+          return `
+            <a class="card archive-card" href="${esc(href)}">
+              <div>
+                <div class="kpi-top">
+                  <span class="pill pill-orange mono">${esc((w.weekId || '').toUpperCase())}</span>
+                  <span class="pill ${sc}">${esc(t.sentimentMap[sk] || sk)}</span>
+                </div>
+                <h3>${esc(loc.title || '')}</h3>
+                <p>${esc(loc.executiveSummary || loc.subtitle || '')}</p>
+              </div>
+              <div class="archive-foot">
+                <span style="color:var(--text-soft);" class="tabular">${esc(w.dateRange || '')}</span>
+                <span style="color:var(--btc-deep);font-weight:700;">${esc(t.readReport)}</span>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        const rem = reports.length - visible.length;
+        lmWrap.classList.toggle('hidden', rem <= 0);
+        if (rem > 0) lmBtn.textContent = t.loadMore(rem);
       } else {
         const past = list.slice(1);
         if (!past.length) {
@@ -2905,8 +3182,14 @@
         </div>
         <h2 class="briefing-title" style="font-size: 19px;">${esc(loc.title || '')}</h2>
         <p class="briefing-summary">${esc(loc.summary || '')}</p>
+        ${loc.analysis && (loc.analysis.keyEvents || loc.analysis.macroLink || loc.analysis.watchPoints) ? `<div class="analysis-steps" style="grid-template-columns:1fr;">
+          ${loc.analysis.keyEvents ? `<div class="analysis-step is-events"><div class="analysis-step-head"><span class="step-num">01</span><span>${esc(t.stepEvents)}</span></div><p>${esc(loc.analysis.keyEvents)}</p></div>` : ''}
+          ${loc.analysis.macroLink ? `<div class="analysis-step is-macro"><div class="analysis-step-head"><span class="step-num">02</span><span>${esc(t.stepMacro)}</span></div><p>${esc(loc.analysis.macroLink)}</p></div>` : ''}
+          ${loc.analysis.watchPoints ? `<div class="analysis-step is-watch"><div class="analysis-step-head"><span class="step-num">03</span><span>${esc(t.stepWatch)}</span></div><p>${esc(loc.analysis.watchPoints)}</p></div>` : ''}
+        </div>` : ''}
         ${Array.isArray(loc.highlights) && loc.highlights.length ? `<div class="highlights-box"><h3>${esc(t.highlightsTitle)}</h3><ul>${loc.highlights.map((h) => `<li><span class="bullet-dot"></span><span>${esc(h)}</span></li>`).join('')}</ul></div>` : ''}
         ${loc.outlook ? `<div class="outlook-box"><h4>${esc(t.outlookTitle)}</h4><p>${esc(loc.outlook)}</p></div>` : ''}
+        ${b.permalink || b.slug ? `<div class="briefing-permalink-row"><a class="btn-primary" href="${esc(b.permalink || ('./briefings/' + b.slug + '/'))}">${esc(t.permalinkBtn)}</a></div>` : ''}
       `);
     }
 
@@ -3112,6 +3395,20 @@
       updateKeyLevels();
     }
 
+    async function fetchWeekly() {
+      try {
+        const r = await fetch('./data/weekly.json?t=' + Date.now());
+        if (r.ok) {
+          const j = await r.json();
+          if (j && Array.isArray(j.reports)) {
+            state.weeklyData = j;
+          }
+        }
+      } catch (e) {}
+      renderWeeklySpotlight();
+      if (state.archView === 'weekly') renderArchive();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       try {
         document.querySelectorAll('.lang-btn').forEach((b) => {
@@ -3226,6 +3523,7 @@
         fetchSlowMetrics();
         fetchChart(state.tf);
         fetchBriefings();
+        fetchWeekly();
 
         let resizeTimer;
         window.addEventListener('resize', () => {
