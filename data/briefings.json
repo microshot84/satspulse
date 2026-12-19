@@ -1,6 +1,106 @@
 {
-  "updatedAt": "2026-12-18T23:29:54.958Z",
+  "updatedAt": "2026-12-19T05:37:33.623Z",
   "briefings": [
+    {
+      "id": "2026-12-19-afternoon",
+      "date": "2026-12-19",
+      "timeKst": "14:37 KST",
+      "publishedAt": "2026-12-19T05:37:33.623Z",
+      "session": {
+        "en": "Asia-EU Midday",
+        "ko": "오후 브리핑",
+        "ja": "午後のブリーフィング",
+        "zh": "午间简报"
+      },
+      "sentiment": "bullish",
+      "market": {
+        "btcUsd": 46967,
+        "change24h": 4.93,
+        "btcKrwGlobal": 63121663,
+        "upbitKrw": 63697000,
+        "usdKrwRate": 1344,
+        "kimchiPremium": 0.91,
+        "btcJpy": 7597116,
+        "btcCny": 314941,
+        "btcDominance": 53.4,
+        "fearGreedValue": 12,
+        "fearGreedLabel": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 48000,
+        "resistance1": 47500,
+        "support1": 46500,
+        "support2": 45000
+      },
+      "sources": [
+        {
+          "source": "Cointelegraph",
+          "title": "Here’s what happened in crypto today",
+          "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "publishedAt": "2026-12-18T21:58:56.000Z"
+        },
+        {
+          "source": "Decrypt",
+          "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
+          "url": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea",
+          "publishedAt": "2026-12-18T21:36:02.000Z"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
+          "url": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "publishedAt": "2026-12-18T21:09:22.000Z"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "SEC staff grants relief for Bullish, Equiniti stock tokenization",
+          "url": "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "publishedAt": "2026-12-18T20:42:03.000Z"
+        }
+      ],
+      "content": {
+        "en": {
+          "title": "Bitcoin Rebounds 4.93% to $46,967 Amid Persistent Extreme Fear",
+          "summary": "Bitcoin climbed 4.93% over the past 24 hours to trade at $46,967, solidifying its recovery after reclaiming the $45,000 milestone. The rebound comes against macro developments, including Japan raising interest rates to a 31-year high and Texas adopting new grid fees for miners. Despite positive price action, market sentiment remains cautious, with the Crypto Fear & Greed Index registering 12 (Extreme Fear).",
+          "highlights": [
+            "Bitcoin advanced 4.93% in 24 hours to $46,967 with market dominance at 53.4%.",
+            "Market sentiment remains deeply defensive with the Fear & Greed Index at 12 (Extreme Fear).",
+            "Price momentum holds firm above $45,000 despite macro tightening pressures from Japan."
+          ],
+          "outlook": "Bulls face immediate overhead resistance at $47,500 and $48,000, while failure to sustain momentum leaves primary support at $46,500 followed by the $45,000 reclaimed base."
+        },
+        "ko": {
+          "title": "비트코인, 극단적 공포 속 4.93% 반등하며 46,967달러 기록",
+          "summary": "비트코인이 24시간 동안 4.93% 상승하여 46,967달러(업비트 기준 63,697,000원)에 도달했습니다. 일본의 31년 만의 금리 인상 발표 속에서도 45,000달러 선을 성공적으로 탈환하며 기술적 반등세를 유지하고 있습니다. 다만 공포·탐욕 지수는 여전히 12(극단적 공포)에 머물러 있으며, 국내 시장의 김치프리미엄은 0.91% 수준을 나타내고 있습니다.",
+          "highlights": [
+            "BTC 24시간 4.93% 상승한 46,967달러 기록, 업비트 가격은 63,697,000원.",
+            "국내 김치프리미엄은 0.91% 기록, 글로벌 대비 소폭 프리미엄 유지.",
+            "공포·탐욕 지수는 12(극단적 공포)로 단기 반등에도 투자 심리는 신중론 우세."
+          ],
+          "outlook": "상방으로는 47,500달러와 48,000달러 저항선 돌파 여부가 단기 추세를 결정할 것이며, 하방 지지선은 46,500달러 및 주요 지지선인 45,000달러에 위치합니다."
+        },
+        "ja": {
+          "title": "ビットコインは4.93%反発し46,967ドル、市場は依然極度の恐怖",
+          "summary": "ビットコインは過去24時間で4.93%反発し、46,967ドル（約7,597,116円）で推移しています。日銀による31年ぶりの利上げ決定などマクロ要因が意識される中、45,000ドルの節目を奪還しました。しかし、暗号資産の恐怖・強欲指数は「12（極度の恐怖）」にとどまっており、市場心理は依然として慎重姿勢を崩していません。",
+          "highlights": [
+            "BTCは前日比4.93%高の46,967ドルへ上昇、ドミナンスは53.4%を維持。",
+            "恐怖・強欲指数は12（極度の恐怖）を示し、自律反発局面でも警戒感が持続。",
+            "45,000ドルの奪還を受け、目先は47,000ドル台後半の定着が焦点。"
+          ],
+          "outlook": "上値目処として47,500ドルおよび48,000ドルのレジスタンスが意識される一方、反落時の主要下値支持線は46,500ドルと45,000ドルです。"
+        },
+        "zh": {
+          "title": "比特币反弹4.93%站上46967美元 极度恐慌情绪仍存",
+          "summary": "比特币在过去24小时内上涨4.93%，现报46,967美元，在重新收复45,000美元关口后延续反弹行情。尽管日本央行加息至31年高位给宏观环境带来不确定性，但多头动能仍支撑价格回升。与此同时，加密市场恐慌与贪婪指数仍处12（极度恐慌），显示整体情绪依旧偏向防御。",
+          "highlights": [
+            "BTC 24小时上涨4.93%至46,967美元，比特币市场主导率报53.4%。",
+            "市场恐慌与贪婪指数仅为12（极度恐慌），反弹中场外资金仍具防范意识。",
+            "价格重回45,000美元上方，短期技术结构呈现初步修复态势。"
+          ],
+          "outlook": "后市上方阻力位于47,500美元与48,000美元区间，下方关键支撑则关注46,500美元以及此前收复的45,000美元支撑位。"
+        }
+      }
+    },
     {
       "id": "2026-12-19-morning",
       "date": "2026-12-19",
