@@ -1,8 +1,8 @@
-name: Update SatsPulse AI Briefing
+name: Update 6-Hour AI Briefing & Permalinks
 
 on:
   schedule:
-    # 하루 4회 실행 (한국시간 02:10, 08:10, 14:10, 20:10 = UTC 17:10, 23:10, 05:10, 11:10)
+    # 02:10, 08:10, 14:10, 20:10 KST (UTC+9)
     - cron: '10 5,11,17,23 * * *'
   workflow_dispatch:
 
@@ -15,25 +15,28 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Generate real-time AI Bitcoin briefing
+      - name: Generate 3-step AI briefing, static permalinks & sitemap
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/generate_briefing.mjs
 
-      - name: Commit and push updated briefings.json and sitemap.xml
+      - name: Commit and push updates
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/briefings.json sitemap.xml
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/briefings.json briefings/ sitemap.xml
           if git diff --staged --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "chore: update Bitcoin AI briefing & sitemap [skip ci-check]"
-            git push
+            exit 0
           fi
+          git commit -m "chore(briefing): update 6h 3-step briefing, permalinks & sitemap"
+          git pull --rebase origin main || git pull --rebase origin master || true
+          git push
