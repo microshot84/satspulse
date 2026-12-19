@@ -1761,6 +1761,15 @@
       return `${pad(dt.getMonth() + 1)}/${pad(dt.getDate())}`;
     }
 
+    function hideChartTooltip() {
+      const cross = $('c-cross');
+      const dot = $('c-dot');
+      const tt = $('chart-tooltip');
+      if (cross) cross.setAttribute('opacity', '0');
+      if (dot) dot.setAttribute('opacity', '0');
+      if (tt) tt.classList.add('hidden');
+    }
+
     async function fetchChart(tf) {
       const targetTf = tf || state.tf;
       const cfgMap = {
@@ -1848,8 +1857,9 @@
       }
       const labels = series.labels;
 
+      // $100.0k(6자리) 돌파 시에도 오른쪽 가격 눈금이 잘리지 않도록 여백 확보
       const padL = isMobile ? 10 : 12;
-      const padR = isMobile ? 54 : 60;
+      const padR = isMobile ? 62 : 66;
       const padT = 18;
       const padB = 28;
       const plotW = W - padL - padR;
@@ -1906,6 +1916,7 @@
         <circle cx="${last.x}" cy="${last.y}" r="4" fill="#F7931A" class="chart-ping"/>
         <circle cx="${last.x}" cy="${last.y}" r="4" fill="#F7931A" stroke="${dotStroke}" stroke-width="2"/>
       `;
+      tt.classList.add('hidden');
 
       const cross = $('c-cross'), dot = $('c-dot');
       function onMove(clientX) {
@@ -1917,19 +1928,18 @@
         dot.setAttribute('cx', near.x); dot.setAttribute('cy', near.y); dot.setAttribute('opacity', '1');
         $('tt-time').textContent = near.label;
         $('tt-price').textContent = fmtUsd(near.v);
-        const clampedX = Math.min(Math.max(near.x, 48), W - 48);
+        const clampedX = Math.min(Math.max(near.x, 54), W - 54);
         tt.style.left = clampedX + 'px';
         tt.style.top = Math.max(near.y, 44) + 'px';
         tt.classList.remove('hidden');
       }
+
+      // PC는 마우스를 떼면 숨기고, 모바일은 손을 떼도 유지(차트 바깥 터치 시 숨김)
       wrap.onmousemove = (e) => onMove(e.clientX);
+      wrap.onmouseleave = () => hideChartTooltip();
       wrap.ontouchstart = (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); };
       wrap.ontouchmove = (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); };
-      wrap.onmouseleave = wrap.ontouchend = () => {
-        cross.setAttribute('opacity', '0');
-        dot.setAttribute('opacity', '0');
-        tt.classList.add('hidden');
-      };
+      wrap.ontouchend = null;
     }
 
     function renderMarketCap() {
@@ -2312,7 +2322,7 @@
         } catch (e) {}
       }
 
-      // 2. 바이낸스 모두 실패 시 CoinGecko 폴백 (24시간 저가·고가까지 함께 수신)
+      // 2. 바이낸스 모두 실패 시 CoinGecko 폴백 (24시간 저가·고가 포함)
       if (!gotLive) {
         try {
           const r = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin');
@@ -2489,6 +2499,12 @@
         $('modal-close').addEventListener('click', closeModal);
         $('modal-overlay').addEventListener('click', (e) => { if (e.target === $('modal-overlay')) closeModal(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        // 모바일에서 차트 바깥 영역을 터치하면 고정된 가격 툴팁 닫기
+        document.addEventListener('touchstart', (e) => {
+          const wrap = $('chart-wrap');
+          if (wrap && !wrap.contains(e.target)) hideChartTooltip();
+        }, { passive: true });
 
         applyTheme(state.theme);
         applyLang(state.lang);
