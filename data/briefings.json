@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-19T17:30:14.562Z",
+  "updatedAt": "2026-12-19T21:27:52.316Z",
   "briefings": [
+    {
+      "id": "2026-12-20-0627",
+      "slug": "2026-12-20-0627",
+      "permalink": "/briefings/2026-12-20-0627/",
+      "publishedAt": "2026-12-19T21:27:52.316Z",
+      "date": "2026-12-20",
+      "timeKst": "06:27 KST",
+      "session": {
+        "en": "Asia Morning Briefing",
+        "ko": "아시아 오전 브리핑",
+        "ja": "アジア午前ブリーフィング",
+        "zh": "亚洲早盘简报"
+      },
+      "sentiment": "bullish",
+      "marketSnapshot": {
+        "priceUsd": 47209,
+        "change24h": 3.67,
+        "low24h": 45523,
+        "high24h": 47478,
+        "fngVal": 12,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 48500,
+        "resistance1": 47500,
+        "support1": 45500,
+        "support2": 44200
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
+          "url": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+          "url": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+          "url": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
+          "url": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
+          "url": "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization",
+          "url": "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 47,000달러 돌파: 숏 스퀴즈와 제도권 토큰화 호재",
+          "summary": "비트코인이 3억 1,300만 달러 규모의 숏 포지션 청산에 힘입어 47,000달러를 돌파하며 47,209달러에 도달했습니다. 극단적 공포(12) 속에서 발생한 이번 반등은 전통 금융 토큰화 진전과 파생상품 숏 스퀴즈가 복합적으로 작용한 결과입니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 24시간 동안 3.67% 상승하며 장중 47,478달러를 기록했고, 비트코인 및 이더리움 파생상품 시장에서 3억 1,300만 달러 규모의 숏 포지션이 강제 청산되었습니다. 제도권에서는 SEC가 Bullish와 Equiniti의 24시간 주식 토큰화에 대한 규제 완화 조치를 부여했고, 프랑스 의회가 2027년 예산안에서 스테이블코인 스왑 과세를 제외하는 등 우호적인 인프라 이슈가 더해졌습니다.",
+            "macroLink": "공포·탐욕 지수가 12(극단적 공포)에 머무는 상황에서 연출된 이번 반등은 글로벌 거시 환경의 유동성 긴축 우려 속에서도 과도하게 누적된 하방 베팅이 단기 해소되었음을 보여줍니다. 미 국채 금리와 달러 인덱스의 높은 변동성 속에서 기관 자본은 전통 증권의 온체인 토큰화와 같은 실질적 제도권 결합에 주목하며 위험자산 노출도를 재조정하고 있습니다.",
+            "watchPoints": "단기 핵심 저항선은 당일 고점 부근인 47,500달러 및 48,500달러이며, 지지선은 24시간 저점인 45,523달러와 44,200달러입니다. 향후 6~24시간 동안 47,000달러 상단 안착 여부와 함께 테더의 준비금 운용 건전성 이슈가 추가적인 변동성을 유발하는지 주시해야 합니다."
+          },
+          "highlights": [
+            "비트코인 47,200달러선 회복 및 3억 1,300만 달러 상당 숏 청산 발생",
+            "SEC의 주식 토큰화 규제 완화와 프랑스 스테이블코인 과세 제외 등 제도권 훈풍",
+            "극단적 공포 지수(12) 속 47,500달러 돌파 및 안착 여부가 단기 핵심"
+          ],
+          "outlook": "단기 숏 스퀴즈로 인한 급등 이후 47,000달러 지지 테스트가 진행될 가능성이 높습니다. 파생상품 발 반등의 지속성은 현물 수급의 지속적인 유입 여부에 따라 결정될 것입니다."
+        },
+        "en": {
+          "title": "Bitcoin Surges Past $47K on $313M Short Liquidation Cascade",
+          "summary": "Bitcoin reclaimed the $47,000 psychological threshold, reaching $47,209 following a sharp 3.67% daily gain fueled by heavy derivative short liquidations. Despite Extreme Fear prevailing at 12/100, institutional tokenization progress helped ignite an aggressive short squeeze.",
+          "analysis": {
+            "keyEvents": "Bitcoin surged to an intraday high of $47,478, wiping out over $313 million in BTC and ETH short positions across major exchanges. Fundamental tailwinds supported the move, with SEC staff granting regulatory relief for Bullish and Equiniti's 24/7 equity tokenization plans and the French Parliament dropping proposed stablecoin swap taxes from its 2027 budget.",
+            "macroLink": "With the Crypto Fear & Greed Index lingering at 12 (Extreme Fear), the rally reflects a textbook liquidation-driven bounce against overly crowded short trades rather than broad macro easing. As institutional capital navigates elevated Treasury yields and tech equity volatility, progress in traditional asset tokenization continues to bridge TradFi infrastructure with digital asset liquidity.",
+            "watchPoints": "Key resistance levels sit at $47,500 and $48,500, with downside support established at the 24-hour low of $45,523 and $44,200. Over the next 6 to 24 hours, monitor whether spot volume confirms the breakout above $47,000 and watch Tether reserve scrutiny for potential market headwinds."
+          },
+          "highlights": [
+            "BTC crosses $47,000 as $313M in BTC/ETH short liquidations trigger a rally",
+            "SEC grants relief for Bullish/Equiniti 24/7 stock tokenization initiative",
+            "Market rebounds despite Extreme Fear reading of 12, facing resistance at $47,500"
+          ],
+          "outlook": "Momentum remains tactically constructive following the short wipeout, though sustained upside requires defending $47,000 as structural support amid lingering macro headwinds."
+        },
+        "ja": {
+          "title": "ビットコイン4.7万ドル突破：3.13億ドルのショート清算と制度化",
+          "summary": "ビットコインは3.67%急反発し、一時47,478ドルを記録、47,209ドル前後で推移しています。市場心理が『極度の恐怖(12)』にある中、3億1,300万ドル規模のショート清算と株式トークン化に関する規制進展が反発を後押ししました。",
+          "analysis": {
+            "keyEvents": "ビットコインが47,000ドルの節目を突破し、BTCおよびETHで合計3億1,300万ドル相当のショートポジションが強制清算されました。さらに米SECがBullishとEquinitiによる24時間株式トークン化計画に救済措置を付与し、仏議会がステーブルコインスワップ課税案を予算から除外したことが買い安心感につながりました。",
+            "macroLink": "恐怖・強欲指数が12という極限の警戒感の中で起きたこの急騰は、マクロ金利環境の不透明感から積み上がっていたショートに対する巻き戻しを意味します。伝統的な金融機関がオンチェーン化を進める一方、デリバティブ市場主導の流動性主導型リバウンドが先行する展開となっています。",
+            "watchPoints": "上値レジスタンスは直近高値圏の47,500ドルおよび48,500ドル、下値サポートは日中安値の45,523ドルおよび44,200ドルです。今後6〜24時間は、47,000ドルの維持力とテザーの準備資産に関する報道動向が焦点となります。"
+          },
+          "highlights": [
+            "ビットコインが47,000ドルを奪回、3億1,300万ドルのショートが清算",
+            "米SECが株式トークン化を支援、フランスではステーブルコイン課税が撤回",
+            "極度の恐怖(12)継続下で47,500ドルの上値ブレイクを試す展開"
+          ],
+          "outlook": "ショートスクイーズ発の短期的な上昇基調ですが、47,000ドル台を確固たる支持帯に転換できるかどうかが次の値動きを決定づけます。"
+        },
+        "zh": {
+          "title": "比特币突破47000美元：3.13亿美元空单爆仓推动反弹",
+          "summary": "比特币24小时内上涨3.67%，突破47,000美元重要关口至47,209美元。在恐慌与贪婪指数处于12（极度恐慌）的背景下，衍生品市场高达3.13亿美元空单爆仓引发了本轮逼空行情。",
+          "analysis": {
+            "keyEvents": "比特币盘中触及47,478美元高点，短线拉升导致BTC与ETH空头仓位被强制平仓超3.13亿美元。在监管与基本面方面，美SEC向Bullish和Equiniti的全天候股票代币化项目发放救济，同时法国国民议会通过的预算案中取消了稳定币兑换税，为市场提供了政策层面的利好支撑。",
+            "macroLink": "市场情绪深陷12的极度恐慌区间，突显出此次反弹更多由过度拥挤的空头头寸平仓所驱动，而非宏观流动性的全面放宽。随着美债收益率保持波动以及传统金融向链上资产代币化拓展，机构资金对合规加密基建的关注度持续提升。",
+            "watchPoints": "上方关键阻力位关注日内高点47,500美元及48,500美元，下方核心支撑位于日内低点45,523美元和44,200美元。未来6至24小时需重点观察47,000美元整数关口能否有效企稳，并警惕Tether储备资产质疑带来的潜在波动。"
+          },
+          "highlights": [
+            "比特币收复47,000美元，全网BTC/ETH空单爆仓达3.13亿美元",
+            "美SEC批准股票代币化救济措施，法国取消稳定币兑换税",
+            "极度恐慌指数(12)下迎来技术性逼空，关注47,500美元阻力"
+          ],
+          "outlook": "逼空行情为市场带来了技术性修复，短期内需验证现货买盘是否足以支撑比特币稳固于47,000美元上方。"
+        }
+      }
+    },
     {
       "id": "2026-12-20-dawn",
       "date": "2026-12-20",
