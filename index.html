@@ -1773,17 +1773,26 @@
       let labels = [];
       let values = [];
 
-      try {
-        const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${cfg.interval}&limit=${cfg.limit}`);
-        if (r.ok) {
-          const klines = await r.json();
-          const valid = Array.isArray(klines) ? klines.filter((k) => Array.isArray(k) && parseFloat(k[4]) > 0) : [];
-          if (valid.length >= 2) {
-            labels = valid.map((k, idx) => formatChartLabel(k[0], targetTf, idx === valid.length - 1));
-            values = valid.map((k) => parseFloat(k[4]));
+      // 미국·해외 IP 차단 없는 Binance 공개 시세 전용 서버를 1순위로 호출
+      const klineUrls = [
+        `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=${cfg.interval}&limit=${cfg.limit}`,
+        `https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${cfg.interval}&limit=${cfg.limit}`
+      ];
+
+      for (const url of klineUrls) {
+        try {
+          const r = await fetch(url);
+          if (r.ok) {
+            const klines = await r.json();
+            const valid = Array.isArray(klines) ? klines.filter((k) => Array.isArray(k) && parseFloat(k[4]) > 0) : [];
+            if (valid.length >= 2) {
+              labels = valid.map((k, idx) => formatChartLabel(k[0], targetTf, idx === valid.length - 1));
+              values = valid.map((k) => parseFloat(k[4]));
+              break;
+            }
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
 
       if (values.length < 2) {
         try {
@@ -2279,51 +2288,49 @@
       const prev = state.live.priceUsd;
       let gotLive = false;
 
-      // 1. BTC/USD 실시간 시세 (Binance 우선, 실패 시 CoinGecko)
-      try {
-        const r = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
-        if (r.ok) {
-          const j = await r.json();
-          const p = parseFloat(j.lastPrice);
-          if (p > 0) {
-            state.live.priceUsd = p;
-            state.live.change24h = parseFloat(j.priceChangePercent);
-            state.live.low24h = parseFloat(j.lowPrice);
-            state.live.high24h = parseFloat(j.highPrice);
-            gotLive = true;
-          }
-        }
-      } catch (e) {}
+      // 1. BTC/USD 실시간 시세 (미국 IP 차단 없는 공개 서버 우선 -> 기본 서버)
+      const tickerUrls = [
+        'https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT',
+        'https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT'
+      ];
 
-      if (!gotLive) {
+      for (const url of tickerUrls) {
         try {
-          const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
+          const r = await fetch(url);
           if (r.ok) {
             const j = await r.json();
-            if (j && j.bitcoin && j.bitcoin.usd) {
-              state.live.priceUsd = j.bitcoin.usd;
-              state.live.change24h = j.bitcoin.usd_24h_change;
+            const p = parseFloat(j.lastPrice);
+            if (p > 0) {
+              state.live.priceUsd = p;
+              state.live.change24h = parseFloat(j.priceChangePercent);
+              state.live.low24h = parseFloat(j.lowPrice);
+              state.live.high24h = parseFloat(j.highPrice);
+              gotLive = true;
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. 바이낸스 모두 실패 시 CoinGecko 폴백 (24시간 저가·고가까지 함께 수신)
+      if (!gotLive) {
+        try {
+          const r = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin');
+          if (r.ok) {
+            const arr = await r.json();
+            const c = Array.isArray(arr) && arr[0];
+            if (c && c.current_price > 0) {
+              state.live.priceUsd = c.current_price;
+              state.live.change24h = c.price_change_percentage_24h;
+              state.live.low24h = c.low_24h;
+              state.live.high24h = c.high_24h;
               gotLive = true;
             }
           }
         } catch (e) {}
       }
 
-      // 2. 환율 (독립 호출)
-      try {
-        const fx = await fetch('https://open.er-api.com/v6/latest/USD');
-        if (fx.ok) {
-          const fj = await fx.json();
-          if (fj && fj.rates) {
-            state.fx.KRW = fj.rates.KRW || state.fx.KRW;
-            state.fx.JPY = fj.rates.JPY || state.fx.JPY;
-            state.fx.CNY = fj.rates.CNY || state.fx.CNY;
-            state.fx.EUR = fj.rates.EUR || state.fx.EUR;
-          }
-        }
-      } catch (e) {}
-
-      // 3. 국내 거래소 원화 시세 (업비트 우선, CORS 차단 시 빗썸으로 자동 전환)
+      // 3. 국내 거래소 원화 시세 (업비트 우선, 차단 시 빗썸으로 자동 전환)
       let gotKrw = false;
       try {
         const up = await fetch('https://api.upbit.com/v1/ticker?markets=KRW-BTC');
@@ -2352,29 +2359,6 @@
         } catch (e) {}
       }
 
-      // 4. 공포 · 탐욕 지수
-      try {
-        const f = await fetch('https://api.alternative.me/fng/?limit=1');
-        if (f.ok) {
-          const fj = await f.json();
-          if (fj && fj.data && fj.data[0]) {
-            state.live.fngVal = parseInt(fj.data[0].value, 10);
-            state.live.fngClass = fj.data[0].value_classification;
-          }
-        }
-      } catch (e) {}
-
-      // 5. BTC 도미넌스
-      try {
-        const g = await fetch('https://api.coingecko.com/api/v3/global');
-        if (g.ok) {
-          const gj = await g.json();
-          if (gj && gj.data && gj.data.market_cap_percentage && gj.data.market_cap_percentage.btc) {
-            state.live.dom = gj.data.market_cap_percentage.btc;
-          }
-        }
-      } catch (e) {}
-
       state.isLive = gotLive;
       state.secsAgo = 0;
       const dir = gotLive && prev != null && state.live.priceUsd !== prev ? (state.live.priceUsd > prev ? 'up' : 'down') : null;
@@ -2388,6 +2372,51 @@
       if (!curChart || Date.now() - curChart.fetchedAt > 300000) {
         fetchChart(state.tf);
       }
+    }
+
+    // 환율 · 공포탐욕지수 · 도미넌스는 최초 1회 + 10분 주기로만 분리 호출
+    async function fetchSlowMetrics() {
+      await Promise.all([
+        (async () => {
+          try {
+            const fx = await fetch('https://open.er-api.com/v6/latest/USD');
+            if (fx.ok) {
+              const fj = await fx.json();
+              if (fj && fj.rates) {
+                state.fx.KRW = fj.rates.KRW || state.fx.KRW;
+                state.fx.JPY = fj.rates.JPY || state.fx.JPY;
+                state.fx.CNY = fj.rates.CNY || state.fx.CNY;
+                state.fx.EUR = fj.rates.EUR || state.fx.EUR;
+              }
+            }
+          } catch (e) {}
+        })(),
+        (async () => {
+          try {
+            const f = await fetch('https://api.alternative.me/fng/?limit=1');
+            if (f.ok) {
+              const fj = await f.json();
+              if (fj && fj.data && fj.data[0]) {
+                state.live.fngVal = parseInt(fj.data[0].value, 10);
+                state.live.fngClass = fj.data[0].value_classification;
+              }
+            }
+          } catch (e) {}
+        })(),
+        (async () => {
+          try {
+            const g = await fetch('https://api.coingecko.com/api/v3/global');
+            if (g.ok) {
+              const gj = await g.json();
+              if (gj && gj.data && gj.data.market_cap_percentage && gj.data.market_cap_percentage.btc) {
+                state.live.dom = gj.data.market_cap_percentage.btc;
+              }
+            }
+          } catch (e) {}
+        })()
+      ]);
+
+      renderMetrics();
     }
 
     async function fetchBriefings() {
@@ -2464,15 +2493,18 @@
         applyTheme(state.theme);
         applyLang(state.lang);
         fetchLive();
+        fetchSlowMetrics();
         fetchChart(state.tf);
         fetchBriefings();
 
-           let resizeTimer;
+        let resizeTimer;
         window.addEventListener('resize', () => {
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(renderChart, 120);
         });
+
         setInterval(fetchLive, 15000);
+        setInterval(fetchSlowMetrics, 600000);
         setInterval(() => {
           if (state.live.priceUsd != null) {
             state.secsAgo += 1;
