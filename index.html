@@ -1340,23 +1340,17 @@
       { symbol: 'COPPER', name: { en: 'Copper (Annual Supply Est.)', ko: '구리 (연간 공급 추정치)', ja: '銅 (年間供給推計)', zh: '铜 (年供应估值)' }, cat: 'metal', capB: 235 }
     ];
 
-    const FALLBACK_CHARTS = {
-      '24H': { labels: ['00:00','03:00','06:00','09:00','12:00','15:00','18:00','21:00','Now'], values: [94200,94650,94100,94900,95450,95200,96100,96650,96420] },
-      '7D':  { labels: ['D-6','D-5','D-4','D-3','D-2','D-1','Today'], values: [91200,92100,93400,92600,94300,95100,96420] },
-      '30D': { labels: ['W1','W1+','W2','W2+','W3','W3+','W4','Now'], values: [87200,88900,88100,91000,92800,91900,94900,96420] },
-      '90D': { labels: ['M-3','M-2.5','M-2','M-1.5','M-1','M-0.5','Now'], values: [78500,82400,86100,84900,90200,93500,96420] }
-    };
-
     const I18N = {
       en: {
         navOverview: 'Overview', navMarketCap: 'Market Cap', navBriefing: 'Briefing', navArchive: 'Archive',
         heroTitle: 'Bitcoin Market Pulse',
         heroSubtitle: 'Real-time market metrics, global asset rankings, and automated AI briefings every 6 hours.',
-        liveLabel: 'LIVE', cachedLabel: 'CACHED',
+        liveLabel: 'LIVE', cachedLabel: 'LOADING',
         tickJustNow: 'Updated just now', tickAgo: (s) => `Updated ${s}s ago`,
         kpiPrice: 'BTC / USD', kpiRange: '24h Range', kpiSpot: 'Spot', lowLabel: 'Low', highLabel: 'High',
         kpiFng: 'Fear & Greed', kpiDom: 'BTC Dominance',
         chartTitle: 'Price Trend', chartSubtitle: 'Interactive spot price history (USD)',
+        chartLoading: 'Loading real-time chart...',
         adLabel: 'Advertisement', adSlot1Desc: 'Responsive Horizontal Banner Slot (728×90)', adSlot2Desc: 'In-Article Native Ad Slot', adSlot3Desc: 'Sidebar Rectangle Slot (300×250)',
         mcapTitle: 'Global Asset Market Cap Ranking',
         mcapSubtitle: 'Live Bitcoin market cap ranked against Gold, Silver, Copper, Nasdaq giants, and Elon Musk.',
@@ -1408,11 +1402,12 @@
         navOverview: '대시보드', navMarketCap: '시총 순위', navBriefing: '브리핑', navArchive: '뉴스 아카이브',
         heroTitle: '비트코인 마켓 펄스',
         heroSubtitle: '실시간 핵심 시세 지표, 글로벌 자산 시총 순위, 6시간마다 자동 발행되는 AI 브리핑.',
-        liveLabel: 'LIVE', cachedLabel: '캐시됨',
+        liveLabel: 'LIVE', cachedLabel: '연결 중',
         tickJustNow: '방금 업데이트', tickAgo: (s) => `${s}초 전 업데이트`,
         kpiPrice: 'BTC / USD', kpiRange: '24시간 변동폭', kpiSpot: '현물', lowLabel: '저가', highLabel: '고가',
         kpiFng: '공포 · 탐욕 지수', kpiDom: 'BTC 도미넌스',
         chartTitle: '가격 추세 차트', chartSubtitle: '기간별 비트코인 현물 가격 흐름 (USD)',
+        chartLoading: '실시간 차트 데이터 불러오는 중...',
         adLabel: '광고', adSlot1Desc: '반응형 가로 배너 슬롯 (728×90)', adSlot2Desc: '본문 내 네이티브 광고 슬롯', adSlot3Desc: '사이드바 사각형 슬롯 (300×250)',
         mcapTitle: '글로벌 자산 시가총액 순위',
         mcapSubtitle: '금·은·구리, 주요 나스닥 주식 및 일론 머스크 순자산과 비트코인 실시간 시총을 비교합니다.',
@@ -1464,11 +1459,12 @@
         navOverview: '概要', navMarketCap: '時価総額', navBriefing: 'ブリーフィング', navArchive: 'アーカイブ',
         heroTitle: 'ビットコイン・マーケットパルス',
         heroSubtitle: 'リアルタイム価格指標、世界資産時価総額ランキング、6時間ごとのAIブリーフィング。',
-        liveLabel: 'LIVE', cachedLabel: 'キャッシュ',
+        liveLabel: 'LIVE', cachedLabel: '読込中',
         tickJustNow: 'たった今更新', tickAgo: (s) => `${s}秒前に更新`,
         kpiPrice: 'BTC / USD', kpiRange: '24時間レンジ', kpiSpot: '現物', lowLabel: '安値', highLabel: '高値',
         kpiFng: '恐怖・強欲指数', kpiDom: 'BTCドミナンス',
         chartTitle: '価格トレンド', chartSubtitle: '期間別ビットコイン現物価格推移 (USD)',
+        chartLoading: 'チャートデータを読み込み中...',
         adLabel: '広告', adSlot1Desc: 'レスポンシブ横型バナー枠 (728×90)', adSlot2Desc: '記事内ネイティブ広告枠', adSlot3Desc: 'サイドバー広告枠 (300×250)',
         mcapTitle: '世界資産 時価総額ランキング',
         mcapSubtitle: '金・銀・銅、主要ナスダック株、イーロン・マスク純資産とBTC時価総額をリアルタイム比較。',
@@ -1520,11 +1516,12 @@
         navOverview: '总览', navMarketCap: '市值排行', navBriefing: '市场简报', navArchive: '新闻归档',
         heroTitle: '比特币市场脉搏',
         heroSubtitle: '实时核心价格指标、全球资产市值排行与每 6 小时自动生成的 AI 市场简报。',
-        liveLabel: 'LIVE', cachedLabel: '缓存',
+        liveLabel: 'LIVE', cachedLabel: '加载中',
         tickJustNow: '刚刚更新', tickAgo: (s) => `${s}秒前更新`,
         kpiPrice: 'BTC / USD', kpiRange: '24小时区间', kpiSpot: '现货', lowLabel: '最低', highLabel: '最高',
         kpiFng: '恐惧与贪婪', kpiDom: 'BTC 市占率',
         chartTitle: '价格趋势图', chartSubtitle: '比特币现货历史价格走势 (USD)',
+        chartLoading: '正在加载实时图表...',
         adLabel: '广告', adSlot1Desc: '自适应横幅广告位 (728×90)', adSlot2Desc: '文章内嵌原生广告位', adSlot3Desc: '侧边栏矩形广告位 (300×250)',
         mcapTitle: '全球资产市值实时排行',
         mcapSubtitle: '将比特币实时市值与黄金、白银、铜、纳斯达克巨头及马斯克净资产进行对比。',
@@ -1594,17 +1591,18 @@
       archVisible: 9,
       briefingsData: null,
       live: {
-        priceUsd: 96420,
-        change24h: 2.35,
-        low24h: 93850,
-        high24h: 97200,
-        upbitKrw: 138450000,
-        dom: 56.4,
-        fngVal: 68,
-        fngClass: 'Greed'
+        priceUsd: null,
+        change24h: null,
+        low24h: null,
+        high24h: null,
+        upbitKrw: null,
+        kimpSource: '업비트',
+        dom: null,
+        fngVal: null,
+        fngClass: null
       },
       fx: { KRW: 1410, JPY: 154, CNY: 7.25, EUR: 0.94 },
-      charts: JSON.parse(JSON.stringify(FALLBACK_CHARTS))
+      charts: { '24H': null, '7D': null, '30D': null, '90D': null }
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1644,6 +1642,7 @@
 
       updateStatusText();
       renderMetrics();
+      renderChart();
       renderMarketCap();
       renderBriefing();
       renderArchive();
@@ -1653,7 +1652,11 @@
       const t = I18N[state.lang];
       $('header-live-text').textContent = state.isLive ? t.liveLabel : t.cachedLabel;
       $('header-live-dot').className = state.isLive ? 'live-dot' : 'live-dot cached';
-      $('tick-status').textContent = state.secsAgo <= 1 ? t.tickJustNow : t.tickAgo(state.secsAgo);
+      if (state.live.priceUsd == null) {
+        $('tick-status').textContent = '--';
+      } else {
+        $('tick-status').textContent = state.secsAgo <= 1 ? t.tickJustNow : t.tickAgo(state.secsAgo);
+      }
     }
 
     function renderMetrics(dir) {
@@ -1661,46 +1664,78 @@
       const t = I18N[state.lang];
 
       const priceEl = $('btc-price-usd');
-      priceEl.textContent = fmtUsd(d.priceUsd);
-      if (dir) {
-        priceEl.classList.remove('tick-up', 'tick-down');
-        void priceEl.offsetWidth;
-        priceEl.classList.add(dir === 'up' ? 'tick-up' : 'tick-down');
-        setTimeout(() => priceEl.classList.remove('tick-up', 'tick-down'), 600);
+      if (d.priceUsd == null) {
+        priceEl.textContent = '$--';
+        $('btc-price-local').textContent = '--';
+      } else {
+        priceEl.textContent = fmtUsd(d.priceUsd);
+        if (dir) {
+          priceEl.classList.remove('tick-up', 'tick-down');
+          void priceEl.offsetWidth;
+          priceEl.classList.add(dir === 'up' ? 'tick-up' : 'tick-down');
+          setTimeout(() => priceEl.classList.remove('tick-up', 'tick-down'), 600);
+        }
+        $('btc-price-local').textContent = fmtLocal(d.priceUsd, state.lang);
       }
 
-      $('btc-price-local').textContent = fmtLocal(d.priceUsd, state.lang);
-
       const pill = $('btc-change-pill');
-      const pos = d.change24h >= 0;
-      pill.textContent = `${pos ? '+' : ''}${d.change24h.toFixed(2)}%`;
-      pill.className = `pill tabular ${pos ? 'pill-green' : 'pill-red'}`;
+      if (d.change24h == null) {
+        pill.textContent = '--';
+        pill.className = 'pill pill-gray tabular';
+      } else {
+        const pos = d.change24h >= 0;
+        pill.textContent = `${pos ? '+' : ''}${d.change24h.toFixed(2)}%`;
+        pill.className = `pill tabular ${pos ? 'pill-green' : 'pill-red'}`;
+      }
 
-      $('btc-low-24h').textContent = fmtUsd(d.low24h);
-      $('btc-high-24h').textContent = fmtUsd(d.high24h);
-      const pct = Math.min(Math.max(((d.priceUsd - d.low24h) / Math.max(d.high24h - d.low24h, 1)) * 100, 6), 100);
-      $('range-bar').style.width = pct.toFixed(1) + '%';
+      if (d.low24h == null || d.high24h == null || d.priceUsd == null) {
+        $('btc-low-24h').textContent = '--';
+        $('btc-high-24h').textContent = '--';
+        $('range-bar').style.width = '0%';
+      } else {
+        $('btc-low-24h').textContent = fmtUsd(d.low24h);
+        $('btc-high-24h').textContent = fmtUsd(d.high24h);
+        const pct = Math.min(Math.max(((d.priceUsd - d.low24h) / Math.max(d.high24h - d.low24h, 1)) * 100, 6), 100);
+        $('range-bar').style.width = pct.toFixed(1) + '%';
+      }
 
-      $('fng-val').textContent = d.fngVal;
-      $('fng-bar').style.width = Math.min(Math.max(d.fngVal, 4), 100) + '%';
-      $('fng-pill').textContent = t.fngMap[d.fngClass] || d.fngClass;
+      if (d.fngVal == null) {
+        $('fng-val').textContent = '--';
+        $('fng-bar').style.width = '0%';
+        $('fng-pill').textContent = '--';
+      } else {
+        $('fng-val').textContent = d.fngVal;
+        $('fng-bar').style.width = Math.min(Math.max(d.fngVal, 4), 100) + '%';
+        $('fng-pill').textContent = t.fngMap[d.fngClass] || d.fngClass || '--';
+      }
 
       const isKo = state.lang === 'ko';
       $('kpi-kimchi').classList.toggle('hidden', !isKo);
       $('kpi-dominance').classList.toggle('hidden', isKo);
 
       if (isKo) {
-        const globalKrw = d.priceUsd * state.fx.KRW;
-        const spread = d.upbitKrw - globalKrw;
-        const kimp = (spread / globalKrw) * 100;
-        $('kimp-pill').textContent = `${kimp >= 0 ? '+' : ''}${kimp.toFixed(2)}%`;
-        $('kimp-upbit').textContent = fmtKrw(d.upbitKrw);
-        $('kimp-global').textContent = fmtKrw(globalKrw);
-        $('kimp-spread').textContent = `${spread >= 0 ? '+' : '-'}${fmtKrw(Math.abs(spread))}`;
+        const kimpTitleEl = document.querySelector('#kpi-kimchi .kpi-label');
+        const kimpExEl = document.querySelector('#kpi-kimchi .kv-row span');
+        if (kimpTitleEl) kimpTitleEl.textContent = `김치프리미엄 (${d.kimpSource})`;
+        if (kimpExEl) kimpExEl.textContent = `${d.kimpSource} (KRW)`;
+
+        const globalKrw = d.priceUsd != null ? d.priceUsd * state.fx.KRW : null;
+        $('kimp-upbit').textContent = d.upbitKrw != null ? fmtKrw(d.upbitKrw) : '--';
+        $('kimp-global').textContent = globalKrw != null ? fmtKrw(globalKrw) : '--';
+
+        if (globalKrw != null && d.upbitKrw != null) {
+          const spread = d.upbitKrw - globalKrw;
+          const kimp = (spread / globalKrw) * 100;
+          $('kimp-pill').textContent = `${kimp >= 0 ? '+' : ''}${kimp.toFixed(2)}%`;
+          $('kimp-spread').textContent = `${spread >= 0 ? '+' : '-'}${fmtKrw(Math.abs(spread))}`;
+        } else {
+          $('kimp-pill').textContent = '--';
+          $('kimp-spread').textContent = '--';
+        }
       } else {
-        $('dom-pill').textContent = d.dom.toFixed(1) + '%';
-        $('dom-bar').style.width = Math.min(Math.max(d.dom, 5), 100) + '%';
-        $('mcap-kpi-val').textContent = fmtCapB((d.priceUsd * BTC_SUPPLY) / 1e9);
+        $('dom-pill').textContent = d.dom != null ? d.dom.toFixed(1) + '%' : '--';
+        $('dom-bar').style.width = d.dom != null ? Math.min(Math.max(d.dom, 5), 100) + '%' : '0%';
+        $('mcap-kpi-val').textContent = d.priceUsd != null ? fmtCapB((d.priceUsd * BTC_SUPPLY) / 1e9) : '--';
       }
 
       updateKeyLevels();
@@ -1711,24 +1746,91 @@
       const latest = state.briefingsData && state.briefingsData.briefings && state.briefingsData.briefings[0];
       const kl = latest && latest.keyLevels;
       const round500 = (v) => Math.round(v / 500) * 500;
-      $('lvl-r2').textContent = fmtUsd(kl && kl.resistance2 ? kl.resistance2 : round500(p * 1.04));
-      $('lvl-r1').textContent = fmtUsd(kl && kl.resistance1 ? kl.resistance1 : round500(p * 1.02));
-      $('lvl-now').textContent = fmtUsd(p);
-      $('lvl-s1').textContent = fmtUsd(kl && kl.support1 ? kl.support1 : round500(p * 0.98));
-      $('lvl-s2').textContent = fmtUsd(kl && kl.support2 ? kl.support2 : round500(p * 0.96));
+      $('lvl-r2').textContent = kl && kl.resistance2 ? fmtUsd(kl.resistance2) : (p != null ? fmtUsd(round500(p * 1.04)) : '--');
+      $('lvl-r1').textContent = kl && kl.resistance1 ? fmtUsd(kl.resistance1) : (p != null ? fmtUsd(round500(p * 1.02)) : '--');
+      $('lvl-now').textContent = p != null ? fmtUsd(p) : '--';
+      $('lvl-s1').textContent = kl && kl.support1 ? fmtUsd(kl.support1) : (p != null ? fmtUsd(round500(p * 0.98)) : '--');
+      $('lvl-s2').textContent = kl && kl.support2 ? fmtUsd(kl.support2) : (p != null ? fmtUsd(round500(p * 0.96)) : '--');
+    }
+
+    function formatChartLabel(ts, tf, isLast) {
+      if (isLast) return 'Now';
+      const dt = new Date(ts);
+      const pad = (n) => String(n).padStart(2, '0');
+      if (tf === '24H') return `${pad(dt.getHours())}:00`;
+      return `${pad(dt.getMonth() + 1)}/${pad(dt.getDate())}`;
+    }
+
+    async function fetchChart(tf) {
+      const targetTf = tf || state.tf;
+      const cfgMap = {
+        '24H': { interval: '1h', limit: 24, days: 1 },
+        '7D':  { interval: '4h', limit: 42, days: 7 },
+        '30D': { interval: '1d', limit: 30, days: 30 },
+        '90D': { interval: '1d', limit: 90, days: 90 }
+      };
+      const cfg = cfgMap[targetTf] || cfgMap['24H'];
+      let labels = [];
+      let values = [];
+
+      try {
+        const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${cfg.interval}&limit=${cfg.limit}`);
+        if (r.ok) {
+          const klines = await r.json();
+          const valid = Array.isArray(klines) ? klines.filter((k) => Array.isArray(k) && parseFloat(k[4]) > 0) : [];
+          if (valid.length >= 2) {
+            labels = valid.map((k, idx) => formatChartLabel(k[0], targetTf, idx === valid.length - 1));
+            values = valid.map((k) => parseFloat(k[4]));
+          }
+        }
+      } catch (e) {}
+
+      if (values.length < 2) {
+        try {
+          const r = await fetch(`https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=${cfg.days}`);
+          if (r.ok) {
+            const j = await r.json();
+            const raw = j && Array.isArray(j.prices) ? j.prices.filter((p) => Array.isArray(p) && p[1] > 0) : [];
+            const step = Math.max(1, Math.floor(raw.length / 36));
+            const sampled = raw.filter((_, i) => i % step === 0 || i === raw.length - 1);
+            if (sampled.length >= 2) {
+              labels = sampled.map((p, idx) => formatChartLabel(p[0], targetTf, idx === sampled.length - 1));
+              values = sampled.map((p) => p[1]);
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (values.length >= 2) {
+        state.charts[targetTf] = { labels, values, fetchedAt: Date.now() };
+        if (state.tf === targetTf) renderChart();
+      }
     }
 
     function renderChart() {
       const svg = $('btc-chart');
-      const series = state.charts[state.tf] || FALLBACK_CHARTS['24H'];
-      const vals = series.values.slice();
-      vals[vals.length - 1] = Math.round(state.live.priceUsd);
-      const labels = series.labels;
+      const wrap = $('chart-wrap');
+      const tt = $('chart-tooltip');
+      const series = state.charts[state.tf];
 
       const isDark = state.theme === 'dark';
       const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(17,24,39,0.06)';
       const textColor = isDark ? '#9CA3AF' : '#6B7280';
       const dotStroke = isDark ? '#131822' : '#FFFFFF';
+
+      if (!series || !series.values || series.values.length < 2) {
+        const msg = I18N[state.lang].chartLoading || 'Loading...';
+        svg.innerHTML = `<text x="400" y="124" text-anchor="middle" fill="${textColor}" font-size="13">${esc(msg)}</text>`;
+        wrap.onmousemove = wrap.ontouchmove = wrap.onmouseleave = wrap.ontouchend = null;
+        tt.classList.add('hidden');
+        return;
+      }
+
+      const vals = series.values.slice();
+      if (state.live.priceUsd != null) {
+        vals[vals.length - 1] = Math.round(state.live.priceUsd);
+      }
+      const labels = series.labels;
 
       const W = 800, H = 240, padL = 12, padR = 56, padT = 18, padB = 28;
       const plotW = W - padL - padR, plotH = H - padT - padB;
@@ -1760,7 +1862,7 @@
       let xLbls = '';
       const step = Math.max(1, Math.floor(pts.length / 6));
       pts.forEach((p, i) => {
-        if (i === 0 || i === pts.length - 1 || i % step === 0) {
+        if (i === 0 || i === pts.length - 1 || (i % step === 0 && pts.length - 1 - i >= Math.ceil(step / 2))) {
           xLbls += `<text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="${textColor}" font-size="11">${esc(p.label)}</text>`;
         }
       });
@@ -1782,7 +1884,7 @@
         <circle cx="${last.x}" cy="${last.y}" r="4" fill="#F7931A" stroke="${dotStroke}" stroke-width="2"/>
       `;
 
-      const wrap = $('chart-wrap'), tt = $('chart-tooltip'), cross = $('c-cross'), dot = $('c-dot');
+      const cross = $('c-cross'), dot = $('c-dot');
       function onMove(clientX) {
         const rect = wrap.getBoundingClientRect();
         const relX = ((clientX - rect.left) / rect.width) * W;
@@ -1807,6 +1909,18 @@
 
     function renderMarketCap() {
       const t = I18N[state.lang];
+      if (state.live.priceUsd == null) {
+        $('btc-rank-badge').textContent = '#--';
+        $('btc-mcap-live').textContent = '--';
+        $('btc-next-target').textContent = '--';
+        $('btc-next-bar').style.width = '0%';
+        $('musk-status').textContent = '--';
+        $('musk-btc-val').textContent = '--';
+        $('musk-note').textContent = '--';
+        $('flip-text').textContent = '--';
+        return;
+      }
+
       const btcCapB = (state.live.priceUsd * BTC_SUPPLY) / 1e9;
       const btcItem = {
         symbol: 'BTC',
@@ -2149,6 +2263,7 @@
       const prev = state.live.priceUsd;
       let gotLive = false;
 
+      // 1. BTC/USD 실시간 시세 (Binance 우선, 실패 시 CoinGecko)
       try {
         const r = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
         if (r.ok) {
@@ -2156,9 +2271,9 @@
           const p = parseFloat(j.lastPrice);
           if (p > 0) {
             state.live.priceUsd = p;
-            state.live.change24h = parseFloat(j.priceChangePercent) || state.live.change24h;
-            state.live.low24h = parseFloat(j.lowPrice) || state.live.low24h;
-            state.live.high24h = parseFloat(j.highPrice) || state.live.high24h;
+            state.live.change24h = parseFloat(j.priceChangePercent);
+            state.live.low24h = parseFloat(j.lowPrice);
+            state.live.high24h = parseFloat(j.highPrice);
             gotLive = true;
           }
         }
@@ -2171,22 +2286,16 @@
             const j = await r.json();
             if (j && j.bitcoin && j.bitcoin.usd) {
               state.live.priceUsd = j.bitcoin.usd;
-              state.live.change24h = j.bitcoin.usd_24h_change || state.live.change24h;
+              state.live.change24h = j.bitcoin.usd_24h_change;
               gotLive = true;
             }
           }
         } catch (e) {}
       }
 
+      // 2. 환율 (독립 호출)
       try {
-        const [up, fx] = await Promise.all([
-          fetch('https://api.upbit.com/v1/ticker?markets=KRW-BTC'),
-          fetch('https://open.er-api.com/v6/latest/USD')
-        ]);
-        if (up.ok) {
-          const uj = await up.json();
-          if (uj && uj[0] && uj[0].trade_price) state.live.upbitKrw = uj[0].trade_price;
-        }
+        const fx = await fetch('https://open.er-api.com/v6/latest/USD');
         if (fx.ok) {
           const fj = await fx.json();
           if (fj && fj.rates) {
@@ -2198,17 +2307,48 @@
         }
       } catch (e) {}
 
+      // 3. 국내 거래소 원화 시세 (업비트 우선, CORS 차단 시 빗썸으로 자동 전환)
+      let gotKrw = false;
+      try {
+        const up = await fetch('https://api.upbit.com/v1/ticker?markets=KRW-BTC');
+        if (up.ok) {
+          const uj = await up.json();
+          if (uj && uj[0] && uj[0].trade_price > 0) {
+            state.live.upbitKrw = uj[0].trade_price;
+            state.live.kimpSource = '업비트';
+            gotKrw = true;
+          }
+        }
+      } catch (e) {}
+
+      if (!gotKrw) {
+        try {
+          const bt = await fetch('https://api.bithumb.com/public/ticker/BTC_KRW');
+          if (bt.ok) {
+            const bj = await bt.json();
+            const cp = bj && bj.data ? parseFloat(bj.data.closing_price) : 0;
+            if (cp > 0) {
+              state.live.upbitKrw = cp;
+              state.live.kimpSource = '빗썸';
+              gotKrw = true;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 4. 공포 · 탐욕 지수
       try {
         const f = await fetch('https://api.alternative.me/fng/?limit=1');
         if (f.ok) {
           const fj = await f.json();
           if (fj && fj.data && fj.data[0]) {
-            state.live.fngVal = parseInt(fj.data[0].value, 10) || state.live.fngVal;
-            state.live.fngClass = fj.data[0].value_classification || state.live.fngClass;
+            state.live.fngVal = parseInt(fj.data[0].value, 10);
+            state.live.fngClass = fj.data[0].value_classification;
           }
         }
       } catch (e) {}
 
+      // 5. BTC 도미넌스
       try {
         const g = await fetch('https://api.coingecko.com/api/v3/global');
         if (g.ok) {
@@ -2221,11 +2361,17 @@
 
       state.isLive = gotLive;
       state.secsAgo = 0;
-      const dir = gotLive && state.live.priceUsd !== prev ? (state.live.priceUsd > prev ? 'up' : 'down') : null;
+      const dir = gotLive && prev != null && state.live.priceUsd !== prev ? (state.live.priceUsd > prev ? 'up' : 'down') : null;
       updateStatusText();
       renderMetrics(dir);
       renderMarketCap();
       renderChart();
+
+      // 5분 이상 지난 차트 데이터는 자동 갱신
+      const curChart = state.charts[state.tf];
+      if (!curChart || Date.now() - curChart.fetchedAt > 300000) {
+        fetchChart(state.tf);
+      }
     }
 
     async function fetchBriefings() {
@@ -2255,6 +2401,10 @@
             state.tf = b.getAttribute('data-tf');
             document.querySelectorAll('.tf-btn[data-tf]').forEach((x) => x.classList.toggle('active', x === b));
             renderChart();
+            const cached = state.charts[state.tf];
+            if (!cached || Date.now() - cached.fetchedAt > 300000) {
+              fetchChart(state.tf);
+            }
           });
         });
 
@@ -2298,10 +2448,16 @@
         applyTheme(state.theme);
         applyLang(state.lang);
         fetchLive();
+        fetchChart(state.tf);
         fetchBriefings();
 
         setInterval(fetchLive, 15000);
-        setInterval(() => { state.secsAgo += 1; updateStatusText(); }, 1000);
+        setInterval(() => {
+          if (state.live.priceUsd != null) {
+            state.secsAgo += 1;
+            updateStatusText();
+          }
+        }, 1000);
       } catch (err) {
         console.error('SatsPulse init error:', err);
       }
