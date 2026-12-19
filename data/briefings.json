@@ -1,6 +1,106 @@
 {
-  "updatedAt": "2026-12-19T11:33:30.996Z",
+  "updatedAt": "2026-12-19T17:30:14.562Z",
   "briefings": [
+    {
+      "id": "2026-12-20-dawn",
+      "date": "2026-12-20",
+      "timeKst": "02:30 KST",
+      "publishedAt": "2026-12-19T17:30:14.562Z",
+      "session": {
+        "en": "US Session Wrap",
+        "ko": "심야 · 미국장",
+        "ja": "深夜 · 米国市場",
+        "zh": "凌晨 · 美盘快报"
+      },
+      "sentiment": "neutral",
+      "market": {
+        "btcUsd": 46783,
+        "change24h": 3.29,
+        "btcKrwGlobal": 62874375,
+        "upbitKrw": 63414000,
+        "usdKrwRate": 1344,
+        "kimchiPremium": 0.86,
+        "btcJpy": 7567414,
+        "btcCny": 313709,
+        "btcDominance": 53.4,
+        "fearGreedValue": 12,
+        "fearGreedLabel": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 48000,
+        "resistance1": 47500,
+        "support1": 46500,
+        "support2": 45500
+      },
+      "sources": [
+        {
+          "source": "Decrypt",
+          "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
+          "url": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
+          "publishedAt": "2026-12-19T15:01:03.000Z"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+          "url": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
+          "publishedAt": "2026-12-19T13:00:00.000Z"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+          "url": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
+          "publishedAt": "2026-12-19T12:39:00.000Z"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Here’s what happened in crypto today",
+          "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "publishedAt": "2026-12-18T21:58:56.000Z"
+        }
+      ],
+      "content": {
+        "en": {
+          "title": "Bitcoin Climbs to $46,783 Following Massive Derivatives Short Squeeze",
+          "summary": "Bitcoin trades at $46,783, advancing 3.29% over the past 24 hours after a sharp rally liquidated over $313 million in BTC and ETH short positions. While prices briefly pierced $47,000 during the squeeze, the Fear & Greed Index remains pinned at 12 in Extreme Fear, underscoring persistent macro hesitation.",
+          "highlights": [
+            "BTC gains 3.29% to $46,783, with market dominance standing at 53.4%.",
+            "Derivative short liquidations exceed $313 million across Bitcoin and Ethereum.",
+            "Sentiment gauge remains subdued at 12 (Extreme Fear) despite the price relief."
+          ],
+          "outlook": "Bulls must reclaim and hold above $47,500 to target $48,000, while failure to maintain the $46,500 support risks a retest of lower levels."
+        },
+        "ko": {
+          "title": "비트코인 46,783달러 반등, 대규모 숏스퀴즈 속 김치프리미엄 0.86%",
+          "summary": "비트코인이 24시간 동안 3.29% 상승한 46,783달러를 기록하며 단기 반등세를 이어가고 있습니다. 3억 1,300만 달러 규모의 숏 포지션 청산이 발생하며 장중 47,000달러를 일시 돌파했으나, 공포·탐욕 지수는 12(극단적 공포)로 여전히 신중한 심리를 반영하고 있습니다. 국내 업비트 기준 가격은 63,414,000원으로 0.86%의 김치 프리미엄이 형성되어 있습니다.",
+          "highlights": [
+            "비트코인 24시간 3.29% 상승한 46,783달러 기록, 도미넌스 53.4% 유지",
+            "3억 1,300만 달러 규모 숏 포지션 강제 청산 발생 및 김치프리미엄 0.86%",
+            "공포·탐욕 지수는 12(극단적 공포)로 기술적 반등과 심리 지표 간 괴리 지속"
+          ],
+          "outlook": "상방으로는 47,500달러 및 48,000달러 저항선 안착 여부가 핵심이며, 하방 46,500달러 지지선 방어가 단기 추세를 결정할 전망입니다."
+        },
+        "ja": {
+          "title": "ビットコインは46,783ドルへ反発、ショート清算主導の上昇",
+          "summary": "ビットコインは24時間比3.29%高の46,783ドルで推移し、ショート清算に支えられた反発局面を迎えています。一時47,000ドル台を回復し合計3億1,300万ドルのショートが清算されたものの、恐怖・強欲指数は12（極度の恐怖）を示しており、慎重な市場心理が続いています。",
+          "highlights": [
+            "BTCは24時間で3.29%上昇し46,783ドル、市場占有率は53.4%",
+            "BTCおよびETHで3億1,300万ドル超のショートポジションが強制決済",
+            "テクニカルな急伸にもかかわらず恐怖・強欲指数は12（極度の恐怖）にとどまる"
+          ],
+          "outlook": "目先は47,500ドルおよび48,000ドルのレジスタンス突破が課題であり、下値では46,500ドルのサポート維持が注視されます。"
+        },
+        "zh": {
+          "title": "空头踩踏引发清算 比特币反弹至46,783美元",
+          "summary": "比特币24小时内上涨3.29%至46,783美元，盘中因空头轧空一度触及47,000美元上方。尽管全网BTC和ETH空头清算金额超过3.13亿美元，但恐慌与贪婪指数仍处于12的“极度恐慌”区间，显示整体避险情绪尚未消退。",
+          "highlights": [
+            "比特币24小时上涨3.29%至46,783美元，市占率保持在53.4%",
+            "空头头寸大规模爆仓，BTC与ETH累计清算规模超3.13亿美元",
+            "市场情绪指数维持在12（极度恐慌），反弹仍面临宏观谨慎情绪压制"
+          ],
+          "outlook": "上方阻力位关注47,500美元与48,000美元，下方46,500美元为短期多头必须守住的关键支撑位。"
+        }
+      }
+    },
     {
       "id": "2026-12-19-evening",
       "date": "2026-12-19",
