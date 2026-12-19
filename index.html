@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
-     crossorigin="anonymous"></script>
-<style>.ad-slot, .ad-placeholder { display: none !important; }</style>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
+     crossorigin="anonymous"></script>
+<style>.ad-slot, .ad-placeholder { display: none !important; }</style>
   <title>SatsPulse — Real-Time Bitcoin Dashboard & AI Daily Briefing</title>
   <meta name="naver-site-verification" content="e79098995f21bea1d3910b74cd85fd2cdf889e6c" />
   <!-- SEO & Canonical (satspulse.net) -->
@@ -1100,7 +1100,7 @@
           </div>
         </div>
         <div class="chart-wrap" id="chart-wrap">
-          <svg id="btc-chart" viewBox="0 0 800 240" preserveAspectRatio="none"></svg>
+          <svg id="btc-chart"></svg>
           <div class="chart-tooltip hidden" id="chart-tooltip">
             <div class="tt-time" id="tt-time"></div>
             <div class="tt-price tabular" id="tt-price"></div>
@@ -1813,15 +1813,22 @@
       const tt = $('chart-tooltip');
       const series = state.charts[state.tf];
 
+      const rect = wrap.getBoundingClientRect();
+      const W = Math.max(Math.round(rect.width) || 800, 260);
+      const H = Math.max(Math.round(rect.height) || 240, 180);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+      const isMobile = W < 520;
       const isDark = state.theme === 'dark';
       const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(17,24,39,0.06)';
       const textColor = isDark ? '#9CA3AF' : '#6B7280';
       const dotStroke = isDark ? '#131822' : '#FFFFFF';
+      const fontSize = isMobile ? 10 : 11;
 
       if (!series || !series.values || series.values.length < 2) {
         const msg = I18N[state.lang].chartLoading || 'Loading...';
-        svg.innerHTML = `<text x="400" y="124" text-anchor="middle" fill="${textColor}" font-size="13">${esc(msg)}</text>`;
-        wrap.onmousemove = wrap.ontouchmove = wrap.onmouseleave = wrap.ontouchend = null;
+        svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${textColor}" font-size="13">${esc(msg)}</text>`;
+        wrap.onmousemove = wrap.ontouchstart = wrap.ontouchmove = wrap.onmouseleave = wrap.ontouchend = null;
         tt.classList.add('hidden');
         return;
       }
@@ -1832,8 +1839,12 @@
       }
       const labels = series.labels;
 
-      const W = 800, H = 240, padL = 12, padR = 56, padT = 18, padB = 28;
-      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const padL = isMobile ? 10 : 12;
+      const padR = isMobile ? 54 : 60;
+      const padT = 18;
+      const padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
       const minV = Math.min(...vals) * 0.992;
       const maxV = Math.max(...vals) * 1.006;
       const range = Math.max(maxV - minV, 1);
@@ -1857,13 +1868,16 @@
         const y = padT + (i / 3) * plotH;
         const v = maxV - (i / 3) * range;
         grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-width="1"/>`;
-        grid += `<text x="${W - padR + 8}" y="${y + 4}" fill="${textColor}" font-size="11">$${(v / 1000).toFixed(1)}k</text>`;
+        grid += `<text x="${W - padR + 8}" y="${y + 4}" fill="${textColor}" font-size="${fontSize}" font-family="var(--font-mono)">$${(v / 1000).toFixed(1)}k</text>`;
       }
+
       let xLbls = '';
-      const step = Math.max(1, Math.floor(pts.length / 6));
+      const maxTicks = isMobile ? 4 : 6;
+      const step = Math.max(1, Math.floor((pts.length - 1) / maxTicks));
       pts.forEach((p, i) => {
-        if (i === 0 || i === pts.length - 1 || (i % step === 0 && pts.length - 1 - i >= Math.ceil(step / 2))) {
-          xLbls += `<text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="${textColor}" font-size="11">${esc(p.label)}</text>`;
+        if (i === 0 || i === pts.length - 1 || (i % step === 0 && pts.length - 1 - i >= Math.ceil(step * 0.6))) {
+          const anchor = i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle');
+          xLbls += `<text x="${p.x}" y="${H - 6}" text-anchor="${anchor}" fill="${textColor}" font-size="${fontSize}">${esc(p.label)}</text>`;
         }
       });
 
@@ -1886,19 +1900,21 @@
 
       const cross = $('c-cross'), dot = $('c-dot');
       function onMove(clientX) {
-        const rect = wrap.getBoundingClientRect();
-        const relX = ((clientX - rect.left) / rect.width) * W;
+        const box = wrap.getBoundingClientRect();
+        const relX = clientX - box.left;
         let near = pts[0], best = Infinity;
         pts.forEach((p) => { const d = Math.abs(p.x - relX); if (d < best) { best = d; near = p; } });
         cross.setAttribute('x1', near.x); cross.setAttribute('x2', near.x); cross.setAttribute('opacity', '0.7');
         dot.setAttribute('cx', near.x); dot.setAttribute('cy', near.y); dot.setAttribute('opacity', '1');
         $('tt-time').textContent = near.label;
         $('tt-price').textContent = fmtUsd(near.v);
-        tt.style.left = (near.x / W * 100) + '%';
-        tt.style.top = Math.max((near.y / H * 100), 18) + '%';
+        const clampedX = Math.min(Math.max(near.x, 48), W - 48);
+        tt.style.left = clampedX + 'px';
+        tt.style.top = Math.max(near.y, 44) + 'px';
         tt.classList.remove('hidden');
       }
       wrap.onmousemove = (e) => onMove(e.clientX);
+      wrap.ontouchstart = (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); };
       wrap.ontouchmove = (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); };
       wrap.onmouseleave = wrap.ontouchend = () => {
         cross.setAttribute('opacity', '0');
@@ -2451,6 +2467,11 @@
         fetchChart(state.tf);
         fetchBriefings();
 
+           let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(renderChart, 120);
+        });
         setInterval(fetchLive, 15000);
         setInterval(() => {
           if (state.live.priceUsd != null) {
