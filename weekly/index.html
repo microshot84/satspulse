@@ -7,24 +7,213 @@
   <title>Weekly Bitcoin &amp; Macro Deep-Dive Archive | SatsPulse</title>
   <meta name="naver-site-verification" content="e79098995f21bea1d3910b74cd85fd2cdf889e6c" />
   <link rel="canonical" href="https://satspulse.net/weekly/" />
-  <meta name="description" content="매주 일요일 밤 자동 발행되는 SatsPulse 비트코인·거시경제 주간 심층 결산 리포트 아카이브." />
+  <meta name="description" content="매주 일요일 밤 자동 발행되는 비트코인 및 글로벌 거시경제 심층 결산 리포트 아카이브 (4개 국어 지원)." />
   <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="SatsPulse" />
+  <meta property="og:title" content="Weekly Bitcoin &amp; Macro Deep-Dive Archive | SatsPulse" />
+  <meta property="og:description" content="매주 일요일 밤 자동 발행되는 비트코인 및 글로벌 거시경제 심층 결산 리포트 아카이브 (4개 국어 지원)." />
+  <meta property="og:url" content="https://satspulse.net/weekly/" />
+  <meta property="og:image" content="https://satspulse.net/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Weekly Bitcoin &amp; Macro Deep-Dive Archive | SatsPulse" />
+  <meta name="twitter:description" content="매주 일요일 밤 자동 발행되는 비트코인 및 글로벌 거시경제 심층 결산 리포트 아카이브 (4개 국어 지원)." />
+  <meta name="twitter:image" content="https://satspulse.net/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Weekly Bitcoin \u0026 Macro Deep-Dive Archive | SatsPulse","url":"https://satspulse.net/weekly/"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
-  :root { --bg:#FAFAFA; --bg-card:#FFFFFF; --text:#111827; --text-muted:#6B7280; --border:#E5E7EB; --btc:#F7931A; --btc-deep:#D97706; }
-  [data-theme="dark"] { --bg:#0B0E14; --bg-card:#131822; --text:#F3F4F6; --text-muted:#9CA3AF; --border:#1F2937; --btc:#F7931A; --btc-deep:#FB923C; }
-  body { margin:0; font-family:'Inter','Pretendard',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
-  .box { max-width:560px; width:100%; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:32px 28px; text-align:center; }
-  h1 { margin:0 0 10px; font-size:22px; }
-  p { margin:0 0 20px; font-size:14px; color:var(--text-muted); line-height:1.65; }
-  a { display:inline-block; padding:10px 18px; border-radius:10px; background:var(--btc); color:#fff; font-weight:700; font-size:13.5px; text-decoration:none; }
+  :root {
+    --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
+    --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
+    --btc: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
+    --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
+    --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
+    --header-bg: rgba(255, 255, 255, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --radius-lg: 16px; --radius-md: 12px;
+    --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Inter', monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
+    --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
+    --btc: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
+    --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
+    --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
+    --header-bg: rgba(11, 14, 20, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+  a { color: inherit; text-decoration: none; }
+  button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+  .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-accent { color: var(--btc-deep); }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+  main { flex: 1; padding: 28px 0 56px; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
+  .breadcrumb a:hover { color: var(--btc-deep); }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pill-orange { background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-gray { background: var(--bg-subtle); color: var(--text-muted); }
+  .pill-blue { background: var(--blue-bg); color: var(--blue); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
+  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 24px; }
+  .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+  .stat-box small { display: block; font-size: 11px; color: var(--text-soft); font-weight: 600; }
+  .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; }
+  .prose-section { margin: 0 0 24px; }
+  .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; }
+  .step-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0 24px; }
+  .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .step-card.is-events { border-left: 3px solid var(--btc); }
+  .step-card.is-macro { border-left: 3px solid var(--blue); }
+  .step-card.is-watch { border-left: 3px solid var(--green); }
+  .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+  .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; }
+  .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
+  .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
+  .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
+  .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
+  .source-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-chip { display: inline-flex; gap: 6px; padding: 6px 10px; border-radius: 8px; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .source-chip b { color: var(--btc-deep); }
+  .nav-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
+  .btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .btn-primary { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .btn-primary:hover { opacity: 0.92; color: #FFFFFF; }
+  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+  .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .hub-card:hover { border-color: var(--btc-border); transform: translateY(-2px); }
+  .hub-card h2 { margin: 8px 0 6px; font-size: 16px; line-height: 1.4; }
+  .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
+  footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  @media (max-width: 720px) {
+    .card { padding: 20px 18px; }
+    h1 { font-size: 22px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .hub-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-  <div class="box">
-    <h1>SatsPulse Weekly Deep-Dive Archive</h1>
-    <p>매주 일요일 밤(22:00 KST) 지난 7일간의 6시간 브리핑을 종합한 4개 국어 주간 심층 결산 리포트가 이곳에 자동 발행됩니다.</p>
-    <a href="/">← 실시간 대시보드로 돌아가기</a>
-  </div>
-  <script>try{if(localStorage.getItem('sp_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <header>
+    <div class="container header-inner">
+      <a href="/" class="brand-link">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
+          <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
+          <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
+        </svg>
+        <span>Sats<span class="brand-accent">Pulse</span></span>
+      </a>
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한</button>
+          <button type="button" class="lang-btn" data-lang="ja">日</button>
+          <button type="button" class="lang-btn" data-lang="zh">中</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">◐</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span>Weekly Digest Archive</span></nav>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1 style="margin:0 0 6px;">Weekly Bitcoin &amp; Macro Deep-Dive</h1>
+        <p class="subtitle" style="margin:0;">매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브</p>
+      </div>
+      <a class="btn btn-primary" href="/">← Live Dashboard</a>
+    </div>
+    <div class="hub-grid" id="hub-grid"><a class="hub-card" href="/weekly/2026-w51/">
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <span class="pill pill-orange mono">2026-W51</span>
+              <span class="pill pill-gray">NEUTRAL</span>
+            </div>
+            <h2>[2026년 51주차] 비트코인 주간 결산: 3억 1,300만 달러 숏 스퀴즈와 극단적 공포 속 $47K 안착</h2>
+            <p>2026년 51주차 비트코인은 주초 45,523달러까지 밀리며 투자 심리가 &#39;극단적 공포(10~12)&#39;로 얼어붙었으나, 주 후반 3억 1,300만 달러 규모의 숏 포지션 강제 청산이 촉발되며 주간 최고치인 47,478달러를 터치한 뒤 47,209달러로 보합(0%) 마감했습니다. 일본의 31년 만의 금리 인상과 미국 국채 금리 상승 등 거시적 불확실성이 지속되는 가운데, SEC의 증권 토큰화 규제 완화와 프랑스의 스테이블코인 과세 철회라는 제도권 호재가 하방을 방어했습니다. 시장은 거시적 유동성 완화보다는 과밀 숏 포지션 청산에 따른 기술적 반등 성격이 짙어, 추가 상승을 위해서는 현물 거래량 확인이 필수적입니다.</p>
+          </div>
+          <div class="hub-foot">
+            <span class="tabular" style="color:var(--text-soft);">2026-12-14 ~ 2026-12-20</span>
+            <span style="color:var(--btc-deep);font-weight:700;">Read Report →</span>
+          </div>
+        </a></div>
+  
+    </div>
+  </main>
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a></span>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    'use strict';
+    function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch { return fb; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    let curTheme = safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light';
+    let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
+
+    function applyTheme(t) {
+      curTheme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      safeSet('sp_theme', t);
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
+    applyTheme(curTheme);
+
+    
+    const ITEMS = [{"slug":"2026-w51","weekId":"2026-W51","dateRange":"2026-12-14 ~ 2026-12-20","sentiment":"neutral","titles":{"ko":"[2026년 51주차] 비트코인 주간 결산: 3억 1,300만 달러 숏 스퀴즈와 극단적 공포 속 $47K 안착","en":"Bitcoin 2026-W51 Recap: $313M Short Liquidation Sparks $47K Reclaim Amid Extreme Fear","ja":"【2026年第51週】ビットコイン週次レポート：3.13億ドルのショート清算と極度の恐怖の中で4.7万ドル奪還","zh":"【2026年第51周】比特币周报：3.13亿美元空头遭清算，极度恐慌中强力收复4.7万美元"},"descs":{"ko":"2026년 51주차 비트코인은 주초 45,523달러까지 밀리며 투자 심리가 '극단적 공포(10~12)'로 얼어붙었으나, 주 후반 3억 1,300만 달러 규모의 숏 포지션 강제 청산이 촉발되며 주간 최고치인 47,478달러를 터치한 뒤 47,209달러로 보합(0%) 마감했습니다. 일본의 31년 만의 금리 인상과 미국 국채 금리 상승 등 거시적 불확실성이 지속되는 가운데, SEC의 증권 토큰화 규제 완화와 프랑스의 스테이블코인 과세 철회라는 제도권 호재가 하방을 방어했습니다. 시장은 거시적 유동성 완화보다는 과밀 숏 포지션 청산에 따른 기술적 반등 성격이 짙어, 추가 상승을 위해서는 현물 거래량 확인이 필수적입니다.","en":"Bitcoin closed 2026-W51 virtually flat at $47,209 (0% net 7D change), concealing an eventful week marked by an intraday low of $45,523 and a peak of $47,478. Despite persistent macro pressure following Japan's landmark rate hike to a 31-year high, market dynamics abruptly pivoted when a cascade of over $313 million in short liquidations ignited a fierce relief rally. With the Crypto Fear \u0026 Greed Index pinned at an Extreme Fear reading of 12, the recovery was technical and structural rather than macro-driven, bolstered by SEC tokenization relief and progressive European tax decisions.","ja":"2026年第51週のビットコインは、週初に45,523ドルまで下落し市場心理が「極度の恐怖（10〜12）」に落ち込んだものの、主要取引所で3億1,300万ドル規模のショートポジション強制清算が発生し、週間高値47,478ドルまで反発して47,209ドル（週間変動率0%）で引けました。日本銀行が31年ぶりの水準へと利上げを実施する中、米SECによる株式トークン化への規制緩和やフランスのステーブルコイン課税撤回が下値を支えました。マクロの緩和ではなく過密なショートの踏み上げによる上昇であるため、継続的な現物需要の確認が鍵となります。","zh":"2026年第51周，比特币开盘与收盘价均维持在47,209美元（周涨跌幅0%），但在周内经历了45,523美元低点至47,478美元高点的剧烈震荡。在日本央行将利率上调至31年新高、美债收益率攀升的宏观逆风下，恐慌与贪婪指数深陷12（极度恐慌）。然而，随着主流交易所超过3.13亿美元空头仓位被强制清算，叠加SEC对股票代币化开绿灯及法国撤销稳定币税提案，比特币走出了一轮由轧空驱动的强劲反弹，成功站稳47,000美元大关。"}}];
+    function escClient(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function applyLang(lang) {
+      curLang = lang;
+      document.documentElement.lang = lang;
+      safeSet('sp_lang', lang);
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      if (!ITEMS.length) return;
+      document.getElementById('hub-grid').innerHTML = ITEMS.map((w) => {
+        const sc = w.sentiment === 'bullish' ? 'pill-green' : (w.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');
+        const title = (w.titles && (w.titles[lang] || w.titles.ko || w.titles.en)) || w.weekId;
+        const desc = (w.descs && (w.descs[lang] || w.descs.ko || w.descs.en)) || '';
+        return '<a class="hub-card" href="/weekly/' + escClient(w.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-orange mono">' + escClient(w.weekId) + '</span><span class="pill ' + sc + '">' + escClient(w.sentiment.toUpperCase()) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span class="tabular" style="color:var(--text-soft);">' + escClient(w.dateRange) + '</span><span style="color:var(--btc-deep);font-weight:700;">Read →</span></div></a>';
+      }).join('');
+    }
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+    applyLang(curLang);
+  
+  })();
+  </script>
 </body>
 </html>

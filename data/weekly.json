@@ -1,4 +1,256 @@
 {
-  "updatedAt": null,
-  "reports": []
+  "updatedAt": "2026-12-19T21:29:46.979Z",
+  "reports": [
+    {
+      "weekId": "2026-w51",
+      "slug": "2026-w51",
+      "permalink": "/weekly/2026-w51/",
+      "publishedAt": "2026-12-19T21:29:46.979Z",
+      "dateRange": "2026-12-14 ~ 2026-12-20",
+      "sourceCount": 6,
+      "sentiment": "neutral",
+      "stats": {
+        "startPriceUsd": 47209,
+        "endPriceUsd": 47209,
+        "highPriceUsd": 47478,
+        "lowPriceUsd": 45523,
+        "weeklyChangePct": 0,
+        "avgFng": 12
+      },
+      "topSources": [
+        {
+          "source": "CoinDesk",
+          "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
+          "url": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+          "url": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+          "url": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
+          "url": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
+          "url": "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization",
+          "url": "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
+        },
+        {
+          "source": "Decrypt",
+          "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
+          "url": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Here’s what happened in crypto today",
+          "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        },
+        {
+          "source": "Decrypt",
+          "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
+          "url": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
+          "url": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "[2026년 51주차] 비트코인 주간 결산: 3억 1,300만 달러 숏 스퀴즈와 극단적 공포 속 $47K 안착",
+          "subtitle": "일본의 31년 만의 금리 인상 충격을 딛고, 대규모 파생상품 청산과 제도권 토큰화 호재로 반등에 성공한 비트코인",
+          "metaDescription": "2026년 51주차 비트코인은 극단적 공포(12/100) 속에서 3억 1,300만 달러 규모의 숏 스퀴즈를 촉발하며 47,000달러 선을 탈환했습니다. 거시경제 변수와 핵심 가격대를 분석합니다.",
+          "executiveSummary": "2026년 51주차 비트코인은 주초 45,523달러까지 밀리며 투자 심리가 '극단적 공포(10~12)'로 얼어붙었으나, 주 후반 3억 1,300만 달러 규모의 숏 포지션 강제 청산이 촉발되며 주간 최고치인 47,478달러를 터치한 뒤 47,209달러로 보합(0%) 마감했습니다. 일본의 31년 만의 금리 인상과 미국 국채 금리 상승 등 거시적 불확실성이 지속되는 가운데, SEC의 증권 토큰화 규제 완화와 프랑스의 스테이블코인 과세 철회라는 제도권 호재가 하방을 방어했습니다. 시장은 거시적 유동성 완화보다는 과밀 숏 포지션 청산에 따른 기술적 반등 성격이 짙어, 추가 상승을 위해서는 현물 거래량 확인이 필수적입니다.",
+          "sections": [
+            {
+              "heading": "1. 주간 핵심 이벤트 복기",
+              "body": "이번 주 암호화폐 시장의 최대 분기점은 주요 거래소에서 발생한 3억 1,300만 달러 규모의 BTC·ETH 숏 포지션 청산 연쇄 반응이었습니다. 주초 45,507달러 선까지 밀리며 침체되었던 가격은 과도하게 쌓인 하방 베팅이 강제 청산되면서 단숨에 47,000달러를 돌파, 주간 고점인 47,478달러까지 치솟았습니다. 펀더멘털 측면에서는 미국 SEC가 불리시(Bullish)와 에퀴니티(Equiniti)의 24/7 주식 토큰화 계획에 대한 규제 면제를 승인하며 전통 금융 인프라의 온체인 진입을 공식화했습니다. 또한 프랑스 의회가 2027년 예산안에서 추진하던 스테이블코인 스왑 과세안을 전격 철회하고 텍사스 전력망 관련 채굴 이슈가 소화되면서 규제 및 채굴 리스크가 상당 부분 완화되었습니다."
+            },
+            {
+              "heading": "2. 거시경제 연결고리 (금리·달러·나스닥)",
+              "body": "거시경제 환경은 위험자산 전반에 우호적이지 않은 긴축 압박을 지속했습니다. 일본은행이 31년 만에 최고 수준으로 기준금리를 인상하면서 글로벌 엔 캐리 트레이드 청산에 대한 경계감이 커졌고, 미 국채 수익률 고공행진과 나스닥 기술주 변동성이 비트코인 상승 폭을 제한했습니다. 그러나 글로벌 리스크 오프 국면에서도 비트코인은 전통 증시와 차별화된 회복 탄력성을 보였습니다. 이번 47,000달러 회복은 거시적 통화 완화나 신규 유동성 유입에 의한 것이 아니라, 매크로 공포에 편승했던 공격적인 파생상품 숏 포지션이 압살되면서 나타난 기술적 반등으로 풀이됩니다."
+            },
+            {
+              "heading": "3. 시장 심리 및 기관·ETF 수급 흐름",
+              "body": "시장의 투자 심리는 주간 내내 극심한 위축 상태를 벗어나지 못했습니다. 크립토 공포·탐욕 지수는 주간 최저 10에서 반등 후에도 12(극단적 공포)에 고착되며 파생상품 랠리와 극명한 괴리를 드러냈습니다. 반면 비트코인 시장 점유율(도미넌스)은 53.4%를 확고히 유지하며 알트코인 대비 뚜렷한 기관 자금의 피난처 역할을 수행했습니다. 특히 SEC의 토큰화 규제 면제는 월가 기관들이 실물자산(RWA)과 토큰화 인프라를 확장하는 결정적 계기가 되었으며, 장기 기관 자본의 유입 기반을 단단하게 다지는 역할을 했습니다."
+            },
+            {
+              "heading": "4. 다음 주 관전 포인트 및 핵심 가격대",
+              "body": "다음 주는 이번 숏 스퀴즈 랠리가 지속 가능한 추세적 상승으로 전환될 수 있는지를 검증하는 구간입니다. 기술적으로는 직전 고점 부근인 47,500달러와 주요 심리적 저항선인 48,500달러의 돌파 및 안착 여부가 핵심 관전 포인트입니다. 하방에서는 주간 지지선 역할을 했던 45,523달러와 44,200달러 선이 강력한 1·2차 방어선으로 작용할 전망입니다. 아울러 단기 랠리 이후 현물 매수세의 지속성과 거래량 뒷받침 여부를 확인해야 하며, 잠재적 리스크로 부각된 테더(Tether) 준비금 건전성에 대한 시장 감시 결과에 유의해야 합니다."
+            }
+          ],
+          "keyTakeaways": [
+            "비트코인은 주간 0% 변동률(시가 및 종가 $47,209)로 보합 마감했으나 주중 $45,523~$47,478의 급격한 변동성을 시현함.",
+            "3억 1,300만 달러 규모의 BTC 및 ETH 파생상품 숏 포지션 청산이 발생하며 $47,000 선 돌파 랠리를 견인함.",
+            "일본의 31년 만의 금리 인상과 미 국채 금리 상승에도 불구하고 공포·탐욕 지수는 12(극단적 공포)에 머무름.",
+            "SEC의 주식 토큰화 규제 완화 및 프랑스의 스테이블코인 스왑 과세 철회가 기관 펀더멘털을 지지함.",
+            "단기 핵심 상방 저항선은 $47,500 및 $48,500이며, 주요 지지선은 $45,523과 $44,200로 설정됨."
+          ],
+          "faq": [
+            {
+              "q": "이번 주 비트코인 가격 변동의 핵심 원인은 무엇인가요?",
+              "a": "주요 원인은 선물 시장에서 과도하게 누적되었던 3억 1,300만 달러 규모의 숏 포지션이 강제 청산(숏 스퀴즈)된 것입니다. 여기에 SEC의 주식 토큰화 규제 완화와 프랑스의 스테이블코인 과세 철회 소식이 결합되며 45,523달러에서 47,478달러까지 단기 급반등을 이끌었습니다."
+            },
+            {
+              "q": "거시경제 지표와 비트코인은 어떤 상관관계를 보였나요?",
+              "a": "일본의 31년 만의 금리 인상과 고금리 국채 환경으로 인해 글로벌 유동성이 위축되며 시장 심리는 '극단적 공포(12)'에 갇혔습니다. 하지만 비트코인은 기술적 숏 스퀴즈와 RWA 토큰화 제도화 흐름에 힘입어 거시적 하방 압력을 방어하는 회복 탄력성을 보였습니다."
+            },
+            {
+              "q": "다음 주 주의 깊게 봐야 할 변수는 무엇인가요?",
+              "a": "47,000달러 안착 여부를 결정지을 현물 거래량 증가와 47,500달러 저항 돌파 여부를 주목해야 합니다. 또한 테더 준비금 건전성에 대한 시장의 정밀 검증 결과와 하방 지지선인 45,523달러 방어 여부가 중요 변수입니다."
+            }
+          ]
+        },
+        "en": {
+          "title": "Bitcoin 2026-W51 Recap: $313M Short Liquidation Sparks $47K Reclaim Amid Extreme Fear",
+          "subtitle": "Macro headwinds from Japan's rate hike countered by massive derivative short squeeze and tokenization tailwinds",
+          "metaDescription": "Bitcoin rebounded to $47,209 in 2026-W51, driven by a $313M short liquidation cascade despite deep Extreme Fear (12/100). Full macro and technical analysis.",
+          "executiveSummary": "Bitcoin closed 2026-W51 virtually flat at $47,209 (0% net 7D change), concealing an eventful week marked by an intraday low of $45,523 and a peak of $47,478. Despite persistent macro pressure following Japan's landmark rate hike to a 31-year high, market dynamics abruptly pivoted when a cascade of over $313 million in short liquidations ignited a fierce relief rally. With the Crypto Fear & Greed Index pinned at an Extreme Fear reading of 12, the recovery was technical and structural rather than macro-driven, bolstered by SEC tokenization relief and progressive European tax decisions.",
+          "sections": [
+            {
+              "heading": "1. Weekly Key Events Recap",
+              "body": "The defining event of Week 51 was a sudden short squeeze that liquidated more than $313 million in BTC and ETH derivative positions across major exchanges. After dipping to $45,507 early in the week amid persistent risk aversion, prices rebounded violently through the $47,000 threshold to touch a high of $47,478. Fundamental catalysts supported the squeeze: SEC staff granted crucial regulatory relief for Bullish and Equiniti's 24/7 equity tokenization initiative, accelerating TradFi integration, while the French Parliament removed proposed stablecoin swap taxes from its 2027 fiscal budget, offering substantial relief to European liquidity channels alongside stabilized Texas mining grid operations."
+            },
+            {
+              "heading": "2. Macro Linkage (Rates, USD, Nasdaq & Liquidity)",
+              "body": "Macro conditions posed formidable crosswinds throughout the week. The Bank of Japan raised interest rates to a 31-year peak, renewing global scrutiny over cross-border carry trades and liquidity tightening. Alongside elevated US Treasury yields and lingering volatility in Nasdaq tech equities, digital assets faced strict macro headwinds. However, Bitcoin demonstrated notable decoupling resilience. The advance back to $47,209 was a classic liquidation-driven squeeze against overcrowded downside bets rather than a consequence of broad macroeconomic monetary easing, underscoring how internal crypto leverage dynamics can diverge from TradFi liquidity pressures."
+            },
+            {
+              "heading": "3. Market Sentiment & Institutional/ETF Flows",
+              "body": "Market psychology remained deeply depressed throughout the cycle. The Crypto Fear & Greed Index hovered at Extreme Fear levels between 10 and 12, demonstrating a striking divergence between prevailing retail gloom and the sharp price rebound. Despite sentiment suppression, Bitcoin dominance remained solid at 53.4%, signaling that capital favored blue-chip liquidity over speculative altcoins. Institutional sentiment received tangible validation through the SEC's nod to on-chain real-world asset (RWA) tokenization, reinforcing traditional finance's long-term commitment to digital asset infrastructure."
+            },
+            {
+              "heading": "4. Next Week Watchpoints & Key Levels",
+              "body": "Looking into the upcoming trading sessions, the primary objective is testing the sustainability of this short-driven advance. Overhead resistance is firmly pegged at $47,500 and $48,500, requiring sustained spot volume confirmation to prevent exhaustion. Downside support rests at the weekly base of $45,523, with secondary protection anchored at $44,200. Traders must also monitor scrutiny surrounding Tether's reserve disclosures, as any unexpected reserve friction could trigger volatility, while verifying whether institutional spot inflows match derivative enthusiasm."
+            }
+          ],
+          "keyTakeaways": [
+            "Bitcoin completed Week 51 flat at $47,209 (0% 7D), oscillating between a low of $45,523 and a high of $47,478.",
+            "Over $313 million in BTC and ETH short contracts were liquidated, driving the reclaim of the $47,000 level.",
+            "Japan's 31-year high interest rate hike failed to suppress prices despite pushing sentiment to Extreme Fear (12/100).",
+            "SEC regulatory relief for Bullish/Equiniti tokenization and French tax relief reinforced institutional fundamentals.",
+            "Key overhead resistance is identified at $47,500 and $48,500, with initial downside defense at $45,523 and $44,200."
+          ],
+          "faq": [
+            {
+              "q": "What caused the sharp Bitcoin price rebound this week?",
+              "a": "The primary catalyst was a violent short squeeze that liquidated over $313 million in BTC and ETH derivatives across major exchanges. This technical squeeze was reinforced by fundamental news, including SEC regulatory relief for equity tokenization and France dropping its proposed stablecoin swap tax."
+            },
+            {
+              "q": "How did macroeconomic developments impact Bitcoin?",
+              "a": "Macro headwinds were pronounced, led by Japan raising interest rates to a 31-year high and elevated Treasury yields, which held market sentiment in Extreme Fear (12/100). However, Bitcoin decoupled technically as crowded short bets were forced to close."
+            },
+            {
+              "q": "What are the key technical levels to watch for next week?",
+              "a": "Crucial resistance sits at $47,500 and $48,500. On the downside, immediate support is established at $45,523, followed by a secondary base at $44,200, alongside monitoring Tether reserve scrutiny."
+            }
+          ]
+        },
+        "ja": {
+          "title": "【2026年第51週】ビットコイン週次レポート：3.13億ドルのショート清算と極度の恐怖の中で4.7万ドル奪還",
+          "subtitle": "日銀の31年ぶり利上げショックを乗り越え、デリバティブ清算と証券トークン化の進展で急反発",
+          "metaDescription": "2026年第51週のビットコインは、市場センチメントが「極度の恐怖(12)」に沈む中、3億1,300万ドルのショート清算を背景に47,000ドル台を回復しました。マクロ環境と主要水準を解説します。",
+          "executiveSummary": "2026年第51週のビットコインは、週初に45,523ドルまで下落し市場心理が「極度の恐怖（10〜12）」に落ち込んだものの、主要取引所で3億1,300万ドル規模のショートポジション強制清算が発生し、週間高値47,478ドルまで反発して47,209ドル（週間変動率0%）で引けました。日本銀行が31年ぶりの水準へと利上げを実施する中、米SECによる株式トークン化への規制緩和やフランスのステーブルコイン課税撤回が下値を支えました。マクロの緩和ではなく過密なショートの踏み上げによる上昇であるため、継続的な現物需要の確認が鍵となります。",
+          "sections": [
+            {
+              "heading": "1. 週間の主要イベント振り返り",
+              "body": "今週の暗号資産市場における最大の転換点は、デリバティブ市場で発生した3億1,300万ドル規模のBTC・ETHショート清算カスケードでした。週初は45,507ドル近辺まで売られ軟調に推移していましたが、過度な弱気ポジションが強制決済されたことで一気に47,000ドルを奪還し、47,478ドルの週間高値を記録しました。ファンダメンタルズ面では、米SECスタッフがBullishとEquinitiによる24時間年中無休の株式トークン化計画に対して規制免除を認め、伝統的金融資産のオンチェーン化が進展しました。さらに仏議会が2027年予算案からステーブルコイン交換への課税案を撤回し、規制リスクが大幅に後退しました。"
+            },
+            {
+              "heading": "2. マクロ経済との連動性（金利・ドル・ナスダック）",
+              "body": "マクロ経済環境は依然としてリスク資産に強い緊張感を与えています。日銀が政策金利を31年ぶりの高水準へ引き上げたことで円キャリートレードの巻き戻し懸念が再燃し、米長期金利の高止まりやナスダックのハイテク株のボラティリティが市場の上値を抑えました。しかし、ビットコインはこのマクロ的逆風の中でも強い反発力を発揮しました。今回の47,000ドル回復は、広範なマクロ流動性拡大によるものではなく、弱気に偏りすぎたショート勢が踏み上げられたことによるテクニカルな急伸という性格を強く持っています。"
+            },
+            {
+              "heading": "3. 市場心理と機関投資家・ETFの資金動向",
+              "body": "市場のセンチメントは週を通じて極度の萎縮状態にありました。暗号資産恐怖・強欲指数は一時10まで低下し、反発後も12（極度の恐怖）にとどまるなど、価格の上昇と心理指標の間で顕著な乖離が見られました。一方で、ビットコインの市場ドミナンスは53.4%と底堅く推移し、不透明な局面における質の高い暗号資産への資金集中が確認されました。また、SECのトークン化認可は、伝統的金融機関がブロックチェーン基盤のインフラに本格参入する強力な足がかりとなり、中長期的な機関資金受け入れ態勢の整備が進んでいます。"
+            },
+            {
+              "heading": "4. 来週の注目ポイントと主要価格水準",
+              "body": "次週は、今回のショートスクイズによる自律反発が本格的な上昇トレンドに転換できるかが焦点となります。テクニカルな上値抵抗線としては直近高値圏である47,500ドル、および48,500ドルが意識されます。下値支持線は週安値の45,523ドル、および44,200ドルが防衛ラインとなります。また、47,000ドル台を固めるためには現物市場での出来高増加が不可欠であり、あわせて潜在的な懸念材料であるテザー（Tether）の準備資産に対する精査動向にも警戒が必要です。"
+            }
+          ],
+          "keyTakeaways": [
+            "ビットコインは週間変動率0%（始値・終値とも$47,209）で引けたものの、安値$45,523から高値$47,478と荒い値動きを展開。",
+            "3億1,300万ドル規模のBTC・ETHショートポジションが強制清算され、$47,000台回復を牽引。",
+            "日銀の31年ぶり利上げにもかかわらず市場は踏み上げ主導で上昇、恐怖・強欲指数は12（極度の恐怖）に据え置き。",
+            "米SECの株式トークン化規制免除とフランスのステーブルコイン課税撤回が構造的な追い風に。",
+            "上値抵抗線は$47,500と$48,500、下値支持線は$45,523および$44,200を想定。"
+          ],
+          "faq": [
+            {
+              "q": "今週のビットコイン急反発の主な要因は何ですか？",
+              "a": "最大の要因は、過密状態にあった3億1,300万ドル以上のショートポジションが連鎖的に清算されたショートスクイズです。さらに米SECによる株式トークン化への規制免除やフランスの課税撤回といった好材料が加わり、45,523ドルから47,478ドルまでの急上昇を後押ししました。"
+            },
+            {
+              "q": "マクロ経済の動向はビットコインにどのように影響しましたか？",
+              "a": "日銀による31年ぶりの利上げや米金利の高止まりにより、市場のセンチメントは「極度の恐怖（12）」に抑え込まれました。しかし、ビットコイン内部のポジション解消による踏み上げ圧力がマクロの警戒感を上回り、力強い反発を示しました。"
+            },
+            {
+              "q": "来週注視すべき主要な変数と価格帯は何ですか？",
+              "a": "上値レジスタンスの47,500ドル突破と現物出来高の追随が焦点です。下値では45,523ドルのサポート維持が重要であり、テザー準備資産に対する市場の監視動向にも注意を払う必要があります。"
+            }
+          ]
+        },
+        "zh": {
+          "title": "【2026年第51周】比特币周报：3.13亿美元空头遭清算，极度恐慌中强力收复4.7万美元",
+          "subtitle": "消化日本31年最高加息冲击，衍生品轧空与合规代币化利好助推BTC逆势反弹",
+          "metaDescription": "2026年第51周，比特币在市场深陷‘极度恐慌’(12/100)之际，凭借3.13亿美元空头爆仓轧空，强势重回47,000美元上方。深度解析宏观联动与关键点位。",
+          "executiveSummary": "2026年第51周，比特币开盘与收盘价均维持在47,209美元（周涨跌幅0%），但在周内经历了45,523美元低点至47,478美元高点的剧烈震荡。在日本央行将利率上调至31年新高、美债收益率攀升的宏观逆风下，恐慌与贪婪指数深陷12（极度恐慌）。然而，随着主流交易所超过3.13亿美元空头仓位被强制清算，叠加SEC对股票代币化开绿灯及法国撤销稳定币税提案，比特币走出了一轮由轧空驱动的强劲反弹，成功站稳47,000美元大关。",
+          "sections": [
+            {
+              "heading": "1. 周内核心事件复盘",
+              "body": "本周加密市场最引人注目的行情转折点，是各主要衍生品交易所爆发的逾3.13亿美元BTC和ETH空头清算潮。周初比特币一度跌至45,507美元附近的低迷区间，但随着过度拥挤的做空盘被强制平仓，价格短时间内突破47,000美元阻力，最高触及47,478美元。在基本面方面，美国SEC工作人员为Bullish与Equiniti的7x24小时股票代币化项目批准了监管救济，传统金融与链上资产的融合迈出实质一步；同时，法国国民议会在2027年预算案中撤销了针对稳定币兑换的征税提案，有效消除了欧洲市场的监管隐忧。"
+            },
+            {
+              "heading": "2. 宏观经济联动（利率·美元·纳斯达克）",
+              "body": "宏观层面上，流动性收紧的阴霾依然笼罩全球风险市场。日本央行将关键利率上调至31年来的最高水平，引发了对日元套息交易逆转的警惕；与此同时，美债收益率居高不下，纳斯达克科技股波动频繁。但比特币在本轮震荡中展现出了独特的韧性。需要清醒认识到的是，本次收复47,209美元并非源于宏观货币政策转向宽松，而是一次典型的由衍生品过热做空遭狙击而引发的轧空反弹，市场内部杠杆出清暂时主导了资产定价。"
+            },
+            {
+              "heading": "3. 市场情绪及机构·ETF资金流向",
+              "body": "全周市场情绪持续受到显著压制。加密恐惧与贪婪指数在10至12区间徘徊，始终处于“极度恐慌”状态，与价格的剧烈反弹形成了极为鲜明的背离。然而，比特币的市场主导地位（Dominance）坚挺在53.4%，表明机构与存量资金更倾向于在避险龙头资产中抱团。此外，SEC对代币化基础设施的豁免展现了监管层对真实世界资产（RWA）创新的包容态度，为传统金融机构进军数字资产储备奠定了长期通道。"
+            },
+            {
+              "heading": "4. 下周观察重点及核心价格区间",
+              "body": "展望下周，行情的关键在于此轮空头踩踏诱发的反弹能否获得现货买盘的实质性跟进。技术形态上，上方首要阻力位在47,500美元及48,500美元附近，若要打破中期震荡格局需伴随现货交易量放大；下方重要支撑位为周内低点45,523美元及次级防线44,200美元。投资者还需密切留意市场对Tether储备健康状况的审查进展，防范潜在线下流动性摩擦演变为市场下行风险。"
+            }
+          ],
+          "keyTakeaways": [
+            "比特币本周录得0%净变动（开盘与收盘均为$47,209），周内振幅介于$45,523至$47,478之间。",
+            "衍生品市场超3.13亿美元BTC与ETH空单爆仓，推动币价强劲收复47,000美元大关。",
+            "日本央行实施31年来最高加息，恐慌与贪婪指数持续处于12（极度恐慌）水平。",
+            "SEC放行股票代币化监管救济，法国议会撤销稳定币兑换税，基本面支撑扎实。",
+            "关键上方阻力位为$47,500和$48,500，关键下方支撑位锁定在$45,523和$44,200。"
+          ],
+          "faq": [
+            {
+              "q": "本周比特币价格急剧反弹的核心诱因是什么？",
+              "a": "主要诱因是主要交易所内过度拥挤的空头仓位遭遇强制清算，全网空单爆仓逾3.13亿美元，形成了剧烈的轧空反弹。此外，SEC批准股票代币化监管救济以及法国取消稳定币税收提案，为多头反攻提供了坚实基本面助力。"
+            },
+            {
+              "q": "宏观经济指标如何影响本周的比特币走势？",
+              "a": "日本央行加息至31年高位及美债收益率高企令宏观流动性受限，导致恐惧指数深陷12（极度恐慌）。但比特币凭借内部杠杆的自我修正与轧空效应，逆势抵御了宏观层面的利空冲击。"
+            },
+            {
+              "q": "下周交易中需要特别关注哪些变量与点位？",
+              "a": "需重点观察比特币能否在47,000美元上方获得现货成交量支持并突破47,500美元阻力，同时关注45,523美元支撑防线，并警惕Tether储备审查可能带来的短期扰动。"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
