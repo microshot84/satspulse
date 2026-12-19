@@ -423,6 +423,93 @@
     .kv-row span:first-child { color: var(--text-muted); }
     .kv-row.sep { padding-top: 5px; border-top: 1px solid var(--border-soft); }
 
+    /* ==================== REGIONAL LOCALIZED PULSE STRIP ==================== */
+    .regional-panel {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .regional-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .regional-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .regional-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .regional-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .regional-tile {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+    .regional-tile:hover {
+      border-color: var(--btc-border);
+    }
+    .regional-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .regional-tile-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .regional-tile-val {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .regional-tile-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .regional-tile-desc {
+      margin: 0;
+      font-size: 11.8px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      margin-top: auto;
+    }
+
     /* ==================== CHART ==================== */
     .section-head {
       display: flex;
@@ -1306,6 +1393,7 @@
       .archive-grid { grid-template-columns: repeat(2, 1fr); }
       .duel-grid { grid-template-columns: 1fr; }
       .sp-tools-grid { grid-template-columns: 1fr; }
+      .regional-grid { grid-template-columns: 1fr; }
       .analysis-steps { grid-template-columns: 1fr; }
       .weekly-spotlight-body { grid-template-columns: 1fr; }
       .weekly-actions { flex-direction: row; flex-wrap: wrap; }
@@ -1443,8 +1531,9 @@
             </div>
           </div>
 
-          <!-- KPI 4: Kimchi Premium (KO) or BTC Dominance (EN/JA/ZH) -->
+          <!-- KPI 4: Language-Specialized Metric (KO: Kimchi Premium | EN: Global Macro/DXY | JA: JPY ATH | ZH: Asia Session) -->
           <div class="card card-pad kpi-card">
+            <!-- KO: Kimchi Premium & USD/KRW -->
             <div id="kpi-kimchi">
               <div class="kpi-top">
                 <span class="kpi-label">김치프리미엄 (업비트)</span>
@@ -1453,20 +1542,67 @@
               <div class="kv-list tabular">
                 <div class="kv-row"><span>업비트 (KRW)</span><strong id="kimp-upbit">--</strong></div>
                 <div class="kv-row"><span>글로벌 환산</span><span id="kimp-global">--</span></div>
-                <div class="kv-row sep"><span>차액</span><strong style="color: var(--btc-deep);" id="kimp-spread">--</strong></div>
+                <div class="kv-row sep"><span id="kimp-fx-label">차액 (환율 --)</span><strong style="color: var(--btc-deep);" id="kimp-spread">--</strong></div>
               </div>
             </div>
+
+            <!-- EN: Global Macro (DXY · Dominance · Spot Vol) -->
             <div id="kpi-dominance" class="hidden">
               <div class="kpi-top">
-                <span class="kpi-label" data-i18n="kpiDom">BTC Dominance</span>
-                <span class="pill pill-orange tabular" id="dom-pill">--</span>
+                <span class="kpi-label" data-i18n="kpiMacroEn">GLOBAL MACRO · DXY</span>
+                <span class="pill pill-blue tabular" id="en-dxy-pill">DXY --</span>
               </div>
-              <div class="kpi-val tabular" id="mcap-kpi-val">--</div>
-              <div class="bar-track" style="margin-top: 10px;">
+              <div class="kv-list tabular">
+                <div class="kv-row"><span>BTC Dominance</span><strong id="dom-pill">--</strong></div>
+                <div class="kv-row"><span>24h Spot Vol</span><strong id="en-vol-val">--</strong></div>
+                <div class="kv-row sep"><span>BTC Cap</span><strong style="color: var(--btc-deep);" id="mcap-kpi-val">--</strong></div>
+              </div>
+              <div class="bar-track" style="margin-top: 8px; height: 5px;">
                 <div class="bar-fill" id="dom-bar" style="width: 56%;"></div>
               </div>
             </div>
+
+            <!-- JA: JPY ATH Distance & USD/JPY -->
+            <div id="kpi-ja" class="hidden">
+              <div class="kpi-top">
+                <span class="kpi-label" data-i18n="kpiJaAth">円建て ATH 比較</span>
+                <span class="pill pill-orange tabular" id="ja-ath-pill">--</span>
+              </div>
+              <div class="kpi-val tabular" style="font-size: 21px; margin-top: 10px;" id="ja-btc-jpy">¥--</div>
+              <div class="bar-track" style="margin-top: 8px;">
+                <div class="bar-fill" id="ja-ath-bar" style="width: 0%;"></div>
+              </div>
+              <div class="kpi-sub tabular" style="display:flex;justify-content:space-between;gap:6px;margin-top:6px;">
+                <span id="ja-ath-ref">ATH --</span>
+                <strong id="ja-usdjpy-ref">¥--/$</strong>
+              </div>
+            </div>
+
+            <!-- ZH: Asia Session & Liquidity -->
+            <div id="kpi-zh" class="hidden">
+              <div class="kpi-top">
+                <span class="kpi-label" data-i18n="kpiZhAsia">亚洲盘 · 流动性</span>
+                <span class="pill pill-orange tabular" id="zh-session-pill">--</span>
+              </div>
+              <div class="kv-list tabular">
+                <div class="kv-row"><span>亚洲盘 (08-16 UTC+8)</span><strong id="zh-asia-ret">--</strong></div>
+                <div class="kv-row"><span>24H 现货成交额</span><strong id="zh-vol-val">--</strong></div>
+                <div class="kv-row sep"><span>BTC 市占率 · 汇率</span><strong style="color: var(--btc-deep);" id="zh-dom-fx">--</strong></div>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <!-- REGIONAL LOCALIZED PULSE STRIP (Tailored per Language: KO / EN / JA / ZH) -->
+        <div id="regional-pulse" class="regional-panel" aria-label="Localized Market Indicators">
+          <div class="regional-head">
+            <div class="regional-head-left">
+              <span class="pill pill-orange" id="regional-badge">--</span>
+              <h2 class="regional-title" id="regional-title">--</h2>
+            </div>
+            <span class="status-meta mono" id="regional-meta">--</span>
+          </div>
+          <div class="regional-grid" id="regional-grid"></div>
         </div>
       </section>
 
@@ -1906,7 +2042,7 @@
         liveLabel: 'LIVE', cachedLabel: 'LOADING',
         tickJustNow: 'Updated just now', tickAgo: (s) => `Updated ${s}s ago`,
         kpiPrice: 'BTC / USD', kpiRange: '24h Range', kpiSpot: 'Spot', lowLabel: 'Low', highLabel: 'High',
-        kpiFng: 'Fear & Greed', kpiDom: 'BTC Dominance',
+        kpiFng: 'Fear & Greed', kpiDom: 'BTC Dominance', kpiMacroEn: 'GLOBAL MACRO · DXY', kpiJaAth: 'JPY ATH Position', kpiZhAsia: 'Asia Session & Liquidity',
         chartTitle: 'Price Trend', chartSubtitle: 'Interactive spot price history (USD)',
         chartLoading: 'Loading real-time chart...',
         adLabel: 'Advertisement', adSlot1Desc: 'Responsive Horizontal Banner Slot (728×90)', adSlot2Desc: 'In-Article Native Ad Slot', adSlot3Desc: 'Sidebar Rectangle Slot (300×250)',
@@ -1977,7 +2113,7 @@
         liveLabel: 'LIVE', cachedLabel: '연결 중',
         tickJustNow: '방금 업데이트', tickAgo: (s) => `${s}초 전 업데이트`,
         kpiPrice: 'BTC / USD', kpiRange: '24시간 변동폭', kpiSpot: '현물', lowLabel: '저가', highLabel: '고가',
-        kpiFng: '공포 · 탐욕 지수', kpiDom: 'BTC 도미넌스',
+        kpiFng: '공포 · 탐욕 지수', kpiDom: 'BTC 도미넌스', kpiMacroEn: 'GLOBAL MACRO · DXY', kpiJaAth: '円建て ATH 比較', kpiZhAsia: '亚洲盘 · 流动性',
         chartTitle: '가격 추세 차트', chartSubtitle: '기간별 비트코인 현물 가격 흐름 (USD)',
         chartLoading: '실시간 차트 데이터 불러오는 중...',
         adLabel: '광고', adSlot1Desc: '반응형 가로 배너 슬롯 (728×90)', adSlot2Desc: '본문 내 네이티브 광고 슬롯', adSlot3Desc: '사이드바 사각형 슬롯 (300×250)',
@@ -2048,7 +2184,7 @@
         liveLabel: 'LIVE', cachedLabel: '読込中',
         tickJustNow: 'たった今更新', tickAgo: (s) => `${s}秒前に更新`,
         kpiPrice: 'BTC / USD', kpiRange: '24時間レンジ', kpiSpot: '現物', lowLabel: '安値', highLabel: '高値',
-        kpiFng: '恐怖・強欲指数', kpiDom: 'BTCドミナンス',
+        kpiFng: '恐怖・強欲指数', kpiDom: 'BTCドミナンス', kpiMacroEn: 'GLOBAL MACRO · DXY', kpiJaAth: '円建て ATH 比較', kpiZhAsia: '亚洲盘 · 流动性',
         chartTitle: '価格トレンド', chartSubtitle: '期間別ビットコイン現物価格推移 (USD)',
         chartLoading: 'チャートデータを読み込み中...',
         adLabel: '広告', adSlot1Desc: 'レスポンシブ横型バナー枠 (728×90)', adSlot2Desc: '記事内ネイティブ広告枠', adSlot3Desc: 'サイドバー広告枠 (300×250)',
@@ -2119,7 +2255,7 @@
         liveLabel: 'LIVE', cachedLabel: '加载中',
         tickJustNow: '刚刚更新', tickAgo: (s) => `${s}秒前更新`,
         kpiPrice: 'BTC / USD', kpiRange: '24小时区间', kpiSpot: '现货', lowLabel: '最低', highLabel: '最高',
-        kpiFng: '恐惧与贪婪', kpiDom: 'BTC 市占率',
+        kpiFng: '恐惧与贪婪', kpiDom: 'BTC 市占率', kpiMacroEn: 'GLOBAL MACRO · DXY', kpiJaAth: '円建て ATH 比較', kpiZhAsia: '亚洲盘 · 流动性',
         chartTitle: '价格趋势图', chartSubtitle: '比特币现货历史价格走势 (USD)',
         chartLoading: '正在加载实时图表...',
         adLabel: '广告', adSlot1Desc: '自适应横幅广告位 (728×90)', adSlot2Desc: '文章内嵌原生广告位', adSlot3Desc: '侧边栏矩形广告位 (300×250)',
@@ -2220,13 +2356,24 @@
         change24h: null,
         low24h: null,
         high24h: null,
+        vol24hUsd: null,
         upbitKrw: null,
+        upbitChange24h: null,
+        upbitLow24h: null,
+        upbitHigh24h: null,
         kimpSource: '업비트',
         dom: null,
         fngVal: null,
-        fngClass: null
+        fngClass: null,
+        jpyPrice: null,
+        jpyChange24h: null,
+        jpyAth: null,
+        jpyAthChangePct: null,
+        jpyAthDate: null,
+        jpyAthIsLive: false
       },
-      fx: { KRW: 1410, JPY: 154, CNY: 7.25, EUR: 0.94 },
+      fx: { KRW: 1410, JPY: 154, CNY: 7.25, EUR: 0.94, GBP: 0.79, CAD: 1.40, SEK: 10.85, CHF: 0.89 },
+      asiaSession: { retPct: null, highUsd: null, lowUsd: null, ampPct: null, candleCount: 0 },
       charts: { '24H': null, '7D': null, '30D': null, '90D': null }
     };
 
@@ -2261,6 +2408,371 @@
         return `≈ ${base} (约 ${(localVal / 1e4).toFixed(1)}万元)`;
       }
       return `≈ ${base} ${cur}`;
+    }
+
+    // ICE US Dollar Index (DXY) exact geometric weighted basket from live open.er-api.com USD rates
+    function computeDxy() {
+      const f = state.fx;
+      if (!f.EUR || !f.JPY || !f.GBP || !f.CAD || !f.SEK || !f.CHF) return null;
+      const val =
+        50.14348112 *
+        Math.pow(f.EUR, 0.576) *
+        Math.pow(f.JPY, 0.136) *
+        Math.pow(f.GBP, 0.119) *
+        Math.pow(f.CAD, 0.091) *
+        Math.pow(f.SEK, 0.042) *
+        Math.pow(f.CHF, 0.036);
+      return Number.isFinite(val) ? val : null;
+    }
+
+    function fmtVolUsd(v) {
+      if (v == null || !Number.isFinite(v) || v <= 0) return '--';
+      if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+      if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M';
+      return fmtUsd(v);
+    }
+
+    function fmtJpy(n) {
+      if (n == null || !Number.isFinite(n)) return '¥--';
+      return '¥' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function fmtCny(n) {
+      if (n == null || !Number.isFinite(n)) return '¥--';
+      return '¥' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function getAsiaSessionClock() {
+      const now = new Date();
+      const bj = new Date(now.getTime() + 8 * 3600 * 1000);
+      const hh = bj.getUTCHours();
+      const mi = String(bj.getUTCMinutes()).padStart(2, '0');
+      const hhStr = String(hh).padStart(2, '0');
+      let phase = 'us';
+      let labelZh = '美盘主导';
+      let cls = 'pill-blue';
+      if (hh >= 8 && hh < 16) {
+        phase = 'asia';
+        labelZh = '亚洲盘活跃';
+        cls = 'pill-orange';
+      } else if (hh >= 16 && hh < 22) {
+        phase = 'eu';
+        labelZh = '欧美盘交接';
+        cls = 'pill-purple';
+      }
+      return { timeStr: `${hhStr}:${mi} UTC+8`, phase, labelZh, cls };
+    }
+
+    function getJpyMetrics() {
+      const d = state.live;
+      const curJpy = d.jpyPrice || (d.priceUsd != null ? d.priceUsd * state.fx.JPY : null);
+      if (curJpy == null) return { curJpy: null, athJpy: null, pctFromAth: null, progressPct: 0, isLive: false };
+      const fallbackAth = Math.max(curJpy, 126000 * state.fx.JPY);
+      const athJpy = (d.jpyAth && d.jpyAth >= curJpy) ? d.jpyAth : (d.jpyAthIsLive ? Math.max(d.jpyAth, curJpy) : fallbackAth);
+      const pctFromAth = ((curJpy - athJpy) / Math.max(athJpy, 1)) * 100;
+      const progressPct = Math.min(Math.max((curJpy / Math.max(athJpy, 1)) * 100, 5), 100);
+      return { curJpy, athJpy, pctFromAth, progressPct, isLive: !!d.jpyAthIsLive };
+    }
+
+    function renderRegionalPulse() {
+      const lang = state.lang;
+      const d = state.live;
+      const badgeEl = $('regional-badge');
+      const titleEl = $('regional-title');
+      const metaEl = $('regional-meta');
+      const gridEl = $('regional-grid');
+      if (!badgeEl || !gridEl) return;
+
+      const latestBriefing = state.briefingsData && Array.isArray(state.briefingsData.briefings) ? state.briefingsData.briefings[0] : null;
+      const amp24h = (d.low24h && d.high24h && d.low24h > 0) ? ((d.high24h - d.low24h) / d.low24h) * 100 : null;
+      const dxy = computeDxy();
+
+      if (lang === 'ko') {
+        badgeEl.textContent = '🇰🇷 한국 투자자 특화';
+        titleEl.textContent = '김치프리미엄 · 원화 체감 수익률 분석';
+        metaEl.textContent = `USD/KRW ₩${state.fx.KRW.toFixed(1)}`;
+
+        const globalKrw = d.priceUsd != null ? d.priceUsd * state.fx.KRW : null;
+        const kimp = (globalKrw && d.upbitKrw) ? ((d.upbitKrw - globalKrw) / globalKrw) * 100 : null;
+        const spread = (globalKrw && d.upbitKrw) ? (d.upbitKrw - globalKrw) : null;
+
+        let kimpTag = '--', kimpPillCls = 'pill-gray', kimpDesc = '실시간 국내외 거래소 가격 데이터를 불러오는 중입니다.';
+        if (kimp != null) {
+          if (kimp < -0.5) {
+            kimpTag = '역프리미엄'; kimpPillCls = 'pill-green';
+            kimpDesc = '글로벌 시세보다 국내 가격이 낮은 구간입니다. 국내 매도 압력 또는 환율 급등 영향일 수 있습니다.';
+          } else if (kimp <= 2.5) {
+            kimpTag = '정상 구간'; kimpPillCls = 'pill-blue';
+            kimpDesc = '국내외 가격 괴리가 안정적인 균형 구간에 머물러 있어 환율 왜곡 부담이 적습니다.';
+          } else if (kimp <= 5.0) {
+            kimpTag = '국내 매수 우위'; kimpPillCls = 'pill-orange';
+            kimpDesc = '국내 현물 매수세가 글로벌 대비 강하게 유입되는 구간입니다. 추격 매수 시 괴리 축소 변동에 유의하세요.';
+          } else {
+            kimpTag = '과열 주의'; kimpPillCls = 'pill-red';
+            kimpDesc = '김치프리미엄이 5%를 넘어 단기 과열 신호가 감지됩니다. 글로벌 조정 시 국내 낙폭이 커질 수 있습니다.';
+          }
+        }
+
+        const krwChg = d.upbitChange24h != null ? d.upbitChange24h : d.change24h;
+        const usdChg = d.change24h;
+        const fxGap = (krwChg != null && usdChg != null) ? (krwChg - usdChg) : null;
+        let retDesc = '달러(USD) 기준 변동률과 국내 원화 거래소 체감 수익률을 실시간 대조합니다.';
+        if (fxGap != null) {
+          if (fxGap > 0.25) {
+            retDesc = `원화 체감 수익률이 달러 대비 +${fxGap.toFixed(2)}%p 높습니다. 원화 약세 또는 국내 프리미엄 확대 영향입니다.`;
+          } else if (fxGap < -0.25) {
+            retDesc = `원화 체감 수익률이 달러 대비 ${fxGap.toFixed(2)}%p 낮습니다. 원화 강세 또는 김프 축소 영향이 반영되었습니다.`;
+          } else {
+            retDesc = '원화 체감 변동률과 글로벌 달러 변동률이 거의 동일하게 동조화되고 있습니다.';
+          }
+        }
+
+        const loKrw = d.upbitLow24h || (d.low24h != null ? d.low24h * state.fx.KRW : null);
+        const hiKrw = d.upbitHigh24h || (d.high24h != null ? d.high24h * state.fx.KRW : null);
+        const krwAmp = (loKrw && hiKrw && loKrw > 0) ? ((hiKrw - loKrw) / loKrw) * 100 : amp24h;
+
+        gridEl.innerHTML = `
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">김치프리미엄 괴리 해석 (${esc(d.kimpSource)})</span>
+              <span class="pill ${kimpPillCls} tabular">${esc(kimpTag)}</span>
+            </div>
+            <div class="regional-tile-val tabular" style="color:${kimp != null && kimp >= 3 ? 'var(--btc-deep)' : 'var(--text)'};">${kimp != null ? `${kimp >= 0 ? '+' : ''}${kimp.toFixed(2)}%` : '--'}</div>
+            <div class="regional-tile-meta tabular">
+              <span>1 BTC 차액 ${spread != null ? `${spread >= 0 ? '+' : '-'}${fmtKrw(Math.abs(spread))}` : '--'}</span>
+              <span>환율 ₩${Math.round(state.fx.KRW).toLocaleString('en-US')}</span>
+            </div>
+            <p class="regional-tile-desc">${esc(kimpDesc)}</p>
+          </div>
+
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">원화(KRW) 체감 수익률 (24H)</span>
+              <span class="pill ${krwChg != null ? (krwChg >= 0 ? 'pill-green' : 'pill-red') : 'pill-gray'} tabular">${krwChg != null ? `${krwChg >= 0 ? '+' : ''}${krwChg.toFixed(2)}%` : '--'}</span>
+            </div>
+            <div class="regional-tile-val tabular">${d.upbitKrw != null ? fmtKrw(d.upbitKrw) : (globalKrw != null ? fmtKrw(globalKrw) : '--')}</div>
+            <div class="regional-tile-meta tabular">
+              <span>달러 기준 ${usdChg != null ? `${usdChg >= 0 ? '+' : ''}${usdChg.toFixed(2)}%` : '--'}</span>
+              <span>체감 차이 ${fxGap != null ? `${fxGap >= 0 ? '+' : ''}${fxGap.toFixed(2)}%p` : '--'}</span>
+            </div>
+            <p class="regional-tile-desc">${esc(retDesc)}</p>
+          </div>
+
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">원화 24시간 변동폭</span>
+              <span class="pill pill-orange tabular">${krwAmp != null ? `진폭 ${krwAmp.toFixed(2)}%` : '--'}</span>
+            </div>
+            <div class="regional-tile-val tabular" style="font-size:15.5px;">${loKrw && hiKrw ? `${fmtKrw(loKrw)} ~ ${fmtKrw(hiKrw)}` : '--'}</div>
+            <div class="regional-tile-meta tabular">
+              <span>글로벌 환산가 ${globalKrw != null ? fmtKrw(globalKrw) : '--'}</span>
+              <span>${esc(d.kimpSource)} 기준</span>
+            </div>
+            <p class="regional-tile-desc">${krwAmp != null ? (krwAmp >= 5 ? '최근 24시간 원화 변동폭이 확대되어 분할 대응이 유리한 장세입니다.' : '최근 24시간 원화 변동폭이 비교적 안정적인 범위 내에서 움직이고 있습니다.') : '실시간 원화 변동폭 데이터를 집계 중입니다.'}</p>
+          </div>
+        `;
+      } else if (lang === 'en') {
+        badgeEl.textContent = '🇺🇸 Global Macro & Institutional';
+        titleEl.textContent = 'DXY · Macro Linkage & Spot ETF Liquidity';
+        metaEl.textContent = dxy != null ? `ICE DXY ${dxy.toFixed(2)} · EUR/USD ${(1 / state.fx.EUR).toFixed(4)}` : 'Global Macro Feed';
+
+        let dxyTag = '--', dxyCls = 'pill-gray', dxyDesc = 'Calculating live ICE-weighted USD basket index from global FX rates.';
+        if (dxy != null) {
+          if (dxy < 100) {
+            dxyTag = 'Soft USD'; dxyCls = 'pill-green';
+            dxyDesc = 'Sub-100 DXY historically creates a tailwind for global dollar liquidity and Bitcoin risk appetite.';
+          } else if (dxy <= 104.5) {
+            dxyTag = 'Balanced USD'; dxyCls = 'pill-blue';
+            dxyDesc = 'Dollar index sits in a neutral band; BTC direction hinges more on US yields, Nasdaq tone, and ETF flows.';
+          } else {
+            dxyTag = 'Strong USD'; dxyCls = 'pill-red';
+            dxyDesc = 'Elevated dollar strength (>104.5) tightens financial conditions and often acts as a near-term macro headwind.';
+          }
+        }
+
+        const macroLine = latestBriefing?.content?.en?.analysis?.macroLink
+          || 'Bitcoin maintains high sensitivity to US 10Y Treasury yields, Fed rate-path expectations, and Nasdaq tech risk sentiment.';
+        const etfSourcesCount = latestBriefing && Array.isArray(latestBriefing.sources)
+          ? latestBriefing.sources.filter((s) => classifyNews(s.title) === 'etf').length
+          : 0;
+        const sentKey = latestBriefing?.sentiment || 'neutral';
+        const sentCls = sentKey === 'bullish' ? 'pill-green' : (sentKey === 'bearish' ? 'pill-red' : 'pill-gray');
+
+        const s30 = state.charts['30D'];
+        let mom30 = null;
+        if (s30 && s30.values && s30.values.length >= 2) {
+          const first = s30.values[0];
+          const last = d.priceUsd != null ? d.priceUsd : s30.values[s30.values.length - 1];
+          if (first > 0) mom30 = ((last - first) / first) * 100;
+        }
+
+        gridEl.innerHTML = `
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">US Dollar Index (DXY Proxy)</span>
+              <span class="pill ${dxyCls} tabular">${esc(dxyTag)}</span>
+            </div>
+            <div class="regional-tile-val tabular">${dxy != null ? dxy.toFixed(2) : '--'}</div>
+            <div class="regional-tile-meta tabular">
+              <span>EUR/USD ${(1 / state.fx.EUR).toFixed(4)}</span>
+              <span>USD/JPY ${state.fx.JPY.toFixed(1)}</span>
+            </div>
+            <p class="regional-tile-desc">${esc(dxyDesc)}</p>
+          </div>
+
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">Macro · Rates & Nasdaq Tone</span>
+              <span class="pill ${sentCls} tabular">${esc((I18N.en.sentimentMap[sentKey] || sentKey).toUpperCase())}</span>
+            </div>
+            <div class="regional-tile-val tabular">${mom30 != null ? `30D ${mom30 >= 0 ? '+' : ''}${mom30.toFixed(1)}%` : (d.change24h != null ? `24H ${d.change24h >= 0 ? '+' : ''}${d.change24h.toFixed(2)}%` : '--')}</div>
+            <div class="regional-tile-meta tabular">
+              <span>24H Amp ${amp24h != null ? amp24h.toFixed(2) + '%' : '--'}</span>
+              <span>FnG ${d.fngVal != null ? d.fngVal + '/100' : '--'}</span>
+            </div>
+            <p class="regional-tile-desc">${esc(macroLine)}</p>
+          </div>
+
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">Spot Liquidity & ETF Pulse</span>
+              <span class="pill pill-purple tabular">${d.dom != null ? `BTC.D ${d.dom.toFixed(1)}%` : 'BTC.D --'}</span>
+            </div>
+            <div class="regional-tile-val tabular">${fmtVolUsd(d.vol24hUsd)}</div>
+            <div class="regional-tile-meta tabular">
+              <span>24h Spot Volume</span>
+              <span>${etfSourcesCount > 0 ? `${etfSourcesCount} ETF headlines active` : 'Institutional watch'}</span>
+            </div>
+            <p class="regional-tile-desc">${d.dom != null ? (d.dom >= 55 ? 'High BTC dominance signals capital preference for Bitcoin & spot ETF liquidity over higher-beta altcoins.' : 'Moderate BTC dominance indicates broader liquidity rotation across the digital asset market.') : 'Tracking global spot market depth and institutional flow indicators.'}</p>
+          </div>
+        `;
+      } else if (lang === 'ja') {
+        const jm = getJpyMetrics();
+        badgeEl.textContent = '🇯🇵 日本市場・円建て特化';
+        titleEl.textContent = '円建て ATH 位置 · ドル円連動ボラティリティ';
+        metaEl.textContent = `USD/JPY ¥${state.fx.JPY.toFixed(2)} ${jm.isLive ? '· Live JPY ATH' : '· FX推計ATH'}`;
+
+        const athGapTxt = jm.pctFromAth != null ? (jm.pctFromAth >= -0.05 ? '最高値圏!' : `${jm.pctFromAth.toFixed(2)}%`) : '--';
+        const athPillCls = jm.pctFromAth != null ? (jm.pctFromAth >= -5 ? 'pill-green' : (jm.pctFromAth >= -15 ? 'pill-orange' : 'pill-blue')) : 'pill-gray';
+
+        let yenTag = '中立レンジ', yenCls = 'pill-blue', yenDesc = 'ドル円相場は中立水準にあり、BTC/JPYは主にドル建て現物価格に連動しています。';
+        if (state.fx.JPY >= 150) {
+          yenTag = '円安水準'; yenCls = 'pill-orange';
+          yenDesc = '150円以上の円安環境では、ドル建て価格が横ばいでも円建て評価額が底堅く推移しやすい傾向があります。';
+        } else if (state.fx.JPY < 140) {
+          yenTag = '円高方向'; yenCls = 'pill-green';
+          yenDesc = '円高進行局面ではドル建ての上昇幅が円建てリターンで一部相殺されるため為替動向に注意が必要です。';
+        }
+
+        const jpyLo = d.low24h != null ? d.low24h * state.fx.JPY : null;
+        const jpyHi = d.high24h != null ? d.high24h * state.fx.JPY : null;
+        const volTag = amp24h != null ? (amp24h >= 5 ? '変動拡大' : (amp24h >= 2.5 ? '通常水準' : '静穏')) : '--';
+        const volCls = amp24h != null ? (amp24h >= 5 ? 'pill-red' : (amp24h >= 2.5 ? 'pill-orange' : 'pill-green')) : 'pill-gray';
+
+        gridEl.innerHTML = `
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">円建て(JPY) 史上最高値(ATH) 位置</span>
+              <span class="pill ${athPillCls} tabular">${esc(athGapTxt)}</span>
+            </div>
+            <div class="regional-tile-val tabular">${jm.curJpy != null ? `${jm.progressPct.toFixed(1)}%` : '--'}</div>
+            <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${jm.progressPct.toFixed(1)}%;"></div></div>
+            <div class="regional-tile-meta tabular">
+              <span>現在 ${fmtJpy(jm.curJpy)}</span>
+              <span>ATH ${fmtJpy(jm.athJpy)}</span>
+            </div>
+            <p class="regional-tile-desc">${jm.pctFromAth != null ? (jm.pctFromAth >= -5 ? '円建て史上最高値まで5%以内の強気圏に位置しています。' : `円建て最高値更新まであと ${fmtJpy(Math.max(jm.athJpy - jm.curJpy, 0))} の距離です。`) : '円建てATHデータを取得中です。'}</p>
+          </div>
+
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">為替(USD/JPY) 円安インパクト</span>
+              <span class="pill ${yenCls} tabular">${esc(yenTag)}</span>
+            </div>
+            <div class="regional-tile-val tabular">¥${state.fx.JPY.toFixed(2)}</div>
+            <div class="regional-tile-meta tabular">
+              <span>円建て24H ${d.jpyChange24h != null ? `${d.jpyChange24h >= 0 ? '+' : ''}${d.jpyChange24h.toFixed(2)}%` : (d.change24h != null ? `${d.change24h >= 0 ? '+' : ''}${d.change24h.toFixed(2)}%` : '--')}</span>
+              <span>ドル建て24H ${d.change24h != null ? `${d.change24h >= 0 ? '+' : ''}${d.change24h.toFixed(2)}%` : '--'}</span>
+            </div>
+            <p class="regional-tile-desc">${esc(yenDesc)}</p>
+          </div>
+
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">円建て 24H ボラティリティ</span>
+              <span class="pill ${volCls} tabular">${esc(volTag)}</span>
+            </div>
+            <div class="regional-tile-val tabular">${amp24h != null ? `${amp24h.toFixed(2)}%` : '--'}</div>
+            <div class="regional-tile-meta tabular">
+              <span>安値 ${jpyLo != null ? '¥' + (jpyLo / 1e6).toFixed(2) + 'M' : '--'}</span>
+              <span>高値 ${jpyHi != null ? '¥' + (jpyHi / 1e6).toFixed(2) + 'M' : '--'}</span>
+            </div>
+            <p class="regional-tile-desc">${amp24h != null ? `過去24時間の高値・安値差は ${fmtJpy(jpyHi - jpyLo)} で、短期変動幅は${volTag}です。` : '円建て24時間変動データを集計中です。'}</p>
+          </div>
+        `;
+      } else {
+        const clk = getAsiaSessionClock();
+        const as = state.asiaSession;
+        badgeEl.textContent = '🇨🇳 亚洲盘与流动性特化';
+        titleEl.textContent = '亚洲时段波动 · 全球流动性(M2/DXY)监控';
+        metaEl.textContent = `${clk.timeStr} · USD/CNY ¥${state.fx.CNY.toFixed(2)}`;
+
+        const asiaRetTxt = as.retPct != null ? `${as.retPct >= 0 ? '+' : ''}${as.retPct.toFixed(2)}%` : '--';
+        const asiaDesc = as.retPct != null
+          ? (as.retPct >= 0.5
+              ? '亚洲交易时段买盘承接较强，推动价格稳步走高，关注欧美盘交接时的延续性。'
+              : (as.retPct <= -0.5
+                  ? '亚洲时段出现一定获利了结压力，需观察欧盘开盘后下方支撑位承接情况。'
+                  : '亚洲时段整体呈窄幅震荡格局，市场等待欧美盘宏观数据与成交量放大。'))
+          : '正在基于 1 小时实时 K 线统计亚洲交易时段 (08:00-16:00 UTC+8) 表现。';
+
+        const liqTag = dxy != null ? (dxy < 101 ? '流动性偏宽松' : (dxy <= 104.5 ? '流动性中性' : '美元偏紧')) : '--';
+        const liqCls = dxy != null ? (dxy < 101 ? 'pill-green' : (dxy <= 104.5 ? 'pill-blue' : 'pill-red')) : 'pill-gray';
+        const cnyPrice = d.priceUsd != null ? d.priceUsd * state.fx.CNY : null;
+        const cnyLo = d.low24h != null ? d.low24h * state.fx.CNY : null;
+        const cnyHi = d.high24h != null ? d.high24h * state.fx.CNY : null;
+
+        gridEl.innerHTML = `
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">亚洲时段涨跌 (08:00-16:00 UTC+8)</span>
+              <span class="pill ${clk.cls} tabular">${esc(clk.labelZh)}</span>
+            </div>
+            <div class="regional-tile-val tabular" style="color:${as.retPct != null ? (as.retPct >= 0 ? 'var(--green)' : 'var(--red)') : 'var(--text)'};">${esc(asiaRetTxt)}</div>
+            <div class="regional-tile-meta tabular">
+              <span>时段区间 ${as.lowUsd && as.highUsd ? `${fmtUsd(as.lowUsd)} ~ ${fmtUsd(as.highUsd)}` : '--'}</span>
+              <span>振幅 ${as.ampPct != null ? as.ampPct.toFixed(2) + '%' : '--'}</span>
+            </div>
+            <p class="regional-tile-desc">${esc(asiaDesc)}</p>
+          </div>
+
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">全球流动性 · 美元与成交额</span>
+              <span class="pill ${liqCls} tabular">${esc(liqTag)}</span>
+            </div>
+            <div class="regional-tile-val tabular">${fmtVolUsd(d.vol24hUsd)}</div>
+            <div class="regional-tile-meta tabular">
+              <span>DXY ${dxy != null ? dxy.toFixed(2) : '--'}</span>
+              <span>BTC 市占率 ${d.dom != null ? d.dom.toFixed(1) + '%' : '--'}</span>
+            </div>
+            <p class="regional-tile-desc">${dxy != null ? `当前美元指数位于 ${dxy.toFixed(2)}（${liqTag}），全球 M2 广义流动性与现货成交活跃度共同决定中短期趋势弹性。` : '实时追踪全球美元流动性环境与比特币现货成交深度。'}</p>
+          </div>
+
+          <div class="regional-tile">
+            <div class="regional-tile-top">
+              <span class="regional-tile-label">人民币(CNY) 折算与波动</span>
+              <span class="pill pill-orange tabular">${amp24h != null ? `24H振幅 ${amp24h.toFixed(2)}%` : '--'}</span>
+            </div>
+            <div class="regional-tile-val tabular">${fmtCny(cnyPrice)}</div>
+            <div class="regional-tile-meta tabular">
+              <span>参考汇率 ¥${state.fx.CNY.toFixed(2)}/$</span>
+              <span>区间 ${cnyLo && cnyHi ? `¥${(cnyLo / 1e4).toFixed(1)}万~${(cnyHi / 1e4).toFixed(1)}万` : '--'}</span>
+            </div>
+            <p class="regional-tile-desc">${d.fngVal != null ? `当前恐惧与贪婪指数为 ${d.fngVal}/100，结合亚洲盘量能变化可辅助判断短线多空博弈节奏。` : '实时同步人民币折算价格与 24 小时波动区间。'}</p>
+          </div>
+        `;
+      }
     }
 
     function fmtLocal(usd, lang) {
@@ -2375,15 +2887,18 @@
         $('fng-pill').textContent = t.fngMap[d.fngClass] || d.fngClass || '--';
       }
 
-      const isKo = state.lang === 'ko';
-      $('kpi-kimchi').classList.toggle('hidden', !isKo);
-      $('kpi-dominance').classList.toggle('hidden', isKo);
+      const lang = state.lang;
+      $('kpi-kimchi').classList.toggle('hidden', lang !== 'ko');
+      $('kpi-dominance').classList.toggle('hidden', lang !== 'en');
+      $('kpi-ja').classList.toggle('hidden', lang !== 'ja');
+      $('kpi-zh').classList.toggle('hidden', lang !== 'zh');
 
-      if (isKo) {
+      if (lang === 'ko') {
         const kimpTitleEl = document.querySelector('#kpi-kimchi .kpi-label');
         const kimpExEl = document.querySelector('#kpi-kimchi .kv-row span');
         if (kimpTitleEl) kimpTitleEl.textContent = `김치프리미엄 (${d.kimpSource})`;
         if (kimpExEl) kimpExEl.textContent = `${d.kimpSource} (KRW)`;
+        $('kimp-fx-label').textContent = `차액 (₩${Math.round(state.fx.KRW).toLocaleString('en-US')}/$)`;
 
         const globalKrw = d.priceUsd != null ? d.priceUsd * state.fx.KRW : null;
         $('kimp-upbit').textContent = d.upbitKrw != null ? fmtKrw(d.upbitKrw) : '--';
@@ -2392,18 +2907,49 @@
         if (globalKrw != null && d.upbitKrw != null) {
           const spread = d.upbitKrw - globalKrw;
           const kimp = (spread / globalKrw) * 100;
-          $('kimp-pill').textContent = `${kimp >= 0 ? '+' : ''}${kimp.toFixed(2)}%`;
+          const kPill = $('kimp-pill');
+          kPill.textContent = `${kimp >= 0 ? '+' : ''}${kimp.toFixed(2)}%`;
+          kPill.className = `pill tabular ${kimp < 0 ? 'pill-green' : (kimp >= 5 ? 'pill-red' : 'pill-orange')}`;
           $('kimp-spread').textContent = `${spread >= 0 ? '+' : '-'}${fmtKrw(Math.abs(spread))}`;
         } else {
           $('kimp-pill').textContent = '--';
+          $('kimp-pill').className = 'pill pill-orange tabular';
           $('kimp-spread').textContent = '--';
         }
-      } else {
+      } else if (lang === 'en') {
+        const dxy = computeDxy();
+        $('en-dxy-pill').textContent = dxy != null ? `DXY ${dxy.toFixed(1)}` : 'DXY --';
         $('dom-pill').textContent = d.dom != null ? d.dom.toFixed(1) + '%' : '--';
-        $('dom-bar').style.width = d.dom != null ? Math.min(Math.max(d.dom, 5), 100) + '%' : '0%';
+        $('en-vol-val').textContent = fmtVolUsd(d.vol24hUsd);
         $('mcap-kpi-val').textContent = d.priceUsd != null ? fmtCapB((d.priceUsd * BTC_SUPPLY) / 1e9) : '--';
+        $('dom-bar').style.width = d.dom != null ? Math.min(Math.max(d.dom, 5), 100) + '%' : '0%';
+      } else if (lang === 'ja') {
+        const jm = getJpyMetrics();
+        $('ja-btc-jpy').textContent = fmtJpy(jm.curJpy);
+        $('ja-ath-bar').style.width = jm.progressPct.toFixed(1) + '%';
+        $('ja-ath-ref').textContent = `ATH ${fmtJpy(jm.athJpy)}`;
+        $('ja-usdjpy-ref').textContent = `¥${state.fx.JPY.toFixed(1)}/$`;
+        const jPill = $('ja-ath-pill');
+        if (jm.pctFromAth != null) {
+          jPill.textContent = jm.pctFromAth >= -0.05 ? 'ATH!' : `${jm.pctFromAth.toFixed(1)}%`;
+          jPill.className = `pill tabular ${jm.pctFromAth >= -5 ? 'pill-green' : 'pill-orange'}`;
+        } else {
+          jPill.textContent = '--';
+        }
+      } else if (lang === 'zh') {
+        const clk = getAsiaSessionClock();
+        const zPill = $('zh-session-pill');
+        zPill.textContent = clk.labelZh;
+        zPill.className = `pill ${clk.cls} tabular`;
+        const as = state.asiaSession;
+        const asEl = $('zh-asia-ret');
+        asEl.textContent = as.retPct != null ? `${as.retPct >= 0 ? '+' : ''}${as.retPct.toFixed(2)}%` : '--';
+        asEl.style.color = as.retPct != null ? (as.retPct >= 0 ? 'var(--green)' : 'var(--red)') : '';
+        $('zh-vol-val').textContent = fmtVolUsd(d.vol24hUsd);
+        $('zh-dom-fx').textContent = `${d.dom != null ? d.dom.toFixed(1) + '%' : '--'} · ¥${state.fx.CNY.toFixed(2)}`;
       }
 
+      renderRegionalPulse();
       updateKeyLevels();
     }
 
@@ -2463,6 +3009,25 @@
             if (valid.length >= 2) {
               labels = valid.map((k, idx) => formatChartLabel(k[0], targetTf, idx === valid.length - 1));
               values = valid.map((k) => parseFloat(k[4]));
+              if (targetTf === '24H') {
+                const asiaCandles = valid.filter((k) => {
+                  const bjHour = new Date(Number(k[0]) + 8 * 3600 * 1000).getUTCHours();
+                  return bjHour >= 8 && bjHour < 16;
+                });
+                if (asiaCandles.length >= 1) {
+                  const openP = parseFloat(asiaCandles[0][1]) || parseFloat(asiaCandles[0][4]);
+                  const closeP = parseFloat(asiaCandles[asiaCandles.length - 1][4]);
+                  const hiP = Math.max(...asiaCandles.map((c) => parseFloat(c[2]) || parseFloat(c[4])));
+                  const loP = Math.min(...asiaCandles.map((c) => parseFloat(c[3]) || parseFloat(c[4])));
+                  state.asiaSession = {
+                    retPct: openP > 0 ? ((closeP - openP) / openP) * 100 : null,
+                    highUsd: hiP,
+                    lowUsd: loP,
+                    ampPct: loP > 0 ? ((hiP - loP) / loP) * 100 : null,
+                    candleCount: asiaCandles.length
+                  };
+                }
+              }
               break;
             }
           }
@@ -2488,6 +3053,7 @@
       if (values.length >= 2) {
         state.charts[targetTf] = { labels, values, fetchedAt: Date.now() };
         if (state.tf === targetTf) renderChart();
+        if (targetTf === '24H' || targetTf === '30D') renderMetrics();
       }
     }
 
@@ -3264,6 +3830,8 @@
               state.live.change24h = parseFloat(j.priceChangePercent);
               state.live.low24h = parseFloat(j.lowPrice);
               state.live.high24h = parseFloat(j.highPrice);
+              const qv = parseFloat(j.quoteVolume);
+              if (qv > 0) state.live.vol24hUsd = qv;
               gotLive = true;
               break;
             }
@@ -3283,6 +3851,7 @@
               state.live.change24h = c.price_change_percentage_24h;
               state.live.low24h = c.low_24h;
               state.live.high24h = c.high_24h;
+              if (c.total_volume > 0) state.live.vol24hUsd = c.total_volume;
               gotLive = true;
             }
           }
@@ -3297,6 +3866,9 @@
           const uj = await up.json();
           if (uj && uj[0] && uj[0].trade_price > 0) {
             state.live.upbitKrw = uj[0].trade_price;
+            if (typeof uj[0].signed_change_rate === 'number') state.live.upbitChange24h = uj[0].signed_change_rate * 100;
+            if (uj[0].low_price > 0) state.live.upbitLow24h = uj[0].low_price;
+            if (uj[0].high_price > 0) state.live.upbitHigh24h = uj[0].high_price;
             state.live.kimpSource = '업비트';
             gotKrw = true;
           }
@@ -3311,6 +3883,12 @@
             const cp = bj && bj.data ? parseFloat(bj.data.closing_price) : 0;
             if (cp > 0) {
               state.live.upbitKrw = cp;
+              const fr = parseFloat(bj.data.fluctate_rate_24H);
+              if (Number.isFinite(fr)) state.live.upbitChange24h = fr;
+              const lo = parseFloat(bj.data.min_price);
+              const hi = parseFloat(bj.data.max_price);
+              if (lo > 0) state.live.upbitLow24h = lo;
+              if (hi > 0) state.live.upbitHigh24h = hi;
               state.live.kimpSource = '빗썸';
               gotKrw = true;
             }
@@ -3347,6 +3925,10 @@
                 state.fx.JPY = fj.rates.JPY || state.fx.JPY;
                 state.fx.CNY = fj.rates.CNY || state.fx.CNY;
                 state.fx.EUR = fj.rates.EUR || state.fx.EUR;
+                state.fx.GBP = fj.rates.GBP || state.fx.GBP;
+                state.fx.CAD = fj.rates.CAD || state.fx.CAD;
+                state.fx.SEK = fj.rates.SEK || state.fx.SEK;
+                state.fx.CHF = fj.rates.CHF || state.fx.CHF;
               }
             }
           } catch (e) {}
@@ -3373,6 +3955,37 @@
               }
             }
           } catch (e) {}
+        })(),
+        (async () => {
+          try {
+            const cachedRaw = safeGet('sp_jpy_ath_v1', '');
+            if (cachedRaw) {
+              const cached = JSON.parse(cachedRaw);
+              if (cached && cached.ts && Date.now() - cached.ts < 21600000 && cached.ath > 0) {
+                state.live.jpyAth = cached.ath;
+                state.live.jpyAthDate = cached.athDate || null;
+                state.live.jpyAthIsLive = true;
+              }
+            }
+          } catch (e) {}
+          try {
+            const jr = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=jpy&ids=bitcoin');
+            if (jr.ok) {
+              const jarr = await jr.json();
+              const jc = Array.isArray(jarr) && jarr[0];
+              if (jc && jc.current_price > 0) {
+                state.live.jpyPrice = jc.current_price;
+                if (typeof jc.price_change_percentage_24h === 'number') state.live.jpyChange24h = jc.price_change_percentage_24h;
+                if (jc.ath > 0) {
+                  state.live.jpyAth = jc.ath;
+                  state.live.jpyAthChangePct = jc.ath_change_percentage;
+                  state.live.jpyAthDate = jc.ath_date || null;
+                  state.live.jpyAthIsLive = true;
+                  safeSet('sp_jpy_ath_v1', JSON.stringify({ ts: Date.now(), ath: jc.ath, athDate: jc.ath_date || null }));
+                }
+              }
+            }
+          } catch (e) {}
         })()
       ]);
 
@@ -3392,6 +4005,7 @@
       } catch (e) {}
       renderBriefing();
       renderArchive();
+      renderRegionalPulse();
       updateKeyLevels();
     }
 
