@@ -2199,6 +2199,201 @@
       .brand-link { font-size: 16.5px; }
       .header-controls { gap: 6px; }
     }
+
+    /* ==================== GNB ABOUT HOOK PILL & MOBILE LINK ==================== */
+    .pulse-mini-ico { flex-shrink: 0; display: inline-block; }
+    .nav-about-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px !important;
+      font-weight: 800 !important;
+      color: var(--btc-deep) !important;
+      background: var(--btc-tint);
+      border: 1px solid var(--btc-border);
+      transition: all 0.18s ease;
+    }
+    .nav-about-pill:hover {
+      background: var(--btc);
+      border-color: var(--btc);
+      color: #FFFFFF !important;
+      transform: translateY(-1px);
+    }
+    .mobile-about-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--btc-deep);
+      background: var(--btc-tint);
+      border: 1px solid var(--btc-border);
+      white-space: nowrap;
+    }
+    .hero-right-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== REGIONAL RIGHT-TILE VISUAL BARS ==================== */
+    .reg-mini-bars {
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .reg-mini-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.8px;
+      color: var(--text-muted);
+    }
+    .reg-mini-row > span:first-child {
+      width: 44px;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+    .reg-mini-row > strong {
+      width: 50px;
+      text-align: right;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .reg-mini-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      overflow: hidden;
+    }
+    .reg-mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .reg-mini-fill.up { background: var(--green); }
+    .reg-mini-fill.down { background: var(--red); }
+    .reg-mini-fill.btc { background: var(--btc); }
+    .krw-range-track {
+      position: relative;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(5, 150, 105, 0.45) 0%, rgba(247, 147, 26, 0.72) 55%, rgba(225, 29, 72, 0.55) 100%);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ==================== SATS CONVERTER MILESTONE BOX ==================== */
+    .sp-sats-milestone {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sp-sats-ms-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    .sp-sats-ms-top strong {
+      color: var(--btc-deep);
+      font-family: var(--font-mono);
+    }
+    .sp-sats-ms-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== EVENT CYCLE PROGRESS META ==================== */
+    .event-date-sub {
+      min-height: 32px;
+      line-height: 1.4;
+    }
+    .event-cycle-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .event-cycle-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+    }
+
+    /* ==================== SLIM ABOUT CTA BANNER ==================== */
+    .about-cta-banner {
+      padding: 20px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--btc-tint) 100%);
+      border: 1px solid var(--btc-border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .about-cta-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 720px;
+    }
+    .about-cta-left h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .about-cta-left p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .about-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 1080px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 13px; }
+      .nav-about-pill { padding: 4px 10px; font-size: 12px !important; }
+    }
+    @media (max-width: 780px) {
+      .mobile-about-pill { display: inline-flex; }
+      .event-date-sub { min-height: 0; }
+    }
+    @media (max-width: 520px) {
+      .tf-btn { padding: 5px 8px; font-size: 11.5px; }
+      .about-cta-banner { padding: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -2230,6 +2425,7 @@
         <a href="#briefing" data-i18n="navBriefing">브리핑</a>
         <a href="#events" data-i18n="navEvents">일정 · 가이드</a>
         <a href="#archive" data-i18n="navArchive">뉴스 아카이브</a>
+        <a href="./about/" class="nav-about-pill"><svg class="pulse-mini-ico" width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.5 10H4.8L6.9 4.5L9.8 13.2L12.1 7.6L15.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="5.5" r="1.7" fill="currentColor"/></svg><span data-i18n="navAbout">SatsPulse란?</span></a>
       </nav>
 
       <div class="header-controls">
@@ -2263,9 +2459,12 @@
             <h1 data-i18n="heroTitle">SatsPulse 비트코인 마켓 펄스</h1>
             <p data-i18n="heroSubtitle">실시간 비트코인 시세, 90일 김치프리미엄 구간 분석, 글로벌 자산 시총 순위 및 6시간 주기 시황 브리핑.</p>
           </div>
-          <div class="status-meta tabular">
-            <span class="live-dot orange" id="tick-dot"></span>
-            <span id="tick-status">--</span>
+          <div class="hero-right-meta">
+            <a href="./about/" class="mobile-about-pill"><svg class="pulse-mini-ico" width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.5 10H4.8L6.9 4.5L9.8 13.2L12.1 7.6L15.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="5.5" r="1.7" fill="currentColor"/></svg><span data-i18n="navAbout">SatsPulse란?</span></a>
+            <div class="status-meta tabular">
+              <span class="live-dot orange" id="tick-dot"></span>
+              <span id="tick-status">--</span>
+            </div>
           </div>
         </div>
 
@@ -2405,6 +2604,7 @@
             <button type="button" class="tf-btn" data-tf="7D">7D</button>
             <button type="button" class="tf-btn" data-tf="30D">30D</button>
             <button type="button" class="tf-btn" data-tf="90D">90D</button>
+            <button type="button" class="tf-btn" data-tf="1Y">1Y</button>
           </div>
         </div>
         <div class="chart-wrap" id="chart-wrap">
@@ -2578,9 +2778,22 @@
                 <input id="sp-conv-sats" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
                 <span class="sp-tool-unit" style="color: var(--btc-deep);">Sats</span>
               </div>
+              <div id="sp-conv-presets" class="sp-tool-chips" style="margin-top: 2px;"></div>
             </div>
 
-            <div class="sp-tool-field" style="margin-top: auto;">
+            <div class="sp-sats-milestone" id="sp-sats-milestone">
+              <div class="sp-sats-ms-top tabular">
+                <span id="sp-sats-ms-label" style="font-weight:700;color:var(--text-muted);">--</span>
+                <strong id="sp-sats-ms-pct">--</strong>
+              </div>
+              <div class="bar-track" style="height: 6px;"><div class="bar-fill" id="sp-sats-ms-bar" style="width: 0%;"></div></div>
+              <div class="sp-sats-ms-foot tabular">
+                <span id="sp-sats-ms-rem">--</span>
+                <span id="sp-sats-ms-1m">--</span>
+              </div>
+            </div>
+
+            <div class="sp-tool-field">
               <span class="sp-tool-label" data-i18n="convItemsLabel">오늘의 일상 물가 (클릭 시 자동 계산)</span>
               <div id="sp-conv-items" class="sp-tool-chips"></div>
             </div>
@@ -3127,38 +3340,20 @@
         </div>
       </section>
 
-      <!-- SECTION 6: ABOUT, DATA METHODOLOGY & EDITORIAL STANDARDS (E-E-A-T) -->
-      <section id="about" class="card card-pad" style="scroll-margin-top: 80px;" aria-label="About SatsPulse and Data Methodology">
-        <div class="section-head">
-          <div>
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <h2 class="section-title" data-i18n="aboutTitle">SatsPulse 소개 · 데이터 출처 및 산출 방식</h2>
-              <span class="pill pill-green" data-i18n="aboutBadge">Transparency · E-E-A-T</span>
-            </div>
-            <p class="section-sub" data-i18n="aboutSubtitle">금융·가상자산 정보의 신뢰성과 투명성을 위해 모든 시세 출처, 지표 계산 공식, 시황 편집 및 면책 원칙을 공개합니다.</p>
+      <!-- SECTION 6: SLIM PRODUCT INTRO & METHODOLOGY CTA BANNER (-> /about/) -->
+      <section id="about" class="about-cta-banner" style="scroll-margin-top: 80px;" aria-label="About SatsPulse">
+        <div class="about-cta-left">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill pill-orange"><svg class="pulse-mini-ico" width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.5 10H4.8L6.9 4.5L9.8 13.2L12.1 7.6L15.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="5.5" r="1.7" fill="currentColor"/></svg><span data-i18n="aboutBannerBadge">SatsPulse 소개</span></span>
+            <span class="pill pill-green" data-i18n="aboutBadge">Transparency · E-E-A-T</span>
           </div>
-          <a href="./briefings/" class="btn-outline" style="padding:6px 12px;font-size:12px;" data-i18n="briefingsHubBtn">전체 브리핑 아카이브</a>
+          <h2 data-i18n="aboutBannerTitle">SatsPulse의 데이터 출처·계산 공식과 서비스 철학이 궁금하신가요?</h2>
+          <p data-i18n="aboutBannerDesc">Binance · Upbit · ECB 공개 API 연동 구조, 90일 김치프리미엄·ICE DXY·DCA 백테스트 산출 공식 및 6시간 시황 브리핑 편집 원칙을 전용 소개 페이지에서 투명하게 공개합니다.</p>
         </div>
-
-        <div class="about-grid" id="about-grid">
-          <article class="about-card">
-            <div><span class="pill pill-orange">검증된 공개 API</span></div>
-            <h3>실시간 시세 · 거시 데이터 출처</h3>
-            <p>글로벌 BTC 현물 시세와 캔들은 Binance(장애 시 CoinGecko 폴백), 국내 원화 시세는 업비트(장애 시 빗썸 폴백), 글로벌 환율·90일 시계열은 open.er-api.com·ECB(Frankfurter), 투자 심리 지수는 Alternative.me, 실시간 블록 높이는 mempool.space 공개 API를 연동하며, 일시적 API 지연 시 브라우저 로컬 캐시로 안정적인 화면을 유지합니다.</p>
-          </article>
-          <article class="about-card">
-            <div><span class="pill pill-blue">계산 공식 공개</span></div>
-            <h3>김치프리미엄 · 시총 · DCA 산출 기준</h3>
-            <p>김치프리미엄은 <code>((국내 원화가 ÷ (글로벌 달러가 × USD/KRW)) − 1) × 100</code>으로 계산하며 최근 90일 일봉·환율 분포에서 백분위를 산출합니다. BTC 시총은 유통량(<code>~19.96M BTC</code>) × 실시간 달러가 기준이며, DCA 백테스트는 실제 과거 BTC/USD 종가로 평단가·수익률·거치식 대비 성과를 검증합니다.</p>
-          </article>
-          <article class="about-card">
-            <div><span class="pill pill-purple">편집 · 면책 원칙</span></div>
-            <h3>시황 브리핑 운영 기준 및 문의</h3>
-            <p>6시간 시황 브리핑(02:10·08:10·14:10·20:10 KST)과 주간 결산 리포트는 검증된 글로벌 경제·가상자산 매체 보도와 해당 시점의 실측 지표를 교차 정리해 제공합니다. 모든 데이터와 분석 도구는 정보 제공 목적이며 투자 권유가 아닙니다. 데이터 오류 제보·문의: <strong>microshot84@gmail.com</strong></p>
-          </article>
+        <div class="about-cta-actions">
+          <a href="./about/" class="btn-primary" data-i18n="aboutBannerBtn">서비스 소개 · 데이터 기준 보기 →</a>
         </div>
       </section>
-
     </div>
   </main>
 
@@ -3180,8 +3375,8 @@
           <a href="./briefings/" data-i18n="footerBriefings">브리핑 아카이브</a>
           <a href="./weekly/" data-i18n="footerWeekly">주간 리포트</a>
           <a href="#guide" data-i18n="footerGuide">지표 가이드</a>
-          <a href="#about" data-i18n="footerAbout">사이트 소개 · 데이터 기준</a>
-          <button type="button" id="open-privacy" data-i18n="footerPrivacy">개인정보처리방침</button>
+          <a href="./about/" data-i18n="footerAbout">서비스 소개 · 데이터 기준</a>
+          <a href="./privacy/" data-i18n="footerPrivacy">개인정보처리방침</a>
           <button type="button" id="open-contact" data-i18n="footerContact">문의하기</button>
         </div>
       </div>
@@ -3584,11 +3779,20 @@
 
     const QUICK_SIM_SYMBOLS = ['GOLD', 'AAPL', 'NVDA', 'MSFT', 'SILVER', 'MUSK', 'COPPER'];
     const EVERYDAY_ITEMS = [
-      { id: 'coffee', usd: 4.5, icon: '☕', name: { en: 'Coffee', ko: '아메리카노', ja: 'コーヒー', zh: '美式咖啡' } },
-      { id: 'burger', usd: 11,  icon: '🍔', name: { en: 'Burger Meal', ko: '버거 세트', ja: 'バーガーセット', zh: '汉堡套餐' } },
-      { id: 'pods',   usd: 249, icon: '🎧', name: { en: 'Earbuds', ko: '무선 이어폰', ja: 'イヤホン', zh: '无线耳机' } },
-      { id: 'phone',  usd: 999, icon: '📱', name: { en: 'Smartphone', ko: '스마트폰', ja: 'スマホ', zh: '智能手机' } }
+      { id: 'coffee', usd: 4.5,  icon: '☕', name: { en: 'Coffee', ko: '아메리카노', ja: 'コーヒー', zh: '美式咖啡' } },
+      { id: 'burger', usd: 11,   icon: '🍔', name: { en: 'Burger Meal', ko: '버거 세트', ja: 'バーガーセット', zh: '汉堡套餐' } },
+      { id: 'pods',   usd: 249,  icon: '🎧', name: { en: 'Earbuds', ko: '무선 이어폰', ja: 'イヤホン', zh: '无线耳机' } },
+      { id: 'flight', usd: 850,  icon: '✈️', name: { en: 'Flight', ko: '해외 항공권', ja: '海外航空券', zh: '国际机票' } },
+      { id: 'phone',  usd: 999,  icon: '📱', name: { en: 'Smartphone', ko: '스마트폰', ja: 'スマホ', zh: '智能手机' } },
+      { id: 'laptop', usd: 1299, icon: '💻', name: { en: 'Laptop', ko: '노트북', ja: 'ノートPC', zh: '笔记本电脑' } }
     ];
+    const CONV_PRESETS_BY_CUR = {
+      KRW: [{ v: 10000, l: '₩1만' }, { v: 50000, l: '₩5만' }, { v: 100000, l: '₩10만' }, { v: 500000, l: '₩50만' }, { v: 1000000, l: '₩100만' }],
+      USD: [{ v: 10, l: '$10' }, { v: 50, l: '$50' }, { v: 100, l: '$100' }, { v: 500, l: '$500' }, { v: 1000, l: '$1,000' }],
+      JPY: [{ v: 1000, l: '¥1千' }, { v: 5000, l: '¥5千' }, { v: 10000, l: '¥1万' }, { v: 50000, l: '¥5万' }, { v: 100000, l: '¥10万' }],
+      CNY: [{ v: 100, l: '¥100' }, { v: 500, l: '¥500' }, { v: 1000, l: '¥1,000' }, { v: 5000, l: '¥5,000' }, { v: 10000, l: '¥1万' }],
+      EUR: [{ v: 10, l: '€10' }, { v: 50, l: '€50' }, { v: 100, l: '€100' }, { v: 500, l: '€500' }, { v: 1000, l: '€1,000' }]
+    };
     const LANG_DEFAULT_CUR = { ko: 'KRW', en: 'USD', ja: 'JPY', zh: 'CNY' };
     const CUR_SYMBOLS = { KRW: '₩', USD: '$', JPY: '¥', CNY: '¥', EUR: '€' };
     const DEFAULT_FIAT_BY_CUR = { KRW: 100000, USD: 100, JPY: 10000, CNY: 500, EUR: 100 };
@@ -3602,7 +3806,7 @@
 
     const I18N = {
       en: {
-        navOverview: 'Overview', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefing', navEvents: 'Events & Guide', navArchive: 'Archive',
+        navOverview: 'Overview', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefing', navEvents: 'Events & Guide', navArchive: 'Archive', navAbout: 'Why SatsPulse',
         pageTitle: 'SatsPulse — Live Bitcoin Dashboard, Global Market Cap & 6-Hour Briefings',
         heroTitle: 'SatsPulse Bitcoin Market Pulse',
         heroSubtitle: 'Real-time Bitcoin metrics, global asset market cap rankings, DCA backtest, and 6-hour market briefings.',
@@ -3688,11 +3892,14 @@
         emptyBriefings: 'Past automated briefings will accumulate here every 6 hours.',
         sentimentMap: { bullish: 'Bullish', neutral: 'Neutral', bearish: 'Bearish' },
         fngMap: { 'Extreme Fear': 'Extreme Fear', 'Fear': 'Fear', 'Neutral': 'Neutral', 'Greed': 'Greed', 'Extreme Greed': 'Extreme Greed' },
-        footerBriefings: 'Briefings Archive', footerWeekly: 'Weekly Reports', footerGuide: 'Indicator Guides', footerAbout: 'About & Methodology',
+        footerBriefings: 'Briefings Archive', footerWeekly: 'Weekly Reports', footerGuide: 'Indicator Guides', footerAbout: 'About & Data Standards',
         footerPrivacy: 'Privacy Policy', footerContact: 'Contact',
         footerDisclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.',
         aboutTitle: 'About SatsPulse · Data Sources & Methodology', aboutBadge: 'Transparency · E-E-A-T',
         aboutSubtitle: 'For financial data transparency, we publish all live API sources, indicator formulas, and editorial standards.',
+        aboutBannerBadge: 'About SatsPulse', aboutBannerTitle: 'Curious about SatsPulse data sources, formulas, and product philosophy?', aboutBannerDesc: 'Explore our dedicated product overview for live public API transparency, 90-day Kimchi Premium & ICE DXY formulas, DCA methodology, and editorial standards.', aboutBannerBtn: 'About & Data Standards →',
+        msGoalFmt: (label) => `Stacking Milestone · ${label}`, msRemFmt: (rem) => `${rem} Sats to milestone`, msReached: 'Milestone reached!', ms1mFmt: (cost) => `1M Sats ≈ ${cost}`,
+        evCycleCpi: (p) => `Monthly CPI cycle ${p}% elapsed · BLS Official`, evCycleFomc: (p) => `FOMC meeting cycle ${p}% elapsed · Fed Official`, evCycleHalv: (p) => `Block epoch ${p}% complete · 210,000 blocks`,
         gCatAll: 'All Guides (8)', gCatIndicator: 'Market & Sentiment', gCatStrategy: 'Strategies & Tools', gCatMacro: 'Macro & Halving', guideDeepMore: 'Read Deep-Dive Breakdown (Formula & Context)',
         briefingSnapPrice: 'BTC / USD', briefingSnap24h: '24h Change', briefingSnapFng: 'Fear & Greed', briefingSnapRegional: 'ICE DXY Proxy', briefingRelatedTitle: 'Related Guides:', pageLinkBtn: 'Page ↗',
         contact: { title: 'Contact', desc: 'For feedback, data inquiries, or partnerships, please email us below.', copy: 'Copy Email', copied: 'Copied!', note: 'We typically respond within 2 business days. SatsPulse does not provide individual investment advice.' },
@@ -3709,7 +3916,7 @@
         }
       },
       ko: {
-        navOverview: '대시보드', navMarketCap: '시총 순위', navTools: '계산기', navBriefing: '브리핑', navEvents: '일정 · 가이드', navArchive: '뉴스 아카이브',
+        navOverview: '대시보드', navMarketCap: '시총 순위', navTools: '계산기', navBriefing: '브리핑', navEvents: '일정 · 가이드', navArchive: '뉴스 아카이브', navAbout: 'SatsPulse란?',
         pageTitle: 'SatsPulse — 실시간 비트코인 대시보드 · 김치프리미엄 · 시황 브리핑',
         heroTitle: 'SatsPulse 비트코인 마켓 펄스',
         heroSubtitle: '실시간 비트코인 시세, 90일 김치프리미엄 구간 분석, 글로벌 자산 시총 순위 및 6시간 주기 시황 브리핑.',
@@ -3795,11 +4002,14 @@
         emptyBriefings: '이전 6시간 주기 AI 브리핑들이 이곳에 자동으로 쌓입니다.',
         sentimentMap: { bullish: '강세', neutral: '중립', bearish: '약세' },
         fngMap: { 'Extreme Fear': '극단적 공포', 'Fear': '공포', 'Neutral': '중립', 'Greed': '탐욕', 'Extreme Greed': '극단적 탐욕' },
-        footerBriefings: '브리핑 아카이브', footerWeekly: '주간 리포트', footerGuide: '지표 가이드', footerAbout: '사이트 소개 · 데이터 기준',
+        footerBriefings: '브리핑 아카이브', footerWeekly: '주간 리포트', footerGuide: '지표 가이드', footerAbout: '서비스 소개 · 데이터 기준',
         footerPrivacy: '개인정보처리방침', footerContact: '문의하기',
         footerDisclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시황 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.',
         aboutTitle: 'SatsPulse 소개 · 데이터 출처 및 산출 방식', aboutBadge: 'Transparency · E-E-A-T',
         aboutSubtitle: '금융·가상자산 정보의 신뢰성과 투명성을 위해 모든 시세 출처, 지표 계산 공식, 시황 편집 및 면책 원칙을 공개합니다.',
+        aboutBannerBadge: 'SatsPulse 소개', aboutBannerTitle: 'SatsPulse의 데이터 출처·계산 공식과 서비스 철학이 궁금하신가요?', aboutBannerDesc: 'Binance · Upbit · ECB 공개 API 연동 구조, 90일 김치프리미엄·ICE DXY·DCA 백테스트 산출 공식 및 6시간 시황 브리핑 편집 원칙을 전용 소개 페이지에서 투명하게 공개합니다.', aboutBannerBtn: '서비스 소개 · 데이터 기준 보기 →',
+        msGoalFmt: (label) => `사토시 스택킹 목표 · ${label}`, msRemFmt: (rem) => `목표까지 ${rem} Sats 남음`, msReached: '목표 달성!', ms1mFmt: (cost) => `오늘 100만 Sats ≈ ${cost}`,
+        evCycleCpi: (p) => `월간 CPI 사이클 ${p}% 경과 · BLS 공식`, evCycleFomc: (p) => `정례 FOMC 사이클 ${p}% 경과 · 미 연준`, evCycleHalv: (p) => `4년 반감기 에폭 ${p}% 진행 · 21만 블록`,
         gCatAll: '전체 가이드 (8)', gCatIndicator: '시장 · 심리 지표', gCatStrategy: '투자 전략 · 계산기', gCatMacro: '거시경제 · 반감기', guideDeepMore: '심층 해설 더 읽기 (공식 · 활용 · 주의점)',
         briefingSnapPrice: 'BTC / USD', briefingSnap24h: '24H 변동', briefingSnapFng: '공포 · 탐욕', briefingSnapRegional: '김치프리미엄', briefingRelatedTitle: '관련 지표 심층 가이드:', pageLinkBtn: '페이지 ↗',
         contact: { title: '문의하기', desc: '서비스 피드백, 데이터 오류 제보 또는 제휴 문의는 아래 이메일로 연락해 주세요.', copy: '이메일 복사', copied: '복사됨!', note: '영업일 기준 2일 이내에 답변드립니다. 개별 투자 상담은 제공하지 않습니다.' },
@@ -3816,7 +4026,7 @@
         }
       },
       ja: {
-        navOverview: '概要', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navEvents: '予定・ガイド', navArchive: 'アーカイブ',
+        navOverview: '概要', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navEvents: '予定・ガイド', navArchive: 'アーカイブ', navAbout: 'SatsPulseとは',
         pageTitle: 'SatsPulse — リアルタイム ビットコイン市場・円建てATH・6時間ブリーフィング',
         heroTitle: 'SatsPulse ビットコイン・マーケットパルス',
         heroSubtitle: 'リアルタイム価格指標、円建てATH比較、世界資産時価総額ランキング、6時間ごとの市況ブリーフィング。',
@@ -3902,11 +4112,14 @@
         emptyBriefings: '過去のAIブリーフィングがここに自動的に蓄積されます。',
         sentimentMap: { bullish: '強気', neutral: '中立', bearish: '弱気' },
         fngMap: { 'Extreme Fear': '極度の恐怖', 'Fear': '恐怖', 'Neutral': '中立', 'Greed': '強欲', 'Extreme Greed': '極度の強欲' },
-        footerBriefings: 'ブリーフィング一覧', footerWeekly: '週間レポート', footerGuide: '指標ガイド', footerAbout: 'サイト紹介・算出基準',
+        footerBriefings: 'ブリーフィング一覧', footerWeekly: '週間レポート', footerGuide: '指標ガイド', footerAbout: 'サービス紹介・データ基準',
         footerPrivacy: 'プライバシーポリシー', footerContact: 'お問い合わせ',
         footerDisclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市況レポートを提供しています。投資助言ではありません。',
         aboutTitle: 'SatsPulse について・データ出典と算出基準', aboutBadge: 'Transparency · E-E-A-T',
         aboutSubtitle: '金融情報の透明性向上のため、データ出典API、指標の計算ロジック、編集および免責基準を公開しています。',
+        aboutBannerBadge: 'SatsPulseとは', aboutBannerTitle: 'SatsPulseのデータ出典・算出ロジックと設計思想を見る', aboutBannerDesc: '公開API連携構成、円建てATH・ICE DXY・DCAバックテストの計算式、6時間ブリーフィング編集基準を専用紹介ページで詳しく公開しています。', aboutBannerBtn: 'サービス紹介・データ基準を見る →',
+        msGoalFmt: (label) => `スタッキング目標 · ${label}`, msRemFmt: (rem) => `目標まで残り ${rem} Sats`, msReached: '目標達成！', ms1mFmt: (cost) => `100万 Sats ≈ ${cost}`,
+        evCycleCpi: (p) => `月次CPIサイクル ${p}% 経過 · BLS公式`, evCycleFomc: (p) => `FOMC会合サイクル ${p}% 経過 · FRB公式`, evCycleHalv: (p) => `半減期エポック ${p}% 進行 · 21万ブロック`,
         gCatAll: 'すべて (8)', gCatIndicator: '市場・心理指標', gCatStrategy: '投資戦略・ツール', gCatMacro: 'マクロ・半減期', guideDeepMore: '詳細解説を開く (計算式・活用法)',
         briefingSnapPrice: 'BTC / USD', briefingSnap24h: '24H 変動', briefingSnapFng: '恐怖・強欲', briefingSnapRegional: 'DXY 指数', briefingRelatedTitle: '関連ガイド:', pageLinkBtn: 'ページ ↗',
         contact: { title: 'お問い合わせ', desc: 'ご意見、データに関するご指摘、提携のお問い合わせは下記メールまでご連絡ください。', copy: 'メールをコピー', copied: 'コピーしました！', note: '通常2営業日以内に返信いたします。個別の投資助言には対応しておりません。' },
@@ -3923,7 +4136,7 @@
         }
       },
       zh: {
-        navOverview: '总览', navMarketCap: '市值排行', navTools: '工具', navBriefing: '市场简报', navEvents: '日程·指南', navArchive: '新闻归档',
+        navOverview: '总览', navMarketCap: '市值排行', navTools: '工具', navBriefing: '市场简报', navEvents: '日程·指南', navArchive: '新闻归档', navAbout: '了解 SatsPulse',
         pageTitle: 'SatsPulse — 比特币实时看板 · 全球资产市值排行 · 6小时市场简报',
         heroTitle: 'SatsPulse 比特币市场脉搏',
         heroSubtitle: '实时核心价格指标、亚洲盘流动性监控、全球资产市值排行与每 6 小时市场简报。',
@@ -4009,11 +4222,14 @@
         emptyBriefings: '过往 AI 市场简报将自动归档展示于此。',
         sentimentMap: { bullish: '看涨', neutral: '中性', bearish: '看跌' },
         fngMap: { 'Extreme Fear': '极度恐惧', 'Fear': '恐惧', 'Neutral': '中性', 'Greed': '贪婪', 'Extreme Greed': '极度贪婪' },
-        footerBriefings: '简报归档', footerWeekly: '每周深评', footerGuide: '指标指南', footerAbout: '关于本站 · 数据标准',
+        footerBriefings: '简报归档', footerWeekly: '每周深评', footerGuide: '指标指南', footerAbout: '服务介绍 · 数据标准',
         footerPrivacy: '隐私政策', footerContact: '联系我们',
         footerDisclaimer: 'SatsPulse 整合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与全球财经报道，仅供信息参考与数据分析使用，不构成任何投资或财务建议。',
         aboutTitle: '关于 SatsPulse · 数据来源与测算标准', aboutBadge: 'Transparency · E-E-A-T',
         aboutSubtitle: '为确保金融数据透明可靠，本站全面公开行情接口来源、核心指标计算公式与编辑免责原则。',
+        aboutBannerBadge: '了解 SatsPulse', aboutBannerTitle: '想了解 SatsPulse 的数据源、计算公式与产品理念？', aboutBannerDesc: '前往独立产品介绍页，查看 Binance · ECB 公开数据架构、DXY 与 DCA 回测计算逻辑以及 6 小时市场简报整理标准。', aboutBannerBtn: '服务介绍 · 数据标准 →',
+        msGoalFmt: (label) => `囤聪目标 · ${label}`, msRemFmt: (rem) => `距目标还差 ${rem} Sats`, msReached: '已达成目标！', ms1mFmt: (cost) => `100万 Sats ≈ ${cost}`,
+        evCycleCpi: (p) => `月度 CPI 周期已过 ${p}% · BLS 官方`, evCycleFomc: (p) => `FOMC 会议周期已过 ${p}% · 美联储`, evCycleHalv: (p) => `减半周期已完成 ${p}% · 21万区块`,
         gCatAll: '全部指南 (8)', gCatIndicator: '市场 · 情绪指标', gCatStrategy: '投资策略 · 工具', gCatMacro: '宏观 · 减半周期', guideDeepMore: '展开深度解析 (公式与要点)',
         briefingSnapPrice: 'BTC / USD', briefingSnap24h: '24H 涨跌', briefingSnapFng: '恐惧与贪婪', briefingSnapRegional: '美元指数 DXY', briefingRelatedTitle: '相关核心指南：', pageLinkBtn: '独立页 ↗',
         contact: { title: '联系我们', desc: '如有建议、数据反馈或合作咨询，请通过下方邮箱与我们联系。', copy: '复制邮箱', copied: '已复制！', note: '我们通常会在 2 个工作日内回复。本站不提供个人投资建议。' },
@@ -4112,7 +4328,7 @@
       },
       fx: { KRW: 1410, JPY: 154, CNY: 7.25, EUR: 0.94, GBP: 0.79, CAD: 1.40, SEK: 10.85, CHF: 0.89 },
       asiaSession: { retPct: null, highUsd: null, lowUsd: null, ampPct: null, candleCount: 0 },
-      charts: { '24H': null, '7D': null, '30D': null, '90D': null }
+      charts: { '24H': null, '7D': null, '30D': null, '90D': null, '1Y': null }
     };
 
     const $ = (id) => document.getElementById(id);
@@ -4455,6 +4671,30 @@
               <span class="pill ${krwChg != null ? (krwChg >= 0 ? 'pill-green' : 'pill-red') : 'pill-gray'} tabular">${krwChg != null ? `${krwChg >= 0 ? '+' : ''}${krwChg.toFixed(2)}%` : '--'}</span>
             </div>
             <div class="regional-tile-val tabular">${d.upbitKrw != null ? fmtKrw(d.upbitKrw) : (globalKrw != null ? fmtKrw(globalKrw) : '--')}</div>
+            ${(() => {
+              const curK = d.upbitKrw != null ? d.upbitKrw : globalKrw;
+              const deltaKrw = (curK != null && krwChg != null) ? (curK - curK / (1 + krwChg / 100)) : null;
+              const maxMag = Math.max(Math.abs(krwChg || 0), Math.abs(usdChg || 0), 2.5);
+              const wKrw = krwChg != null ? Math.max(8, Math.min(100, (Math.abs(krwChg) / maxMag) * 100)) : 0;
+              const wUsd = usdChg != null ? Math.max(8, Math.min(100, (Math.abs(usdChg) / maxMag) * 100)) : 0;
+              return `
+              <div class="reg-mini-bars">
+                <div class="kimp-band-head tabular">
+                  <strong>KRW vs USD 변동 비교</strong>
+                  <span>${deltaKrw != null ? `전일 대비 ${deltaKrw >= 0 ? '+' : '-'}${fmtKrw(Math.abs(deltaKrw))}` : '--'}</span>
+                </div>
+                <div class="reg-mini-row">
+                  <span>원화</span>
+                  <div class="reg-mini-track"><div class="reg-mini-fill ${krwChg != null && krwChg >= 0 ? 'up' : 'down'}" style="width:${wKrw.toFixed(1)}%;"></div></div>
+                  <strong style="color:${krwChg != null && krwChg >= 0 ? 'var(--green)' : 'var(--red)'};">${krwChg != null ? `${krwChg >= 0 ? '+' : ''}${krwChg.toFixed(2)}%` : '--'}</strong>
+                </div>
+                <div class="reg-mini-row">
+                  <span>달러</span>
+                  <div class="reg-mini-track"><div class="reg-mini-fill ${usdChg != null && usdChg >= 0 ? 'up' : 'down'}" style="width:${wUsd.toFixed(1)}%;"></div></div>
+                  <strong style="color:${usdChg != null && usdChg >= 0 ? 'var(--green)' : 'var(--red)'};">${usdChg != null ? `${usdChg >= 0 ? '+' : ''}${usdChg.toFixed(2)}%` : '--'}</strong>
+                </div>
+              </div>`;
+            })()}
             <div class="regional-tile-meta tabular">
               <span>달러 기준 ${usdChg != null ? `${usdChg >= 0 ? '+' : ''}${usdChg.toFixed(2)}%` : '--'}</span>
               <span>체감 차이 ${fxGap != null ? `${fxGap >= 0 ? '+' : ''}${fxGap.toFixed(2)}%p` : '--'}</span>
@@ -4468,6 +4708,29 @@
               <span class="pill pill-orange tabular">${krwAmp != null ? `진폭 ${krwAmp.toFixed(2)}%` : '--'}</span>
             </div>
             <div class="regional-tile-val tabular" style="font-size:15.5px;">${loKrw && hiKrw ? `${fmtKrw(loKrw)} ~ ${fmtKrw(hiKrw)}` : '--'}</div>
+            ${(() => {
+              const curK = d.upbitKrw != null ? d.upbitKrw : globalKrw;
+              const rangePos = (loKrw && hiKrw && curK != null)
+                ? Math.max(3, Math.min(97, ((curK - loKrw) / Math.max(hiKrw - loKrw, 1)) * 100))
+                : 50;
+              const posLabel = rangePos >= 75 ? '상단 돌파권' : (rangePos <= 25 ? '하단 지지권' : '중단 균형권');
+              const gapKrw = (loKrw && hiKrw) ? (hiKrw - loKrw) : null;
+              return `
+              <div class="kimp-band-wrap">
+                <div class="kimp-band-head tabular">
+                  <strong>24H 범위 내 ${Math.round(rangePos)}% (${posLabel})</strong>
+                  <span>${gapKrw != null ? `고저차 ${fmtKrw(gapKrw)}` : '--'}</span>
+                </div>
+                <div class="krw-range-track" aria-label="24h KRW Price Position">
+                  <div class="kimp-band-marker" style="left:${rangePos.toFixed(1)}%;"></div>
+                </div>
+                <div class="kimp-band-stats tabular">
+                  <span>저가 ${loKrw ? '₩' + (loKrw / 1e6).toFixed(1) + 'M' : '--'}</span>
+                  <span>현재 ${curK ? '₩' + (curK / 1e6).toFixed(1) + 'M' : '--'}</span>
+                  <span>고가 ${hiKrw ? '₩' + (hiKrw / 1e6).toFixed(1) + 'M' : '--'}</span>
+                </div>
+              </div>`;
+            })()}
             <div class="regional-tile-meta tabular">
               <span>글로벌 환산가 ${globalKrw != null ? fmtKrw(globalKrw) : '--'}</span>
               <span>${esc(d.kimpSource)} 기준</span>
@@ -4892,6 +5155,16 @@
       const dt = new Date(ts);
       const pad = (n) => String(n).padStart(2, '0');
       if (tf === '24H') return `${pad(dt.getHours())}:00`;
+      if (tf === '1Y') return `${String(dt.getFullYear()).slice(2)}.${pad(dt.getMonth() + 1)}`;
+      return `${pad(dt.getMonth() + 1)}/${pad(dt.getDate())}`;
+    }
+
+    function formatChartTooltipLabel(ts, tf, isLast) {
+      if (isLast) return 'Now';
+      const dt = new Date(ts);
+      const pad = (n) => String(n).padStart(2, '0');
+      if (tf === '24H') return `${pad(dt.getHours())}:00`;
+      if (tf === '1Y') return `${dt.getFullYear()}.${pad(dt.getMonth() + 1)}.${pad(dt.getDate())}`;
       return `${pad(dt.getMonth() + 1)}/${pad(dt.getDate())}`;
     }
 
@@ -4910,10 +5183,12 @@
         '24H': { interval: '1h', limit: 24, days: 1 },
         '7D':  { interval: '4h', limit: 42, days: 7 },
         '30D': { interval: '1d', limit: 30, days: 30 },
-        '90D': { interval: '1d', limit: 90, days: 90 }
+        '90D': { interval: '1d', limit: 90, days: 90 },
+        '1Y':  { interval: '1w', limit: 53, days: 365 }
       };
       const cfg = cfgMap[targetTf] || cfgMap['24H'];
       let labels = [];
+      let ttLabels = [];
       let values = [];
 
       // 미국·해외 IP 차단 없는 Binance 공개 시세 전용 서버를 1순위로 호출
@@ -4930,6 +5205,7 @@
             const valid = Array.isArray(klines) ? klines.filter((k) => Array.isArray(k) && parseFloat(k[4]) > 0) : [];
             if (valid.length >= 2) {
               labels = valid.map((k, idx) => formatChartLabel(k[0], targetTf, idx === valid.length - 1));
+              ttLabels = valid.map((k, idx) => formatChartTooltipLabel(k[0], targetTf, idx === valid.length - 1));
               values = valid.map((k) => parseFloat(k[4]));
               if (targetTf === '24H') {
                 const asiaCandles = valid.filter((k) => {
@@ -4966,6 +5242,7 @@
             const sampled = raw.filter((_, i) => i % step === 0 || i === raw.length - 1);
             if (sampled.length >= 2) {
               labels = sampled.map((p, idx) => formatChartLabel(p[0], targetTf, idx === sampled.length - 1));
+              ttLabels = sampled.map((p, idx) => formatChartTooltipLabel(p[0], targetTf, idx === sampled.length - 1));
               values = sampled.map((p) => p[1]);
             }
           }
@@ -4973,7 +5250,7 @@
       }
 
       if (values.length >= 2) {
-        state.charts[targetTf] = { labels, values, fetchedAt: Date.now() };
+        state.charts[targetTf] = { labels, ttLabels, values, fetchedAt: Date.now() };
         if (state.tf === targetTf) renderChart();
         if (targetTf === '24H' || targetTf === '30D') renderMetrics();
       }
@@ -5010,6 +5287,7 @@
         vals[vals.length - 1] = Math.round(state.live.priceUsd);
       }
       const labels = series.labels;
+      const ttLabels = series.ttLabels || labels;
 
       // $100.0k(6자리) 돌파 시에도 오른쪽 가격 눈금이 잘리지 않도록 여백 확보
       const padL = isMobile ? 10 : 12;
@@ -5026,7 +5304,8 @@
         x: padL + (i / Math.max(vals.length - 1, 1)) * plotW,
         y: padT + (1 - (v - minV) / range) * plotH,
         v,
-        label: labels[i] || ''
+        label: labels[i] || '',
+        ttLabel: ttLabels[i] || labels[i] || ''
       }));
 
       let lineD = `M ${pts[0].x} ${pts[0].y}`;
@@ -5080,7 +5359,7 @@
         pts.forEach((p) => { const d = Math.abs(p.x - relX); if (d < best) { best = d; near = p; } });
         cross.setAttribute('x1', near.x); cross.setAttribute('x2', near.x); cross.setAttribute('opacity', '0.7');
         dot.setAttribute('cx', near.x); dot.setAttribute('cy', near.y); dot.setAttribute('opacity', '1');
-        $('tt-time').textContent = near.label;
+        $('tt-time').textContent = near.ttLabel || near.label;
         $('tt-price').textContent = fmtUsd(near.v);
         const clampedX = Math.min(Math.max(near.x, 54), W - 54);
         tt.style.left = clampedX + 'px';
@@ -5257,7 +5536,45 @@
       }
 
       hintEl.textContent = `${satsNum.toLocaleString('en-US')} Sats`;
+      updateSatsMilestone(satsNum);
     }
+
+    function updateSatsMilestone(satsNum) {
+      const lblEl = $('sp-sats-ms-label');
+      const pctEl = $('sp-sats-ms-pct');
+      const barEl = $('sp-sats-ms-bar');
+      const remEl = $('sp-sats-ms-rem');
+      const oneMEl = $('sp-sats-ms-1m');
+      if (!lblEl || !barEl) return;
+
+      const t = I18N[state.lang];
+      const pUsd = state.live.priceUsd;
+      const cur = state.tools.currency;
+      const fx = getFxRate(cur);
+      const safeSats = Number.isFinite(satsNum) && satsNum > 0 ? Math.round(satsNum) : 0;
+
+      const milestones = [
+        { target: 1000000, label: '1,000,000 Sats (0.01 BTC)' },
+        { target: 10000000, label: '10,000,000 Sats (0.1 BTC)' },
+        { target: 100000000, label: '100,000,000 Sats (1 BTC)' }
+      ];
+      const chosen = milestones.find((m) => safeSats < m.target) || milestones[milestones.length - 1];
+      const pct = Math.min(100, (safeSats / chosen.target) * 100);
+      const rem = Math.max(0, chosen.target - safeSats);
+
+      lblEl.textContent = t.msGoalFmt(chosen.label);
+      pctEl.textContent = `${pct.toFixed(pct >= 10 ? 1 : 2)}%`;
+      barEl.style.width = `${Math.max(safeSats > 0 ? 3 : 0, pct).toFixed(1)}%`;
+      remEl.textContent = rem > 0 ? t.msRemFmt(rem.toLocaleString('en-US')) : t.msReached;
+
+      if (pUsd != null && pUsd > 0) {
+        const oneMCost = (pUsd * 0.01) * fx;
+        oneMEl.textContent = t.ms1mFmt(fmtCur(oneMCost, cur, 0));
+      } else {
+        oneMEl.textContent = '--';
+      }
+    }
+
 
     function renderTools(rebuildSelect) {
       const t = I18N[state.lang];
@@ -5276,6 +5593,28 @@
         $('sp-sats-rate-badge').textContent = `${fmtCur(baseUnit, cur, 0)} ≈ ${satsPerUnit.toLocaleString('en-US')} Sats`;
       } else {
         $('sp-sats-rate-badge').textContent = '--';
+      }
+
+      // Quick Fiat Amount Presets
+      const convPresets = CONV_PRESETS_BY_CUR[cur] || CONV_PRESETS_BY_CUR.USD;
+      const curFiatVal = parseFloat($('sp-conv-fiat').value) || 0;
+      const preWrap = $('sp-conv-presets');
+      if (preWrap) {
+        preWrap.innerHTML = convPresets.map((pr) => {
+          const act = !state.tools.activeItemId && Math.abs(curFiatVal - pr.v) < 0.01 ? ' active' : '';
+          return `<button type="button" class="sp-tool-chip${act}" data-conv-preset="${pr.v}">${esc(pr.l)}</button>`;
+        }).join('');
+        preWrap.querySelectorAll('[data-conv-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const v = parseFloat(btn.getAttribute('data-conv-preset'));
+            if (v > 0) {
+              state.tools.activeItemId = null;
+              state.tools.convSource = 'fiat';
+              $('sp-conv-fiat').value = v;
+              renderTools(false);
+            }
+          });
+        });
       }
 
       // Everyday item chips
@@ -6503,6 +6842,20 @@
       const cpiDateStr = nextCpi ? fmtLocalEventDate(nextCpi.dateIso, lang) : '--';
       const fomcDateStr = nextFomc ? fmtLocalEventDate(nextFomc.dateIso, lang) : '--';
       const halvDateStr = fmtLocalEventDate(new Date(halvMs).toISOString(), lang);
+      const tEv = I18N[lang];
+
+      const calcCyclePct = (list, nextEv, fallbackDays) => {
+        if (!nextEv) return 50;
+        const target = new Date(nextEv.dateIso).getTime();
+        const idx = Array.isArray(list) ? list.findIndex((x) => x.id === nextEv.id) : -1;
+        const prevMs = (idx > 0 && list[idx - 1])
+          ? new Date(list[idx - 1].dateIso).getTime()
+          : (target - fallbackDays * 86400000);
+        const span = Math.max(target - prevMs, 86400000);
+        return Math.min(Math.max(((nowMs - prevMs) / span) * 100, 6), 99);
+      };
+      const cpiPct = calcCyclePct(data.cpi, nextCpi, 30);
+      const fomcPct = calcCyclePct(data.fomc, nextFomc, 45);
 
       grid.innerHTML = `
         <article class="event-card${cpiIsClosest ? ' is-next' : ''}">
@@ -6517,6 +6870,10 @@
           <div class="event-timer-row tabular">
             <span class="event-dday" id="ev-cd-cpi-d">${esc(cpiCd.dday)}</span>
             <span class="event-hms" id="ev-cd-cpi-t">${esc(cpiCd.hms)}</span>
+          </div>
+          <div class="event-cycle-wrap">
+            <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${cpiPct.toFixed(1)}%;"></div></div>
+            <div class="event-cycle-meta"><span>${esc(tEv.evCycleCpi(Math.round(cpiPct)))}</span></div>
           </div>
           <div class="impact-box">
             <div class="impact-row"><span class="impact-tag bear">${esc(evDict.cpi.aboveLabel)}</span><span>${esc(evDict.cpi.aboveText)}</span></div>
@@ -6537,6 +6894,10 @@
             <span class="event-dday" id="ev-cd-fomc-d">${esc(fomcCd.dday)}</span>
             <span class="event-hms" id="ev-cd-fomc-t">${esc(fomcCd.hms)}</span>
           </div>
+          <div class="event-cycle-wrap">
+            <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${fomcPct.toFixed(1)}%;"></div></div>
+            <div class="event-cycle-meta"><span>${esc(tEv.evCycleFomc(Math.round(fomcPct)))}</span></div>
+          </div>
           <div class="impact-box">
             <div class="impact-row"><span class="impact-tag bear">${esc(evDict.fomc.aboveLabel)}</span><span>${esc(evDict.fomc.aboveText)}</span></div>
             <div class="impact-row"><span class="impact-tag bull">${esc(evDict.fomc.belowLabel)}</span><span>${esc(evDict.fomc.belowText)}</span></div>
@@ -6556,7 +6917,10 @@
             <span class="event-dday" id="ev-cd-halv-d">${esc(halvCd.dday)}</span>
             <span class="event-hms" id="ev-cd-halv-t">${esc(halvCd.hms)}</span>
           </div>
-          <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${halvPct.toFixed(1)}%;"></div></div>
+          <div class="event-cycle-wrap">
+            <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${halvPct.toFixed(1)}%;"></div></div>
+            <div class="event-cycle-meta"><span>${esc(tEv.evCycleHalv(halvPct.toFixed(1)))}</span></div>
+          </div>
           <div class="impact-box">
             <div class="impact-row"><span class="impact-tag info">${esc(evDict.halving.aboveLabel)}</span><span>${esc(evDict.halving.aboveText)}</span></div>
             <div class="impact-row"><span class="impact-tag bull">${esc(evDict.halving.belowLabel)}</span><span>${esc(evDict.halving.belowText)}</span></div>
@@ -6902,7 +7266,7 @@
         });
         window.addEventListener('scroll', hidePopover, { passive: true });
 
-        $('open-privacy').addEventListener('click', () => openPrivacyModal(state.lang));
+        if ($('open-privacy')) $('open-privacy').addEventListener('click', () => openPrivacyModal(state.lang));
         $('open-contact').addEventListener('click', openContactModal);
         $('modal-close').addEventListener('click', closeModal);
         $('modal-overlay').addEventListener('click', (e) => { if (e.target === $('modal-overlay')) closeModal(); });
