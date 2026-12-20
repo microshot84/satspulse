@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-20T11:23:46.619Z",
+  "updatedAt": "2026-12-20T17:44:45.405Z",
   "briefings": [
+    {
+      "id": "2026-12-21-0244",
+      "slug": "2026-12-21-0244",
+      "permalink": "/briefings/2026-12-21-0244/",
+      "publishedAt": "2026-12-20T17:44:45.405Z",
+      "date": "2026-12-21",
+      "timeKst": "02:44 KST",
+      "session": {
+        "en": "US Close Briefing",
+        "ko": "미국장 마감 브리핑",
+        "ja": "米国市場クローズ速報",
+        "zh": "美股收盘简报"
+      },
+      "sentiment": "neutral",
+      "marketSnapshot": {
+        "priceUsd": 46817,
+        "change24h": -0.15,
+        "low24h": 45900,
+        "high24h": 47442,
+        "fngVal": 13,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 47442,
+        "resistance1": 47000,
+        "support1": 45900,
+        "support2": 45000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
+          "url": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+          "url": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+          "url": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
+          "url": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
+          "url": "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization",
+          "url": "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 7천 달러선 터치, 극단적 공포 속 숏 청산 발생",
+          "summary": "비트코인이 6% 급등하며 47,000달러를 터치했고, 이 과정에서 3억 1,300만 달러 규모의 숏 포지션이 청산되었습니다. 공포탐욕지수는 13으로 극단적 공포를 나타내고 있으며, 테더의 비트코인 및 금 투자에 대한 시장 감시가 지속되고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 최근 6% 상승하며 47,000달러선을 돌파했고, 24시간 고가 47,442달러를 기록했습니다. 이 과정에서 대규모 숏 스퀴즈가 발생하여 BTC와 ETH를 포함해 총 3억 1,300만 달러의 숏 포지션이 청산되었습니다.",
+            "macroLink": "테더가 비트코인과 금에 대한 공격적인 준비금 운용으로 다시 한번 시장의 이목을 집중시키고 있는 가운데, 전통 금융 시장과 암호화폐 생태계 전반의 리스크 관리가 강조되고 있습니다. 공포탐욕지수가 13에 머무는 극단적 공포 국면임에도 불구하고 단기 청산 랠리가 가격을 견인했습니다.",
+            "watchPoints": "향후 6~24시간 동안 비트코인이 47,000달러 상단 안착에 실패할 경우 24시간 저가인 45,900달러 및 주요 지지선 테스트가 예상됩니다. 급격한 레버리지 청산 이후의 변동성 장세에 주의해야 합니다."
+          },
+          "highlights": [
+            "비트코인 47,000달러선 터치 및 6% 급등",
+            "3억 1,300만 달러 규모 BTC·ETH 숏 포지션 청산",
+            "공포탐욕지수 13(극단적 공포) 속 변동성 확대"
+          ],
+          "outlook": "단기 숏 청산으로 반등세를 보였으나 극단적 공포 심리와 거시적 불확실성이 상존하여 추가 방향성 탐색이 필요합니다."
+        },
+        "en": {
+          "title": "Bitcoin Tops $47K as Short Squeeze Liquidates $313M",
+          "summary": "Bitcoin jumped 6% to touch $47,000, liquidating $313 million in crypto shorts. The Fear & Greed Index remains at 13 in Extreme Fear, while scrutiny over Tether's reserve assets persists.",
+          "analysis": {
+            "keyEvents": "Bitcoin climbed to touch $47,000 following a 6% rally, hitting a 24-hour high of $47,442. This upward movement triggered a massive short squeeze, wiping out $313 million in BTC and ETH short positions.",
+            "macroLink": "Tether's continued reliance on risky bitcoin and gold bets has reignited regulatory and market scrutiny. Despite the Fear & Greed Index lingering at 13 in 'Extreme Fear,' speculative liquidations drove sudden price action rather than broad institutional inflows.",
+            "watchPoints": "Monitor whether BTC can sustain momentum above the $47,000 threshold over the next 6-24 hours. A failure to hold gains could trigger a retest of the 24-hour low at $45,900 amid heightened volatility."
+          },
+          "highlights": [
+            "Bitcoin breaks $47,000 on 6% daily surge",
+            "$313 million in crypto shorts liquidated",
+            "Market sentiment locked in Extreme Fear at 13/100"
+          ],
+          "outlook": "While short liquidations provided a strong bounce, extreme fear and leverage unwinding suggest continued choppy price action."
+        },
+        "ja": {
+          "title": "ビットコイン4万7千ドル回復、ショート清算で3.13億ドル消失",
+          "summary": "ビットコインが6%急騰して47,000ドルに到達し、3億1,300万ドルのショートポジションが清算されました。恐怖貪欲指数は13の極端な恐怖を示しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは6%の上昇を経て47,000ドルを突破し、24時間高値47,442ドルを記録しました。この動きにより、BTCとETHの市場で合計3億1,300万ドルのショートポジションが清算されました。",
+            "macroLink": "テザーのビットコインおよび金への強気な投資姿勢に対する監視が続く中、市場のセンチメントは依然として慎重です。恐怖貪欲指数が13という極端な恐怖にあるにもかかわらず、急激なレバー解消が価格を押し上げました。",
+            "watchPoints": "今後6〜24時間は、47,000ドル台を維持できるか、あるいは24時間安値である45,900ドル付近への押し戻しが発生するかを確認する必要があります。"
+          },
+          "highlights": [
+            "ビットコインが6%上昇し47,000ドルを突破",
+            "3億1,300万ドルのショートが強制清算",
+            "恐怖貪欲指数は13の極端な恐怖を維持"
+          ],
+          "outlook": "ショートスク퀴즈による一時的な急등이 발생했으나, 극단적인 시장 공포와 변동성에 유의하며 신중한 접근이 필요합니다."
+        },
+        "zh": {
+          "title": "比特币触及4.7万美元 3.13亿美元空头遭清算",
+          "summary": "比特币大涨6%并触及4,700万美元上方，带动3.13亿美元的加密货币空头仓位被清算。恐惧与贪婪指数维持在13的极度恐惧水平。",
+          "analysis": {
+            "keyEvents": "比特币近期迎来6%的反弹，最高触及47,442美元，并突破47,000美元关口。空头踩踏引发了市场上总计3.13亿美元的BTC和ETH空单遭清算。",
+            "macroLink": "在Tether对比特币和黄金的风险投资重新引发审视的背景下，市场整体情绪依然紧绷。尽管恐惧与贪婪指数深陷13的极度恐惧区间，但突发的衍生品清算潮主导了盘面走势。",
+            "watchPoints": "监控未来6至24小时内BTC能否站稳47,000美元上方。若动能衰竭，需防范回测24小时低点45,900美元的风险。"
+          },
+          "highlights": [
+            "比特币大涨6%触及47,000美元",
+            "3.13亿美元空头仓位遭清算",
+            "市场情绪停留在13的极度恐惧"
+          ],
+          "outlook": "虽然空头清算推动价格反弹，但在极度恐惧情绪下，市场仍面临高波动与方向选择的考验。"
+        }
+      }
+    },
     {
       "id": "2026-12-20-2023",
       "slug": "2026-12-20-2023",
