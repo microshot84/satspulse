@@ -316,7 +316,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 460px;
+      max-height: 520px;
       background: #0B0E14;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
@@ -325,6 +325,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
     .hero-fallback-svg {
@@ -640,7 +641,7 @@
       <section class="hero-card" aria-label="SatsPulse Brand Hero">
         <div class="hero-visual-wrap">
           <img id="about-hero-img" src="./about-hero.png" alt="SatsPulse — 실시간 비트코인 마켓 펄스 브랜딩 비주얼" />
-          <svg id="about-hero-fallback" class="hero-fallback-svg hidden" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg id="about-hero-fallback" class="hero-fallback-svg hidden" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="1600" height="900" fill="#0B0E14"/>
             <defs>
               <radialGradient id="abGlow" cx="78%" cy="18%" r="55%">
