@@ -45,6 +45,46 @@
     "inLanguage": ["en", "ko", "ja", "zh"]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "미국 CPI 발표와 FOMC 금리 결정은 비트코인 가격에 어떤 영향을 미치나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "일반적으로 미국 CPI가 시장 예상치를 하회하거나 FOMC가 금리 인하·완화적 기조를 시사하면 미 국채금리와 달러(DXY)가 약세를 보이며 비트코인 등 위험자산에 우호적으로 작용하는 경향이 있습니다. 반대로 인플레이션이 예상치를 상회하거나 매파적 기조가 강화되면 단기 변동성과 조정 압력이 커질 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "다음 비트코인 반감기(5차 반감기)는 언제이며 무엇이 달라지나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제5차 비트코인 반감기는 블록 높이 1,050,000 도달 시점(2028년 4월경 추정)에 발생하며, 채굴 블록 보상이 3.125 BTC에서 1.5625 BTC로 절반 줄어 일일 신규 공급량이 약 450 BTC에서 225 BTC로 감소합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "김치프리미엄과 공포·탐욕 지수는 어떻게 해석해야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "김치프리미엄은 국내 거래소(업비트·빗썸) 원화 가격과 글로벌 달러 환산가의 괴리율이며, 보통 0~2.5%는 안정 구간, 5% 이상은 단기 국내 매수 과열 신호로 해석됩니다. 공포·탐욕 지수는 0에 가까울수록 극단적 공포, 100에 가까울수록 과열 탐욕 상태를 의미합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1 Sats(사토시)는 얼마이며 왜 Sats 단위를 사용하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 BTC는 1억 사토시(100,000,000 Sats)로 나뉘는 비트코인의 최소 단위입니다. 소수점 단위의 BTC 대신 정수 단위의 Sats로 환산하면 일상 물가나 소액 적립식 투자 금액을 훨씬 직관적으로 체감할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23FFF7ED'/%3E%3Ccircle cx='18' cy='18' r='11' fill='none' stroke='%23F7931A' stroke-width='2' stroke-opacity='0.35'/%3E%3Cpath d='M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14' fill='none' stroke='%23F7931A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26.5' cy='14' r='2.3' fill='%23F7931A'/%3E%3C/svg%3E" />
 
   <!-- Crisp Fintech Web Fonts: Inter, Pretendard Variable, Noto Sans JP/SC, JetBrains Mono -->
@@ -1296,6 +1336,315 @@
     }
     .load-more-wrap { display: flex; justify-content: center; margin-top: 16px; }
 
+    /* ==================== INFO '?' TOOLTIPS & INTERNAL LINKING ==================== */
+    .label-with-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .info-tip-btn {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .info-tip-btn:hover, .info-tip-btn.active {
+      background: var(--btc);
+      border-color: var(--btc);
+      color: #FFFFFF;
+    }
+    .sp-popover {
+      position: fixed;
+      z-index: 70;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      background: var(--bg-card);
+      border: 1px solid var(--btc-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 14px 16px;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .sp-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .sp-popover-head strong {
+      font-size: 13px;
+      color: var(--text);
+    }
+    .sp-popover p {
+      margin: 0 0 10px;
+      color: var(--text-muted);
+    }
+    .sp-popover-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--btc-deep);
+    }
+    .sp-popover-link:hover { text-decoration: underline; }
+
+    /* ==================== MACRO EVENTS COUNTDOWN ==================== */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .event-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .event-card:hover {
+      border-color: var(--btc-border);
+      transform: translateY(-2px);
+    }
+    .event-card.is-next {
+      background: linear-gradient(180deg, var(--btc-tint) 0%, var(--bg-subtle) 100%);
+      border-color: var(--btc-border);
+    }
+    .event-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .event-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .event-date-sub {
+      margin: 3px 0 0;
+      font-size: 11.8px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .event-timer-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .event-dday {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--btc-deep);
+      letter-spacing: -0.02em;
+    }
+    .event-hms {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .impact-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: auto;
+    }
+    .impact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: var(--text-muted);
+    }
+    .impact-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .impact-tag.bull { background: var(--green-bg); color: var(--green); }
+    .impact-tag.bear { background: var(--red-bg); color: var(--red); }
+    .impact-tag.info { background: var(--blue-bg); color: var(--blue); }
+    .schedule-drawer {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .schedule-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+    }
+    .schedule-item.is-upcoming {
+      border-color: var(--btc-border);
+      background: var(--btc-tint);
+      font-weight: 700;
+    }
+    .schedule-item.is-past {
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+
+    /* ==================== EVERGREEN INDICATOR GUIDE & FAQ HUB ==================== */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .guide-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scroll-margin-top: 90px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .guide-card:hover { border-color: var(--btc-border); }
+    @keyframes guideHighlight {
+      0% { box-shadow: 0 0 0 3px var(--btc); background: var(--btc-tint); }
+      100% { box-shadow: 0 0 0 0 transparent; background: var(--bg-subtle); }
+    }
+    .guide-card.is-highlighted {
+      border-color: var(--btc);
+      animation: guideHighlight 2.2s ease-out;
+    }
+    .guide-card h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .guide-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+    .guide-tip {
+      font-size: 11.8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border-left: 2.5px solid var(--btc);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .guide-jump {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--btc-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .guide-jump:hover { text-decoration: underline; }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .faq-acc {
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .faq-acc[open] {
+      border-color: var(--btc-border);
+      background: var(--bg-card);
+    }
+    .faq-acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.45;
+    }
+    .faq-acc summary::-webkit-details-marker { display: none; }
+    .faq-acc summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--btc-deep);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .faq-acc[open] summary::after {
+      content: '−';
+    }
+    .faq-acc-body {
+      padding: 10px 16px 14px;
+      font-size: 12.8px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      border-top: 1px solid var(--border-soft);
+    }
+
     /* ==================== FOOTER ==================== */
     footer {
       border-top: 1px solid var(--border);
@@ -1394,6 +1743,10 @@
       .duel-grid { grid-template-columns: 1fr; }
       .sp-tools-grid { grid-template-columns: 1fr; }
       .regional-grid { grid-template-columns: 1fr; }
+      .events-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: repeat(2, 1fr); }
+      .faq-grid { grid-template-columns: 1fr; }
+      .schedule-cols { grid-template-columns: 1fr; }
       .analysis-steps { grid-template-columns: 1fr; }
       .weekly-spotlight-body { grid-template-columns: 1fr; }
       .weekly-actions { flex-direction: row; flex-wrap: wrap; }
@@ -1404,6 +1757,7 @@
       .nav-links { display: none; }
       .hide-sm { display: none; }
       .archive-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .kpi-grid { grid-template-columns: 1fr; }
@@ -1442,6 +1796,7 @@
         <a href="#marketcap" data-i18n="navMarketCap">시총 순위</a>
         <a href="#tools" data-i18n="navTools">계산기</a>
         <a href="#briefing" data-i18n="navBriefing">브리핑</a>
+        <a href="#events" data-i18n="navEvents">일정 · 가이드</a>
         <a href="#archive" data-i18n="navArchive">뉴스 아카이브</a>
       </nav>
 
@@ -1496,7 +1851,7 @@
           <!-- KPI 2: 24h Range -->
           <div class="card card-pad kpi-card">
             <div class="kpi-top">
-              <span class="kpi-label" data-i18n="kpiRange">24시간 변동폭</span>
+              <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiRange">24시간 변동폭</span><button type="button" class="info-tip-btn" data-tip="range" aria-label="Info">?</button></span>
               <span class="pill pill-orange" data-i18n="kpiSpot">현물</span>
             </div>
             <div style="margin-top: 18px;">
@@ -1519,7 +1874,7 @@
           <!-- KPI 3: Fear & Greed -->
           <div class="card card-pad kpi-card">
             <div class="kpi-top">
-              <span class="kpi-label" data-i18n="kpiFng">공포 · 탐욕 지수</span>
+              <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiFng">공포 · 탐욕 지수</span><button type="button" class="info-tip-btn" data-tip="fng" aria-label="Info">?</button></span>
               <span class="pill pill-orange" id="fng-pill">--</span>
             </div>
             <div class="kpi-val tabular">
@@ -1536,7 +1891,7 @@
             <!-- KO: Kimchi Premium & USD/KRW -->
             <div id="kpi-kimchi">
               <div class="kpi-top">
-                <span class="kpi-label">김치프리미엄 (업비트)</span>
+                <span class="label-with-tip"><span class="kpi-label">김치프리미엄 (업비트)</span><button type="button" class="info-tip-btn" data-tip="kimp" aria-label="Info">?</button></span>
                 <span class="pill pill-orange tabular" id="kimp-pill">--</span>
               </div>
               <div class="kv-list tabular">
@@ -1549,7 +1904,7 @@
             <!-- EN: Global Macro (DXY · Dominance · Spot Vol) -->
             <div id="kpi-dominance" class="hidden">
               <div class="kpi-top">
-                <span class="kpi-label" data-i18n="kpiMacroEn">GLOBAL MACRO · DXY</span>
+                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiMacroEn">GLOBAL MACRO · DXY</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info">?</button></span>
                 <span class="pill pill-blue tabular" id="en-dxy-pill">DXY --</span>
               </div>
               <div class="kv-list tabular">
@@ -1565,7 +1920,7 @@
             <!-- JA: JPY ATH Distance & USD/JPY -->
             <div id="kpi-ja" class="hidden">
               <div class="kpi-top">
-                <span class="kpi-label" data-i18n="kpiJaAth">円建て ATH 比較</span>
+                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiJaAth">円建て ATH 比較</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info">?</button></span>
                 <span class="pill pill-orange tabular" id="ja-ath-pill">--</span>
               </div>
               <div class="kpi-val tabular" style="font-size: 21px; margin-top: 10px;" id="ja-btc-jpy">¥--</div>
@@ -1581,7 +1936,7 @@
             <!-- ZH: Asia Session & Liquidity -->
             <div id="kpi-zh" class="hidden">
               <div class="kpi-top">
-                <span class="kpi-label" data-i18n="kpiZhAsia">亚洲盘 · 流动性</span>
+                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiZhAsia">亚洲盘 · 流动性</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info">?</button></span>
                 <span class="pill pill-orange tabular" id="zh-session-pill">--</span>
               </div>
               <div class="kv-list tabular">
@@ -1641,7 +1996,7 @@
         <div class="section-head">
           <div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <h2 class="section-title" data-i18n="mcapTitle">글로벌 자산 시가총액 순위</h2>
+              <span class="label-with-tip"><h2 class="section-title" data-i18n="mcapTitle">글로벌 자산 시가총액 순위</h2><button type="button" class="info-tip-btn" data-tip="mcap" aria-label="Info">?</button></span>
               <span class="pill pill-orange"><span class="live-dot orange"></span> LIVE</span>
             </div>
             <p class="section-sub" data-i18n="mcapSubtitle">금·은·구리, 주요 나스닥 주식 및 일론 머스크 순자산과 비트코인 실시간 시총을 비교합니다.</p>
@@ -1734,7 +2089,7 @@
           <article class="card card-pad sp-tool-card">
             <div class="sp-tool-head">
               <div>
-                <h2 class="section-title" data-i18n="convTitle">Sats 체감 변환기</h2>
+                <span class="label-with-tip"><h2 class="section-title" data-i18n="convTitle">Sats 체감 변환기</h2><button type="button" class="info-tip-btn" data-tip="sats" aria-label="Info">?</button></span>
                 <p class="section-sub" data-i18n="convSub">1 BTC = 100,000,000 Sats (사토시)</p>
               </div>
               <select id="sp-conv-currency" class="sp-tool-select" aria-label="Currency">
@@ -1928,6 +2283,39 @@
         </div>
       </section>
 
+      <!-- SECTION 3.8: MAJOR MACRO & HALVING EVENT COUNTDOWN -->
+      <section id="events" class="card card-pad" style="scroll-margin-top: 80px;" aria-label="Macroeconomic Events Countdown">
+        <div class="section-head">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 class="section-title" data-i18n="eventsTitle">주요 거시경제 · 반감기 카운트다운</h2>
+              <span class="pill pill-orange" data-i18n="eventsBadge">2027-2028 공식 일정</span>
+            </div>
+            <p class="section-sub" data-i18n="eventsSubtitle">미국 CPI, FOMC 금리 결정, 제5차 비트코인 반감기 D-Day와 예상치 대비 비트코인 영향 가이드</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a href="#guide-halving" class="btn-outline" style="padding:6px 12px;font-size:12px;" data-i18n="eventsGuideBtn">지표 상세 해설 →</a>
+            <button type="button" class="btn-outline" id="toggle-full-schedule" style="padding:6px 12px;font-size:12px;" data-i18n="eventsShowAll">2027 연간 전체 일정 ▾</button>
+          </div>
+        </div>
+
+        <div class="events-grid" id="events-grid"></div>
+
+        <div class="schedule-drawer hidden" id="schedule-drawer">
+          <div class="schedule-cols">
+            <div>
+              <strong style="font-size:13px;" data-i18n="schedFomcHead">2027 FOMC 금리 결정 일정 (미 연준 공식)</strong>
+              <div class="schedule-list tabular" id="schedule-fomc-list"></div>
+            </div>
+            <div>
+              <strong style="font-size:13px;" data-i18n="schedCpiHead">2027 미국 CPI 발표 일정 (미 노동통계국 공식)</strong>
+              <div class="schedule-list tabular" id="schedule-cpi-list"></div>
+            </div>
+          </div>
+          <p class="footnote" data-i18n="eventsFootnote">* 모든 일정은 미 연준(Federal Reserve)·미 노동통계국(BLS) 공식 발표 기준이며, data/events.json 파일 하나로 연간 일정을 통합 관리합니다. 발표 시각은 브라우저 현지 시각으로 자동 변환됩니다.</p>
+        </div>
+      </section>
+
       <!-- SECTION 4: BITCOIN & MACRO NEWS ARCHIVE -->
       <section id="archive" style="scroll-margin-top: 80px;">
         <div class="section-head">
@@ -1953,6 +2341,30 @@
         <div class="load-more-wrap hidden" id="load-more-wrap">
           <button type="button" class="btn-outline" id="load-more-btn"></button>
         </div>
+      </section>
+
+      <!-- SECTION 5: EVERGREEN INDICATOR GUIDE & FAQ HUB -->
+      <section id="guide" class="card card-pad" style="scroll-margin-top: 80px;" aria-label="Indicator Guide and FAQ Hub">
+        <div class="section-head">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 class="section-title" data-i18n="guideTitle">비트코인 핵심 지표 해설 · FAQ 허브</h2>
+              <span class="pill pill-blue" data-i18n="guideBadge">Evergreen Guide</span>
+            </div>
+            <p class="section-sub" data-i18n="guideSubtitle">대시보드 각 지표 옆의 ? 버튼을 누르면 해당 항목의 상세 해설과 실전 해석법으로 바로 연결됩니다.</p>
+          </div>
+          <a href="#overview" class="btn-outline" style="padding:6px 12px;font-size:12px;" data-i18n="guideTopBtn">↑ 대시보드로 이동</a>
+        </div>
+
+        <div class="guide-grid" id="guide-grid"></div>
+
+        <div class="section-head" style="margin-top: 8px; margin-bottom: 12px;">
+          <div>
+            <h3 class="section-title" style="font-size: 16px;" data-i18n="faqTitle">자주 묻는 질문 (FAQ)</h3>
+            <p class="section-sub" data-i18n="faqSubtitle">비트코인 시황·거시지표·반감기·Sats 단위에 대해 가장 많이 검색되는 핵심 질문</p>
+          </div>
+        </div>
+        <div class="faq-grid" id="faq-grid"></div>
       </section>
 
     </div>
@@ -1995,6 +2407,16 @@
     </div>
   </div>
 
+  <!-- Quick Indicator '?' Tooltip Popover -->
+  <div class="sp-popover hidden" id="sp-popover" role="tooltip">
+    <div class="sp-popover-head">
+      <strong id="sp-popover-title">--</strong>
+      <button type="button" id="sp-popover-close" aria-label="Close" style="color:var(--text-muted);font-size:14px;padding:2px 4px;">✕</button>
+    </div>
+    <p id="sp-popover-desc">--</p>
+    <a href="#guide" class="sp-popover-link" id="sp-popover-link">--</a>
+  </div>
+
   <!-- ==================== SCRIPT ==================== -->
   <script>
   (function () {
@@ -2023,6 +2445,191 @@
       { symbol: 'COPPER', name: { en: 'Copper (Annual Supply Est.)', ko: '구리 (연간 공급 추정치)', ja: '銅 (年間供給推計)', zh: '铜 (年供应估值)' }, cat: 'metal', capB: 235 }
     ];
 
+    const DEFAULT_EVENTS_SCHEDULE = {"updatedAt": "2026-12-20T00:00:00Z", "sourceNote": "Official Federal Reserve 2027 revised calendar (Nov 12, 2026), U.S. BLS 2027 CPI release schedule, and Bitcoin block 1,050,000 halving epoch.", "fomc": [{"id": "fomc-2027-01", "dateIso": "2027-01-27T19:00:00Z", "meeting": "Jan 26-27, 2027", "sep": false}, {"id": "fomc-2027-03", "dateIso": "2027-03-17T18:00:00Z", "meeting": "Mar 16-17, 2027", "sep": true}, {"id": "fomc-2027-04", "dateIso": "2027-04-28T18:00:00Z", "meeting": "Apr 27-28, 2027", "sep": false}, {"id": "fomc-2027-06", "dateIso": "2027-06-09T18:00:00Z", "meeting": "Jun 8-9, 2027", "sep": true}, {"id": "fomc-2027-07", "dateIso": "2027-07-28T18:00:00Z", "meeting": "Jul 27-28, 2027", "sep": false}, {"id": "fomc-2027-09", "dateIso": "2027-09-15T18:00:00Z", "meeting": "Sep 14-15, 2027", "sep": true}, {"id": "fomc-2027-11", "dateIso": "2027-11-17T19:00:00Z", "meeting": "Nov 16-17, 2027", "sep": true}, {"id": "fomc-2028-01", "dateIso": "2028-01-26T19:00:00Z", "meeting": "Jan 25-26, 2028", "sep": false}], "cpi": [{"id": "cpi-2027-01", "dateIso": "2027-01-13T13:30:00Z", "refMonth": "2026-12"}, {"id": "cpi-2027-02", "dateIso": "2027-02-11T13:30:00Z", "refMonth": "2027-01"}, {"id": "cpi-2027-03", "dateIso": "2027-03-10T13:30:00Z", "refMonth": "2027-02"}, {"id": "cpi-2027-04", "dateIso": "2027-04-13T12:30:00Z", "refMonth": "2027-03"}, {"id": "cpi-2027-05", "dateIso": "2027-05-12T12:30:00Z", "refMonth": "2027-04"}, {"id": "cpi-2027-06", "dateIso": "2027-06-10T12:30:00Z", "refMonth": "2027-05"}, {"id": "cpi-2027-07", "dateIso": "2027-07-14T12:30:00Z", "refMonth": "2027-06"}, {"id": "cpi-2027-08", "dateIso": "2027-08-11T12:30:00Z", "refMonth": "2027-07"}, {"id": "cpi-2027-09", "dateIso": "2027-09-14T12:30:00Z", "refMonth": "2027-08"}, {"id": "cpi-2027-10", "dateIso": "2027-10-14T12:30:00Z", "refMonth": "2027-09"}, {"id": "cpi-2027-11", "dateIso": "2027-11-10T13:30:00Z", "refMonth": "2027-10"}, {"id": "cpi-2027-12", "dateIso": "2027-12-10T13:30:00Z", "refMonth": "2027-11"}], "halving": {"cycleNumber": 5, "prevBlock": 840000, "targetBlock": 1050000, "rewardBefore": 3.125, "rewardAfter": 1.5625, "estimatedIso": "2028-04-11T17:41:00Z", "avgBlockSeconds": 598}};
+
+    const EVERGREEN_DATA = {
+      ko: {
+        tips: {
+          range: { title: '24시간 변동폭 & 현물 흐름', desc: '최근 24시간 비트코인 현물 저가·고가 대비 현재 가격의 상대적 위치를 보여줍니다. 상단에 가까울수록 단기 매수 우위, 하단에 가까울수록 지지선 테스트 구간입니다.', guideId: 'guide-fng' },
+          fng:   { title: '공포 · 탐욕 지수 (Fear & Greed)', desc: '변동성, 거래량, 소셜 심리, 도미넌스 등을 0~100으로 수치화한 투자 심리 지표입니다. 25 이하 극단적 공포, 75 이상 극단적 탐욕 구간으로 봅니다.', guideId: 'guide-fng' },
+          kimp:  { title: '김치프리미엄 (국내외 괴리율)', desc: '국내 원화 거래소(업비트·빗썸) 가격과 글로벌 달러 환산가의 차이입니다. 0~2.5%는 안정 구간, 5% 이상은 단기 과열 신호로 활용됩니다.', guideId: 'guide-kimp' },
+          dxy:   { title: '달러 인덱스(DXY) · 거시 유동성', desc: '주요 6개국 통화 대비 미국 달러 가치를 나타냅니다. 일반적으로 DXY가 하락(약달러)할 때 글로벌 유동성이 개선되며 비트코인에 우호적입니다.', guideId: 'guide-dxy' },
+          mcap:  { title: '글로벌 자산 시가총액 순위', desc: '현재 BTC 유통량(약 1,996만 BTC) × 실시간 가격으로 계산한 시총을 금·은·나스닥 빅테크와 실시간 비교합니다.', guideId: 'guide-mcap' },
+          sats:  { title: 'Sats (사토시) 단위란?', desc: '비트코인의 최소 단위(1 BTC = 1억 Sats)입니다. 소수점 대신 정수로 표기해 일상 물가나 적립식 매수 금액을 직관적으로 체감할 수 있습니다.', guideId: 'guide-sats' }
+        },
+        events: {
+          cpi: {
+            badge: '물가 · 인플레이션', title: '미국 CPI (소비자물가지수)',
+            aboveLabel: '예상치 상회 (Hot)', aboveText: '인플레이션 고착 우려 → 금리 인하 지연 및 달러 강세로 비트코인 단기 하방 압력.',
+            belowLabel: '예상치 하회 (Cool)', belowText: '물가 둔화 확인 → 연준 완화 기대 및 미 국채금리 하락으로 위험자산 강세 우호적.'
+          },
+          fomc: {
+            badge: '통화정책 · 금리', title: 'FOMC 금리 결정',
+            sepTag: '점도표(SEP) 포함',
+            aboveLabel: '매파적 / 동결·인상', aboveText: '고금리 장기화 경계 → 달러(DXY)·국채금리 상승으로 유동성 위축 및 변동성 확대.',
+            belowLabel: '비둘기파 / 금리 인하', belowText: '유동성 공급 기대 확대 → 실질금리 하락과 맞물려 비트코인 중기 상승 모멘텀 강화.'
+          },
+          halving: {
+            badge: '공급 충격 · 블록 1,050,000', title: '제5차 비트코인 반감기',
+            subFmt: (rem, cur) => cur ? `남은 블록 ${rem.toLocaleString('en-US')}개 (현재 #${cur.toLocaleString('en-US')})` : '블록 1,050,000 도달 시 (3.125 → 1.5625 BTC)',
+            aboveLabel: '공급 변화', aboveText: '블록 보상 3.125 → 1.5625 BTC 축소. 일일 신규 발행량이 약 450 BTC에서 225 BTC로 절반 감소.',
+            belowLabel: '역사적 패턴', belowText: '과거 4차례 반감기 모두 직후 단기 변동성을 거친 뒤, 공급 누적 효과로 6~18개월 사이클 강세를 형성했습니다.'
+          }
+        },
+        guides: [
+          { id: 'guide-fng', tag: '심리 지표', title: '공포 · 탐욕 지수 (Fear & Greed)', desc: '시장 변동성(25%), 거래량·모멘텀(25%), 소셜 미디어, 도미넌스, 검색 트렌드를 종합해 0~100 점수로 환산합니다.', tip: '실전 팁: 20 이하 극단적 공포 구간은 분할 매집 관점에서, 80 이상 극단적 탐욕 구간은 레버리지 과열 경계 신호로 참고합니다.', targetHref: '#overview', targetLabel: '실시간 지수 보기 ↑' },
+          { id: 'guide-kimp', tag: '한국 특화', title: '김치프리미엄 (Kimchi Premium)', desc: '업비트·빗썸의 원화 시세와 바이낸스 달러 시세 × 원/달러 환율 간의 괴리율입니다. 국내 자금 유입 강도를 즉각 반영합니다.', tip: '실전 팁: +5% 이상 과열 시 글로벌 가격이 횡보해도 김프 축소만으로 원화 손실이 발생할 수 있어 주의가 필요합니다.', targetHref: '#regional-pulse', targetLabel: '실시간 김프 분석 ↑' },
+          { id: 'guide-dxy', tag: '거시경제', title: '달러 인덱스(DXY) & 금리·CPI', desc: '유로·엔·파운드 등 6개 통화 대비 달러의 상대 강도입니다. 미 CPI와 FOMC 금리 경로가 DXY 방향을 결정합니다.', tip: '실전 팁: 비트코인은 글로벌 달러 유동성에 민감하므로 DXY 100 하향 이탈 여부가 중기 추세 전환의 핵심 바로미터입니다.', targetHref: '#events', targetLabel: 'FOMC·CPI 일정 보기 ↑' },
+          { id: 'guide-mcap', tag: '밸류에이션', title: '글로벌 자산 시가총액 비교', desc: '비트코인 시총을 금($18.2T), 은, 애플·엔비디아 등 나스닥 대형주와 비교해 디지털 금으로서의 성장 여력을 가늠합니다.', tip: '실전 팁: 시총 비교 표에서 원하는 자산을 클릭하면 목표가 시뮬레이터에서 도달 비율별 1 BTC 예상 가격을 역산할 수 있습니다.', targetHref: '#marketcap', targetLabel: '시총 순위표 보기 ↑' },
+          { id: 'guide-sats', tag: '단위 이해', title: 'Sats(사토시) 단위와 체감 가치', desc: '1 BTC = 100,000,000 Sats입니다. 비트코인 1개 가격이 높아질수록 소수점 0.0005 BTC 대신 50,000 Sats로 표기하는 것이 직관적입니다.', tip: '실전 팁: Sats 변환기에서 커피·스마트폰 등 일상 물가를 눌러 오늘 기준 몇 Sats인지 비교해 보세요.', targetHref: '#tools', targetLabel: 'Sats 변환기 열기 ↑' },
+          { id: 'guide-halving', tag: '토크노믹스', title: '비트코인 반감기 & 2,100만 개 한도', desc: '약 4년(210,000블록)마다 신규 채굴 보상이 절반으로 줄어드는 비트코인 프로토콜의 핵심 희소성 메커니즘입니다.', tip: '실전 팁: 2028년 5차 반감기 이후 연간 인플레이션율은 0.4% 미만으로 떨어져 금(약 1.5~2%)보다 훨씬 희소해집니다.', targetHref: '#events', targetLabel: '반감기 카운트다운 ↑' }
+        ],
+        faqs: [
+          { q: '미국 CPI 발표 직후 비트코인이 급등락하는 이유는 무엇인가요?', a: 'CPI(소비자물가지수)는 미 연준의 금리 결정에 직접적인 근거가 되기 때문입니다. 발표 수치가 시장 컨센서스와 0.1%p만 어긋나도 미 국채금리와 달러 인덱스(DXY)가 수 초 만에 급변하며 비트코인 현·선물 시장에 즉각 반영됩니다.' },
+          { q: 'FOMC 회의에서 점도표(SEP)가 있는 날이 왜 더 중요한가요?', a: '3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 당일 금리 결정뿐 아니라 연준 위원들의 향후 1~3년 금리 전망(점도표)이 함께 공개됩니다. 시장은 현재 금리보다 향후 금리 인하 횟수 변화에 더 크게 반응합니다.' },
+          { q: '제5차 비트코인 반감기 날짜가 조금씩 바뀌는 이유는 무엇인가요?', a: '반감기는 특정 날짜가 아니라 정확히 블록 높이 1,050,000에 도달할 때 실행됩니다. 네트워크 해시레이트 변화에 따라 평균 블록 생성 시간(약 10분)이 미세하게 달라지므로, SatsPulse는 실시간 블록 높이를 반영해 예상 일자를 자동 계산합니다.' },
+          { q: '김치프리미엄이 높을 때와 낮을 때 투자 전략은 어떻게 다른가요?', a: '김치프리미엄이 5%를 넘는 과열 구간에서는 국내 매수세가 과도하게 몰린 상태일 수 있어 추격 매수 리스크가 커집니다. 반대로 0% 이하 역프리미엄 구간은 국내 가격 왜곡 부담이 적은 편입니다.' },
+          { q: 'SatsPulse의 AI 브리핑과 주간 리캡은 언제 업데이트되나요?', a: '6시간 주기 AI 브리핑은 매일 한국 시각 02:10, 08:10, 14:10, 20:10에 자동 발행되며, 지난 7일간의 브리핑을 종합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 개별 SEO 페이지로 자동 발행됩니다.' },
+          { q: 'SatsPulse에서 제공하는 시세 데이터 출처는 어디인가요?', a: '글로벌 현물 시세와 차트는 Binance(실패 시 CoinGecko 폴백), 국내 원화 시세는 업비트(실패 시 빗썸 폴백), 글로벌 환율은 open.er-api.com, 투자 심리 지수는 Alternative.me, 실시간 블록 높이는 mempool.space 공개 API를 연동합니다.' }
+        ]
+      },
+      en: {
+        tips: {
+          range: { title: '24h Spot Price Range', desc: 'Shows where live BTC sits between its 24h low and high. Upper band signals near-term buyer control; lower band signals support testing.', guideId: 'guide-fng' },
+          fng:   { title: 'Crypto Fear & Greed Index', desc: 'Aggregates volatility, volume, momentum, and dominance into a 0–100 score. Below 25 signals Extreme Fear; above 75 signals Extreme Greed.', guideId: 'guide-fng' },
+          kimp:  { title: 'Kimchi Premium', desc: 'The percentage spread between Korean KRW exchanges and global USD spot price converted at live USD/KRW FX.', guideId: 'guide-kimp' },
+          dxy:   { title: 'US Dollar Index (DXY) & Macro', desc: 'Measures USD strength against 6 major currencies. A softer DXY generally eases global financial conditions and supports Bitcoin.', guideId: 'guide-dxy' },
+          mcap:  { title: 'Global Asset Market Cap Ranking', desc: 'Ranks live Bitcoin market cap (~19.96M BTC × spot price) against Gold, Silver, Copper, and Nasdaq megacaps.', guideId: 'guide-mcap' },
+          sats:  { title: 'What is a Satoshi (Sats)?', desc: 'The smallest unit of Bitcoin (1 BTC = 100,000,000 Sats), making everyday prices and DCA amounts intuitive whole numbers.', guideId: 'guide-sats' }
+        },
+        events: {
+          cpi: {
+            badge: 'Inflation · BLS', title: 'US CPI Release',
+            aboveLabel: 'Above Forecast (Hot)', aboveText: 'Sticky inflation fears → Higher Treasury yields & stronger DXY often pressure BTC short term.',
+            belowLabel: 'Below Forecast (Cool)', belowText: 'Disinflation confirmed → Rising rate-cut odds & softer USD typically support Bitcoin upside.'
+          },
+          fomc: {
+            badge: 'Monetary Policy · Fed', title: 'FOMC Rate Decision',
+            sepTag: 'Includes Dot Plot (SEP)',
+            aboveLabel: 'Hawkish / Hold-Hike', aboveText: 'Higher-for-longer rates → Tighter dollar liquidity and elevated short-term volatility.',
+            belowLabel: 'Dovish / Rate Cut', belowText: 'Easing liquidity outlook → Falling real yields historically boost medium-term BTC inflows.'
+          },
+          halving: {
+            badge: 'Supply Shock · Block 1,050,000', title: '5th Bitcoin Halving',
+            subFmt: (rem, cur) => cur ? `${rem.toLocaleString('en-US')} blocks left (Block #${cur.toLocaleString('en-US')})` : 'At Block 1,050,000 (3.125 → 1.5625 BTC)',
+            aboveLabel: 'Issuance Cut', aboveText: 'Block subsidy drops from 3.125 to 1.5625 BTC, cutting daily new supply from ~450 to ~225 BTC.',
+            belowLabel: 'Cycle Context', belowText: 'Historically, supply compression effects played out over the 6–18 months following each halving.'
+          }
+        },
+        guides: [
+          { id: 'guide-fng', tag: 'Sentiment', title: 'Fear & Greed Index (0–100)', desc: 'Combines volatility, market momentum, volume, social sentiment, and BTC dominance to gauge crowd psychology.', tip: 'Tip: Readings under 25 highlight capitulation zones, while readings over 75 warn of overheated leverage.', targetHref: '#overview', targetLabel: 'View Live Index ↑' },
+          { id: 'guide-kimp', tag: 'Asia Flow', title: 'Kimchi Premium Spread', desc: 'Tracks the price gap between major Korean KRW exchanges and global USD spot markets, serving as a retail demand gauge.', tip: 'Tip: Sustained +5% premiums often signal frothy regional retail buying.', targetHref: '#overview', targetLabel: 'View Dashboard ↑' },
+          { id: 'guide-dxy', tag: 'Global Macro', title: 'DXY · US CPI & FOMC Rates', desc: 'ICE Dollar Index tracks USD strength against EUR, JPY, GBP, CAD, SEK, and CHF — driven directly by US CPI and Fed policy.', tip: 'Tip: Watching DXY around the 100 level alongside US Treasury yields helps frame macro tailwinds vs. headwinds.', targetHref: '#events', targetLabel: 'View Macro Calendar ↑' },
+          { id: 'guide-mcap', tag: 'Valuation', title: 'Global Asset Market Cap Ranking', desc: 'Compares Bitcoin against Gold ($18.2T), Silver, and Nasdaq leaders like Apple and NVIDIA to contextualize adoption.', tip: 'Tip: Click any row in the ranking table to auto-load it into the Target Price Simulator below.', targetHref: '#marketcap', targetLabel: 'View Market Cap Table ↑' },
+          { id: 'guide-sats', tag: 'Unit Guide', title: 'Satoshis (Sats) & Unit Bias', desc: 'Every Bitcoin divides into 100,000,000 Sats. Thinking in Sats removes unit bias and simplifies comparing everyday prices.', tip: 'Tip: Test everyday items like coffee or smartphones in the Sats Reality Converter.', targetHref: '#tools', targetLabel: 'Open Sats Converter ↑' },
+          { id: 'guide-halving', tag: 'Tokenomics', title: 'Bitcoin Halving & 21M Cap', desc: 'Every 210,000 blocks (~4 years), new BTC issuance is cut in half programmatically until the 21 million cap is reached.', tip: 'Tip: After the 2028 halving, Bitcoin annual supply growth drops below 0.4% — scarcer than physical Gold.', targetHref: '#events', targetLabel: 'View Halving Countdown ↑' }
+        ],
+        faqs: [
+          { q: 'Why does Bitcoin react sharply to US CPI releases?', a: 'CPI directly shapes Federal Reserve rate expectations. Even a 0.1% surprise shifts US 2Y/10Y Treasury yields and DXY within seconds, repricing global risk assets including Bitcoin.' },
+          { q: 'Why do FOMC meetings with a Dot Plot (SEP) move markets more?', a: 'Four 2027 FOMC meetings (March, June, September, November) release updated Summary of Economic Projections (SEP), revealing policymakers’ projected rate path for the next 1–3 years.' },
+          { q: 'Why does the estimated 2028 Bitcoin Halving date shift slightly?', a: 'Halvings trigger strictly at block height 1,050,000—not a calendar date. Because average block intervals fluctuate near 10 minutes with mining hashrate, SatsPulse syncs live block height to refine the ETA.' },
+          { q: 'How is the DXY Proxy calculated on SatsPulse?', a: 'SatsPulse applies the official ICE geometric weighting formula across EUR, JPY, GBP, CAD, SEK, and CHF using live USD exchange rates from open.er-api.com.' },
+          { q: 'How often are AI Briefings and Weekly Digests published?', a: 'Automated 3-step AI briefings publish 4 times daily every 6 hours (02:10, 08:10, 14:10, 20:10 KST), and 4-language Weekly Deep-Dive reports publish every Sunday night (22:00 KST).' },
+          { q: 'Does SatsPulse provide financial or investment advice?', a: 'No. All live market metrics, event calendars, simulations, and AI briefings on SatsPulse are automated informational tools only.' }
+        ]
+      },
+      ja: {
+        tips: {
+          range: { title: '24時間レンジ', desc: '過去24時間の安値・高値に対する現在価格の位置を示します。上限付近は買い優勢、下限付近はサポート検証局面です。', guideId: 'guide-fng' },
+          fng:   { title: '恐怖・強欲指数 (Fear & Greed)', desc: 'ボラティリティや出来高、ドミナンスから市場心理を0〜100で数値化。25以下は極度の恐怖、75以上は過熱警戒域です。', guideId: 'guide-fng' },
+          kimp:  { title: 'キムチプレミアム', desc: '韓国ウォン建て取引所と世界ドル換算価格の乖離率です。アジア圏の個人投資家需要の過熱度を測る指標として注目されます。', guideId: 'guide-kimp' },
+          dxy:   { title: '円建てATH・為替(USD/JPY)とDXY', desc: '円安局面ではドル建て価格が横ばいでも円建てBTC価格が底堅くなりやすく、ドル指数(DXY)と併せて確認するのが有効です。', guideId: 'guide-dxy' },
+          mcap:  { title: '世界資産 時価総額ランキング', desc: '現在のBTC時価総額を金・銀・Apple・NVIDIAなどと比較し、デジタルゴールドとしての成長余地を可視化します。', guideId: 'guide-mcap' },
+          sats:  { title: 'Sats (サトシ) 単位とは？', desc: 'ビットコインの最小単位（1 BTC = 1億 Sats）です。整数表記により身近な物価や積立額を直感的に把握できます。', guideId: 'guide-sats' }
+        },
+        events: {
+          cpi: {
+            badge: 'インフレ指標 · BLS', title: '米国 CPI (消費者物価指数)',
+            aboveLabel: '予想上振れ (Hot)', aboveText: 'インフレ長期化懸念 → 金利高止まり・ドル高要因となりBTCは短期的に下押し圧力。',
+            belowLabel: '予想下振れ (Cool)', belowText: '物価鈍化を確認 → 利下げ期待と米金利低下がリスク資産・BTCの追い風に。'
+          },
+          fomc: {
+            badge: '金融政策 · FRB', title: 'FOMC 政策金利発表',
+            sepTag: 'ドットチャート(SEP)公表回',
+            aboveLabel: 'タカ派 / 据置・利上げ', aboveText: '高金利長期化への警戒 → ドル高・流動性引き締めで短期ボラティリティ拡大。',
+            belowLabel: 'ハト派 / 利下げ示唆', belowText: '流動性緩和期待 → 実質金利の低下に伴いBTC中長期トレンドに追い風。'
+          },
+          halving: {
+            badge: '供給半減 · ブロック1,050,000', title: '第5回 ビットコイン半減期',
+            subFmt: (rem, cur) => cur ? `残り ${rem.toLocaleString('en-US')} ブロック (現在 #${cur.toLocaleString('en-US')})` : 'ブロック1,050,000到達時 (3.125 → 1.5625 BTC)',
+            aboveLabel: '新規供給の半減', aboveText: 'ブロック報酬が3.125→1.5625 BTCへ半減し、1日の新規供給量が約450→225 BTCへ減少。',
+            belowLabel: '過去のサイクル傾向', belowText: '過去4回の半減期はいずれも短期調整を経て6〜18ヶ月後に供給希少性の効果が波及しました。'
+          }
+        },
+        guides: [
+          { id: 'guide-fng', tag: '市場心理', title: '恐怖・強欲指数 (Fear & Greed)', desc: 'ボラティリティ、出来高、SNS心理、ドミナンス等を統合した0〜100のセンチメント指標です。', tip: 'ポイント: 20以下は過度な悲観局面、80以上はレバレッジ過熱への警戒サインとして参照されます。', targetHref: '#overview', targetLabel: 'リアルタイム指数 ↑' },
+          { id: 'guide-kimp', tag: 'アジア需給', title: 'キムチプレミアムと地域乖離', desc: '韓国取引所と世界相場の価格差を示し、アジア圏のリテール資金流入の勢いを測る補助指標になります。', tip: 'ポイント: 乖離が5%超に拡大すると短期的な過熱サインとして意識されやすくなります。', targetHref: '#overview', targetLabel: 'ダッシュボード ↑' },
+          { id: 'guide-dxy', tag: 'マクロ・為替', title: 'ドル円(USD/JPY)・DXY・米CPI', desc: '日本の投資家にとってBTC/JPYはドル建て価格とドル円為替の掛け算で決まります。FOMCとCPIが両方に直結します。', tip: 'ポイント: 円安局面ではドル建てATHより先に円建てATHを更新するケースが多く見られます。', targetHref: '#regional-pulse', targetLabel: '円建てATH分析 ↑' },
+          { id: 'guide-mcap', tag: '時価総額比較', title: '世界資産 時価総額ランキング', desc: '金（約18.2兆ドル）や主要ナスダック株とBTC時価総額を比較し、資産クラスとしての規模感を把握します。', tip: 'ポイント: 表の資産行をクリックすると下の目標価格シミュレーターに自動連動します。', targetHref: '#marketcap', targetLabel: 'ランキング表へ ↑' },
+          { id: 'guide-sats', tag: '単位ガイド', title: 'Sats (サトシ) 体感換算', desc: '1 BTC = 100,000,000 Sats。小数点ではなく整数で価値を捉えることで積立投資の感覚がつかみやすくなります。', tip: 'ポイント: コーヒーやスマホの価格をクリックして今日のSats換算を試してみてください。', targetHref: '#tools', targetLabel: 'Satsコンバーター ↑' },
+          { id: 'guide-halving', tag: '供給設計', title: '半減期と2,100万枚の上限', desc: '210,000ブロック（約4年）ごとに新規発行量が半減するビットコイン固有の希少性プログラムです。', tip: 'ポイント: 2028年の第5回半減期以降、年間供給増加率は0.4%未満となり金より希少になります。', targetHref: '#events', targetLabel: '半減期カウントダウン ↑' }
+        ],
+        faqs: [
+          { q: '米CPI発表時にビットコインが大きく動くのはなぜですか？', a: 'CPIはFRBの金融政策を左右する最重要インフレ指標です。市場予想からわずかに乖離しただけでも米長期金利とドル指数(DXY)が急変し、ビットコイン相場へ即座に波及します。' },
+          { q: '2027年のFOMCで特に注目すべき回はどれですか？', a: '3月・6月・9月・11月（2027年改定スケジュール）は経済見通しとドットチャート(SEP)が同時公表されるため、市場の注目度が最も高まります。' },
+          { q: '第5回ビットコイン半減期の予定日が変動する理由は？', a: '半減期は日付ではなくブロック高1,050,000到達時に発動します。ハッシュレート変動で平均生成間隔（約10分）が前後するため、最新ブロック高から自動再計算しています。' },
+          { q: '円建てATH（史上最高値）を別にチェックする意味は？', a: 'ドル円相場の変動により、ドル建て最高値を下回っていても円建てでは高値圏にある場合が多いため、日本の投資家にとって実質的な損益把握に不可欠です。' },
+          { q: 'AIブリーフィングと週間リキャップの更新頻度は？', a: '6時間ごとのAIブリーフィングは毎日02:10・08:10・14:10・20:10(KST/JST)に、週間総括レポートは毎週日曜22:00に自動更新されます。' },
+          { q: '投資助言として利用できますか？', a: 'いいえ。SatsPulseのデータ・シミュレーション・AI解説はすべて情報提供のみを目的としており、最終的な投資判断はご自身の責任で行ってください。' }
+        ]
+      },
+      zh: {
+        tips: {
+          range: { title: '24小时价格区间', desc: '展示当前币价在过去 24 小时最低与最高价之间的位置，靠近上沿代表买盘占优，靠近下沿则关注支撑表现。', guideId: 'guide-fng' },
+          fng:   { title: '恐惧与贪婪指数', desc: '综合波动率、成交量、社媒情绪与市占率的 0–100 情绪指标。25 以下为极度恐惧，75 以上为极度贪婪。', guideId: 'guide-fng' },
+          kimp:  { title: '韩国泡菜溢价', desc: '衡量韩国本土交易所与全球美元折算价之间的价差，常被用作观察亚洲散户情绪热度的辅助参考。', guideId: 'guide-kimp' },
+          dxy:   { title: '亚洲盘波动 · 全球流动性(DXY)', desc: '美元指数(DXY)与美联储利率预期决定全球广义流动性，叠加亚洲交易时段(08-16 UTC+8)量能变化共同影响短中期走势。', guideId: 'guide-dxy' },
+          mcap:  { title: '全球资产市值排行', desc: '将比特币实时总市值与黄金、白银、苹果、英伟达等全球顶级资产动态对标。', guideId: 'guide-mcap' },
+          sats:  { title: '什么是聪 (Sats)？', desc: '比特币最小计价单位（1 BTC = 1 亿 Sats），用整数直观衡量日常消费与定投金额。', guideId: 'guide-sats' }
+        },
+        events: {
+          cpi: {
+            badge: '通胀数据 · BLS', title: '美国 CPI (消费者物价指数)',
+            aboveLabel: '高于预期 (偏热)', aboveText: '通胀黏性担忧 → 美债收益率与美元走强，通常给比特币带来短期回调压力。',
+            belowLabel: '低于预期 (降温)', belowText: '通胀回落确认 → 降息预期升温与美元回落，通常利好比特币等风险资产。'
+          },
+          fomc: {
+            badge: '货币政策 · 美联储', title: 'FOMC 利率决议',
+            sepTag: '含点阵图 (SEP)',
+            aboveLabel: '偏鹰 / 维持高息', aboveText: '高利率周期拉长担忧 → 全球美元流动性收紧，短线剧烈波动风险增加。',
+            belowLabel: '偏鸽 / 降息信号', belowText: '流动性宽松预期增强 → 实际利率下行往往推动比特币中长期资金流入。'
+          },
+          halving: {
+            badge: '供应减半 · 区块 1,050,000', title: '比特币第 5 次减半',
+            subFmt: (rem, cur) => cur ? `剩余 ${rem.toLocaleString('en-US')} 个区块 (当前 #${cur.toLocaleString('en-US')})` : '抵达区块 1,050,000 (3.125 → 1.5625 BTC)',
+            aboveLabel: '新增供应减半', aboveText: '区块奖励由 3.125 降至 1.5625 BTC，每日新增供应从约 450 枚缩减至 225 枚。',
+            belowLabel: '历史周期规律', belowText: '过去 4 次减半后往往先经历短线震荡，随后在 6–18 个月内逐步体现供应紧缩效应。'
+          }
+        },
+        guides: [
+          { id: 'guide-fng', tag: '情绪指标', title: '恐惧与贪婪指数 (0–100)', desc: '整合市场波动率、成交动量、舆情与 BTC 市占率，用于量化加密市场整体情绪温度。', tip: '提示：20 以下极度恐惧区间常对应分批观察窗口，80 以上需警惕杠杆过热。', targetHref: '#overview', targetLabel: '查看实时指数 ↑' },
+          { id: 'guide-kimp', tag: '区域溢价', title: '亚洲区域溢价与情绪', desc: '追踪韩国等亚洲主流市场相对全球现货的价差，有助于判断区域散户买盘热度。', tip: '提示：溢价长期高于 5% 往往意味着短线情绪偏热，追高需防范价差回归。', targetHref: '#overview', targetLabel: '返回实时看板 ↑' },
+          { id: 'guide-dxy', tag: '宏观流动性', title: '美元指数(DXY) · 亚洲盘与 CPI', desc: 'DXY 反映美元相对一篮子货币强弱；结合亚洲交易时段(08-16 UTC+8)涨跌与成交额，可全面把握流动性节奏。', tip: '提示：关注 DXY 100 关口及每次美国 CPI/FOMC 后的方向选择。', targetHref: '#regional-pulse', targetLabel: '查看亚洲盘监控 ↑' },
+          { id: 'guide-mcap', tag: '市值估值', title: '全球资产市值对标', desc: '将比特币实时市值与黄金（18.2万亿美元）、白银及纳斯达克科技巨头横向比较。', tip: '提示：点击市值排行表任意资产，下方目标价模拟器会自动同步测算。', targetHref: '#marketcap', targetLabel: '查看市值排行 ↑' },
+          { id: 'guide-sats', tag: '单位科普', title: '聪 (Sats) 与体感换算', desc: '1 BTC = 100,000,000 Sats。用聪为单位可摆脱小数点困扰，直观感受日常物价的比特币计价。', tip: '提示：在换算器中点击咖啡、手机等日常物品即可体验实时 Sats 换算。', targetHref: '#tools', targetLabel: '打开 Sats 换算器 ↑' },
+          { id: 'guide-halving', tag: '供应机制', title: '比特币减半与 2,100 万枚上限', desc: '每 210,000 个区块（约 4 年）区块奖励自动减半，构成比特币可验证的稀缺性核心。', tip: '提示：2028 年第 5 次减半后，比特币年化通胀率将降至 0.4% 以下，稀缺度显著高于黄金。', targetHref: '#events', targetLabel: '查看减半倒计时 ↑' }
+        ],
+        faqs: [
+          { q: '为什么美国 CPI 数据公布瞬间比特币波动剧烈？', a: 'CPI 直接决定美联储货币政策路径。即便与预期相差 0.1%，也会在数秒内引爆美债收益率与美元指数(DXY)波动，进而迅速传导至比特币现货与衍生品市场。' },
+          { q: '2027 年哪几次 FOMC 会议最值得重点关注？', a: '按照美联储 2027 年修订日程，3 月、6 月、9 月与 11 月会议将同步发布经济预测与利率点阵图(SEP)，对中长期流动性预期影响最大。' },
+          { q: '为什么第 5 次比特币减半的预计日期会微调？', a: '减半严格按照区块高度 1,050,000 触发而非固定日期。全网算力变化会导致平均出块时间在 10 分钟上下浮动，本站会自动同步实时区块高度更新预计时间。' },
+          { q: '亚洲时段(UTC+8 08:00-16:00)行情有何特点？', a: '亚洲时段往往先消化美股收盘与亚太宏观消息，成交量相对平稳；欧美盘开盘交接时段（16:00-22:00 UTC+8）常出现趋势加速或方向反转。' },
+          { q: 'AI 市场简报与每周深度复盘何时更新？', a: '6 小时三段式 AI 简报每天于 02:10、08:10、14:10、20:10 (KST) 自动更新；综合过去 7 天数据的四语深度周报每周日晚 22:00 (KST) 自动发布。' },
+          { q: 'SatsPulse 的数据是否构成投资建议？', a: '不构成。本站所有实时行情、模拟测算与 AI 分析均仅供信息参考，请结合自身风险承受能力独立决策。' }
+        ]
+      }
+    };
+
     const QUICK_SIM_SYMBOLS = ['GOLD', 'AAPL', 'NVDA', 'MSFT', 'SILVER', 'MUSK', 'COPPER'];
     const EVERYDAY_ITEMS = [
       { id: 'coffee', usd: 4.5, icon: '☕', name: { en: 'Coffee', ko: '아메리카노', ja: 'コーヒー', zh: '美式咖啡' } },
@@ -2036,7 +2643,7 @@
 
     const I18N = {
       en: {
-        navOverview: 'Overview', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefing', navArchive: 'Archive',
+        navOverview: 'Overview', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefing', navEvents: 'Events & Guide', navArchive: 'Archive',
         heroTitle: 'Bitcoin Market Pulse',
         heroSubtitle: 'Real-time market metrics, global asset rankings, and automated AI briefings every 6 hours.',
         liveLabel: 'LIVE', cachedLabel: 'LOADING',
@@ -2082,6 +2689,16 @@
         weeklyEmptyDesc: 'Every Sunday night, 7 days of 6-hour briefings are synthesized into an in-depth 4-language report with its own SEO permalink.',
         weeklyReadBtn: 'Read Weekly Report →', briefingsHubBtn: 'Briefings Archive',
         emptyWeekly: 'Weekly deep-dive reports are auto-published every Sunday night (22:00 KST).',
+        eventsTitle: 'Macro Events & Halving Countdown', eventsBadge: '2027-2028 Official',
+        eventsSubtitle: 'Live D-Day countdowns for US CPI, FOMC rate decisions, and the 5th Bitcoin Halving with historical BTC impact guides.',
+        eventsGuideBtn: 'Indicator Guides →', eventsShowAll: '2027 Full Schedule ▾', eventsHideAll: 'Hide Schedule ▴',
+        schedFomcHead: '2027 FOMC Rate Decisions (Federal Reserve)', schedCpiHead: '2027 US CPI Releases (BLS Official)',
+        eventsFootnote: '* Dates follow the official Federal Reserve & BLS schedules stored in data/events.json and auto-convert to your local browser timezone.',
+        guideTitle: 'Bitcoin Indicator Guide & FAQ Hub', guideBadge: 'Evergreen Guide',
+        guideSubtitle: 'Click any ? icon next to a dashboard metric to jump straight to its detailed explanation.',
+        guideTopBtn: '↑ Back to Dashboard',
+        faqTitle: 'Frequently Asked Questions (FAQ)', faqSubtitle: 'Key questions on Bitcoin metrics, CPI/FOMC macro impact, halving cycles, and Sats.',
+        tipMoreLink: 'Read full guide →',
         weeklyBriefingsCount: (n) => `${n} briefings synthesized`,
         catAll: 'All', catBtc: 'Bitcoin', catMacro: 'Macro & Economy', catEtf: 'ETF & Institutions',
         newsBadge: { btc: 'Bitcoin', macro: 'Macro', etf: 'ETF · Inst.' },
@@ -2107,7 +2724,7 @@
         }
       },
       ko: {
-        navOverview: '대시보드', navMarketCap: '시총 순위', navTools: '계산기', navBriefing: '브리핑', navArchive: '뉴스 아카이브',
+        navOverview: '대시보드', navMarketCap: '시총 순위', navTools: '계산기', navBriefing: '브리핑', navEvents: '일정 · 가이드', navArchive: '뉴스 아카이브',
         heroTitle: '비트코인 마켓 펄스',
         heroSubtitle: '실시간 핵심 시세 지표, 글로벌 자산 시총 순위, 6시간마다 자동 발행되는 AI 브리핑.',
         liveLabel: 'LIVE', cachedLabel: '연결 중',
@@ -2153,6 +2770,16 @@
         weeklyEmptyDesc: '매주 일요일 밤, 지난 7일간 누적된 6시간 브리핑 데이터를 종합 분석해 4개 국어 장문 결산 리포트와 개별 검색 페이지를 자동 발행합니다.',
         weeklyReadBtn: '주간 리포트 전문 읽기 →', briefingsHubBtn: '전체 브리핑 아카이브',
         emptyWeekly: '매주 일요일 밤(22:00 KST) 지난 7일간 브리핑을 종합한 주간 심층 리포트가 자동 발행됩니다.',
+        eventsTitle: '주요 거시경제 · 반감기 카운트다운', eventsBadge: '2027-2028 공식 일정',
+        eventsSubtitle: '미국 CPI, FOMC 금리 결정, 제5차 비트코인 반감기 D-Day와 예상치 대비 비트코인 영향 가이드',
+        eventsGuideBtn: '지표 상세 해설 →', eventsShowAll: '2027 연간 전체 일정 ▾', eventsHideAll: '연간 일정 접기 ▴',
+        schedFomcHead: '2027 FOMC 금리 결정 일정 (미 연준 공식)', schedCpiHead: '2027 미국 CPI 발표 일정 (미 노동통계국 공식)',
+        eventsFootnote: '* 모든 일정은 미 연준(Federal Reserve)·미 노동통계국(BLS) 공식 발표 기준이며, data/events.json 파일 하나로 연간 일정을 관리합니다. 시각은 브라우저 현지 시각으로 자동 변환됩니다.',
+        guideTitle: '비트코인 핵심 지표 해설 · FAQ 허브', guideBadge: 'Evergreen Guide',
+        guideSubtitle: '대시보드 각 지표 옆의 ? 버튼을 누르면 해당 항목의 상세 해설과 실전 해석법으로 바로 연결됩니다.',
+        guideTopBtn: '↑ 대시보드로 이동',
+        faqTitle: '자주 묻는 질문 (FAQ)', faqSubtitle: '비트코인 시황·거시지표·반감기·Sats 단위에 대해 가장 많이 검색되는 핵심 질문',
+        tipMoreLink: '상세 해설 보기 →',
         weeklyBriefingsCount: (n) => `브리핑 ${n}건 종합 분석`,
         catAll: '전체', catBtc: '비트코인', catMacro: '거시 · 경제', catEtf: 'ETF · 기관',
         newsBadge: { btc: '비트코인', macro: '거시경제', etf: 'ETF · 기관' },
@@ -2178,7 +2805,7 @@
         }
       },
       ja: {
-        navOverview: '概要', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navArchive: 'アーカイブ',
+        navOverview: '概要', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navEvents: '予定・ガイド', navArchive: 'アーカイブ',
         heroTitle: 'ビットコイン・マーケットパルス',
         heroSubtitle: 'リアルタイム価格指標、世界資産時価総額ランキング、6時間ごとのAIブリーフィング。',
         liveLabel: 'LIVE', cachedLabel: '読込中',
@@ -2224,6 +2851,16 @@
         weeklyEmptyDesc: '毎週日曜夜、過去7日間の6時間ブリーフィングを統合分析し、4言語の長文レポートと個別SEOページを自動公開します。',
         weeklyReadBtn: '週間レポート全文を読む →', briefingsHubBtn: 'ブリーフィング一覧',
         emptyWeekly: '毎週日曜夜（22:00 KST）に週間総括レポートが自動公開されます。',
+        eventsTitle: '重要マクロ指標・半減期カウントダウン', eventsBadge: '2027-2028 公式予定',
+        eventsSubtitle: '米CPI、FOMC政策金利、第5回ビットコイン半減期のD-Dayと予想比インパクト解説',
+        eventsGuideBtn: '指標ガイドへ →', eventsShowAll: '2027年 年間スケジュール ▾', eventsHideAll: 'スケジュールを閉じる ▴',
+        schedFomcHead: '2027年 FOMC 政策金利発表予定 (FRB公式)', schedCpiHead: '2027年 米CPI 発表予定 (米労働統計局公式)',
+        eventsFootnote: '* 日程はFRB・米国労働統計局(BLS)公式予定に基づき data/events.json で一括管理され、ブラウザの現地時刻に自動変換されます。',
+        guideTitle: 'ビットコイン重要指標ガイド・FAQ', guideBadge: 'Evergreen Guide',
+        guideSubtitle: '各指標横の ? ボタンをクリックすると、詳細な見方と実践解説へすぐ移動できます。',
+        guideTopBtn: '↑ ダッシュボードへ戻る',
+        faqTitle: 'よくある質問 (FAQ)', faqSubtitle: 'ビットコイン指標・CPI/FOMCの影響・半減期・Sats単位に関する基本疑問',
+        tipMoreLink: '詳細ガイドを見る →',
         weeklyBriefingsCount: (n) => `ブリーフィング${n}件を統合分析`,
         catAll: 'すべて', catBtc: 'ビットコイン', catMacro: 'マクロ・経済', catEtf: 'ETF・機関',
         newsBadge: { btc: 'BTC', macro: 'マクロ', etf: 'ETF・機関' },
@@ -2249,7 +2886,7 @@
         }
       },
       zh: {
-        navOverview: '总览', navMarketCap: '市值排行', navTools: '工具', navBriefing: '市场简报', navArchive: '新闻归档',
+        navOverview: '总览', navMarketCap: '市值排行', navTools: '工具', navBriefing: '市场简报', navEvents: '日程·指南', navArchive: '新闻归档',
         heroTitle: '比特币市场脉搏',
         heroSubtitle: '实时核心价格指标、全球资产市值排行与每 6 小时自动生成的 AI 市场简报。',
         liveLabel: 'LIVE', cachedLabel: '加载中',
@@ -2295,6 +2932,16 @@
         weeklyEmptyDesc: '每周日晚间自动汇总过去 7 天的 6 小时简报数据，生成四语深度长文报告及独立 SEO 归档页面。',
         weeklyReadBtn: '阅读完整周报 →', briefingsHubBtn: '全部简报归档',
         emptyWeekly: '每周日晚间（22:00 KST）自动发布基于过去 7 天数据的深度周报。',
+        eventsTitle: '重要宏观事件 · 减半倒计时', eventsBadge: '2027-2028 官方日程',
+        eventsSubtitle: '美国 CPI、FOMC 利率决议与比特币第 5 次减半实时倒计时及行情影响指南',
+        eventsGuideBtn: '指标深度指南 →', eventsShowAll: '2027 全年日程 ▾', eventsHideAll: '收起全年日程 ▴',
+        schedFomcHead: '2027 FOMC 利率决议日程 (美联储官方)', schedCpiHead: '2027 美国 CPI 发布日程 (劳工统计局官方)',
+        eventsFootnote: '* 日程依据美联储与美国劳工统计局(BLS)官方发布表，由 data/events.json 统一维护，并自动换算为您的本地时间。',
+        guideTitle: '比特币核心指标指南 · 常见问题 (FAQ)', guideBadge: 'Evergreen Guide',
+        guideSubtitle: '点击看板任意指标旁的 ? 按钮，即可快速查看说明并跳转至对应深度解析。',
+        guideTopBtn: '↑ 返回实时看板',
+        faqTitle: '常见问题解答 (FAQ)', faqSubtitle: '关于比特币核心指标、CPI/FOMC 宏观影响、减半周期与 Sats 单位的精选问答',
+        tipMoreLink: '查看完整指南 →',
         weeklyBriefingsCount: (n) => `综合分析 ${n} 篇简报`,
         catAll: '全部', catBtc: '比特币', catMacro: '宏观·经济', catEtf: 'ETF·机构',
         newsBadge: { btc: '比特币', macro: '宏观经济', etf: 'ETF·机构' },
@@ -2343,6 +2990,9 @@
       archVisible: 9,
       briefingsData: null,
       weeklyData: null,
+      eventsData: DEFAULT_EVENTS_SCHEDULE,
+      btcBlockHeight: null,
+      scheduleOpen: false,
       tools: {
         initialized: false,
         currency: LANG_DEFAULT_CUR[initialLang] || 'KRW',
@@ -2823,7 +3473,9 @@
       renderTools(true);
       renderBriefing();
       renderWeeklySpotlight();
+      renderEvents(true);
       renderArchive();
+      renderGuideAndFaq();
     }
 
     function updateStatusText() {
@@ -4009,6 +4661,272 @@
       updateKeyLevels();
     }
 
+    // ==================== EVERGREEN HUB: EVENTS COUNTDOWN, TOOLTIPS & GUIDE/FAQ ====================
+    function getNextEvent(list, nowMs) {
+      if (!Array.isArray(list) || !list.length) return null;
+      const upcoming = list.find((ev) => new Date(ev.dateIso).getTime() > nowMs);
+      return upcoming || list[list.length - 1];
+    }
+
+    function fmtCountdownParts(targetMs, nowMs) {
+      const diffSec = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
+      const days = Math.floor(diffSec / 86400);
+      const hrs = Math.floor((diffSec % 86400) / 3600);
+      const mins = Math.floor((diffSec % 3600) / 60);
+      const secs = diffSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return {
+        dday: days > 0 ? `D-${days}` : 'D-DAY',
+        hms: `${pad(hrs)}:${pad(mins)}:${pad(secs)}`,
+        done: diffSec <= 0
+      };
+    }
+
+    function fmtLocalEventDate(isoStr, lang) {
+      const dt = new Date(isoStr);
+      if (Number.isNaN(dt.getTime())) return isoStr;
+      const locMap = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' };
+      try {
+        return dt.toLocaleString(locMap[lang] || 'en-US', {
+          year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
+        });
+      } catch (e) {
+        return isoStr.slice(0, 16).replace('T', ' ') + ' UTC';
+      }
+    }
+
+    function getHalvingTargetMs() {
+      const h = (state.eventsData && state.eventsData.halving) || DEFAULT_EVENTS_SCHEDULE.halving;
+      if (state.btcBlockHeight && state.btcBlockHeight > h.prevBlock && state.btcBlockHeight < h.targetBlock) {
+        const remBlocks = h.targetBlock - state.btcBlockHeight;
+        return Date.now() + remBlocks * (h.avgBlockSeconds || 598) * 1000;
+      }
+      return new Date(h.estimatedIso).getTime();
+    }
+
+    function renderEvents(fullRebuild) {
+      const grid = $('events-grid');
+      if (!grid) return;
+      const lang = state.lang;
+      const evDict = (EVERGREEN_DATA[lang] || EVERGREEN_DATA.ko).events;
+      const data = state.eventsData || DEFAULT_EVENTS_SCHEDULE;
+      const nowMs = Date.now();
+
+      const nextCpi = getNextEvent(data.cpi, nowMs);
+      const nextFomc = getNextEvent(data.fomc, nowMs);
+      const halving = data.halving || DEFAULT_EVENTS_SCHEDULE.halving;
+
+      const cpiMs = nextCpi ? new Date(nextCpi.dateIso).getTime() : nowMs;
+      const fomcMs = nextFomc ? new Date(nextFomc.dateIso).getTime() : nowMs;
+      const halvMs = getHalvingTargetMs();
+
+      const cpiCd = fmtCountdownParts(cpiMs, nowMs);
+      const fomcCd = fmtCountdownParts(fomcMs, nowMs);
+      const halvCd = fmtCountdownParts(halvMs, nowMs);
+
+      const remBlocks = state.btcBlockHeight ? Math.max(0, halving.targetBlock - state.btcBlockHeight) : null;
+      const halvPct = state.btcBlockHeight
+        ? Math.min(Math.max(((state.btcBlockHeight - halving.prevBlock) / Math.max(halving.targetBlock - halving.prevBlock, 1)) * 100, 5), 100)
+        : 67.0;
+
+      if (!fullRebuild && $('ev-cd-cpi-d')) {
+        $('ev-cd-cpi-d').textContent = cpiCd.dday;
+        $('ev-cd-cpi-t').textContent = cpiCd.hms;
+        $('ev-cd-fomc-d').textContent = fomcCd.dday;
+        $('ev-cd-fomc-t').textContent = fomcCd.hms;
+        $('ev-cd-halv-d').textContent = halvCd.dday;
+        $('ev-cd-halv-t').textContent = halvCd.hms;
+        return;
+      }
+
+      const cpiIsClosest = cpiMs <= fomcMs;
+      const cpiDateStr = nextCpi ? fmtLocalEventDate(nextCpi.dateIso, lang) : '--';
+      const fomcDateStr = nextFomc ? fmtLocalEventDate(nextFomc.dateIso, lang) : '--';
+      const halvDateStr = fmtLocalEventDate(new Date(halvMs).toISOString(), lang);
+
+      grid.innerHTML = `
+        <article class="event-card${cpiIsClosest ? ' is-next' : ''}">
+          <div class="event-head">
+            <span class="pill pill-blue">${esc(evDict.cpi.badge)}</span>
+            ${nextCpi && nextCpi.refMonth ? `<span class="pill pill-gray mono">${esc(nextCpi.refMonth)}</span>` : ''}
+          </div>
+          <div>
+            <h3 class="event-title">${esc(evDict.cpi.title)}</h3>
+            <p class="event-date-sub">${esc(cpiDateStr)}</p>
+          </div>
+          <div class="event-timer-row tabular">
+            <span class="event-dday" id="ev-cd-cpi-d">${esc(cpiCd.dday)}</span>
+            <span class="event-hms" id="ev-cd-cpi-t">${esc(cpiCd.hms)}</span>
+          </div>
+          <div class="impact-box">
+            <div class="impact-row"><span class="impact-tag bear">${esc(evDict.cpi.aboveLabel)}</span><span>${esc(evDict.cpi.aboveText)}</span></div>
+            <div class="impact-row"><span class="impact-tag bull">${esc(evDict.cpi.belowLabel)}</span><span>${esc(evDict.cpi.belowText)}</span></div>
+          </div>
+        </article>
+
+        <article class="event-card${!cpiIsClosest ? ' is-next' : ''}">
+          <div class="event-head">
+            <span class="pill pill-purple">${esc(evDict.fomc.badge)}</span>
+            ${nextFomc && nextFomc.sep ? `<span class="pill pill-orange">${esc(evDict.fomc.sepTag)}</span>` : ''}
+          </div>
+          <div>
+            <h3 class="event-title">${esc(evDict.fomc.title)}</h3>
+            <p class="event-date-sub">${esc(fomcDateStr)}</p>
+          </div>
+          <div class="event-timer-row tabular">
+            <span class="event-dday" id="ev-cd-fomc-d">${esc(fomcCd.dday)}</span>
+            <span class="event-hms" id="ev-cd-fomc-t">${esc(fomcCd.hms)}</span>
+          </div>
+          <div class="impact-box">
+            <div class="impact-row"><span class="impact-tag bear">${esc(evDict.fomc.aboveLabel)}</span><span>${esc(evDict.fomc.aboveText)}</span></div>
+            <div class="impact-row"><span class="impact-tag bull">${esc(evDict.fomc.belowLabel)}</span><span>${esc(evDict.fomc.belowText)}</span></div>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-head">
+            <span class="pill pill-orange">${esc(evDict.halving.badge)}</span>
+            <span class="pill pill-gray mono">${halvPct.toFixed(1)}%</span>
+          </div>
+          <div>
+            <h3 class="event-title">${esc(evDict.halving.title)}</h3>
+            <p class="event-date-sub">${esc(evDict.halving.subFmt(remBlocks, state.btcBlockHeight))} · ~${esc(halvDateStr.slice(0, 12))}</p>
+          </div>
+          <div class="event-timer-row tabular">
+            <span class="event-dday" id="ev-cd-halv-d">${esc(halvCd.dday)}</span>
+            <span class="event-hms" id="ev-cd-halv-t">${esc(halvCd.hms)}</span>
+          </div>
+          <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${halvPct.toFixed(1)}%;"></div></div>
+          <div class="impact-box">
+            <div class="impact-row"><span class="impact-tag info">${esc(evDict.halving.aboveLabel)}</span><span>${esc(evDict.halving.aboveText)}</span></div>
+            <div class="impact-row"><span class="impact-tag bull">${esc(evDict.halving.belowLabel)}</span><span>${esc(evDict.halving.belowText)}</span></div>
+          </div>
+        </article>
+      `;
+
+      const fomcListEl = $('schedule-fomc-list');
+      const cpiListEl = $('schedule-cpi-list');
+      if (fomcListEl && Array.isArray(data.fomc)) {
+        fomcListEl.innerHTML = data.fomc.map((ev) => {
+          const ms = new Date(ev.dateIso).getTime();
+          const isPast = ms <= nowMs;
+          const isNext = nextFomc && ev.id === nextFomc.id;
+          return `<div class="schedule-item${isNext ? ' is-upcoming' : (isPast ? ' is-past' : '')}">
+            <span>${esc(ev.meeting)} ${ev.sep ? '<span class="pill pill-orange" style="margin-left:4px;font-size:10px;">SEP</span>' : ''}</span>
+            <span class="mono" style="color:var(--text-muted);">${esc(fmtLocalEventDate(ev.dateIso, lang))}</span>
+          </div>`;
+        }).join('');
+      }
+      if (cpiListEl && Array.isArray(data.cpi)) {
+        cpiListEl.innerHTML = data.cpi.map((ev) => {
+          const ms = new Date(ev.dateIso).getTime();
+          const isPast = ms <= nowMs;
+          const isNext = nextCpi && ev.id === nextCpi.id;
+          return `<div class="schedule-item${isNext ? ' is-upcoming' : (isPast ? ' is-past' : '')}">
+            <span>US CPI (${esc(ev.refMonth)})</span>
+            <span class="mono" style="color:var(--text-muted);">${esc(fmtLocalEventDate(ev.dateIso, lang))}</span>
+          </div>`;
+        }).join('');
+      }
+
+      const toggleBtn = $('toggle-full-schedule');
+      const t = I18N[lang];
+      if (toggleBtn) toggleBtn.textContent = state.scheduleOpen ? t.eventsHideAll : t.eventsShowAll;
+    }
+
+    function renderGuideAndFaq() {
+      const dict = EVERGREEN_DATA[state.lang] || EVERGREEN_DATA.ko;
+      const gGrid = $('guide-grid');
+      const fGrid = $('faq-grid');
+      if (gGrid) {
+        gGrid.innerHTML = dict.guides.map((g) => `
+          <article class="guide-card" id="${esc(g.id)}">
+            <div><span class="pill pill-orange">${esc(g.tag)}</span></div>
+            <h3>${esc(g.title)}</h3>
+            <p>${esc(g.desc)}</p>
+            <div class="guide-tip">${esc(g.tip)}</div>
+            <a href="${esc(g.targetHref)}" class="guide-jump">${esc(g.targetLabel)}</a>
+          </article>
+        `).join('');
+      }
+      if (fGrid) {
+        fGrid.innerHTML = dict.faqs.map((f, idx) => `
+          <details class="faq-acc"${idx < 2 ? ' open' : ''}>
+            <summary>${esc(f.q)}</summary>
+            <div class="faq-acc-body">${esc(f.a)}</div>
+          </details>
+        `).join('');
+      }
+    }
+
+    function hidePopover() {
+      const pop = $('sp-popover');
+      if (pop) pop.classList.add('hidden');
+      document.querySelectorAll('.info-tip-btn.active').forEach((b) => b.classList.remove('active'));
+    }
+
+    function showPopoverFor(btn) {
+      const key = btn.getAttribute('data-tip');
+      const dict = EVERGREEN_DATA[state.lang] || EVERGREEN_DATA.ko;
+      const tip = dict.tips && dict.tips[key];
+      const pop = $('sp-popover');
+      if (!tip || !pop) return;
+
+      const wasActive = btn.classList.contains('active');
+      hidePopover();
+      if (wasActive) return;
+
+      btn.classList.add('active');
+      $('sp-popover-title').textContent = tip.title;
+      $('sp-popover-desc').textContent = tip.desc;
+      const link = $('sp-popover-link');
+      link.textContent = I18N[state.lang].tipMoreLink || 'Read full guide →';
+      link.setAttribute('href', '#' + tip.guideId);
+      link.setAttribute('data-target-guide', tip.guideId);
+
+      pop.classList.remove('hidden');
+      const rect = btn.getBoundingClientRect();
+      const popW = pop.offsetWidth || 300;
+      const popH = pop.offsetHeight || 130;
+      let left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+      let top = rect.bottom + 8;
+      if (top + popH > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - popH - 8);
+      }
+      pop.style.left = Math.round(left) + 'px';
+      pop.style.top = Math.round(top) + 'px';
+    }
+
+    async function fetchEventsAndBlockHeight() {
+      await Promise.all([
+        (async () => {
+          try {
+            const r = await fetch('./data/events.json?t=' + Date.now());
+            if (r.ok) {
+              const j = await r.json();
+              if (j && Array.isArray(j.fomc) && Array.isArray(j.cpi)) {
+                state.eventsData = j;
+              }
+            }
+          } catch (e) {}
+        })(),
+        (async () => {
+          try {
+            const r = await fetch('https://mempool.space/api/blocks/tip/height');
+            if (r.ok) {
+              const txt = await r.text();
+              const h = parseInt(txt.trim(), 10);
+              if (h > 840000 && h < 2000000) {
+                state.btcBlockHeight = h;
+              }
+            }
+          } catch (e) {}
+        })()
+      ]);
+      renderEvents(true);
+    }
+
     async function fetchWeekly() {
       try {
         const r = await fetch('./data/weekly.json?t=' + Date.now());
@@ -4119,11 +5037,48 @@
           renderArchive();
         });
 
+        // Evergreen Hub: Full Schedule Drawer & Indicator '?' Popover Listeners
+        $('toggle-full-schedule').addEventListener('click', () => {
+          state.scheduleOpen = !state.scheduleOpen;
+          $('schedule-drawer').classList.toggle('hidden', !state.scheduleOpen);
+          const t = I18N[state.lang];
+          $('toggle-full-schedule').textContent = state.scheduleOpen ? t.eventsHideAll : t.eventsShowAll;
+        });
+
+        document.querySelectorAll('.info-tip-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showPopoverFor(btn);
+          });
+        });
+        $('sp-popover-close').addEventListener('click', hidePopover);
+        $('sp-popover-link').addEventListener('click', (e) => {
+          const gid = $('sp-popover-link').getAttribute('data-target-guide');
+          hidePopover();
+          if (gid) {
+            const el = $(gid);
+            if (el) {
+              e.preventDefault();
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              el.classList.remove('is-highlighted');
+              void el.offsetWidth;
+              el.classList.add('is-highlighted');
+            }
+          }
+        });
+        document.addEventListener('click', (e) => {
+          const pop = $('sp-popover');
+          if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !e.target.closest('.info-tip-btn')) {
+            hidePopover();
+          }
+        });
+        window.addEventListener('scroll', hidePopover, { passive: true });
+
         $('open-privacy').addEventListener('click', () => openPrivacyModal(state.lang));
         $('open-contact').addEventListener('click', openContactModal);
         $('modal-close').addEventListener('click', closeModal);
         $('modal-overlay').addEventListener('click', (e) => { if (e.target === $('modal-overlay')) closeModal(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); hidePopover(); } });
 
         // 모바일에서 차트 바깥 영역을 터치하면 고정된 가격 툴팁 닫기
         document.addEventListener('touchstart', (e) => {
@@ -4138,6 +5093,7 @@
         fetchChart(state.tf);
         fetchBriefings();
         fetchWeekly();
+        fetchEventsAndBlockHeight();
 
         let resizeTimer;
         window.addEventListener('resize', () => {
@@ -4152,6 +5108,7 @@
             state.secsAgo += 1;
             updateStatusText();
           }
+          renderEvents(false);
         }, 1000);
       } catch (err) {
         console.error('SatsPulse init error:', err);
