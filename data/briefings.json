@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-20T17:44:45.405Z",
+  "updatedAt": "2026-12-20T23:30:39.823Z",
   "briefings": [
+    {
+      "id": "2026-12-21-0830",
+      "slug": "2026-12-21-0830",
+      "permalink": "/briefings/2026-12-21-0830/",
+      "publishedAt": "2026-12-20T23:30:39.823Z",
+      "date": "2026-12-21",
+      "timeKst": "08:30 KST",
+      "session": {
+        "en": "Asia Morning Briefing",
+        "ko": "아시아 오전 브리핑",
+        "ja": "アジア午前ブリーフィング",
+        "zh": "亚洲早盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 46364,
+        "change24h": -1.6,
+        "low24h": 45738,
+        "high24h": 47442,
+        "fngVal": 13,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 47442,
+        "resistance1": 47000,
+        "support1": 45738,
+        "support2": 45000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
+          "url": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
+          "url": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+          "url": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+          "url": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
+          "url": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
+          "url": "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 46,300달러선 등락 속 공포 지수 13 기록",
+          "summary": "비트코인이 46,364달러 부근에서 24시간 전 대비 1.6% 하락세를 보이며 극단적 공포 상태를 이어가고 있습니다. 미 상원의 SEC·CFTC 인명 승인과 테더의 준비금 운용 적정성 논란 등이 시장의 주요 변수로 작용하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 최근 47,000달러를 터치하며 숏 포지션 청산을 유발했으나, 현재 45,738~47,442달러 박스권 하단인 46,364달러에 거래되며 1.6% 하락했습니다. 시장 심리는 공포탐욕지수 13을 기록하며 극단적 공포 국면에 머물러 있습니다.",
+            "macroLink": "미 상원의 가상자산 규제 관할 SEC 및 CFTC 노미니 인준 소식이 전해진 가운데, 전통 금융과 디지털 자산 간의 규제 프레임워크 재편 가능성이 대두되고 있습니다. 테더의 비트코인 및 금 투자에 대한 스크루티와 더불어 기관 자금의 리스크 관리 기조가 강화되고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 24차 저점인 45,738달러 지지 여부와 47,000달러 회복 테스트를 주시해야 합니다. 극단적 공포(13/100) 속에서 추가적인 유동성 변동성과 규제 관련 뉴스플로우에 대비한 리스크 관리가 필요합니다."
+          },
+          "highlights": [
+            "비트코인 24시간 내 46,364달러 기록하며 1.6% 하락",
+            "공포탐욕지수 13으로 극단적 공포 심리 지속",
+            "미 상원 SEC 및 CFTC 가상자산 관련 노미니 인준 완료"
+          ],
+          "outlook": "단기 조정을 거치는 동안 박스권 하단 방어 여부에 따라 변동성이 확대될 수 있으며, 거시 규제 환경 변화를 주시해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Trades Near $46,300 Amid Extreme Fear Index of 13",
+          "summary": "Bitcoin is trading near $46,364, down 1.6% over the last 24 hours, as market sentiment remains entrenched in Extreme Fear. Key regulatory developments in the U.S. Senate and ongoing scrutiny over stablecoin reserves dictate the broader landscape.",
+          "analysis": {
+            "keyEvents": "Bitcoin recently tested the $47,000 threshold, wiping out short positions, but has since retreated 1.6% within a 24-hour range of $45,738 to $47,442. The Crypto Fear & Greed Index currently sits at 13 out of 100, reflecting persistent extreme fear.",
+            "macroLink": "The U.S. Senate confirmed SEC and CFTC nominees who will heavily influence upcoming crypto regulations, bridging traditional macro policy with digital assets. Meanwhile, Tether's risky Bitcoin and gold bets continue to draw regulatory scrutiny, impacting institutional risk appetite.",
+            "watchPoints": "Monitor support around the 24-hour low of $45,738 and resistance at $47,000 over the next 6 to 24 hours. Traders should manage risk closely against sudden volatility spikes given the depressed sentiment score."
+          },
+          "highlights": [
+            "BTC spot trading at $46,364 with a 1.6% 24h decline",
+            "Fear & Greed Index remains at 13/100 (Extreme Fear)",
+            "U.S. Senate confirms key SEC and CFTC crypto nominees"
+          ],
+          "outlook": "The market remains range-bound with heightened sensitivity to regulatory updates and liquidity shifts as participants price in macroeconomic headwinds."
+        },
+        "ja": {
+          "title": "ビットコイン4.6万ドル近辺で推移、恐怖指数は13の極端な恐怖",
+          "summary": "ビットコインは24時間比1.6%安の46,364ドル近辺で推移し、市場心理は極端な恐怖状態が続いています。米上院でのSEC・CFTC人事承認やテザーの準備金動向が重要な注目点となっています。",
+          "analysis": {
+            "keyEvents": "ビットコインは一時47,000ドルを突破しショートポジションを清算させましたが、直近24時間レンジの45,738〜47,442ドルの下限寄りとなる46,364ドルまで下落しました。暗号資産の恐怖貪欲指数は13/100で極端な恐怖を示しています。",
+            "macroLink": "米上院が暗号資産規制に影響力を持つSECおよびCFTCの候補者を承認したことで、規制枠組みの明確化が進んでいます。また、テザーのビットコイン・金への投資に対する精査が再燃し、機関投資家のリスク選好に影響を与えています。",
+            "watchPoints": "今後6〜24時間は、24時間安値である45,738ドルのサポート維持と47,000ドルのレジスタンス突破を注視する必要があります。極端な市場心理下でのボラティリティ拡大に警戒が求められます。"
+          },
+          "highlights": [
+            "BTCスポット価格は46,364ドル、24時間で1.6%下落",
+            "恐怖貪欲指数は13/100の極端な恐怖を維持",
+            "米上院がSEC・CFTCの暗号資産関連人事を承認"
+          ],
+          "outlook": "レンジ相場が継続する中、規制関連のニュースフローと下値支持線の防衛戦が短期的な方向性を決定づける見通しです。"
+        },
+        "zh": {
+          "title": "比特币交投于4.63万美元附近 恐慌指数录得13",
+          "summary": "比特币在46,364美元附近震荡，24小时下跌1.6%，市场情绪持续处于极度恐慌状态。美国参议院确认相关监管提名人选以及稳定币储备审查成为宏观焦点。",
+          "analysis": {
+            "keyEvents": "比特币此前曾冲高突破47,000美元并清算部分空头，但随后回落，现交投于45,738至47,442美元的24小时区间内。当前加密货币恐慌与贪婪指数仅为13/100，反映出市场极度悲观。",
+            "macroLink": "美国参议院正式确认了对加密货币规则有话语权的SEC和CFTC提名人选，传统宏观监管框架进一步演进。与此同时，Tether对比特币和黄金的风险押注再次引发审视，影响着机构投资者的风险偏好。",
+            "watchPoints": "未来6至24小时内，需密切关注24小时低点45,738美元的支撑力度以及47,000美元阻力位的得失。在极端恐慌情绪下，应防范流动性突变带来的波动风险。"
+          },
+          "highlights": [
+            "BTC现货报46,364美元，24小时下跌1.6%",
+            "恐慌与贪婪指数报13/100（极度恐慌）",
+            "美参议院确认SEC与CFTC加密监管提名人"
+          ],
+          "outlook": "短期市场预计将维持窄幅震荡，投资者需密切追踪监管动态及关键技术支撑位的有效性。"
+        }
+      }
+    },
     {
       "id": "2026-12-21-0244",
       "slug": "2026-12-21-0244",
