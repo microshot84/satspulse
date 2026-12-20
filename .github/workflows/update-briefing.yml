@@ -2,26 +2,32 @@ name: Update 6-Hour AI Briefing & Permalinks
 
 on:
   schedule:
-    # 02:10, 08:10, 14:10, 20:10 KST (UTC+9)
-    - cron: '10 5,11,17,23 * * *'
+    # 02:03, 08:03, 14:03, 20:03 KST (UTC+9) — GitHub 지연 고려해 :10보다 앞당겨 설정
+    - cron: '3 5,11,17,23 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-briefing
+  cancel-in-progress: false
+
 jobs:
   update-briefing:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
+          package-manager-cache: false
 
       - name: Generate 3-step AI briefing, static permalinks & sitemap
         env:
