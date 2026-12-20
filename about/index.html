@@ -79,6 +79,7 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
       --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.14);
       --header-bg: rgba(255, 255, 255, 0.88);
+      --hero-bg: #FAFAFA;
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -110,6 +111,7 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
       --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.55);
       --header-bg: rgba(11, 14, 20, 0.88);
+      --hero-bg: #0B0E14;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -317,7 +319,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       max-height: 520px;
-      background: #0B0E14;
+      background: var(--hero-bg);
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
@@ -333,6 +335,16 @@
       height: 100%;
       display: block;
     }
+    .hero-media-dark,
+    .hero-media-light,
+    .hero-fb-dark,
+    .hero-fb-light {
+      display: none !important;
+    }
+    :root[data-theme="light"] .hero-visual-wrap:not(.light-fb) .hero-media-light { display: block !important; }
+    :root[data-theme="light"] .hero-visual-wrap.light-fb .hero-fb-light { display: block !important; }
+    :root[data-theme="dark"] .hero-visual-wrap:not(.dark-fb) .hero-media-dark { display: block !important; }
+    :root[data-theme="dark"] .hero-visual-wrap.dark-fb .hero-fb-dark { display: block !important; }
     .hero-body {
       padding: 30px 32px 32px;
       display: flex;
@@ -639,27 +651,53 @@
 
       <!-- SECTION 1: HERO & BRAND VISUAL -->
       <section class="hero-card" aria-label="SatsPulse Brand Hero">
-        <div class="hero-visual-wrap">
-          <img id="about-hero-img" src="./about-hero.png" alt="SatsPulse — 실시간 비트코인 마켓 펄스 브랜딩 비주얼" />
-          <svg id="about-hero-fallback" class="hero-fallback-svg hidden" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <div class="hero-visual-wrap" id="hero-visual-wrap">
+          <img id="about-hero-light" class="hero-media-light" src="./about-hero-light.png" alt="SatsPulse — 실시간 비트코인 마켓 펄스 라이트 모드 브랜딩 배너" />
+          <img id="about-hero-dark" class="hero-media-dark" src="./about-hero.png" alt="SatsPulse — 실시간 비트코인 마켓 펄스 다크 모드 브랜딩 배너" />
+
+          <svg id="about-hero-fb-light" class="hero-fallback-svg hero-fb-light" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="1600" height="900" fill="#FAFAFA"/>
+            <defs>
+              <radialGradient id="abGlowLight" cx="80%" cy="18%" r="55%">
+                <stop offset="0%" stop-color="#F7931A" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#FAFAFA" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="abWaveLight" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F7931A" stop-opacity="0.28"/>
+                <stop offset="55%" stop-color="#F7931A" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#FB923C" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+            <rect width="1600" height="900" fill="url(#abGlowLight)"/>
+            <g stroke="#E5E7EB" stroke-width="1" opacity="0.9">
+              <line x1="0" y1="225" x2="1600" y2="225"/><line x1="0" y1="450" x2="1600" y2="450"/><line x1="0" y1="675" x2="1600" y2="675"/>
+              <line x1="320" y1="0" x2="320" y2="900"/><line x1="640" y1="0" x2="640" y2="900"/><line x1="960" y1="0" x2="960" y2="900"/><line x1="1280" y1="0" x2="1280" y2="900"/>
+            </g>
+            <path d="M80 460 C240 460, 310 310, 440 370 C560 425, 610 660, 720 620 C840 575, 890 210, 1020 265 C1150 320, 1210 530, 1340 465 L1420 450" stroke="url(#abWaveLight)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="1420" cy="450" r="38" stroke="#F7931A" stroke-width="2" stroke-opacity="0.45"/>
+            <circle cx="1420" cy="450" r="14" fill="#F7931A"/>
+            <text x="100" y="175" fill="#111827" font-family="Inter, sans-serif" font-size="84" font-weight="800">Sats<tspan fill="#F7931A">Pulse</tspan></text>
+          </svg>
+
+          <svg id="about-hero-fb-dark" class="hero-fallback-svg hero-fb-dark" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="1600" height="900" fill="#0B0E14"/>
             <defs>
-              <radialGradient id="abGlow" cx="78%" cy="18%" r="55%">
+              <radialGradient id="abGlowDark" cx="78%" cy="18%" r="55%">
                 <stop offset="0%" stop-color="#F7931A" stop-opacity="0.28"/>
                 <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
               </radialGradient>
-              <linearGradient id="abWave" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+              <linearGradient id="abWaveDark" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#F7931A" stop-opacity="0.2"/>
                 <stop offset="55%" stop-color="#F7931A" stop-opacity="1"/>
                 <stop offset="100%" stop-color="#FB923C" stop-opacity="1"/>
               </linearGradient>
             </defs>
-            <rect width="1600" height="900" fill="url(#abGlow)"/>
+            <rect width="1600" height="900" fill="url(#abGlowDark)"/>
             <g stroke="#1F2937" stroke-width="1" opacity="0.65">
               <line x1="0" y1="225" x2="1600" y2="225"/><line x1="0" y1="450" x2="1600" y2="450"/><line x1="0" y1="675" x2="1600" y2="675"/>
               <line x1="320" y1="0" x2="320" y2="900"/><line x1="640" y1="0" x2="640" y2="900"/><line x1="960" y1="0" x2="960" y2="900"/><line x1="1280" y1="0" x2="1280" y2="900"/>
             </g>
-            <path d="M80 460 C240 460, 310 310, 440 370 C560 425, 610 660, 720 620 C840 575, 890 210, 1020 265 C1150 320, 1210 530, 1340 465 L1420 450" stroke="url(#abWave)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M80 460 C240 460, 310 310, 440 370 C560 425, 610 660, 720 620 C840 575, 890 210, 1020 265 C1150 320, 1210 530, 1340 465 L1420 450" stroke="url(#abWaveDark)" stroke-width="6" stroke-linecap="round"/>
             <circle cx="1420" cy="450" r="38" stroke="#F7931A" stroke-width="2" stroke-opacity="0.45"/>
             <circle cx="1420" cy="450" r="14" fill="#F7931A"/>
             <text x="100" y="175" fill="#F3F4F6" font-family="Inter, sans-serif" font-size="84" font-weight="800">Sats<tspan fill="#F7931A">Pulse</tspan></text>
@@ -1278,14 +1316,16 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const heroImg = $('about-hero-img');
-      const heroFb = $('about-hero-fallback');
-      if (heroImg && heroFb) {
-        heroImg.addEventListener('error', () => {
-          heroImg.classList.add('hidden');
-          heroFb.classList.remove('hidden');
-        });
-      }
+      const heroWrap = $('hero-visual-wrap');
+      const bindHeroFallback = (imgId, clsName) => {
+        const img = $(imgId);
+        if (!img || !heroWrap) return;
+        const onFail = () => heroWrap.classList.add(clsName);
+        img.addEventListener('error', onFail);
+        if (img.complete && img.naturalWidth === 0) onFail();
+      };
+      bindHeroFallback('about-hero-light', 'light-fb');
+      bindHeroFallback('about-hero-dark', 'dark-fb');
 
       document.querySelectorAll('.lang-btn').forEach((b) => {
         b.addEventListener('click', () => applyLang(b.getAttribute('data-lang')));
