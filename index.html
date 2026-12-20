@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light only" />
+  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
      crossorigin="anonymous"></script>
 <style>.ad-slot, .ad-placeholder { display: none !important; }</style>
@@ -95,11 +97,13 @@
 
   <style>
     /* ==================== DESIGN TOKENS ==================== */
-    :root {
+    :root, :root[data-theme="light"] {
+      color-scheme: light only;
       --bg: #FAFAFA;
       --bg-card: #FFFFFF;
       --bg-subtle: #F3F4F6;
       --bg-hover: #F9FAFB;
+      --track-bg: #DCE3EC;
       --text: #111827;
       --text-muted: #6B7280;
       --text-soft: #9CA3AF;
@@ -129,11 +133,13 @@
       --font-mono: 'JetBrains Mono', 'Inter', monospace;
     }
 
-    [data-theme="dark"] {
+    :root[data-theme="dark"], [data-theme="dark"] {
+      color-scheme: dark only;
       --bg: #0B0E14;
       --bg-card: #131822;
       --bg-subtle: #1B2230;
       --bg-hover: #181F2C;
+      --track-bg: #334155;
       --text: #F3F4F6;
       --text-muted: #9CA3AF;
       --text-soft: #6B7280;
@@ -160,7 +166,7 @@
 
     /* ==================== BASE & RESET ==================== */
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
     body {
       margin: 0;
       font-family: var(--font-sans);
@@ -431,8 +437,12 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: var(--bg-subtle);
+      background: var(--track-bg);
+      box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
       overflow: hidden;
+    }
+    .duel-box .bar-track {
+      height: 10px;
     }
     .bar-fill {
       height: 100%;
@@ -744,7 +754,7 @@
     tr.asset-row.is-selected { background: var(--bg-subtle); }
     .asset-name-cell { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .ticker { font-size: 11px; font-family: var(--font-mono); color: var(--text-soft); }
-    .scale-bar { width: 110px; height: 6px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
+    .scale-bar { width: 110px; height: 6px; border-radius: 999px; background: var(--track-bg); overflow: hidden; }
     .scale-fill { height: 100%; border-radius: 999px; background: #94A3B8; }
     .scale-fill.btc { background: var(--btc); }
     .scale-fill.ref { background: #D97706; }
@@ -1136,7 +1146,7 @@
       border-top: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       flex-wrap: wrap;
       gap: 10px;
     }
@@ -2015,7 +2025,13 @@
               <strong style="font-size: 24px;" class="tabular" id="btc-mcap-live">--</strong>
               <span style="font-size: 12px; color: var(--text-muted);" class="tabular" id="btc-next-target">--</span>
             </div>
-            <div class="bar-track"><div class="bar-fill" id="btc-next-bar" style="width: 50%;"></div></div>
+            <div>
+              <div class="bar-track"><div class="bar-fill" id="btc-next-bar" style="width: 50%;"></div></div>
+              <div style="margin-top: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-muted);" class="tabular">
+                <span id="btc-next-pct">--</span>
+                <span id="btc-next-cap">--</span>
+              </div>
+            </div>
           </div>
 
           <div class="duel-box musk">
@@ -2657,7 +2673,7 @@
         mcapSubtitle: 'Live Bitcoin market cap ranked against Gold, Silver, Copper, Nasdaq giants, and Elon Musk.',
         mcapStanding: 'Bitcoin Live Standing',
         mcapNext: (n, pct, gap) => `Next: ${n} (+${pct}% / ${gap})`,
-        mcapTop: 'Ranked #1 among tracked assets!',
+        mcapTop: 'Ranked #1 among tracked assets!', mcapProgLabel: (p) => `Progress ${p}%`, mcapGoalCap: (n, c) => `Goal: ${n} (${c})`,
         muskTitle: 'Bitcoin vs. Elon Musk Net Worth', muskBtc: 'Bitcoin (LIVE)', muskRef: 'Elon Musk (Est. Ref)',
         muskAhead: 'BTC Ahead', muskBehind: 'BTC Behind',
         muskAheadNote: (gap) => `Bitcoin exceeds Elon Musk's estimated net worth by ${gap}.`,
@@ -2738,7 +2754,7 @@
         mcapSubtitle: '금·은·구리, 주요 나스닥 주식 및 일론 머스크 순자산과 비트코인 실시간 시총을 비교합니다.',
         mcapStanding: '비트코인 실시간 위치',
         mcapNext: (n, pct, gap) => `다음 목표: ${n} (+${pct}% / ${gap})`,
-        mcapTop: '추적 자산 중 1위!',
+        mcapTop: '추적 자산 중 1위!', mcapProgLabel: (p) => `달성률 ${p}%`, mcapGoalCap: (n, c) => `끝지점(목표): ${n} ${c}`,
         muskTitle: '비트코인 vs 일론 머스크 순자산', muskBtc: '비트코인 (LIVE)', muskRef: '일론 머스크 (추정치)',
         muskAhead: 'BTC 우위', muskBehind: '머스크 우위',
         muskAheadNote: (gap) => `비트코인 시총이 일론 머스크 순자산보다 ${gap} 앞서고 있습니다.`,
@@ -2819,7 +2835,7 @@
         mcapSubtitle: '金・銀・銅、主要ナスダック株、イーロン・マスク純資産とBTC時価総額をリアルタイム比較。',
         mcapStanding: 'ビットコイン現在位置',
         mcapNext: (n, pct, gap) => `次の目標: ${n} (+${pct}% / ${gap})`,
-        mcapTop: '追跡資産の中で第1位！',
+        mcapTop: '追跡資産の中で第1位！', mcapProgLabel: (p) => `達成率 ${p}%`, mcapGoalCap: (n, c) => `目標: ${n} (${c})`,
         muskTitle: 'ビットコイン vs イーロン・マスク純資産', muskBtc: 'Bitcoin (LIVE)', muskRef: 'Elon Musk (推計)',
         muskAhead: 'BTC優位', muskBehind: 'マスク優位',
         muskAheadNote: (gap) => `ビットコインがイーロン・マスクの純資産を ${gap} 上回っています。`,
@@ -2900,7 +2916,7 @@
         mcapSubtitle: '将比特币实时市值与黄金、白银、铜、纳斯达克巨头及马斯克净资产进行对比。',
         mcapStanding: '比特币实时排名',
         mcapNext: (n, pct, gap) => `下一目标: ${n} (+${pct}% / ${gap})`,
-        mcapTop: '位居追踪资产第 1 名！',
+        mcapTop: '位居追踪资产第 1 名！', mcapProgLabel: (p) => `进度 ${p}%`, mcapGoalCap: (n, c) => `目标终点: ${n} (${c})`,
         muskTitle: '比特币 vs 埃隆·马斯克净资产', muskBtc: '比特币 (LIVE)', muskRef: '马斯克 (估算参考)',
         muskAhead: 'BTC 领先', muskBehind: '马斯克领先',
         muskAheadNote: (gap) => `比特币总市值领先马斯克净资产 ${gap}。`,
@@ -3434,6 +3450,11 @@
     function applyTheme(theme) {
       state.theme = theme;
       document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'only light';
+      const metaCs = $('meta-color-scheme');
+      const metaTc = $('meta-theme-color');
+      if (metaCs) metaCs.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
+      if (metaTc) metaTc.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
       safeSet('sp_theme', theme);
       $('icon-moon').classList.toggle('hidden', theme === 'dark');
       $('icon-sun').classList.toggle('hidden', theme !== 'dark');
@@ -3833,6 +3854,8 @@
         $('btc-mcap-live').textContent = '--';
         $('btc-next-target').textContent = '--';
         $('btc-next-bar').style.width = '0%';
+        $('btc-next-pct').textContent = '--';
+        $('btc-next-cap').textContent = '--';
         $('musk-status').textContent = '--';
         $('musk-btc-val').textContent = '--';
         $('musk-note').textContent = '--';
@@ -3862,11 +3885,16 @@
         const gap = Math.max(nextAbove.capB - btcCapB, 0);
         const pct = ((gap / Math.max(btcCapB, 1)) * 100).toFixed(1);
         const nm = nextAbove.name[state.lang] || nextAbove.name.en;
+        const progVal = Math.min(Math.max((btcCapB / Math.max(nextAbove.capB, 1)) * 100, 1), 99.9);
         $('btc-next-target').textContent = t.mcapNext(nm, pct, fmtCapB(gap));
-        $('btc-next-bar').style.width = Math.min(Math.max((btcCapB / nextAbove.capB) * 100, 8), 99) + '%';
+        $('btc-next-bar').style.width = Math.min(Math.max(progVal, 4), 99).toFixed(1) + '%';
+        $('btc-next-pct').textContent = t.mcapProgLabel(progVal.toFixed(1));
+        $('btc-next-cap').textContent = t.mcapGoalCap(nm, fmtCapB(nextAbove.capB));
       } else {
         $('btc-next-target').textContent = t.mcapTop;
         $('btc-next-bar').style.width = '100%';
+        $('btc-next-pct').textContent = t.mcapProgLabel('100.0');
+        $('btc-next-cap').textContent = '#1';
       }
 
       // Elon Musk Duel
@@ -4164,7 +4192,6 @@
       const permalinkUrl = b.permalink || (b.slug ? `./briefings/${b.slug}/` : '');
       const permalinkHtml = permalinkUrl
         ? `<div class="briefing-permalink-row">
-            <span style="font-size:12px;color:var(--text-soft);">Permalink: <code class="mono">${esc(permalinkUrl.replace(/^\./, ''))}</code></span>
             <a class="btn-outline" href="${esc(permalinkUrl)}" style="padding:6px 12px;font-size:12px;">${esc(t.permalinkBtn)}</a>
           </div>`
         : '';
