@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-19T21:27:52.316Z",
+  "updatedAt": "2026-12-20T05:27:31.279Z",
   "briefings": [
+    {
+      "id": "2026-12-20-1427",
+      "slug": "2026-12-20-1427",
+      "permalink": "/briefings/2026-12-20-1427/",
+      "publishedAt": "2026-12-20T05:27:31.279Z",
+      "date": "2026-12-20",
+      "timeKst": "14:27 KST",
+      "session": {
+        "en": "Europe Open Briefing",
+        "ko": "유럽장 개장 브리핑",
+        "ja": "欧州市場オープン速報",
+        "zh": "欧盘开盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 46355,
+        "change24h": -1.25,
+        "low24h": 46148,
+        "high24h": 47478,
+        "fngVal": 13,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 47478,
+        "resistance1": 47000,
+        "support1": 46148,
+        "support2": 45500
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
+          "url": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+          "url": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+          "url": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
+          "url": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
+          "url": "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization",
+          "url": "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만6천불대 등락, 극단적 공포 속 매크로 점검",
+          "summary": "비트코인이 46,355달러선에서 1.25% 하락세를 보이는 가운데, 공포탐욕지수는 13으로 극단적 공포를 나타내고 있습니다. Hylo 예치금 해킹 사태와 바이낸스의 쿠코인 거래 제한 등 규제 이슈가 시장 전반의 투자 심리를 압박하고 있습니다.",
+          "analysis": {
+            "keyEvents": "최근 비트코인은 47,000달러를 터치한 뒤 숏 포지션 청산과 함께 조정 국면에 진입했습니다. 이와 함께 Hylo 예치금 990만 달러 손실 사건 및 바이낸스의 대 쿠코인 제재 조치 등이 복합적으로 작용했습니다.",
+            "macroLink": "테더의 추가 자본 투입 여력 확보와 기관 중심의 디지털 주식 토큰화(불리시·에퀴니시 협력, SEC 완화 조치) 등 구조적 변화가 진행 중입니다. 그러나 거시경제적 불확실성과 채굴자 전력망 비용 인상 등이 복합적으로 작용해 단기 리스크를 높이고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 24시간 저점인 46,148달러 방어 여부와 47,000달러 저항선 회복 여부를 면밀히 주시해야 합니다. 극단적 공포(지수 13) 상태에서의 추가 변동성 확대에 대비한 리스크 관리가 필수적입니다."
+          },
+          "highlights": [
+            "BTC 현물 46,355달러 기록 (-1.25%)",
+            "공포탐욕지수 13 (극단적 공포)",
+            "불리시·에퀴니시의 디지털 주식 토큰화 추진"
+          ],
+          "outlook": "단기 조정 압력과 극단적 공포 심리가 상존하나, 주요 지지선 방어 여부에 따라 국면 전환 가능성이 존재합니다."
+        },
+        "en": {
+          "title": "Bitcoin Holde Near $46.3K Amid Extreme Fear and Mixed Macro Signals",
+          "summary": "Bitcoin trades at $46,355 down 1.25% over 24 hours, with the Fear & Greed Index plunging to 13 (Extreme Fear). Market sentiment is weighed down by protocol exploit issues and regulatory clampdowns despite recent tokenization developments.",
+          "analysis": {
+            "keyEvents": "BTC recently touched $47,000 following a short squeeze that wiped out $313 million in shorts, but subsequently pulled back. Meanwhile, Hylo depositors suffered a $9.9 million loss due to a pricing flaw, and Binance restricted KuCoin transactions amid EU sanctions.",
+            "macroLink": "Institutional developments such as Bullish and Equiniti advancing round-the-clock digital stock tokenization with SEC relief provide long-term structural tailwinds. However, immediate risk is amplified by Texas adopting new power grid fees for miners and AI data centers.",
+            "watchPoints": "Monitor the 24-hour low support at $46,148 and the overhead resistance near $47,000 over the next 6-24 hours. Given the Extreme Fear reading of 13, sudden volatility spikes remain a high-probability risk scenario."
+          },
+          "highlights": [
+            "BTC Spot at $46,355 (-1.25%) with 24h range of $46,148-$47,478",
+            "Fear & Greed Index hits 13 (Extreme Fear)",
+            "SEC grants regulatory relief for Bullish and Equiniti stock tokenization"
+          ],
+          "outlook": "The market remains vulnerable to short-term corrective moves and sentiment suppression, requiring close observation of key technical support boundaries."
+        },
+        "ja": {
+          "title": "ビットコイン4.6万ドル台で推移、極度の恐怖と規制動向に警戒",
+          "summary": "ビットコインは46,355ドル前後で推移し24時間で1.25%下落、恐怖貪欲指数は13の「極度の恐怖」を示しています。Hyloのハッキング問題やバイแนนスの規制対応などが投資家心理を冷え込ませています。",
+          "analysis": {
+            "keyEvents": "BTCは一時47,000ドルを突破しショート清算を伴う急騰を見せたものの、その後調整局面に入りました。また、Hyloの価格設定の欠陥による990万ドルの損失や、EU制裁に伴うバイナンスのKuCoin取引制限が報じられています。",
+            "macroLink": "BullishとEquinitiによる株式トークン化へのSEC救済措置など、伝統金融とクリプトの融合に向けた構造的進展が見られます。一方で、テキサス州のマイニング事業者に対する電力網料金引き上げなどが足元の重しとなっています。",
+            "watchPoints": "今後6〜24時間では、24時間安値である46,148ドルのサポート維持と47,000ドルのレジスタンス突破が重要な焦点となります。極度の恐怖心理が続く中、突発的なボラティリティ拡大に注意が必要です。"
+          },
+          "highlights": [
+            "BTCスポット価格 46,355ドル (-1.25%)",
+            "恐怖貪欲指数 13 (極度の恐怖)",
+            "BullishとEquinitiの株式トークン化にSECが救済措置"
+          ],
+          "outlook": "短期的には下値模索の展開が続きやすく、主要な価格帯での攻防を冷静に見極める必要があります。"
+        },
+        "zh": {
+          "title": "比特币交投于4.63万美元附近，极度恐慌情绪下关注支撑位",
+          "summary": "比特币现报46,355美元，24小时下跌1.25%，恐惧贪婪指数跌至13的“极度恐慌”水平。Hylo漏洞事件及交易所监管动态对市场情绪造成短期压制。",
+          "analysis": {
+            "keyEvents": "比特币此前曾冲破47,000美元并清算大量空头，随后回落调整。与此同时，Hylo存款因定价漏洞损失990万美元，币安在欧盟制裁背景下限制了KuCoin相关交易。",
+            "macroLink": "Bullish与Equiniti计划推出全天候数字股票代币化并获得SEC救済，显示出传统资产代币化的长期结构性进展。然而，德克萨斯州为矿工和AI数据中心新增电网费用的举措加大了短期运营压力。",
+            "watchPoints": "未来6至24小时内，需密切关注46,148美元的24小时低点支撑以及47,000美元阻力位的得失。在恐惧指数低至13的背景下，须防范市场进一步震荡的风险。"
+          },
+          "highlights": [
+            "BTC现货报46,355美元（-1.25%）",
+            "恐惧贪婪指数报13（极度恐慌）",
+            "SEC为Bullish和Equiniti股票代币化提供监管豁免"
+          ],
+          "outlook": "市场短期内维持震荡调整态势，需警惕极端情绪下的价格波动风险，重点关注关键支撑位的有效性。"
+        }
+      }
+    },
     {
       "id": "2026-12-20-0627",
       "slug": "2026-12-20-0627",
