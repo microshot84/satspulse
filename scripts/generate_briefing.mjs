@@ -15,12 +15,15 @@ if (!GEMINI_API_KEY) {
 }
 
 const MODELS = [
-  process.env.GEMINI_MODEL,
-  'gemini-3.8-flash',
-  'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-2.5-flash-lite',
-].filter(Boolean);
+  ...new Set(
+    [
+      process.env.GEMINI_MODEL,
+      'gemini-3.5-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-3.6-flash',
+    ].filter(Boolean)
+  ),
+];
 
 const RSS_FEEDS = [
   { source: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
@@ -29,6 +32,8 @@ const RSS_FEEDS = [
   { source: 'CNBC Markets', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
   { source: 'CNBC Finance', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
 ];
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
   const ctrl = new AbortController();
@@ -191,45 +196,92 @@ function extractJson(text) {
 }
 
 async function callGemini(prompt) {
-  let lastErr = null;
+  const errors = [];
+
   for (const model of MODELS) {
-    try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-      const resPost = await fetchWithTimeout(
-        endpoint,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.35,
-              responseMimeType: 'application/json',
-              maxOutputTokens: 4096,
-            },
-          }),
-        },
-        60000
-      );
-      if (!resPost.ok) {
-        lastErr = new Error(`${model}: HTTP ${resPost.status} ${await resPost.text()}`);
-        continue;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        console.log(`[generate_briefing] Calling ${model} (attempt ${attempt})...`);
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+        const resPost = await fetchWithTimeout(
+          endpoint,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                maxOutputTokens: 16384,
+                thinkingConfig: {
+                  thinkingLevel: 'LOW',
+                },
+              },
+            }),
+          },
+          90000
+        );
+
+        if (!resPost.ok) {
+          const errBody = await resPost.text();
+          const msg = `${model} (attempt ${attempt}): HTTP ${resPost.status} ${errBody.slice(0, 300)}`;
+          console.warn(`[generate_briefing] Failed: ${msg}`);
+          errors.push(msg);
+
+          // 일시적 과부하(429, 500, 502, 503, 504)일 때만 3초 후 1회 재시도
+          if ([429, 500, 502, 503, 504].includes(resPost.status) && attempt < 2) {
+            await sleep(3000);
+            continue;
+          }
+          break;
+        }
+
+        const data = await resPost.json();
+        const candidate = data?.candidates?.[0];
+        const finishReason = candidate?.finishReason;
+        const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
+        const rawText = parts
+          .filter((p) => !p.thought && typeof p.text === 'string')
+          .map((p) => p.text)
+          .join('');
+
+        if (!rawText) {
+          throw new Error(`Empty response (finishReason=${finishReason || 'unknown'})`);
+        }
+
+        const parsed = extractJson(rawText);
+        if (!parsed?.content?.ko?.title || !parsed?.content?.en?.title) {
+          throw new Error(`Incomplete JSON schema (finishReason=${finishReason || 'unknown'})`);
+        }
+
+        console.log(`[generate_briefing] Generated successfully via ${model} (finishReason=${finishReason || 'STOP'})`);
+        return parsed;
+      } catch (err) {
+        const msg = `${model} (attempt ${attempt}): ${err?.message || err}`;
+        console.warn(`[generate_briefing] Error: ${msg}`);
+        errors.push(msg);
+        if (attempt < 2) {
+          await sleep(2000);
+          continue;
+        }
       }
-      const data = await resPost.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-      const parsed = extractJson(rawText);
-      console.log(`[generate_briefing] Generated successfully via ${model}`);
-      return parsed;
-    } catch (err) {
-      lastErr = err;
     }
   }
-  throw lastErr || new Error('All Gemini models failed');
+
+  throw new Error(`All Gemini models failed:\n- ${errors.join('\n- ')}`);
 }
 
 async function main() {
   const [snap, sources] = await Promise.all([fetchMarketSnapshot(), fetchNewsSources()]);
   const kst = getKstInfo();
+
+  let existing = { updatedAt: null, briefings: [] };
+  if (fs.existsSync(DATA_FILE)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+      if (parsed && Array.isArray(parsed.briefings)) existing = parsed;
+    } catch {}
+  }
 
   const headlinesText = sources.length
     ? sources.map((s, i) => `${i + 1}. [${s.source}] ${s.title}`).join('\n')
@@ -279,7 +331,8 @@ Return STRICT JSON matching this exact schema:
 }`;
 
   const ai = await callGemini(prompt);
-  const p = snap.priceUsd || 95000;
+  const prevPrice = existing.briefings?.[0]?.marketSnapshot?.priceUsd;
+  const p = snap.priceUsd || prevPrice || 50000;
   const round500 = (v) => Math.round(v / 500) * 500;
   const keyLevels = {
     resistance2: Number(ai?.keyLevels?.resistance2) || round500(p * 1.04),
@@ -302,14 +355,6 @@ Return STRICT JSON matching this exact schema:
     sources: sources.slice(0, 6),
     content: ai.content,
   };
-
-  let existing = { updatedAt: null, briefings: [] };
-  if (fs.existsSync(DATA_FILE)) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-      if (parsed && Array.isArray(parsed.briefings)) existing = parsed;
-    } catch {}
-  }
 
   const deduped = [newEntry, ...existing.briefings.filter((b) => (b.slug || b.id) !== newEntry.slug)].slice(0, MAX_BRIEFINGS);
   const nextData = { updatedAt: kst.publishedAt, briefings: deduped };
