@@ -20,9 +20,15 @@
   </url>
   <url>
     <loc>https://satspulse.net/briefings/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://satspulse.net/briefings/2026-12-22-0232/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://satspulse.net/briefings/2026-12-21-2038/</loc>

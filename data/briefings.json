@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-21T11:38:36.823Z",
+  "updatedAt": "2026-12-21T17:32:31.908Z",
   "briefings": [
+    {
+      "id": "2026-12-22-0232",
+      "slug": "2026-12-22-0232",
+      "permalink": "/briefings/2026-12-22-0232/",
+      "publishedAt": "2026-12-21T17:32:31.908Z",
+      "date": "2026-12-22",
+      "timeKst": "02:32 KST",
+      "session": {
+        "en": "US Close Briefing",
+        "ko": "미국장 마감 브리핑",
+        "ja": "米国市場クローズ速報",
+        "zh": "美股收盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 45056,
+        "change24h": -3.8,
+        "low24h": 44673,
+        "high24h": 47000,
+        "fngVal": 14,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 47000,
+        "resistance1": 45500,
+        "support1": 44673,
+        "support2": 44000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Tom Lee says Bitmine is done buying ether after amassing 5% of its supply",
+          "url": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
+          "url": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum plans to suspend security penalty over quantum attack concerns",
+          "url": "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Coinbase CEO says crypto’s speculative token era is over. Industry leaders largely agree.",
+          "url": "https://www.coindesk.com/markets/2026/12/21/coinbase-ceo-says-crypto-s-speculative-token-era-is-over-industry-leaders-largely-agree"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin is heading for its first-ever back-to-back annual loss",
+          "url": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why",
+          "url": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-again-struggling-to-join-the-wall-street-recovery-here-s-why"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 5천 달러선 테스트… 극단적 공포 지속",
+          "summary": "비트코인이 24시간 동안 3.8% 하락하며 4만 5천 달러선을 테스트하고 있으며, 공포탐욕지수는 14로 극단적 공포 상태를 기록하고 있습니다. 시장은 사상 첫 2년 연속 연간 하락세와 월스트리트 증시와의 디커플링 우려에 직면해 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 지난 24시간 동안 4만 4,673달러에서 4만 7,000달러 사이를 오가며 3.8% 하락한 4만 5,056달러를 기록했습니다. 전략적 기업 매수와 프로토콜 보안 개선 논의가 이어지는 가운데, 홍콩의 브로커 출금 중단 조치와 TAC 브리지의 보안 사고가 시장 심리를 위축시켰습니다.",
+            "macroLink": "암호화폐 시장은 월스트리트의 회복세에 동참하지 못하고 독자적인 약세 흐름을 보이고 있습니다. 투기적 토큰 시대의 종말에 대한 업계의 공감대와 함께, 전통 금융 자산과의 상관관계가 약화되며 거시경제적 불확실성이 가중되고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 4만 4,673달러의 24시간 저점 방어 여부가 핵심입니다. 극단적 공포(14/100) 속에서 추가적인 매도 압력 발생 시 4만 4,000달러 지지선 테스트가 예상됩니다."
+          },
+          "highlights": [
+            "비트코인 24시간 동안 3.8% 하락한 4만 5,056달러 기록",
+            "공포탐욕지수 14로 극단적 공포 상태 유지",
+            "사상 첫 2년 연속 연간 하락세 직면 및 월스트리트 디커플링"
+          ],
+          "outlook": "단기적으로 극단적 공포 심리와 기술적 저항선 돌파 실패로 인해 변동성 장세가 지속될 것으로 전망됩니다."
+        },
+        "en": {
+          "title": "Bitcoin Tests $45K Amid Extreme Fear and Wall Street Decoupling",
+          "summary": "Bitcoin dropped 3.8% over 24 hours to test the $45,056 level, with the Fear & Greed Index plunging to 14. The market faces historic back-to-back annual losses and struggles to join broader Wall Street recoveries.",
+          "analysis": {
+            "keyEvents": "Bitcoin traded between $44,673 and $47,000, settling down 3.8% at $45,056. While corporate accumulation continues alongside developer security upgrades, market sentiment remains suppressed by exchange withdrawal restrictions in Hong Kong and bridge exploit news.",
+            "macroLink": "Bitcoin is once again struggling to join the Wall Street recovery, highlighting a growing decoupling from traditional equity upside. Industry leaders noting the end of the speculative token era further reflects a structural shift in institutional and retail capital allocation.",
+            "watchPoints": "Monitor the immediate 24h low at $44,673 over the next 6-24 hours. A breach of this level amidst extreme fear (14/100) could trigger a slide toward the psychological $44,000 support."
+          },
+          "highlights": [
+            "BTC spot trading at $45,056, down 3.8% in 24 hours",
+            "Fear & Greed Index sits at 14/100 (Extreme Fear)",
+            "Heading toward first-ever back-to-back annual losses"
+          ],
+          "outlook": "The market remains vulnerable to persistent downward pressure and subdued risk appetite in the near term."
+        },
+        "ja": {
+          "title": "ビットコイン4万5千ドル近辺で推移、極端な恐怖感が継続",
+          "summary": "ビットコインは24時間で3.8%下落し4万5,056ドルを記録、恐怖強欲指数は14の極端な恐怖を示しています。初の2年連続年間マイナス圏突入やウォール街とのデカップリングが警戒されています。",
+          "analysis": {
+            "keyEvents": "ビットコインは過去24時間で4万4,673ドルから4万7,000ドルのレンジで推移し、3.8%安となっています。企業の買い増しや開発者のセキュリティ改善の動きがある一方、香港の出금정지 조치やブリッジのハッキング事件が重しとなっています。",
+            "macroLink": "暗号資産市場はウォール街の回復局面に追随できず、独自の下落トレンドを描いています。投機的トークン時代の終焉に対する業界の認識は、機関投資家の選別姿勢を一層強めています。",
+            "watchPoints": "今後6〜24時間は直近安値である4万4,673달러のサポート維持が焦点となります。極端な恐怖感（14/100）の中での売り圧力拡大に警戒が必要です。"
+          },
+          "highlights": [
+            "BTC現物価格は4万5,056ドル、24時間比3.8%下落",
+            "恐怖強欲指数は14/100の極端な恐怖を維持",
+            "初の2年連続年間下落という歴史的局面に直면"
+          ],
+          "outlook": "短期的なボラティリティが高止まりする中、慎重な市場スタンスが維持される見通しです。"
+        },
+        "zh": {
+          "title": "比特币测试4.5万美元关口 市场深陷极度恐慌",
+          "summary": "比特币24小时下跌3.8%至45,056美元，恐慌与贪婪指数降至14的极度恐慌水平。市场正面临史上首次连续两年年度收跌的局面，且难以跟随华尔街的回暖步伐。",
+          "analysis": {
+            "keyEvents": "比特币在过去24小时内交投于44,673至47,000美元之间，现报45,056美元。尽管有企业增持及开发者持续推进安全升级，但香港收紧经纪商提现限制以及跨链桥安全事故进一步压制了市场情绪。",
+            "macroLink": "加密货币市场再次难以加入华尔街的复苏行情，凸显出与传统风险资产的脱节。行业领袖指出投机代币时代的结束，标志着资金正朝着更为严苛的合规与基本面方向转变。",
+            "watchPoints": "未来6至24小时内，需密切关注44,673美元的24小时低点支撑。在极度恐慌（14/100）情绪下，若失守该防线可能进一步测试44,000美元关口。"
+          },
+          "highlights": [
+            "比特币现货报45,056美元，24小时跌幅3.8%",
+            "恐慌与贪婪指数为14/100（极度恐慌）",
+            "正走向史上首次连续两年年度下跌"
+          ],
+          "outlook": "短期内市场情绪预计仍将偏向谨慎，波动性风险依然存在。"
+        }
+      }
+    },
     {
       "id": "2026-12-21-2038",
       "slug": "2026-12-21-2038",
