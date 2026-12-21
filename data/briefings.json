@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-20T23:30:39.823Z",
+  "updatedAt": "2026-12-21T05:52:37.899Z",
   "briefings": [
+    {
+      "id": "2026-12-21-1452",
+      "slug": "2026-12-21-1452",
+      "permalink": "/briefings/2026-12-21-1452/",
+      "publishedAt": "2026-12-21T05:52:37.899Z",
+      "date": "2026-12-21",
+      "timeKst": "14:52 KST",
+      "session": {
+        "en": "Europe Open Briefing",
+        "ko": "유럽장 개장 브리핑",
+        "ja": "欧州市場オープン速報",
+        "zh": "欧盘开盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 45743,
+        "change24h": -1.43,
+        "low24h": 45391,
+        "high24h": 47442,
+        "fngVal": 14,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 47442,
+        "resistance1": 46500,
+        "support1": 45391,
+        "support2": 44500
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Dogecoin bridge loses $5 million after attacker mints 2 septillion fake DOGE",
+          "url": "https://www.coindesk.com/tech/2026/12/21/dogecoin-bridge-loses-usd5-million-after-attacker-mints-2-septillion-fake-doge"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin's exposure to future quantum attacks falls by 1.56 million BTC in a month",
+          "url": "https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Adam Back sparks speculation with comment about Satoshi moving bitcoin",
+          "url": "https://www.coindesk.com/markets/2026/12/20/adam-back-tweet-about-satoshi-moving-his-bitcoin-sparks-sunday-speculations"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
+          "url": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
+          "url": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+          "url": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 45,743달러 기록… 극단적 공포 속 6시간 시장 브리핑",
+          "summary": "비트코인이 24시간 동안 1.43% 하락하며 4만 5,743달러를 기록한 가운데, 시장은 공포탐욕지수 14의 극단적 공포 국면을 지나고 있습니다. 도지코인 브리지 해킹과 미국 상원의 SEC·CFTC 지명자 인준 등 규제 이슈가 맞물리고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 45,391달러에서 47,442달러 사이의 좁은 박스권에서 움직이며 1.43% 하락세를 보였습니다. 이와 함께 도지코인 브리지 공격으로 5백만 달러가 유출되고 하일로(Hylo) 예치금 손실 사고가 발생하며 보안 리스크가 부각되었습니다.",
+            "macroLink": "미국 상원이 새로운 SEC 및 CFTC 노미니를 인준함에 따라 향후 가상자산 규제 환경에 큰 변화가 예상됩니다. 또한 마이크로소프트의 양자 보안 암호화 가속화 뉴스는 향후 비트코인의 양자 취약성 감소 추세와 맞물려 장기 거시 기술 트렌드에 영향을 미치고 있습니다.",
+            "watchPoints": "단기적으로 24시간 저점인 45,391달러의 지지 여부를 철저히 모니터링해야 합니다. 14를 기록한 공포탐욕지수의 심리적 압박과 추가적인 기관 동향을 주시해야 합니다."
+          },
+          "highlights": [
+            "비트코인 24시간 내 45,743달러 기록하며 1.43% 하락",
+            "공포탐욕지수 14로 극단적 공포 지속",
+            "미국 상원 SEC·CFTC 노미니 인준 및 보안 리스크 대두"
+          ],
+          "outlook": "극단적 공포 심리와 단기 하방 압력이 우세한 상황이나, 주요 지지선 방어 여부에 따라 변동성이 확대될 수 있습니다."
+        },
+        "en": {
+          "title": "Bitcoin Holds at $45,743 Amid Extreme Fear: 6-Hour Briefing",
+          "summary": "Bitcoin traded down 1.43% to $45,743 over the last 24 hours, with the Fear & Greed Index lingering at 14 in extreme fear. Security exploits and new regulatory nominations shape the current market landscape.",
+          "analysis": {
+            "keyEvents": "Bitcoin ranged between $45,391 and $47,442, registering a 1.43% decline. Concurrently, a Dogecoin bridge exploit resulting in a $5 million loss and ongoing protocol security concerns have weighed on broader crypto sentiment.",
+            "macroLink": "The U.S. Senate's confirmation of new SEC and CFTC nominees introduces shifting regulatory dynamics. Meanwhile, broader tech sector developments like Microsoft accelerating post-quantum encryption intersect with Bitcoin's ongoing efforts to mitigate quantum vulnerabilities.",
+            "watchPoints": "Monitor the immediate 24-hour support level at $45,391. Watch for any spillover effects from extreme market sentiment (index at 14) and regulatory updates over the next 6-24 hours."
+          },
+          "highlights": [
+            "Bitcoin trades at $45,743 down 1.43% in 24 hours",
+            "Fear & Greed Index remains at 14 (Extreme Fear)",
+            "U.S. Senate confirms key SEC and CFTC nominees"
+          ],
+          "outlook": "Market sentiment remains fragile under extreme fear, with technical levels and regulatory news acting as primary near-term directional drivers."
+        },
+        "ja": {
+          "title": "ビットコイン45,743ドル、極度の恐怖の中での6時間市場ブリーフィング",
+          "summary": "ビットコインは過去24時間で1.43%下落し45,743ドルを記録し、恐怖強欲指数は14の極度の恐怖を示しています。セキュリティ問題と米上院の規制人事承認が市場の焦点となっています。",
+          "analysis": {
+            "keyEvents": "ビットコインは45,391ドルから47,442ドルのレンジで推移し、1.43%安となりました。ドギコインのブリッジ攻撃による500万ドルの流出など、セキュリティインシデントが心理的圧迫となっています。",
+            "macroLink": "米上院によるSECおよびCFTCの新しい指名者の承認は、今後の暗号資産規制の枠組みに影響を与えます。また、マイクロソフトの量子耐性暗号化の加速などのマクロ技術トレンドも注目されています。",
+            "watchPoints": "24時間の安値である45,391ドルのサポートラインの維持を確認する必要があります。指数14という極端な市場心理と今後の価格変動リスクに警戒が必要です。"
+          },
+          "highlights": [
+            "ビットコインは45,743ドルで24時間比1.43%下落",
+            "恐怖強欲指数は14の極度の恐怖を維持",
+            "米上院がSEC・CFTCの候補者を承認"
+          ],
+          "outlook": "極度の恐怖による下押し圧力が続く中、主要サポートラインでの攻防が短期的な方向性を決定します。"
+        },
+        "zh": {
+          "title": "比特币报 45,743 美元：极度恐慌下的 6 小时市场简报",
+          "summary": "比特币在过去 24 小时内下跌 1.43% 至 45,743 美元，恐惧与贪婪指数停留在 14 的极度恐慌区间。安全漏洞事件与美国参议院监管提名成为市场焦点。",
+          "analysis": {
+            "keyEvents": "比特币在 45,391 美元至 47,442 美元区间震荡并录得 1.43% 的跌幅。同时，狗狗币跨链桥遭遇黑客攻击损失 500 万美元以及相关协议漏洞引发了市场对安全性的担忧。",
+            "macroLink": "美国参议院正式确认了 SEC 和 CFTC 的新提名人选，预示着监管环境将迎来新变化。与此同时，微软加速后量子加密开发的宏观科技趋势与比特币长期应对量子风险的努力相互呼应。",
+            "watchPoints": "短期内需密切关注 24 小时低点 45,391 美元的支撑力度。需警惕指数为 14 的极度恐慌情绪可能带来的持续抛压与市场波动。"
+          },
+          "highlights": [
+            "比特币报 45,743 美元，24小时下跌 1.43%",
+            "恐惧与贪婪指数维持在 14 的极度恐慌水平",
+            "美国参议院通过 SEC 与 CFTC 提名人选"
+          ],
+          "outlook": "在极度恐慌情绪主导下，市场短期走势仍偏向谨慎，需重点关注关键支撑位的有效性。"
+        }
+      }
+    },
     {
       "id": "2026-12-21-0830",
       "slug": "2026-12-21-0830",
