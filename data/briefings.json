@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-21T05:52:37.899Z",
+  "updatedAt": "2026-12-21T11:38:36.823Z",
   "briefings": [
+    {
+      "id": "2026-12-21-2038",
+      "slug": "2026-12-21-2038",
+      "permalink": "/briefings/2026-12-21-2038/",
+      "publishedAt": "2026-12-21T11:38:36.823Z",
+      "date": "2026-12-21",
+      "timeKst": "20:38 KST",
+      "session": {
+        "en": "US Pre-Market Briefing",
+        "ko": "미국장 개장 전 브리핑",
+        "ja": "米国市場プレ速報",
+        "zh": "美股盘前简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 45076,
+        "change24h": -3.1,
+        "low24h": 44900,
+        "high24h": 47442,
+        "fngVal": 14,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 47442,
+        "resistance1": 46000,
+        "support1": 44900,
+        "support2": 44000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin is heading for its first-ever back-to-back annual loss",
+          "url": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why",
+          "url": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-again-struggling-to-join-the-wall-street-recovery-here-s-why"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "OpenAI pulls plug on AI experiment after bots get married, raise a ‘daughter’",
+          "url": "https://www.coindesk.com/tech/2026/12/21/openai-shuts-down-experimental-ai-after-agents-hold-wedding-train-a-daughter"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Binance says Ukraine is a key market while hedging on 2027 local exchange plans",
+          "url": "https://www.coindesk.com/markets/2026/12/21/binance-says-ukraine-is-a-key-market-while-hedging-on-2027-local-exchange-plans"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Dogecoin bridge loses $5 million after attacker mints 2 septillion fake DOGE",
+          "url": "https://www.coindesk.com/tech/2026/12/21/dogecoin-bridge-loses-usd5-million-after-attacker-mints-2-septillion-fake-doge"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin's exposure to future quantum attacks falls by 1.56 million BTC in a month",
+          "url": "https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 5천 달러 후퇴, 9억 달러 ETF 유출 타격",
+          "summary": "비트코인이 주간 9억 달러 규모의 ETF 순유출 속에서 4만 6천 달러를 하회하며 4만 5천 달러 부근으로 밀려났습니다. 공포·탐욕 지수는 14로 극단적 공포를 나타내며 시장 전반의 침체 국면이 이어지고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 주간 9억 달러에 달하는 현물 ETF 자금 이탈과 함께 4만 6천 달러 아래로 미끄러지며 24시간 저가 4만 4천 900달러를 기록했습니다. 이와 함께 사상 최초의 2년 연속 연간 마이너스 수익률 기록 가능성이 대두되며 투자 심리가 크게 위축되었습니다.",
+            "macroLink": "월스트리트의 최근 회복세와 디커플링 현상을 보이며 자산 시장 전반의 위험 선호 심리 약화와 동조화되고 있습니다. 기관 자금의 주간 대규모 유출은 매크로 환경 속에서 기관 투자자들의 보수적인 자산 재배치를 여실히 보여줍니다.",
+            "watchPoints": "향후 6~24시간 동안 4만 4천 900달러의 24시간 저점 방어 여부가 단기 수급의 핵심 분기점입니다. 추가적인 ETF 유출 압박과 거시 지표 변화에 따른 변동성 확대에 철저한 대비가 요구됩니다."
+          },
+          "highlights": [
+            "비트코인 Spot 4만 5천 76달러 기록 및 24시간 3.1% 하락",
+            "주간 현물 ETF에서 9억 달러 대규모 순유출 발생",
+            "공포·탐욕 지수 14로 극단적 공포 상태 지속"
+          ],
+          "outlook": "단기 하방 압력이 우세한 가운데 주요 지지선의 방어력 테스트가 이어질 것으로 보이며, 기관 수급 동향에 주목해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Slips Below $46K Amid $900M Weekly ETF Outflows",
+          "summary": "Bitcoin retreated to the $45,000 region, slipping below $46k amid $900 million in weekly ETF outflows. The Fear & Greed Index remains deep in Extreme Fear at 14/100.",
+          "analysis": {
+            "keyEvents": "Bitcoin dropped below $46,000 down to a 24-hour low of $44,900, pressured by $900 million in weekly spot ETF outflows. The asset is also heading toward its first-ever back-to-back annual loss, exacerbating negative market sentiment.",
+            "macroLink": "BTC continues to struggle in joining the broader Wall Street recovery, reflecting a persistent decoupling from risk-on equities. Heavy institutional outflows underscore cautious capital reallocation in the current macroeconomic climate.",
+            "watchPoints": "Monitor the immediate 24-hour range between $44,900 and $46,000 for breakdown risks. Watch for any deceleration in institutional ETF outflows or shifts in broader market liquidity."
+          },
+          "highlights": [
+            "BTC spot trading at $45,076, down 3.1% over 24 hours",
+            "$900M weekly crypto ETF outflows weigh heavily on price",
+            "Fear & Greed Index stays at 14/100 (Extreme Fear)"
+          ],
+          "outlook": "Near-term pressure remains tilted to the downside as the market tests key psychological supports and deals with persistent institutional outflows."
+        },
+        "ja": {
+          "title": "ビットコイン4万5千ドル台へ後退、週간9億ドルのETF流出",
+          "summary": "ビットコインは週間9億ドルのETF流出の中で4万6千ドルを割り込み、4万5千ドル近辺まで下落しました。恐怖・貪欲指数は14の極端な恐怖を示しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは週간9億ドルの現物ETF流出を背景に4万6千ドルを下抜けし、24時間安値4万4千900ドルを記録しました。史上初の2年連続年間マイナスリターンに向かっていることも市場の重しとなっています。",
+            "macroLink": "ウォール街の回復ムードから取り残される動きが続いており、リスクオン資産としての相関が弱まっています。機関投資家による大規模な資金流出は、マクロ環境を意識した慎重な資産再配分の表れです。",
+            "watchPoints": "今後6〜24時間は24時間安値である4万4千900ドルのサポート維持が最重要となります。ETFの流出傾向や市場の流動性変化に厳重な警戒が必要です。"
+          },
+          "highlights": [
+            "BTCスポット価格45,076ドル、24時間で3.1%下落",
+            "週間ETF流出額が9億ドル規模に到達",
+            "恐怖・貪欲指数は14（極端な恐怖）を維持"
+          ],
+          "outlook": "短期的な下値模索の展開が予想され、主要サポートラインの攻防と機関投資家の動向を注視する必要があります。"
+        },
+        "zh": {
+          "title": "比特币跌破4.6万美元 遭遇9亿美元周度ETF流出",
+          "summary": "在周度9亿美元ETF资金流出的打击下，比特币回落至4.5万美元附近并跌破4.6万美元关口。恐惧与贪婪指数报14，维持在极度恐惧状态。",
+          "analysis": {
+            "keyEvents": "比特币跌破4.6万美元支撑位，24小时内触及44,900美元低点，主要受到每周9亿美元现物ETF净流出的拖累。同时，市场正面临有史以来首次连续两年年度收跌的悲观预期。",
+            "macroLink": "比特币再次难以跟上华尔街的复苏步伐，显示出与宏观风险资产的脱节。机构资金的大规模周度外流凸显了当前宏观环境下资本配置趋于保守的态势。",
+            "watchPoints": "未来6至24小时需重点监控44,900美元的防守情况。持续关注ETF资金流向变化以及宏观流动性对价格波动的后续影响。"
+          },
+          "highlights": [
+            "BTC现货报45,076美元，24小时下跌3.1%",
+            "周度ETF净流出高达9亿美元",
+            "恐惧与贪婪指数报14（极度恐惧）"
+          ],
+          "outlook": "短期市场空头情绪占优，预计将持续测试关键支撑位的有效性，需密切留意机构资金流向的边际变化。"
+        }
+      }
+    },
     {
       "id": "2026-12-21-1452",
       "slug": "2026-12-21-1452",
