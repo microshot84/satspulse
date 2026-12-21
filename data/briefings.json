@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-21T17:32:31.908Z",
+  "updatedAt": "2026-12-21T23:27:40.115Z",
   "briefings": [
+    {
+      "id": "2026-12-22-0827",
+      "slug": "2026-12-22-0827",
+      "permalink": "/briefings/2026-12-22-0827/",
+      "publishedAt": "2026-12-21T23:27:40.115Z",
+      "date": "2026-12-22",
+      "timeKst": "08:27 KST",
+      "session": {
+        "en": "Asia Morning Briefing",
+        "ko": "아시아 오전 브리핑",
+        "ja": "アジア午前ブリーフィング",
+        "zh": "亚洲早盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 44947,
+        "change24h": -3.02,
+        "low24h": 44468,
+        "high24h": 46473,
+        "fngVal": 14,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 46473,
+        "resistance1": 44947,
+        "support1": 44468,
+        "support2": 44000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Prediction markets get first U.S. policy bill from Congress, and it's a death bet ban",
+          "url": "https://www.coindesk.com/policy/2026/12/21/prediction-markets-get-first-u-s-policy-bill-from-congress-and-it-s-a-death-bet-ban"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "SEC scraps 20-year old Wall Street stock trading rule, opening door to blockchain markets",
+          "url": "https://www.coindesk.com/business/2026/12/21/sec-scraps-20-year-old-wall-street-stock-trading-rule-opening-door-to-blockchain-markets"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tom Lee says Bitmine is done buying ether after amassing 5% of its supply",
+          "url": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
+          "url": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum plans to suspend security penalty over quantum attack concerns",
+          "url": "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Coinbase CEO says crypto’s speculative token era is over. Industry leaders largely agree.",
+          "url": "https://www.coindesk.com/markets/2026/12/21/coinbase-ceo-says-crypto-s-speculative-token-era-is-over-industry-leaders-largely-agree"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 44,900달러 하회... 극단적 공포 속 매크로 분석",
+          "summary": "비트코인이 24시간 동안 3.02% 하락하며 44,947달러를 기록했습니다. 공포탐욕지수는 14로 극단적 공포를 가리키고 있으며, 규제 및 시장 구조 변화 속에서 하방 압력이 지속되고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 24시간 동안 $44,468에서 $46,473 사이의 변동성을 보이며 -3.02% 하락한 $44,947에 거래되고 있습니다. 미 의회의 예측 시장 규제 법안 통과와 코인베이스 CEO의 투기적 토큰 시대 종언 선언 등 구조적 변화가 시장을 압박하고 있습니다.",
+            "macroLink": "유럽중앙은행(ECB)이 AI와 크립토 관련 리스크를 경고하고 유럽 은행 사이버 사고가 두 배로 증가한 가운데, 전통 금융과 블록체인의 융합(SEC의 주식 거래 규정 폐지 등)이 진행되고 있습니다. 암호화폐 시장은 거시경제적 불확실성과 규제 강화 속에서 리스크 회피 심리가 우세합니다.",
+            "watchPoints": "향후 6~24시간 동안 $44,468의 24시간 저점 방어 여부가 핵심입니다. 극단적 공포(지수 14) 속에서 추가 매물 출화 및 기술적 지지선 이탈 여부를 면밀히 모니터링해야 합니다."
+          },
+          "highlights": [
+            "비트코인 24시간 동안 3.02% 하락하여 44,947달러 기록",
+            "공포탐욕지수 14로 극단적 공포 단계 진입",
+            "미 의회 예측 시장 규제 법안 통과 및 SEC 주식 거래 규정 폐지"
+          ],
+          "outlook": "단기 하방 압력이 우세한 가운데, 44,468달러 지지선 테스트가 진행될 것으로 보이며 거시적 리스크 관리가 필수적입니다."
+        },
+        "en": {
+          "title": "Bitcoin Drops Below $45K Amid Extreme Fear and Regulatory Shifts",
+          "summary": "Bitcoin fell 3.02% over 24 hours to trade at $44,947, with the Fear & Greed Index hitting 14 (Extreme Fear). Regulatory developments and structural market shifts are dominating sentiment.",
+          "analysis": {
+            "keyEvents": "Bitcoin declined 3.02% over the last 24 hours, trading within a range of $44,468 to $46,473 and currently sitting at $44,947. Key catalysts include the U.S. Congress passing a bill banning certain prediction market bets and structural adjustments like the SEC scrapping a 20-year-old stock trading rule.",
+            "macroLink": "With the ECB flagging AI and crypto risks as European bank cyber incidents double, institutional adjustments are accelerating. Traditional finance integration via blockchain and tighter regulatory scrutiny are weighing heavily on risk assets.",
+            "watchPoints": "Monitor the immediate 24-hour low at $44,468 as a critical support level. Given the Extreme Fear index reading of 14, vulnerability to cascading liquidations remains elevated."
+          },
+          "highlights": [
+            "BTC/USD down 3.02% to $44,947 with high intraday volatility",
+            "Fear & Greed Index plunges to 14, signaling Extreme Fear",
+            "Major regulatory updates including U.S. prediction market restrictions"
+          ],
+          "outlook": "The market remains vulnerable to further downside testing unless key support levels hold firm amid prevailing macro headwinds."
+        },
+        "ja": {
+          "title": "ビットコイン4.4万달러대하락、極端な恐怖と規制動向を背景に",
+          "summary": "ビットコインは24時間で3.02%下落し44,947ドルを記録しました。恐怖貪欲指数は14の極端な恐怖を示し、規制や市場構造の変化が意識されています。",
+          "analysis": {
+            "keyEvents": "ビットコインは過去24時間で44,468ドルから46,473ドルのレンジで推移し、-3.02%下落の44,947ドルとなりました。米議会による予測市場規制法案の可決やSECの株式取引ルール廃止などが材料視されています。",
+            "macroLink": "欧州中央銀行(ECB)がAIや暗号資産のリスクを警告する中、伝統金融とブロックチェーンの統合が進んでいます。マクロ経済の不確実性と規制強化がリスク回避の動きを強めています。",
+            "watchPoints": "今後6〜24時間は24時間安値である44,468ドルのサポート維持を確認することが最重要です。極端な恐怖状態にあるため、下値ブレイクのリスクに警戒が必要です。"
+          },
+          "highlights": [
+            "BTC価格は24時間で3.02%下落し44,947ドルに",
+            "恐怖貪欲指数が14（極端な恐怖）に低下",
+            "米国の予測市場法案可決やSECの規制変更が進行"
+          ],
+          "outlook": "短期的な下落圧力が継続する可能性があり、主要サポートラインの攻防に注目が集まります。"
+        },
+        "zh": {
+          "title": "比特币跌破45,000美元，极度恐慌情绪与监管动态主导市场",
+          "summary": "比特币24小时内下跌3.02%至44,947美元，恐慌与贪婪指数跌至14的极度恐慌水平。市场正密切消化监管政策变动与宏观结构调整。",
+          "analysis": {
+            "keyEvents": "比特币在过去24小时内下跌3.02%，现报44,947美元，波动区间为$44,468至$46,473。美国国会通过禁止特定预测市场投注的法案，以及SEC废除长期股票交易规则，成为市场关注焦点。",
+            "macroLink": "欧洲央行（ECB）警告AI与加密风险之际，传统金融与区块链的融合正在推进。宏观不确定性与监管趋严加剧了加密资产的避险情绪。",
+            "watchPoints": "未来6至24小时内，需重点关注24小时低点44,468美元的支撑力度。鉴于极度恐慌指数（14），须防范进一步下行测试的风险。"
+          },
+          "highlights": [
+            "比特币24小时下跌3.02%至44,947美元",
+            "恐慌与贪婪指数降至14的极度恐慌区间",
+            "美国国会通过预测市场相关法案，监管环境趋紧"
+          ],
+          "outlook": "短期内市场可能继续承压，关键支撑位的有效性将决定下一步走势方向。"
+        }
+      }
+    },
     {
       "id": "2026-12-22-0232",
       "slug": "2026-12-22-0232",
