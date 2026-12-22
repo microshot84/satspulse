@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-22T11:34:08.931Z",
+  "updatedAt": "2026-12-22T17:35:49.259Z",
   "briefings": [
+    {
+      "id": "2026-12-23-0235",
+      "slug": "2026-12-23-0235",
+      "permalink": "/briefings/2026-12-23-0235/",
+      "publishedAt": "2026-12-22T17:35:49.259Z",
+      "date": "2026-12-23",
+      "timeKst": "02:35 KST",
+      "session": {
+        "en": "US Close Briefing",
+        "ko": "미국장 마감 브리핑",
+        "ja": "米国市場クローズ速報",
+        "zh": "美股收盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 45023,
+        "change24h": 0.09,
+        "low24h": 44468,
+        "high24h": 45917,
+        "fngVal": 12,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 45917,
+        "resistance1": 45500,
+        "support1": 44468,
+        "support2": 44000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
+          "url": "https://www.coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
+          "url": "https://www.coindesk.com/business/2026/12/22/circle-bets-on-booming-crypto-style-trading-of-stocks-oil-with-usd300-million-variational-deal"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
+          "url": "https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin steady near $45,000 as tech sector stumbles",
+          "url": "https://www.coindesk.com/tech/2026/12/22/live-updates-bitcoin-steady-near-usd45-000-as-tech-sector-stumbles"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "VanEck targets fintechs, stablecoin firms with new tokenized money market fund",
+          "url": "https://www.coindesk.com/tokenization/2026/12/22/vaneck-targets-fintechs-stablecoin-firms-with-new-tokenized-money-market-fund"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "BitGo wins $100 million in lawsuit against Galaxy Digital",
+          "url": "https://www.coindesk.com/policy/2026/12/22/bitgo-wins-usd100-million-in-lawsuit-against-galaxy-digital"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 5천 달러선 유지 속 극단적 공포 지속",
+          "summary": "비트코인은 기술주 하락과 미국 인플레이션 지표 대기 속에서 4만 5천 달러 부근을 유지하고 있습니다. 시장 내 공포탐욕지수는 12로 극단적 공포 단계를 기록 중입니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 24시간 동안 44,468달러에서 45,917달러 사이를 오가며 45,023달러 부근에서 보합세를 보이고 있습니다. 한편 서클은 Variational의 Arc 파생상품 거래에 3억 달러를 베팅하며 생태계 확장에 나섰습니다.",
+            "macroLink": "나스닥 등 기술주 섹터가 주춤하고 투자자들이 미국 주요 인플레이션 데이터를 대기하는 가운데, 비트코인은 전통 금융시장과의 연동성을 보이며 방향성을 탐색하고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 44,468달러의 하단 지지선 방어 여부와 미국 인플레이션 발표 전후의 변동성 확대 장세를 집중 모니터링해야 합니다."
+          },
+          "highlights": [
+            "비트코인 4만 5천 달러선 횡보 (현재 45,023달러)",
+            "공포탐욕지수 12로 극단적 공포 상태 지속",
+            "서클의 3억 달러 규모 Variational 파생상품 거래 참여"
+          ],
+          "outlook": "거시경제 지표 발표를 앞두고 관망세가 짙어지며 당분간 제한적인 박스권 장세가 이어질 것으로 전망됩니다."
+        },
+        "en": {
+          "title": "Bitcoin Holds Near $45K Amid Tech Slump and Fear",
+          "summary": "Bitcoin remains steady near $45,000 as chip and tech stocks stumble and investors await US inflation data. Market sentiment stays deeply depressed with the Fear & Greed Index at 12.",
+          "analysis": {
+            "keyEvents": "Bitcoin traded within a 24-hour range of $44,468 to $45,917, currently holding flat at $45,023. Concurrently, Circle committed $300 million to Variational's Arc derivatives deal.",
+            "macroLink": "The cryptocurrency is moving in tandem with broader risk sentiment as tech equities retreat and macro investors position themselves ahead of upcoming US inflation releases.",
+            "watchPoints": "Monitor the immediate support level at $44,468 and resistance near $45,917, keeping a close eye on incoming macro data triggers over the next trading session."
+          },
+          "highlights": [
+            "BTC spot trading steady at $45,023 with 0.09% change",
+            "Fear & Greed Index reads 12 (Extreme Fear)",
+            "Circle expands ecosystem footprint with $300M Variational deal"
+          ],
+          "outlook": "Markets are expected to remain range-bound and cautious as participants await definitive macroeconomic inflation signals."
+        },
+        "ja": {
+          "title": "ビットコイン4万5千ドル近辺を維持、極度の恐怖が継続",
+          "summary": "ハイテク株の下落や米国インフレ指標の発表待ちを受け、ビットコインは4万5千ドル近辺で膠着しています。市場の恐怖貪欲指数は12の極度の恐怖を示しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは24時間レンジ44,468〜45,917ドルで推移し、直近では45,023ドル付近で小幅な値動きとなっています。また、サークルがVariationalのデリバティブ取引に3億ドルを投じたことが注目されています。",
+            "macroLink": "ハイテク株の下落や米国インフレ指標を控えた投資家の様子見姿勢が強まる中、暗号資産市場はマクロ経済の動向に連動する展開となっています。",
+            "watchPoints": "今後6〜24時間は、下値支持線となる44,468ドルの防衛戦と、マクロ指標発表に伴うボラティリティの急拡大に警戒が必要です。"
+          },
+          "highlights": [
+            "BTCスポット価格は45,023ドル前後で推移",
+            "恐怖貪欲指数は12（極度の恐怖）を記録",
+            "サークルがVariationalとの3億ドルの取引を発表"
+          ],
+          "outlook": "マクロ指標の発表を控え、方向感を欠いた小動きの展開が継続すると予想されます。"
+        },
+        "zh": {
+          "title": "比特币持稳于4.5万美元，市场情绪极度恐慌",
+          "summary": "随着科技股走弱及投资者等待美国通胀数据，比特币持稳于4.5万美元附近。市场恐慌与贪婪指数报12，维持极度恐慌状态。",
+          "analysis": {
+            "keyEvents": "比特币24小时内在44,468至45,917美元区间震荡，现报45,023美元。同时，稳定币发行商Circle宣布向Variational的Arc衍生品交易投入3亿美元。",
+            "macroLink": "在芯片及科技板块回调、宏观投资者等待美国通胀数据之际，加密货币市场正密切跟随宏观风险资产的指引。",
+            "watchPoints": "未来6至24小时需重点关注44,468美元一线的支撑力度，以及宏观经济数据落地前可能引发的市场波动性风险。"
+          },
+          "highlights": [
+            "BTC现货持稳于45,023美元",
+            "恐慌与贪婪指数录得12的极度恐慌水平",
+            "Circle斥资3亿美元加码Variational衍生品交易"
+          ],
+          "outlook": "在关键宏观数据公布前，市场情绪偏向谨慎，预计短期内将维持窄幅震荡格局。"
+        }
+      }
+    },
     {
       "id": "2026-12-22-2034",
       "slug": "2026-12-22-2034",
