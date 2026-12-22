@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-21T23:27:40.115Z",
+  "updatedAt": "2026-12-22T05:41:02.989Z",
   "briefings": [
+    {
+      "id": "2026-12-22-1441",
+      "slug": "2026-12-22-1441",
+      "permalink": "/briefings/2026-12-22-1441/",
+      "publishedAt": "2026-12-22T05:41:02.989Z",
+      "date": "2026-12-22",
+      "timeKst": "14:41 KST",
+      "session": {
+        "en": "Europe Open Briefing",
+        "ko": "유럽장 개장 브리핑",
+        "ja": "欧州市場オープン速報",
+        "zh": "欧盘开盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 45025,
+        "change24h": -1.33,
+        "low24h": 44468,
+        "high24h": 46085,
+        "fngVal": 12,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 46085,
+        "resistance1": 45500,
+        "support1": 44468,
+        "support2": 43500
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Early Ethereum buyer turns $31,600 into $155 million, moves ETH after six years",
+          "url": "https://www.coindesk.com/markets/2026/12/22/early-ethereum-buyer-turns-usd31-600-into-usd155-million-moves-eth-after-six-years"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin stalls near $45,500 as Asian chip stocks slide on new China curbs",
+          "url": "https://www.coindesk.com/markets/2026/12/22/bitcoin-stalls-near-usd45-500-as-asian-chip-stocks-slide-on-new-china-curbs"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Prediction markets get first U.S. policy bill from Congress, and it's a death bet ban",
+          "url": "https://www.coindesk.com/policy/2026/12/21/prediction-markets-get-first-u-s-policy-bill-from-congress-and-it-s-a-death-bet-ban"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "SEC scraps 20-year old Wall Street stock trading rule, opening door to blockchain markets",
+          "url": "https://www.coindesk.com/business/2026/12/21/sec-scraps-20-year-old-wall-street-stock-trading-rule-opening-door-to-blockchain-markets"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Tom Lee says Bitmine is done buying ether after amassing 5% of its supply",
+          "url": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
+          "url": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 45,000달러 공방… 아시아 증시 및 거시 악재 직면",
+          "summary": "비트코인이 24시간 동안 1.33% 하락하며 45,025달러 부근에서 정체 양상을 보이고 있습니다. 극단적 공포(12/100) 심리 속에서 아시아 반도체 주가 하락과 중국 관련 규제 뉴스가 거시적 부담으로 작용하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 45,500달러 저항선 부근에서 상승이 제한된 채 44,468달러와 46,085달러 사이의 좁은 밴드에서 거래되고 있습니다. 시장 전반은 초기 이더리움 고래의 자금 이동 및 톰 Lee의 비트마인 이더 매입 중단 등 개별 자산 이슈와 함께 혼조세를 나타내고 있습니다.",
+            "macroLink": "신규 대중국 규제로 인한 아시아 칩 주식의 약세가 위험자산 전반에 하방 압력을 가하고 있습니다. SEC의 20년 된 주식 거래 규칙 폐지 및 블록체인 시장 개방 조치에도 불구하고, 단기적으로는 거시 경제적 불확실성과 극단적 공포 지수가 시장 유입을 제한하고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 24시간 저점인 44,468달러 지지선 방어 여부를 면밀히 주시해야 합니다. 추가 하방 이탈 시 43,500달러 테스트가 예상되며, 아시아 및 글로벌 증시의 추가 변동성에 대비한 리스크 관리가 필요합니다."
+          },
+          "highlights": [
+            "비트코인 45,025달러 기록, 24시간 기준 1.33% 하락",
+            "공포탐욕지수 12/100 기록하며 극단적 공포 지속",
+            "아시아 칩 주식 하락 및 중국 규제가 거시적 압력으로 작용"
+          ],
+          "outlook": "단기 기술적 지지선 테스트가 진행 중인 가운데, 거시경제 지표와 위험자산 심리에 연동된 변동성 장세가 이어질 것으로 전망됩니다."
+        },
+        "en": {
+          "title": "Bitcoin Stalls Near $45k Amid Asian Equity Drag and Extreme Fear",
+          "summary": "Bitcoin is trading near $45,025, down 1.33% over the past 24 hours, as regional equity pressure and extreme fear weigh on sentiment. The Crypto Fear & Greed Index remains depressed at 12/100.",
+          "analysis": {
+            "keyEvents": "Bitcoin faced resistance near $45,500, fluctuating within a 24-hour range of $44,468 to $46,085. Meanwhile, market activity reflects mixed signals from large asset movements, including an early Ethereum whale transferring long-held coins after six years.",
+            "macroLink": "The stall in crypto prices correlates with a slide in Asian chip stocks driven by new China curbs, injecting risk-off sentiment into broader markets. Although the SEC scrapped a legacy trading rule to open doors for blockchain markets, macro headwinds and low liquidity dictate near-term direction.",
+            "watchPoints": "Monitor the immediate 24-hour support level at $44,468 over the next 6 to 24 hours. A breach of this floor could expose downside risks toward the $43,500 psychological zone amid prevailing extreme fear."
+          },
+          "highlights": [
+            "BTC spot price at $45,025 with a 1.33% 24h decline",
+            "Fear & Greed Index stays at 12/100, indicating Extreme Fear",
+            "Asian equity slides and China restrictions pressure risk assets"
+          ],
+          "outlook": "The market remains vulnerable to macro shocks and equity correlations, requiring close tracking of key support thresholds in the near term."
+        },
+        "ja": {
+          "title": "ビットコイン45,000ドル近辺で停滞アジア株安と極度の恐怖感",
+          "summary": "ビットコインは24時間で1.33%下落し、45,025ドル付近で推移しています。恐怖強欲指数は12/100の極度の恐怖を示し、アジアの半導체株安が逆風となっています。",
+          "analysis": {
+            "keyEvents": "ビットコインは45,500ドル付近のレジスタンスで上値を抑えられ、24時間レンジは44,468ドルから46,085ドルで推移しています。初期イーサリアム保有者の移動など個別チェーン上の動きも見られる中、上値の重い展開が続いています。",
+            "macroLink": "新たな対中規制によるアジア半導체株の下落が、リスク資産全体に下押し圧力を加えています。SECによる古い取引ルールの破棄などブロックチェーン市場への開放の動きはあるものの、短期的にはマクロ経済の不確실성이 시장을 압박하고 있습니다.",
+            "watchPoints": "今後6〜24時間において、24時間安値である44,468ドルのサポートライン維持を確認することが最優先となります。同水準を割り込んだ場合、43,500ドル試しのリスクが高まります。"
+          },
+          "highlights": [
+            "BTCスポット価格45,025ドル、24時間比1.33%下落",
+            "恐怖強欲指数は12/100の極度の恐怖を維持",
+            "アジア株の下落と中国関連の規制がマクロ的重しに"
+          ],
+          "outlook": "テクニカルなサポートテストが継続する中、株式市場の動向と連動したボラティリティに警戒が必要です。"
+        },
+        "zh": {
+          "title": "比特币于45,000美元附近徘徊 亚股下跌与极度恐慌加剧压力",
+          "summary": "比特币现货交投于45,025美元，24小时下跌1.33%。在12/100极度恐慌情绪以及亚洲芯片股因中国新限制措施下跌的背景下，市场承压明显。",
+          "analysis": {
+            "keyEvents": "比特币在45,500美元附近遭遇阻力，24小时波动区间为44,468至46,085美元。市场整体呈现窄幅震荡，伴随早期以太坊大户转移动向及行业个别新闻的发酵。",
+            "macroLink": "受中国相关新限制影响，亚洲芯片股走低，进一步向风险资产传导避险情绪。尽管美国SEC废除了长达20年的股票交易规则并为区块链市场敞开大门，但宏观不确定性短期内仍主导市场动向。",
+            "watchPoints": "未来6至24小时内需重点关注24小时低点44,468美元的支撑力度。若跌破该防线，市场可能进一步下探43,500美元支撑位，须防范技术性抛压加剧。"
+          },
+          "highlights": [
+            "BTC现货报45,025美元，24小时下跌1.33%",
+            "恐慌与贪婪指数报12/100，维持极度恐慌状态",
+            "亚洲股市走低与宏观监管担忧对风险资产形成拖累"
+          ],
+          "outlook": "短期内市场情绪偏向谨慎，价格走势高度依赖关键技术支撑位的有效性及宏观风向变化。"
+        }
+      }
+    },
     {
       "id": "2026-12-22-0827",
       "slug": "2026-12-22-0827",
