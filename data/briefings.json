@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-22T17:35:49.259Z",
+  "updatedAt": "2026-12-22T23:26:54.794Z",
   "briefings": [
+    {
+      "id": "2026-12-23-0826",
+      "slug": "2026-12-23-0826",
+      "permalink": "/briefings/2026-12-23-0826/",
+      "publishedAt": "2026-12-22T23:26:54.794Z",
+      "date": "2026-12-23",
+      "timeKst": "08:26 KST",
+      "session": {
+        "en": "Asia Morning Briefing",
+        "ko": "아시아 오전 브리핑",
+        "ja": "アジア午前ブリーフィング",
+        "zh": "亚洲早盘简报"
+      },
+      "sentiment": "bullish",
+      "marketSnapshot": {
+        "priceUsd": 48349,
+        "change24h": 7.53,
+        "low24h": 44640,
+        "high24h": 49588,
+        "fngVal": 12,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 49588,
+        "resistance1": 48349,
+        "support1": 44640,
+        "support2": 42000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades",
+          "url": "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
+          "url": "https://www.coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
+          "url": "https://www.coindesk.com/business/2026/12/22/circle-bets-on-booming-crypto-style-trading-of-stocks-oil-with-usd300-million-variational-deal"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
+          "url": "https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin jolted higher after Anthropic research note on cryptography",
+          "url": "https://www.coindesk.com/tech/2026/12/22/live-updates-bitcoin-steady-near-usd45-000-as-tech-sector-stumbles"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "VanEck targets fintechs, stablecoin firms with new tokenized money market fund",
+          "url": "https://www.coindesk.com/tokenization/2026/12/22/vaneck-targets-fintechs-stablecoin-firms-with-new-tokenized-money-market-fund"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만8천 달러 회복: 암호화폐 시장 6시간 브리핑",
+          "summary": "비트코인이 앤트로픽의 클로드 암호화 업그레이드 호평에 힘입어 24시간 동안 7.53% 급등하며 4만8,349달러를 기록했습니다. 공포탐욕지수는 12로 여전히 극단적 공포 상태이나, 단기 반등 모멘텀이 유입되는 모습입니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 앤트로픽의 인공지능 모델 클로드가 암호화 업그레이드에 대해 긍정적인 평가를 내놓은 직후 4만8,000달러를 돌파하며 급등세를 보였습니다. 당일 고가 4만9,588달러와 저가 4만4,640달러 사이에서 높은 변동성을 기록했습니다.",
+            "macroLink": "직접적인 거시경제 지표 발표는 제한적이나, 서클의 3억 달러 규모 Variational 인수와 반에크의 토큰화 MMF 출시 등 기관 중심의 구조적 혁신이 지속되고 있습니다. 이는 극단적 공포(12/100) 속에서도 장기 자산 유입 통로가 다변화되고 있음을 시사합니다.",
+            "watchPoints": "향후 24시간 동안 4만9,588달러의 저항선 돌파 여부와 4만4,640달러 지지선 방어 여부를 면밀히 모니터링해야 합니다. 거래소 보안 이슈 및 규제 불확실성 리스크도 함께 점검이 필요합니다."
+          },
+          "highlights": [
+            "비트코인 24시간 기준 7.53% 상승한 48,349달러 기록",
+            "앤트로픽 클로드의 암호화 업그레이드 호평이 촉매제로 작용",
+            "공포탐욕지수 12(극단적 공포) 속에서도 기관 유입 및 토큰화 트렌드 지속"
+          ],
+          "outlook": "단기 급등에 따른 변동성 확대가 예상되는 가운데, 주요 저항선 테스트 결과에 따라 추가 방향성이 결정될 것입니다."
+        },
+        "en": {
+          "title": "Bitcoin Reclaims $48K on Anthropic Catalyst: 6-Hour Briefing",
+          "summary": "Bitcoin jumped 7.53% over 24 hours to $48,349, catalyzed by Anthropic's Claude praising cryptography upgrades. The Fear & Greed Index remains at 12 in Extreme Fear, yet strong upside momentum is present.",
+          "analysis": {
+            "keyEvents": "Bitcoin surged past $48,000 immediately following research notes and commentary from Anthropic's Claude regarding cryptography upgrades. Prices ranged dynamically between $44,640 and $49,588 over the past 24 hours.",
+            "macroLink": "While macro indicators remain steady, institutional structural developments such as Circle's $300M Variational deal and VanEck's tokenized money market fund highlight continuous infrastructure maturation despite the 12/100 Extreme Fear sentiment.",
+            "watchPoints": "Monitor whether BTC can decisively break the $49,588 resistance or if it retests the $44,640 support level. Keep an eye on broader exchange security news and ongoing regulatory developments."
+          },
+          "highlights": [
+            "BTC spots trade at $48,349, up 7.53% in 24 hours",
+            "Anthropic's Claude cryptography commentary acts as the primary catalyst",
+            "Extreme Fear (12/100) coexists with active tokenization and institutional moves"
+          ],
+          "outlook": "Volatility will likely remain elevated in the short term as the market digests the recent AI-driven catalyst against prevailing macro sentiment."
+        },
+        "ja": {
+          "title": "ビットコイン4万8千ドル回復：暗号資産6時間市場ブリーフィング",
+          "summary": "ビットコインはアンソロピックのClaudeによる暗号化アップグレードへの評価を好材料に、24時間で7.53%急騰し4万8,349ドルを記録しました。恐怖貪欲指数は12の極端な恐怖にありますが、強いモメンタムが見られます。",
+          "analysis": {
+            "keyEvents": "ビットコインは、アンソロピックのAIモデルClaudeが暗号化のアップグレードについて好意的な見解を示した直後に4万8,000ドルを突破しました。24時間のレンジは4万4,640ドルから4万9,588ドルの間で推移しました。",
+            "macroLink": "マクロ経済の直接的な発表は少ないものの、サークルの3億ドル規模のVariational買収や、ヴァンエックのトークン化MMF参入など、機関投資家向けのインフラ構築が継続しています。極端な恐怖指数（12）の中でも構造的な資金流入が模索されています。",
+            "watchPoints": "今後24時間は4万9,588ドルの抵抗線突破と、4万4,640ドルの支持線維持を確認することが重要です。取引所関連のニュースや規制動向にも注意が必要です。"
+          },
+          "highlights": [
+            "BTCは24時間で7.53%上昇し48,349ドルを記録",
+            "アンソロピックのClaudeの暗号化に関する発言が触媒に",
+            "恐怖貪欲指数12の極端な恐怖の中でも機関投資家の動きが活発"
+          ],
+          "outlook": "短期的にはボラティリティの拡大が予想され、主要なテクニカル水準の攻防が注視されます。"
+        },
+        "zh": {
+          "title": "比特币重回4.8万美元：6小时加密市场简报",
+          "summary": "受Anthropic旗下Claude对密码学升级的积极评价推动，比特币在24小时内大涨7.53%至48,349美元。恐惧与贪婪指数仍处于12的极度恐慌区间，但短期反弹动能显现。",
+          "analysis": {
+            "keyEvents": "在Anthropic的研究报告和关于密码学升级的积极言论发布后，比特币迅速拉升并突破48,000美元关口。过去24小时内，价格在44,640美元至49,588美元之间剧烈波动。",
+            "macroLink": "尽管宏观数据平静，但Circle以3亿美元收购Variational以及VanEck推出代币化货币市场基金等机构级动态表明，市场基础设施仍在不断成熟，这与12/100的极度恐慌情绪形成对比。",
+            "watchPoints": "未来6至24小时需密切关注49,588美元阻力位的突破情况以及44,640.美元支撑位的有效性。同时需留意交易所安全及相关监管动态。"
+          },
+          "highlights": [
+            "比特币现货报48,349美元，24小时上涨7.53%",
+            "Anthropic的AI加密言论成为主要催化剂",
+            "极度恐慌情绪下机构代币化布局持续推进"
+          ],
+          "outlook": "短期内市场波动性可能加剧，需根据关键技术位的得失来判断下一步走势。"
+        }
+      }
+    },
     {
       "id": "2026-12-23-0235",
       "slug": "2026-12-23-0235",
