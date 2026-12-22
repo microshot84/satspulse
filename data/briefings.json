@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-22T05:41:02.989Z",
+  "updatedAt": "2026-12-22T11:34:08.931Z",
   "briefings": [
+    {
+      "id": "2026-12-22-2034",
+      "slug": "2026-12-22-2034",
+      "permalink": "/briefings/2026-12-22-2034/",
+      "publishedAt": "2026-12-22T11:34:08.931Z",
+      "date": "2026-12-22",
+      "timeKst": "20:34 KST",
+      "session": {
+        "en": "US Pre-Market Briefing",
+        "ko": "미국장 개장 전 브리핑",
+        "ja": "米国市場プレ速報",
+        "zh": "美股盘前简报"
+      },
+      "sentiment": "neutral",
+      "marketSnapshot": {
+        "priceUsd": 45518,
+        "change24h": 1.15,
+        "low24h": 44468,
+        "high24h": 45917,
+        "fngVal": 12,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 45917,
+        "resistance1": 45518,
+        "support1": 44468,
+        "support2": 44000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Binance responds to Coinbase's Armstrong: What looked like noise was actually progress in technology",
+          "url": "https://www.coindesk.com/markets/2026/12/22/binance-responds-to-coinbase-s-armstrong-what-looked-like-noise-was-actually-progress-in-technology"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak",
+          "url": "https://www.coindesk.com/policy/2026/12/22/u-s-seizes-48-domains-tied-to-crypto-linked-ponzi-scheme-po-wealth-sharing-vantapeak"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Korea's Bitmax rode the bitcoin buying boom. Now its stock jumps 30% as it plans to sell all BTC",
+          "url": "https://www.coindesk.com/markets/2026/12/22/korea-s-bitmax-rode-the-bitcoin-buying-boom-now-its-stock-jumps-30-as-it-plans-to-sell-all-btc"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Speculation isn't dying, it's relocating, crypto execs tell Coinbase CEO Armstrong",
+          "url": "https://www.coindesk.com/markets/2026/12/22/speculation-is-part-of-markets-and-is-maturing-not-dying-crypto-execs-tell-coinbase-s-brian-armstrong"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Early Ethereum buyer turns $31,600 into $155 million, moves ETH after six years",
+          "url": "https://www.coindesk.com/markets/2026/12/22/early-ethereum-buyer-turns-usd31-600-into-usd155-million-moves-eth-after-six-years"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin stalls near $45,500 as Asian chip stocks slide on new China curbs",
+          "url": "https://www.coindesk.com/markets/2026/12/22/bitcoin-stalls-near-usd45-500-as-asian-chip-stocks-slide-on-new-china-curbs"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 45,500달러 정체… 아시아 증시 및 거시경제 분석",
+          "summary": "비트코인은 24시간 고점인 45,917달러와 저점 44,468달러 사이에서 45,518달러 부근에 머물고 있습니다. 공포탐욕지수는 12로 극단적 공포 상태를 유지하는 가운데, 아시아 증시 하락과 규제 이슈가 시장에 혼조세를 더하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 아시아 칩 주식의 하락과 신규 중국 규제 영향 속에서도 45,000달러선을 회복하며 45,518달러 부근에서 등락을 거듭하고 있습니다.더불어 미국 정부의 가상자산 연계 폰지사기 도메인 압수와 Bitmax의 비트코인 매각 계획 발표 등이 주요 뉴스로 다뤄졌습니다.",
+            "macroLink": "아시아 증시가 신규 미국 칩 법안 및 중국 규제로 인해 하락 압력을 받은 것과 연동되어 비트코인도 단기 변동성을 보였습니다. 기관 자금 흐름 측면에서는더 이더리움 ETF가 3일 연속 유입세를 기록한 반면, 비트코인 현물 ETF는 유출세가 재개되는 엇갈린 양상이 나타났습니다.",
+            "watchPoints": "향후 6~24시간 동안 24시간 고점인 45,917달러 돌파 여부와 저점인 44,468달러의 지지 테스트를 주시해야 합니다. 12를 기록한 극단적 공포 상태의 시장 심리와 추가 규제 뉴스에 따른 변동성에 대비할 필요가 있습니다."
+          },
+          "highlights": [
+            "비트코인 45,518달러 기록, 24시간 범위 44,468~45,917달러",
+            "공포탐욕지수 12 (극단적 공포) 지속",
+            "아시아 증시 칩 관련 규제 하락 속 45,000달러선 방어"
+          ],
+          "outlook": "거시경제적 불확실성과 아시아 시장의 규제 압박이 공존하는 가운데, 단기적으로는 45,000달러 선을 중심으로 한 박스권 등락세가 이어질 것으로 전망됩니다."
+        },
+        "en": {
+          "title": "Bitcoin Stalls Near $45,500 Amid Regional Chip Stocks Slide",
+          "summary": "Bitcoin trades around $45,518, moving within a 24-hour range of $44,468 to $45,917. With the Fear & Greed Index lingering at 12 in Extreme Fear, markets are balancing regional equity pressures and crypto-specific regulatory developments.",
+          "analysis": {
+            "keyEvents": "Bitcoin rebounded above $45,000 to stall near $45,518 as Asian chip stocks slid on new China curbs and US chip legislation. Meanwhile, regulatory and corporate actions, including U.S. domain seizures of crypto-linked Ponzi schemes and Bitmax's planned BTC liquidation, populated the news cycle.",
+            "macroLink": "The correlation with regional equity weakness highlights ongoing macro sensitivity to tech and chip sector curbs. Divergent institutional flows were observed, as Ether ETFs notched a 3-day inflow streak while Bitcoin outflows resumed.",
+            "watchPoints": "Monitor the $45,917 immediate resistance and the $44,468 support level over the next 6-24 hours. Traders should account for the Persistent Extreme Fear sentiment (index at 12) amplifying potential volatility from macro headlines."
+          },
+          "highlights": [
+            "BTC Spot at $45,518, up 1.15% over 24 hours",
+            "Fear & Greed Index at 12 (Extreme Fear)",
+            "Divergent ETF flows: Ether inflows vs. Bitcoin outflows"
+          ],
+          "outlook": "Markets are likely to consolidate near current levels as traders weigh macroeconomic equity pressures against mixed institutional crypto flows."
+        },
+        "ja": {
+          "title": "ビットコイン45,500ドル近辺で停滞、アジア株下落の影響受ける",
+          "summary": "ビットコインは24時間レンジ44,468ドル〜45,917ドルの間で推移し、足元では45,518ドル付近となっています。恐怖貪欲指数は12（極度の恐怖）を維持し、アジア株の軟調さや規制関連のニュースが相場の背景にあります。",
+          "analysis": {
+            "keyEvents": "中国の新規規制や米国のチップ法案を背景としたアジアの半導体関連株の下落を受けつつも、ビットコインは45,000ドルを回復し45,518ドル付近で推移しています。また、米当局による暗号資産関連ポンジスキームのドメイン押収や、BitmaxによるBTC売却計画などが報じられました。",
+            "macroLink": "アジア市場の株安とハイテク・半導체セクターの規制懸念がマクロ的な重しとなっています。機関投資家の動向では、イーサリアムETFが3日連続の資金流入を記録した一方、ビットコインETFでは資金流出が再開するなど、まちまちの動きが見られます。",
+            "watchPoints": "今後6〜24時間は、24時間高値の45,917ドルの上抜けと、安値44,468ドルのサポート維持を注視する必要があります。指数12の「極度の恐怖」心理が継続する中、ヘッドラインに敏感な値動きに警戒が求められます。"
+          },
+          "highlights": [
+            "BTCスポット45,518ドル、24時間変動率+1.15%",
+            "恐怖貪欲指数は12の「極度の恐怖」",
+            "ETF動向：イーサリアム流入継続に対しビットコインは流出再開"
+          ],
+          "outlook": "マクロ経済の不確実性とセクター別の規制リスクが意識される中、当面は45,000ドル近辺での方向感模索の展開が予想されます。"
+        },
+        "zh": {
+          "title": "比特币于45,500美元附近盘整 亚股芯片板块走低受关注",
+          "summary": "比特币现交投于45,518美元附近，24小时波动区间为44,468至45,917美元。恐慌与贪婪指数维持在12的极度恐慌水平，市场在区域股市压力与加密监管消息交织中震荡。",
+          "analysis": {
+            "keyEvents": "受中国新规及美国芯片法案影响，亚洲芯片股走低，但比特币仍回升至45,000美元上方，现报45,518美元。同时，美国司法执法部门查封加密相关庞氏骗局域名以及Bitmax计划抛售全部BTC的消息也受到市场关注。",
+            "macroLink": "宏观层面，亚洲股市因科技与芯片限制面临压力，对比特币产生了一定的情绪传导。机构资金流向出现分化，以太坊ETF实现3天资金净流入，而比特币ETF则恢复资金流出态势。",
+            "watchPoints": "未来6至24小时内，需密切关注24小时高点45,917美元的突破情况以及44,468美元支撑位的有效性。鉴于恐慌指数为12的极度恐慌状态，应防范宏观头寸及突发消息引起的短线波动风险。"
+          },
+          "highlights": [
+            "BTC现货报45,518美元，24小时上涨1.15%",
+            "恐慌与贪婪指数报12（极度恐慌）",
+            "机构ETF资金流向分化：以太坊净流入对阵比特币净流出"
+          ],
+          "outlook": "在宏观情绪谨慎及区域股市承压的背景下，市场短期内预计将围绕45,000美元关键关口进行震荡整理。"
+        }
+      }
+    },
     {
       "id": "2026-12-22-1441",
       "slug": "2026-12-22-1441",
