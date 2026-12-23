@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-22T23:26:54.794Z",
+  "updatedAt": "2026-12-23T05:40:56.547Z",
   "briefings": [
+    {
+      "id": "2026-12-23-1440",
+      "slug": "2026-12-23-1440",
+      "permalink": "/briefings/2026-12-23-1440/",
+      "publishedAt": "2026-12-23T05:40:56.547Z",
+      "date": "2026-12-23",
+      "timeKst": "14:40 KST",
+      "session": {
+        "en": "Europe Open Briefing",
+        "ko": "유럽장 개장 브리핑",
+        "ja": "欧州市場オープン速報",
+        "zh": "欧盘开盘简报"
+      },
+      "sentiment": "neutral",
+      "marketSnapshot": {
+        "priceUsd": 47038,
+        "change24h": 4.48,
+        "low24h": 44640,
+        "high24h": 49588,
+        "fngVal": 10,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 49588,
+        "resistance1": 48000,
+        "support1": 44640,
+        "support2": 42000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Zcash outperformed bitcoin in crypto's latest bounce. That's only half the story.",
+          "url": "https://www.coindesk.com/markets/2026/12/23/zcash-outperformed-bitcoin-in-crypto-s-latest-bounce-that-s-only-half-the-story"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades",
+          "url": "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
+          "url": "https://www.coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
+          "url": "https://www.coindesk.com/business/2026/12/22/circle-bets-on-booming-crypto-style-trading-of-stocks-oil-with-usd300-million-variational-deal"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
+          "url": "https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin jolted higher after Anthropic research note on cryptography",
+          "url": "https://www.coindesk.com/tech/2026/12/22/live-updates-bitcoin-steady-near-usd45-000-as-tech-sector-stumbles"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 47,038달러 회복... 앤스로픽 암호화 연구 노트 영향",
+          "summary": "비트코인이 4.48% 상승하며 47,038달러를 기록했습니다. 앤스로픽의 클로드 연구 노트에서 암호화 업그레이드에 대한 긍정적 평가가 나오며 반등을 이끌었습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 지난 24시간 동안 44,640달러와 49,588달러 사이를 오가며 4.7만 달러선을 회복했습니다. 앤스로픽의 AI 모델 클로드가 암호화 업그레이드 관련 긍정적 분석을 내놓은 점이 시장에 호재로 작용했습니다.",
+            "macroLink": "공포탐욕지수가 10으로 극단적 공포 상태를 유지하는 가운데, 암호화폐 시장은 AI 기술 발전 및 암호화 보안 이슈와 연동된 개별 촉매에 즉각적으로 반응하고 있습니다.",
+            "watchPoints": "24시간 고점인 49,588달러 돌파 여부와 저점인 44,640달러 지지선을 면밀히 모니터링해야 합니다. 연말 유동성 부족 속에서 추가 변동성 확대에 대비해야 합니다."
+          },
+          "highlights": [
+            "비트코인 24시간 전 대비 4.48% 상승한 47,038달러 기록",
+            "앤스로픽 클로드의 암호화 업그레이드 호평이 반등 촉매로 작용",
+            "공포탐욕지수 10(극단적 공포) 지속으로 변동성 주의"
+          ],
+          "outlook": "단기 반등에도 불구하고 극단적 공포 심리가 지속되고 있어 철저한 리스크 관리가 필요합니다. 주요 저항선과 지지선 구간에서의 가격 방어력을 확인해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Recovers to $47,038 on Anthropic Crypto Note",
+          "summary": "Bitcoin rebounded 4.48% to trade at $47,038, driven by positive commentary on cryptography upgrades from Anthropic's Claude research note.",
+          "analysis": {
+            "keyEvents": "Bitcoin fluctuated between $44,640 and $49,588 over the past 24 hours, reclaiming the $47k level. A research note from Anthropic discussing cryptography upgrades acted as a key market catalyst.",
+            "macroLink": "With the Fear & Greed Index lingering at 10/100 in Extreme Fear, crypto markets are reacting strongly to technology-driven catalysts and security narratives rather than broad macro flows.",
+            "watchPoints": "Monitor whether BTC can break back above the 24-hour high of $49,588 or if it tests the lower support at $44,640. Watch for year-end liquidity thinness amplifying price swings."
+          },
+          "highlights": [
+            "Bitcoin up 4.48% over 24h to $47,038",
+            "Anthropic's Claude cryptography note sparks upward momentum",
+            "Extreme Fear index at 10 requires cautious risk management"
+          ],
+          "outlook": "Despite the sharp relief bounce, extreme fear dominates market sentiment. Traders should closely watch technical boundaries over the next 6-24 hours."
+        },
+        "ja": {
+          "title": "ビットコイン47,038ドル回復、アンソロピックの暗号研究ノートが好感",
+          "summary": "ビットコインは4.48%上昇し47,038ドルを記録しました。アンソロピックのClaudeによる暗号化アップグレードに関する前向きな評価が反発の契機となりました。",
+          "analysis": {
+            "keyEvents": "過去24時間でビットコインは44,640ドルから49,588ドルのレンジで推移し、47,000ドル台を回復しました。アンソロピックのAI研究ノートが暗号化技術の改善に言及したことが買い材料となりました。",
+            "macroLink": "恐怖貪欲指数が10の「極度の恐怖」にある中、市場はマクロ経済指標よりもテクノロジーや暗号セキュリティに関連する個別触媒に敏感に反応しています。",
+            "watchPoints": "24時間高値の49,588ドルを再突破できるか、あるいは安値の44,640ドルを防衛できるかが当面の焦点です。年末の流動性低下に伴う乱高下に注意が必要です。"
+          },
+          "highlights": [
+            "ビットコインは24時間比4.48%高の47,038ドル",
+            "アンソロピックの暗号化ノートが上昇を牽引",
+            "恐怖指数10の極度な市場心理下でボラティリティに警戒"
+          ],
+          "outlook": "急激なリリーフラリーにもかかわらず慎重な見方が大勢を占めています。主要なテクニカルレベルの攻防に注目が集まります。"
+        },
+        "zh": {
+          "title": "比特币回升至47,038美元 Anthropic加密研究报告成催化剂",
+          "summary": "比特币反弹4.48%至47,038美元。Anthropic旗下Claude关于加密升级的积极评价激发了市场反弹。",
+          "analysis": {
+            "keyEvents": "在过去的24小时内，比特币在44,640美元至49,588美元区间波动，重新收复4.7万美元关口。Anthropic发布的关于密码学升级的研究报告成为推动价格上行的主要催化剂。",
+            "macroLink": "目前恐慌与贪婪指数维持在10的极度恐慌水平，加密市场对科技发展及加密安全叙事等特定催化剂表现出高度敏感性。",
+            "watchPoints": "需密切关注24小时高点49,588美元的突破情况以及44,640美元的支撑力度。警惕年末流动性偏低可能带来的剧烈波动风险。"
+          },
+          "highlights": [
+            "比特币24小时上涨4.48%至47,038美元",
+            "Anthropic加密研究笔记带动市场情绪回暖",
+            "极度恐慌指数（10）下需严格控制风险"
+          ],
+          "outlook": "尽管出现超跌反弹，但市场整体情绪依然谨慎。未来6至24小时内需持续关注关键技术支撑与阻力位的表现。"
+        }
+      }
+    },
     {
       "id": "2026-12-23-0826",
       "slug": "2026-12-23-0826",
