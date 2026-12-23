@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-23T05:40:56.547Z",
+  "updatedAt": "2026-12-23T12:30:42.231Z",
   "briefings": [
+    {
+      "id": "2026-12-23-2130",
+      "slug": "2026-12-23-2130",
+      "permalink": "/briefings/2026-12-23-2130/",
+      "publishedAt": "2026-12-23T12:30:42.231Z",
+      "date": "2026-12-23",
+      "timeKst": "21:30 KST",
+      "session": {
+        "en": "US Pre-Market Briefing",
+        "ko": "미국장 개장 전 브리핑",
+        "ja": "米国市場プレ速報",
+        "zh": "美股盘前简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 47353,
+        "change24h": 4.12,
+        "low24h": 44953,
+        "high24h": 49588,
+        "fngVal": 10,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 49588,
+        "resistance1": 48000,
+        "support1": 44953,
+        "support2": 35000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin traders cling to hedges down to $35,000 as $10.6 billion expiry nears",
+          "url": "https://www.coindesk.com/markets/2026/12/23/bitcoin-traders-cling-to-hedges-down-to-usd35-000-as-usd10-6-billion-expiry-nears"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Inside Claude's review of bitcoin's quantum defenses and the gaps it found",
+          "url": "https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum's plan to survive quantum computers favors its biggest ETH stakers",
+          "url": "https://www.coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Zcash outperformed bitcoin in crypto's latest bounce. That's only half the story.",
+          "url": "https://www.coindesk.com/markets/2026/12/23/zcash-outperformed-bitcoin-in-crypto-s-latest-bounce-that-s-only-half-the-story"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades",
+          "url": "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
+          "url": "https://www.coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인, 양자 암호화 호재로 4만 9천 달러 터치 후 되돌림",
+          "summary": "비트코인이 앤트로픽 클로드의 양자 보안 분석 호재로 일시적으로 4만 9천 달러를 터치했으나, 대규모 옵션 만기와 극단적 공포 속에서 상승분을 일부 반납했습니다. 106억 달러 규모의 만기를 앞두고 시장은 여전히 3만 5천 달러 선까지의 하방 헤지를 유지하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 앤트로픽의 AI 모델 클로드가 비트코인의 양자 방어 능력에 대해 긍정적인 평가를 내놓으면서 장중 4만 8천~4만 9천 달러 선까지 급등했습니다. 그러나 Paribu의 1,360만 달러 규모 해킹 사태와 중국의 채굴기 생산 타깃 규제 등이 겹치며 상승폭을 일부 반납, 현재 4만 7,353달러 부근에서 거래되고 있습니다.",
+            "macroLink": "연말을 앞두고 전통 금융시장과 암호화폐 시장 전반에 걸쳐 규제 불확실성과 파생상품 만기 압박이 가중되고 있습니다. 특히 106억 달러에 달하는 대규모 옵션 만기를 앞두고 투자자들이 3만 5천 달러까지의 하방 위험에 대비하는 헤지 포지션을 유지하며 거시적 관망세를 보이고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 4만 4,953달러의 당일 저점 지지 여부와 4만 8,000달러 저항선 돌파 재시도를 주시해야 합니다. 공포와 탐욕 지수가 10으로 극단적 공포 상태인 만큼, 급격한 변동성에 대비한 리스크 관리가 필수적입니다."
+          },
+          "highlights": [
+            "앤트로픽 클로드의 양자 보안 긍정 평가로 4만 9천 달러 터치 후 상승 반납",
+            "106억 달러 규모 옵션 만기 앞두고 3만 5천 달러까지 하방 헤지 지속",
+            "공포와 탐욕 지수 10(극단적 공포) 속 Paribu 해킹 및 중국 채굴 규제 악재 공존"
+          ],
+          "outlook": "단기 반등에도 불구하고 극단적 공포 심리와 대규모 파생상품 만기 압박으로 인해 변동성이 확대될 수 있으며, 주요 지지선 이탈 여부를 면밀히 확인해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Taps $49K on Quantum Crypto Upgrade Buzz Before Paring Gains",
+          "summary": "Bitcoin briefly rallied to $49,000 following Anthropic Claude's positive review of cryptography upgrades, but pared gains amid massive $10.6B options expiry fears. The Fear & Greed Index remains at an extreme 10/100 as traders maintain heavy downside hedges down to $35,000.",
+          "analysis": {
+            "keyEvents": "Bitcoin jumped to a 24-hour high of $49,588, driven by positive commentary from Anthropic's Claude regarding quantum defenses, before pulling back to $47,353. The upside momentum was also tempered by news of Paribu resuming withdrawals after a $13.6M hot wallet breach and China tightening its grip on rig production.",
+            "macroLink": "Macro structural pressure is heavily defined by the looming $10.6 billion options expiry, forcing market participants to heavily hedge downside risk down to the $35,000 level. Regulatory friction, such as the CFTC's legal actions and international tokenization discussions, adds to year-end macro headwinds.",
+            "watchPoints": "Monitor the 24-hour low support at $44,953 and resistance near $48,000. With the Fear & Greed Index sitting at 10/100, extreme caution is warranted against sudden liquidation cascades ahead of the multi-billion dollar expiry."
+          },
+          "highlights": [
+            "Jumped to $49,588 intraday on Anthropic's quantum security review before paring gains",
+            "Traders maintain hedges down to $35,000 ahead of $10.6B options expiry",
+            "Extreme Fear index at 10/100 coupled with Paribu breach and China mining crackdowns"
+          ],
+          "outlook": "The market remains highly defensive despite headline-driven bounces, with persistent macro and derivative pressures capping sustained upside momentum in the near term."
+        },
+        "ja": {
+          "title": "ビットコイン、量子暗号化の好材料で4万9千ドル手前まで上昇後に押し戻される",
+          "summary": "ビットコインはAnthropicのClaudeによる量子セキュリティ評価を受け一時4万9千ドルを記録しましたが、106億ドルのオプション満期を控え上昇分を削りました。極度の恐怖を示す10/100の恐怖貪欲指数の中で、市場は3万5千ドルまでの下方ヘッジを維持しています。",
+          "analysis": {
+            "keyEvents": "AnthropicのClaudeがビットコインの量子防御能力について好意的な見解を示したことを受け、価格は一時4万9,588ドルまで急騰しました。しかし、Paribuの1,360万ドルのホットウォレット盗難や中国のマイニング機器規制に関するニュースが重なり、現在は4万7,353ドル近辺まで押し戻されています。",
+            "macroLink": "106億ドル規模のオプション満期が差し迫る中、市場参加者は3万5千ドルまでの下落リスクに対するヘッジを強めています。規制の不確실性や年末特有のポジション調整が重なり、マクロ環境全体で様子見ムードが強まっています。",
+            "watchPoints": "今後6〜24時間は、24時間安値である4万4,953ドルのサポート維持と、4万8,000ドルのレジスタンス突破の動きに注目が必要です。恐怖貪欲指数が10と極端な恐怖状態にあるため、ボラティリティへの警戒が不可欠です。"
+          },
+          "highlights": [
+            "Claudeの量子セキュリティ評価で一時4万9千ドル台をタッチ後に伸び悩み",
+            "106億ドルのオプション満期を控え、3万5千ドルまでの下落ヘッジが継続",
+            "恐怖貪欲指数10の極端な恐怖と、ハッキング・中国規制などの悪材料が交錯"
+          ],
+          "outlook": "突発的な好材料による一時的な反発が見られたものの、デリバティブの圧力と極端な市場心理により当面は慎重な値動きが続く見通しです。"
+        },
+        "zh": {
+          "title": "比特币因量子加密利好触及4.9万美元后回落，期权到期压顶",
+          "summary": "比特币因Anthropic的Claude对其量子防御给出正面评价而短时触及4.9万美元，但在106亿美元期权到期和极度恐慌情绪下回吐部分涨幅。市场恐惧与贪婪指数维持在10/100的极度恐慌水平，交易员积极对冲至3.5万美元下方风险。",
+          "analysis": {
+            "keyEvents": "受Anthropic旗下的Claude对密码学升级给出良好评价的驱动，比特币盘中一度冲高至49,588美元，随后回落至47,353美元。与此同时，Paribu热钱包遭1,360万美元盗窃后恢复提现，以及中国再度打击对比特币矿机生产的监管，制约了反弹空间。",
+            "macroLink": "宏观层面正面临高达106亿美元期权到期前的避险压力，投资者大量买入看跌期权并将对冲点位下看至3,5000美元。叠加CFTC诉讼等监管摩擦，年终宏观避险情绪浓厚。",
+            "watchPoints": "未来6至24小时需密切关注44,953美元的24小时低点支撑以及48,000美元阻力位。在恐惧与贪婪指数为10的极端恐慌下，需防范衍生品清算引发的剧烈波动风险。"
+          },
+          "highlights": [
+            "受AI量子安全评估利好推升至49,588美元后遭遇回吐",
+            "面临106亿美元期权到期，交易员激进对冲下看至3.5万美元",
+            "极度恐慌指数（10/100）伴随交易所安全事件与中国矿机打击"
+          ],
+          "outlook": "尽管有利好消息刺激短线反弹，但在巨额期权交割和宏观谨慎情绪主导下，市场短期内大概率维持防御性震荡格局。"
+        }
+      }
+    },
     {
       "id": "2026-12-23-1440",
       "slug": "2026-12-23-1440",
