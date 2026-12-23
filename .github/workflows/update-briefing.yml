@@ -2,8 +2,8 @@ name: Update 6-Hour AI Briefing & Permalinks
 
 on:
   schedule:
-    # 02:03, 08:03, 14:03, 20:03 KST (UTC+9) — GitHub 지연 고려해 :10보다 앞당겨 설정
-    - cron: '3 5,11,17,23 * * *'
+    # 02:23, 08:23, 14:23, 20:23 KST (UTC+9)
+    - cron: '23 5,11,17,23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update-briefing:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -32,7 +32,12 @@ jobs:
       - name: Generate 3-step AI briefing, static permalinks & sitemap
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/generate_briefing.mjs
+        run: |
+          if ! node scripts/generate_briefing.mjs; then
+            echo "First run failed; waiting 90s before final retry..."
+            sleep 90
+            node scripts/generate_briefing.mjs
+          fi
 
       - name: Commit and push updates
         run: |
