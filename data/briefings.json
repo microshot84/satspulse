@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-23T18:01:21.501Z",
+  "updatedAt": "2026-12-23T23:54:40.578Z",
   "briefings": [
+    {
+      "id": "2026-12-24-0854",
+      "slug": "2026-12-24-0854",
+      "permalink": "/briefings/2026-12-24-0854/",
+      "publishedAt": "2026-12-23T23:54:40.578Z",
+      "date": "2026-12-24",
+      "timeKst": "08:54 KST",
+      "session": {
+        "en": "Asia Morning Briefing",
+        "ko": "아시아 오전 브리핑",
+        "ja": "アジア午前ブリーフィング",
+        "zh": "亚洲早盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 47056,
+        "change24h": -2.14,
+        "low24h": 46133,
+        "high24h": 48188,
+        "fngVal": 10,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 48188,
+        "resistance1": 47500,
+        "support1": 46133,
+        "support2": 45000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
+          "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "XRP falls 19% in a month as sellers keep the upper hand on Binance",
+          "url": "https://www.coindesk.com/markets/2026/12/23/xrp-falls-19-in-a-month-as-sellers-keep-the-upper-hand-on-binance"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin traders cling to hedges down to $35,000 as $10.6 billion expiry nears",
+          "url": "https://www.coindesk.com/markets/2026/12/23/bitcoin-traders-cling-to-hedges-down-to-usd35-000-as-usd10-6-billion-expiry-nears"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Inside Claude's review of bitcoin's quantum defenses and the gaps it found",
+          "url": "https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum's plan to survive quantum computers favors its biggest ETH stakers",
+          "url": "https://www.coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Zcash outperformed bitcoin in crypto's latest bounce. That's only half the story.",
+          "url": "https://www.coindesk.com/markets/2026/12/23/zcash-outperformed-bitcoin-in-crypto-s-latest-bounce-that-s-only-half-the-story"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 47,000달러 하회, 인플레이션 우려 속 극단적 공포 지속",
+          "summary": "비트코인이 인플레이션 압력과 추가 금리 인상 전망 속에서 47,000달러 선으로 후퇴했습니다. 시장 심리는 10/100의 극단적 공포를 기록 중이며, 106억 달러 규모의 옵션 만기를 앞두고 하방 헷지 수요가 집중되고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 지난 24시간 동안 46,133달러에서 48,188달러 사이의 변동성을 보이며 2.14% 하락한 47,056달러를 기록했습니다. 미국 인플레이션 데이터가 추가 금리 인상 가능성을 높이면서 시장에 매도 압력이 우세하게 작용하고 있습니다.",
+            "macroLink": "미국 인플레이션 지표 반등과 연준의 추가 금리 인상 우려는 위험자산 전반에 하방 압력을 가하고 있습니다. 106억 달러 규모의 거대 옵션 만기를 앞두고 트레이더들은 35,000달러 선까지 대비하는 헤지 포지션을 구축하며 보수적으로 대응하고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 46,133달러의 24시간 저점 방어 여부가 단기 방향성을 결정할 것입니다. 대규모 옵션 만기 전후의 변동성 확대와 거시경제 지표 발표에 따른 추가적인 리스크 관리가 필수적입니다."
+          },
+          "highlights": [
+            "비트코인 47,056달러 기록 및 24시간 내 2.14% 하락",
+            "인플레이션 데이터 기반 추가 금리 인상 우려로 시장 침체",
+            "공포탐욕지수 10/100(극단적 공포) 및 106억 달러 옵션 만기 대기"
+          ],
+          "outlook": "거시경제적 인플레이션 압력과 대규모 옵션 만기가 맞물려 단기 변동성이 확대될 것으로 보입니다. 주요 지지선 테스트 결과에 따른 철저한 모니터링이 요구됩니다."
+        },
+        "en": {
+          "title": "Bitcoin Slips to $47K Amid Inflation Fears and Extreme Fear Sentiment",
+          "summary": "Bitcoin retreated to the $47,000 region as renewed inflation data fueled expectations of further rate hikes. The Fear & Greed Index sits at a dismal 10/100, with traders heavily hedging down to $35,000 ahead of a massive $10.6 billion options expiry.",
+          "analysis": {
+            "keyEvents": "Bitcoin traded down 2.14% over the past 24 hours to $47,056, moving within a range of $46,133 to $48,188. Persistent selling pressure follows recent inflation reports pointing to additional monetary tightening.",
+            "macroLink": "Stronger inflation readings driving rate hike expectations are dampening risk-asset momentum. With $10.6 billion in options expiring soon, derivatives traders are aggressively buying downside protection, pushing hedges as low as $35,000.",
+            "watchPoints": "Monitor the $46,133 immediate support level over the next 6-24 hours to see if buyers can defend the range. Volatility is expected to remain elevated due to the impending massive options expiry."
+          },
+          "highlights": [
+            "BTC drops 2.14% to $47,056 amid macro headwinds",
+            "Fear & Greed Index drops to 10/100 Extreme Fear",
+            "Massive $10.6B options expiry triggers aggressive downside hedging"
+          ],
+          "outlook": "Market sentiment remains fragile under macroeconomic pressure, and technical levels will face intense testing as derivatives expiry approaches."
+        },
+        "ja": {
+          "title": "インフレ懸念と追加利上げ観測でビットコインは47,000ドル台へ下落",
+          "summary": "インフレデータの発表を受けた追加利上げ観測により、ビットコインは47,000ドル近辺まで下落しました。恐怖強欲指数は10/100の極端な恐怖を示しており、106億ドルのオプション満期を控え下値ヘッジが活発化しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは過去24時間で2.14%下落し、47,056ドルを記録しました。レンジは46,133ドルから48,188,ドルの間で推移し、売り手が優勢な展開が続いています。",
+            "macroLink": "米国のインフレ指標が追加利上げの可能性を示唆したことで、リスク資産全体に逆風が吹いています。106億ドル規模のオプション期限を控え、トレーダーは35,000ドルまでの下落を想定したヘッジを構築しています。",
+            "watchPoints": "今後6〜24時間は直近安値である46,133ドルのサポートラインが維持されるかどうかが焦点となります。オプション満期にともなう市場の急変動に警戒が必要です。"
+          },
+          "highlights": [
+            "BTCは2.14%安の47,056ドルまで下落",
+            "恐怖強欲指数は10/100の極端な恐怖を記録",
+            "106億ドルのオプション満期を前に下値ヘッジが急増"
+          ],
+          "outlook": "マクロ経済の不確実性とデリバティブ市場の動向が重なり、短期的には慎重なスタンスが求められる相場環境が続きます。"
+        },
+        "zh": {
+          "title": "通胀忧虑加剧叠加加息预期，比特币回落至47,000美元",
+          "summary": "受通胀数据指向进一步加息的影响，比特币回落至47,000美元区间。市场恐慌与贪婪指数跌至10/100的极度恐慌水平，在106亿美元期权到期前，交易员正密集进行下行对冲。",
+          "analysis": {
+            "keyEvents": "在过去24小时内，比特币下跌2.14%至47,056美元，价格在46,133美元至48,188美元之间窄幅波动。卖方持续占据主导地位，未能维持先前的反弹势头。",
+            "macroLink": "宏观层面的通胀压力推高了美联储进一步加息的预期，对整体风险资产构成压制。面对价值106亿美元的庞大期权到期潮，市场情绪谨慎，对冲仓位甚至延伸至35,000美元。",
+            "watchPoints": "未来6至24小时内需密切关注46,133美元的支撑力度。随着期权交割日临近，市场波动性可能显著放大，需防范突发下行风险。"
+          },
+          "highlights": [
+            "比特币24小时下跌2.14%报47,056美元",
+            "恐慌与贪婪指数降至10/100极度恐慌状态",
+            "106亿美元期权到期临近，市场涌现大量下行对冲保护"
+          ],
+          "outlook": "宏观紧缩预期与衍生品交割压力交织，市场短期内大概率维持震荡偏弱格局，需严格监控关键支撑位。"
+        }
+      }
+    },
     {
       "id": "2026-12-24-0301",
       "slug": "2026-12-24-0301",
