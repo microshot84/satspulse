@@ -195,13 +195,34 @@ function extractJson(text) {
   return JSON.parse(cleaned.slice(start, end + 1));
 }
 
+function parseRetryAfterMs(headerVal) {
+  if (!headerVal) return 0;
+  const trimmed = String(headerVal).trim();
+  if (/^\d+(\.\d+)?$/.test(trimmed)) {
+    return Math.min(60000, Math.max(0, Math.round(parseFloat(trimmed) * 1000)));
+  }
+  const dateMs = Date.parse(trimmed);
+  if (!Number.isNaN(dateMs)) {
+    return Math.min(60000, Math.max(0, dateMs - Date.now()));
+  }
+  return 0;
+}
+
 async function callGemini(prompt) {
   const errors = [];
+  const disabledModels = new Set();
+  const retryableStatuses = new Set([429, 500, 502, 503, 504]);
+  const maxRounds = 4;
+  const roundDelaysMs = [5000, 15000, 30000, 60000];
 
-  for (const model of MODELS) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let round = 1; round <= maxRounds; round++) {
+    let maxRetryAfterMs = 0;
+
+    for (const model of MODELS) {
+      if (disabledModels.has(model)) continue;
+
       try {
-        console.log(`[generate_briefing] Calling ${model} (attempt ${attempt})...`);
+        console.log(`[generate_briefing] Calling ${model} (round ${round}/${maxRounds})...`);
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
         const resPost = await fetchWithTimeout(
           endpoint,
@@ -224,16 +245,24 @@ async function callGemini(prompt) {
 
         if (!resPost.ok) {
           const errBody = await resPost.text();
-          const msg = `${model} (attempt ${attempt}): HTTP ${resPost.status} ${errBody.slice(0, 300)}`;
+          const msg = `${model} (round ${round}): HTTP ${resPost.status} ${errBody.slice(0, 300)}`;
           console.warn(`[generate_briefing] Failed: ${msg}`);
           errors.push(msg);
 
-          // 일시적 과부하(429, 500, 502, 503, 504)일 때만 3초 후 1회 재시도
-          if ([429, 500, 502, 503, 504].includes(resPost.status) && attempt < 2) {
-            await sleep(3000);
+          if (!retryableStatuses.has(resPost.status)) {
+            disabledModels.add(model);
+            console.warn(`[generate_briefing] Marking ${model} as non-retryable (HTTP ${resPost.status}).`);
             continue;
           }
-          break;
+
+          const retryAfterMs = parseRetryAfterMs(resPost.headers.get('retry-after'));
+          if (retryAfterMs > maxRetryAfterMs) {
+            maxRetryAfterMs = retryAfterMs;
+          }
+
+          const interModelDelayMs = 1000 + Math.floor(Math.random() * 1001);
+          await sleep(interModelDelayMs);
+          continue;
         }
 
         const data = await resPost.json();
@@ -254,17 +283,29 @@ async function callGemini(prompt) {
           throw new Error(`Incomplete JSON schema (finishReason=${finishReason || 'unknown'})`);
         }
 
-        console.log(`[generate_briefing] Generated successfully via ${model} (finishReason=${finishReason || 'STOP'})`);
+        console.log(`[generate_briefing] Generated successfully via ${model} (round ${round}, finishReason=${finishReason || 'STOP'})`);
         return parsed;
       } catch (err) {
-        const msg = `${model} (attempt ${attempt}): ${err?.message || err}`;
+        const msg = `${model} (round ${round}): ${err?.message || err}`;
         console.warn(`[generate_briefing] Error: ${msg}`);
         errors.push(msg);
-        if (attempt < 2) {
-          await sleep(2000);
-          continue;
-        }
+
+        const interModelDelayMs = 1000 + Math.floor(Math.random() * 1001);
+        await sleep(interModelDelayMs);
       }
+    }
+
+    if (MODELS.every((m) => disabledModels.has(m))) {
+      console.warn('[generate_briefing] All models marked non-retryable; aborting retries.');
+      break;
+    }
+
+    if (round < maxRounds) {
+      const baseDelayMs = roundDelaysMs[round - 1] ?? roundDelaysMs[roundDelaysMs.length - 1];
+      const jitterMs = Math.floor(Math.random() * 2001);
+      const waitMs = Math.max(baseDelayMs + jitterMs, maxRetryAfterMs);
+      console.warn(`[generate_briefing] Round ${round} failed; waiting ${waitMs}ms before round ${round + 1}...`);
+      await sleep(waitMs);
     }
   }
 
