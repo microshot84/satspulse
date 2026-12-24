@@ -1495,6 +1495,43 @@
       font-weight: 800;
     }
 
+    .level-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .level-badge[hidden] { display: none; }
+    .level-badge.up {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .level-badge.down {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+    .level-ref-time {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+    .level-ref-time[hidden] { display: none; }
+
     /* ==================== ARCHIVE GRID ==================== */
     .archive-grid {
       display: grid;
@@ -3036,13 +3073,14 @@
               <strong style="font-size: 14px;" data-i18n="keyLevelsTitle">오늘의 핵심 가격대</strong>
               <span class="pill pill-orange">BTC/USD</span>
             </div>
-            <div class="tabular">
-              <div class="level-row"><span data-i18n="lvlR2">2차 저항선 (R2)</span><strong style="color: var(--red);" id="lvl-r2">--</strong></div>
-              <div class="level-row"><span data-i18n="lvlR1">1차 저항선 (R1)</span><strong style="color: var(--red);" id="lvl-r1">--</strong></div>
-              <div class="level-row current"><span data-i18n="lvlNow">현재가 (LIVE)</span><strong style="color: var(--btc-deep);" id="lvl-now">--</strong></div>
-              <div class="level-row"><span data-i18n="lvlS1">1차 지지선 (S1)</span><strong style="color: var(--green);" id="lvl-s1">--</strong></div>
-              <div class="level-row"><span data-i18n="lvlS2">2차 지지선 (S2)</span><strong style="color: var(--green);" id="lvl-s2">--</strong></div>
+            <div class="tabular" id="key-levels-list">
+              <div class="level-row" data-level-row="r2"><span class="level-label-wrap"><span data-i18n="lvlR2">2차 저항선 (R2)</span><span class="level-badge" id="lvl-r2-badge" hidden></span></span><strong style="color: var(--red);" id="lvl-r2">--</strong></div>
+              <div class="level-row" data-level-row="r1"><span class="level-label-wrap"><span data-i18n="lvlR1">1차 저항선 (R1)</span><span class="level-badge" id="lvl-r1-badge" hidden></span></span><strong style="color: var(--red);" id="lvl-r1">--</strong></div>
+              <div class="level-row current" data-level-row="now"><span data-i18n="lvlNow">현재가 (LIVE)</span><strong style="color: var(--btc-deep);" id="lvl-now">--</strong></div>
+              <div class="level-row" data-level-row="s1"><span class="level-label-wrap"><span data-i18n="lvlS1">1차 지지선 (S1)</span><span class="level-badge" id="lvl-s1-badge" hidden></span></span><strong style="color: var(--green);" id="lvl-s1">--</strong></div>
+              <div class="level-row" data-level-row="s2"><span class="level-label-wrap"><span data-i18n="lvlS2">2차 지지선 (S2)</span><span class="level-badge" id="lvl-s2-badge" hidden></span></span><strong style="color: var(--green);" id="lvl-s2">--</strong></div>
             </div>
+            <div class="level-ref-time" id="lvl-ref-time" hidden></div>
           </div>
 
           <div class="card card-pad">
@@ -3868,7 +3906,7 @@
         waitTitle: 'Awaiting First Automated Briefing',
         waitDesc: 'Automated AI briefings update every 6 hours (02:10, 08:10, 14:10, 20:10 KST) using verified live data and crypto news RSS.',
         refreshBtn: 'Refresh',
-        keyLevelsTitle: 'Key Price Levels', lvlR2: 'Resistance 2 (R2)', lvlR1: 'Resistance 1 (R1)', lvlNow: 'Live Price', lvlS1: 'Support 1 (S1)', lvlS2: 'Support 2 (S2)',
+        keyLevelsTitle: 'Key Price Levels', lvlR2: 'Resistance 2 (R2)', lvlR1: 'Resistance 1 (R1)', lvlNow: 'Live Price', lvlS1: 'Support 1 (S1)', lvlS2: 'Support 2 (S2)', lvlBreakout: 'BREAKOUT', lvlBreakdown: 'BREAKDOWN', lvlRefSuffix: 'snapshot',
         schedTitle: 'Auto-Update Schedule', schedFreqLabel: 'Frequency', schedFreqVal: '4× Daily (Every 6h)', schedTimesLabel: 'Times (KST)', schedLastLabel: 'Last Updated',
         archiveTitle: 'Bitcoin & Macro News Archive', archiveSubtitle: 'Verified Bitcoin and macroeconomic headlines that move the market — without stale past prices.',
         tabNews: 'News Headlines', tabBriefings: 'Past Briefings', tabWeekly: 'Weekly Digest',
@@ -3978,7 +4016,7 @@
         waitTitle: '첫 번째 자동 브리핑 대기 중',
         waitDesc: '6시간마다(02:10, 08:10, 14:10, 20:10 KST) 실시간 시세와 주요 외신 뉴스를 기반으로 AI 브리핑이 자동 발행됩니다.',
         refreshBtn: '새로고침',
-        keyLevelsTitle: '오늘의 핵심 가격대', lvlR2: '2차 저항선 (R2)', lvlR1: '1차 저항선 (R1)', lvlNow: '현재가 (LIVE)', lvlS1: '1차 지지선 (S1)', lvlS2: '2차 지지선 (S2)',
+        keyLevelsTitle: '오늘의 핵심 가격대', lvlR2: '2차 저항선 (R2)', lvlR1: '1차 저항선 (R1)', lvlNow: '현재가 (LIVE)', lvlS1: '1차 지지선 (S1)', lvlS2: '2차 지지선 (S2)', lvlBreakout: '돌파', lvlBreakdown: '이탈', lvlRefSuffix: '기준',
         schedTitle: 'AI 자동 업데이트 현황', schedFreqLabel: '발행 주기', schedFreqVal: '1일 4회 (6시간 간격)', schedTimesLabel: '발행 시각 (KST)', schedLastLabel: '최근 발행',
         archiveTitle: '비트코인 · 거시경제 뉴스 아카이브', archiveSubtitle: '과거 가격 대신 시장을 움직인 비트코인 및 글로벌 경제 핵심 헤드라인을 모아봅니다.',
         tabNews: '뉴스 헤드라인', tabBriefings: '과거 브리핑', tabWeekly: '주간 리캡',
@@ -4088,7 +4126,7 @@
         waitTitle: '初回自動ブリーフィング待機中',
         waitDesc: '6時間ごと（02:10、08:10、14:10、20:10 KST）にリアルタイム価格と主要ニュースを基にしたAIブリーフィングが自動発行されます。',
         refreshBtn: '更新',
-        keyLevelsTitle: '注目価格帯', lvlR2: '第2レジスタンス (R2)', lvlR1: '第1レジスタンス (R1)', lvlNow: '現在価格 (LIVE)', lvlS1: '第1サポート (S1)', lvlS2: '第2サポート (S2)',
+        keyLevelsTitle: '注目価格帯', lvlR2: '第2レジスタンス (R2)', lvlR1: '第1レジスタンス (R1)', lvlNow: '現在価格 (LIVE)', lvlS1: '第1サポート (S1)', lvlS2: '第2サポート (S2)', lvlBreakout: '突破', lvlBreakdown: '割れ', lvlRefSuffix: '基準',
         schedTitle: 'AI自動更新ステータス', schedFreqLabel: '更新頻度', schedFreqVal: '1日4回 (6時間ごと)', schedTimesLabel: '配信時刻 (KST)', schedLastLabel: '最新発行',
         archiveTitle: 'ビットコイン・マクロ経済ニュース', archiveSubtitle: '過去の価格ではなく、市場を動かしたビットコインおよび世界経済の主要見出しを整理しています。',
         tabNews: 'ニュース見出し', tabBriefings: '過去ブリーフィング', tabWeekly: '週間リキャップ',
@@ -4198,7 +4236,7 @@
         waitTitle: '等待首篇自动简报生成',
         waitDesc: '系统每 6 小时（02:10、08:10、14:10、20:10 KST）基于实时行情与主流媒体新闻自动生成 AI 简报。',
         refreshBtn: '刷新',
-        keyLevelsTitle: '关键价位', lvlR2: '第二阻力位 (R2)', lvlR1: '第一阻力位 (R1)', lvlNow: '当前价格 (LIVE)', lvlS1: '第一支撑位 (S1)', lvlS2: '第二支撑位 (S2)',
+        keyLevelsTitle: '关键价位', lvlR2: '第二阻力位 (R2)', lvlR1: '第一阻力位 (R1)', lvlNow: '当前价格 (LIVE)', lvlS1: '第一支撑位 (S1)', lvlS2: '第二支撑位 (S2)', lvlBreakout: '突破', lvlBreakdown: '跌破', lvlRefSuffix: '基准',
         schedTitle: 'AI 自动更新状态', schedFreqLabel: '更新周期', schedFreqVal: '每日 4 次 (每 6 小时)', schedTimesLabel: '发布时间 (KST)', schedLastLabel: '最新简报',
         archiveTitle: '比特币 · 宏观经济新闻归档', archiveSubtitle: '摒弃过时的历史币价，聚焦真正影响市场的比特币与全球宏观经济核心头条。',
         tabNews: '新闻头条', tabBriefings: '历史简报', tabWeekly: '每周深评',
@@ -5145,15 +5183,90 @@
     }
 
     function updateKeyLevels() {
+      const t = (I18N && I18N[state.lang]) || I18N.en;
       const p = state.live.priceUsd;
+      const hasPrice = typeof p === 'number' && Number.isFinite(p);
       const latest = state.briefingsData && state.briefingsData.briefings && state.briefingsData.briefings[0];
       const kl = latest && latest.keyLevels;
       const round500 = (v) => Math.round(v / 500) * 500;
-      $('lvl-r2').textContent = kl && kl.resistance2 ? fmtUsd(kl.resistance2) : (p != null ? fmtUsd(round500(p * 1.04)) : '--');
-      $('lvl-r1').textContent = kl && kl.resistance1 ? fmtUsd(kl.resistance1) : (p != null ? fmtUsd(round500(p * 1.02)) : '--');
-      $('lvl-now').textContent = p != null ? fmtUsd(p) : '--';
-      $('lvl-s1').textContent = kl && kl.support1 ? fmtUsd(kl.support1) : (p != null ? fmtUsd(round500(p * 0.98)) : '--');
-      $('lvl-s2').textContent = kl && kl.support2 ? fmtUsd(kl.support2) : (p != null ? fmtUsd(round500(p * 0.96)) : '--');
+      const toNum = (v) => {
+        const n = Number(v);
+        return v != null && v !== '' && Number.isFinite(n) ? n : null;
+      };
+
+      const r2Val = kl && kl.resistance2 ? toNum(kl.resistance2) : (hasPrice ? round500(p * 1.04) : null);
+      const r1Val = kl && kl.resistance1 ? toNum(kl.resistance1) : (hasPrice ? round500(p * 1.02) : null);
+      const nowVal = hasPrice ? p : null;
+      const s1Val = kl && kl.support1 ? toNum(kl.support1) : (hasPrice ? round500(p * 0.98) : null);
+      const s2Val = kl && kl.support2 ? toNum(kl.support2) : (hasPrice ? round500(p * 0.96) : null);
+
+      $('lvl-r2').textContent = r2Val != null ? fmtUsd(r2Val) : '--';
+      $('lvl-r1').textContent = r1Val != null ? fmtUsd(r1Val) : '--';
+      $('lvl-now').textContent = nowVal != null ? fmtUsd(nowVal) : '--';
+      $('lvl-s1').textContent = s1Val != null ? fmtUsd(s1Val) : '--';
+      $('lvl-s2').textContent = s2Val != null ? fmtUsd(s2Val) : '--';
+
+      const setBadge = (id, show, cls, label) => {
+        const el = $(id);
+        if (!el) return;
+        if (show) {
+          el.textContent = label;
+          el.className = `level-badge ${cls}`;
+          el.hidden = false;
+        } else {
+          el.textContent = '';
+          el.className = 'level-badge';
+          el.hidden = true;
+        }
+      };
+
+      setBadge('lvl-r2-badge', hasPrice && r2Val != null && p >= r2Val, 'up', t.lvlBreakout || 'BREAKOUT');
+      setBadge('lvl-r1-badge', hasPrice && r1Val != null && p >= r1Val, 'up', t.lvlBreakout || 'BREAKOUT');
+      setBadge('lvl-s1-badge', hasPrice && s1Val != null && p <= s1Val, 'down', t.lvlBreakdown || 'BREAKDOWN');
+      setBadge('lvl-s2-badge', hasPrice && s2Val != null && p <= s2Val, 'down', t.lvlBreakdown || 'BREAKDOWN');
+
+      const listEl = $('key-levels-list');
+      if (listEl) {
+        const defaultOrder = [
+          { key: 'r2', val: r2Val, idx: 0 },
+          { key: 'r1', val: r1Val, idx: 1 },
+          { key: 'now', val: nowVal, idx: 2 },
+          { key: 's1', val: s1Val, idx: 3 },
+          { key: 's2', val: s2Val, idx: 4 }
+        ];
+        const sorted = [...defaultOrder].sort((a, b) => {
+          const aOk = a.val != null && Number.isFinite(a.val);
+          const bOk = b.val != null && Number.isFinite(b.val);
+          if (aOk && bOk) {
+            if (b.val !== a.val) return b.val - a.val;
+            return a.idx - b.idx;
+          }
+          if (aOk !== bOk) return aOk ? -1 : 1;
+          return a.idx - b.idx;
+        });
+        const currentKeys = Array.from(listEl.children).map((el) => el.getAttribute('data-level-row'));
+        const nextKeys = sorted.map((item) => item.key);
+        const changed = currentKeys.length !== nextKeys.length || nextKeys.some((k, i) => k !== currentKeys[i]);
+        if (changed) {
+          sorted.forEach((item) => {
+            const row = listEl.querySelector(`[data-level-row="${item.key}"]`);
+            if (row) listEl.appendChild(row);
+          });
+        }
+      }
+
+      const refEl = $('lvl-ref-time');
+      if (refEl) {
+        const stamp = latest ? `${latest.date || ''} ${latest.timeKst || ''}`.trim() : '';
+        if (stamp) {
+          const suffix = t.lvlRefSuffix || 'snapshot';
+          refEl.textContent = `${stamp} KST ${suffix}`;
+          refEl.hidden = false;
+        } else {
+          refEl.textContent = '';
+          refEl.hidden = true;
+        }
+      }
     }
 
     function formatChartLabel(ts, tf, isLast) {
