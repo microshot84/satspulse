@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-24T17:25:12.729Z",
+  "updatedAt": "2026-12-24T23:23:48.899Z",
   "briefings": [
+    {
+      "id": "2026-12-25-0823",
+      "slug": "2026-12-25-0823",
+      "permalink": "/briefings/2026-12-25-0823/",
+      "publishedAt": "2026-12-24T23:23:48.899Z",
+      "date": "2026-12-25",
+      "timeKst": "08:23 KST",
+      "session": {
+        "en": "Asia Morning Briefing",
+        "ko": "아시아 오전 브리핑",
+        "ja": "アジア午前ブリーフィング",
+        "zh": "亚洲早盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 49091,
+        "change24h": 4.22,
+        "low24h": 46890,
+        "high24h": 49965,
+        "fngVal": 13,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 49965,
+        "resistance1": 49091,
+        "support1": 46890,
+        "support2": 45000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin fails to reach $50,000 after earlier push",
+          "url": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+          "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Experimental crypto projects are ditching decimals to let miners train AI",
+          "url": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
+          "url": "https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
+          "url": "https://www.coindesk.com/markets/2026/12/24/sol-strategies-has-sold-35-of-its-solana-tokens-since-september-to-keep-its-lenders-paid"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
+          "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 49,000달러 회복 시도 속 긴축 우려 공존",
+          "summary": "비트코인이 24시간 동안 4.22% 상승하며 49,091달러를 기록했으나, 5만 달러 돌파에 실패하고 긴축 우려와 맞물려 팽팽한 박스권을 형성하고 있습니다. 공포·탐욕 지수는 13으로 극단적 공포 상태를 지속하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 최근 46,890달러에서 49,965달러 사이의 좁은 변동폭 속에서 움직이며 5만 달러 테스트 직후 소폭 조정을 받고 있습니다. 시장은 최근의 낙폭 이후 타이트한 삼각 수렴 패턴을 형성하며 방향성을 모색하는 국면에 진입했습니다.",
+            "macroLink": "최근 인플레이션 데이터가 추가적인 금리 인상 가능성을 시사하면서 위험자산 전반에 하방 압력을 가하고 있습니다. 글로벌 지정학적 긴장은 다소 완화되었으나, 매파적인 통화정책 우려가 공포·탐욕 지수 13의 극단적 투자심리를 유지시키고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 46,890달러의 1차 지지선 방어 여부와 50,000달러 저항선 돌파 시도가 가장 중요한 관전 포인트입니다. 추가 인플레이션 지표와 연준의 정책 경로에 따른 거시경제 변동성에 철저한 대비가 필요합니다."
+          },
+          "highlights": [
+            "비트코인 24시간 기준 4.22% 반등한 49,091달러 기록",
+            "공포·탐욕 지수 13(극단적 공포)로 시장 심리 위축 지속",
+            "인플레이션 데이터 기반 추가 금리 인상 우려가 상단 제한"
+          ],
+          "outlook": "단기 반등 시도가 이어지고 있으나 인플레이션 우려와 극단적 공포 심리로 인해 5만 달러 안착 전까지는 변동성 장세가 지속될 것으로 전망됩니다."
+        },
+        "en": {
+          "title": "Bitcoin Tests $49K Resistance Amid Persistent Inflation Fears",
+          "summary": "Bitcoin gained 4.22% over 24 hours to reach $49,091, failing to breach the $50,000 milestone as inflation concerns loom. The Crypto Fear & Greed Index remains locked in 'Extreme Fear' at 13/100.",
+          "analysis": {
+            "keyEvents": "Bitcoin traded within a 24-hour range of $46,890 to $49,965, coiling in a tight range after failing its recent push toward $50,000. Market structure shows the asset consolidating following its prior steep correction from $60,000.",
+            "macroLink": "Recent inflation data pointing toward potential further rate hikes has capped aggressive upside momentum. While global tensions have somewhat eased, macro tightening fears keep the Fear & Greed Index depressed at 13.",
+            "watchPoints": "Monitor whether BTC can defend the $46,890 support level over the next 6-24 hours while attempting another run at the psychological $50,000 resistance. Watch for any unexpected macro data releases that could trigger sudden volatility."
+          },
+          "highlights": [
+            "BTC trades at $49,091, up 4.22% over the last 24 hours",
+            "Fear & Greed Index stays at 13/100 reflecting extreme investor caution",
+            "Inflation data points to potential further rate hikes, capping rallies"
+          ],
+          "outlook": "The market remains range-bound with a defensive posture as macro headwinds and persistent rate hike fears challenge sustained bullish momentum."
+        },
+        "ja": {
+          "title": "ビットコイン49,000ドル近辺で推移、利上げへの懸念が重荷に",
+          "summary": "ビットコインは24時間で4.22%上昇し49,091ドルを記録したものの、5万ドルの壁を突破できずにもみ合っています。市場の恐怖・貪欲指数は13の極端な恐怖状態を維持しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは直近24時間で4,6890ドルから49,965ドルのレンジ内で推移し、5万ドル手前での上値の重さを確認しました。6万ドルからの下落以降、タイトな保ち合いを形成し方向性を模索しています。",
+            "macroLink": "インフレデータが追加利上げの可能性を示唆したことで、リスク資産全体に慎重ムードが広がっています。地政学リスクはやや後退したものの、タカ派的な金融政策への懸念が恐怖指数を13に釘付けにしています。",
+            "watchPoints": "今後6〜24時間は46,890ドルのサポートライン維持と、50,000ドルのレジスタンス再挑戦の動向に注目が必要です。マクロ経済指標の発表に伴う突発的な変動リスクに警戒が求められます。"
+          },
+          "highlights": [
+            "BTCは過去24時間で4.22%高の49,091ドルを記録",
+            "恐怖・貪欲指数は13で極端な心理的萎縮が継続",
+            "インフレデータを受けた追加利上げ懸念が上値を抑制"
+          ],
+          "outlook": "短期的な反発の動きはあるものの、マクロ経済の不確実性と極端な市場心理が重なり、当面は慎重な値動きが続く見通しです。"
+        },
+        "zh": {
+          "title": "比特币测试49,000美元阻力，通胀担忧压制上涨动能",
+          "summary": "比特币24小时内上涨4.22%至49,091美元，未能突破5万美元关口，在通胀数据预示更多加息的背景下窄幅震荡。恐慌与贪婪指数维持在13的极度恐慌水平。",
+          "analysis": {
+            "keyEvents": "比特币在24小时内交投于46,890美元至49,965美元之间，在试探5万美元未果后呈盘整态势。此前自6万美元暴跌后，市场目前正处于紧密三角形态的蓄势或方向选择期。",
+            "macroLink": "最新的通胀数据指向可能进一步加息，给整体风险资产带来宏观压力。尽管全球紧张局势有所缓解，但偏鹰派的货币政策预期令市场情绪保持在13的极度恐慌状态。",
+            "watchPoints": "未来6至24小时需重点观察46,890美元支撑位的有效性，以及多头是否会再度尝试冲击5万美元关口。密切关注宏观经济动态带来的潜在波动风险。"
+          },
+          "highlights": [
+            "比特币现报49,091美元，24小时涨幅4.22%",
+            "恐慌与贪婪指数报13，市场情绪处于极度恐慌",
+            "通胀数据暗示潜在加息，压制比特币冲高空间"
+          ],
+          "outlook": "在宏观紧缩预期与极度恐慌情绪交织下，市场短期内或将继续维持区间震荡，等待更明确的催化剂突破方向。"
+        }
+      }
+    },
     {
       "id": "2026-12-25-0225",
       "slug": "2026-12-25-0225",
