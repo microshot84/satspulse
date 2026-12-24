@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-24T11:29:39.394Z",
+  "updatedAt": "2026-12-24T17:25:12.729Z",
   "briefings": [
+    {
+      "id": "2026-12-25-0225",
+      "slug": "2026-12-25-0225",
+      "permalink": "/briefings/2026-12-25-0225/",
+      "publishedAt": "2026-12-24T17:25:12.729Z",
+      "date": "2026-12-25",
+      "timeKst": "02:25 KST",
+      "session": {
+        "en": "US Close Briefing",
+        "ko": "미국장 마감 브리핑",
+        "ja": "米国市場クローズ速報",
+        "zh": "美股收盘简报"
+      },
+      "sentiment": "neutral",
+      "marketSnapshot": {
+        "priceUsd": 49760,
+        "change24h": 5.84,
+        "low24h": 46761,
+        "high24h": 49965,
+        "fngVal": 13,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 50000,
+        "resistance1": 49965,
+        "support1": 46761,
+        "support2": 46000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin makes Christmas push for $50,000",
+          "url": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+          "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Experimental crypto projects are ditching decimals to let miners train AI",
+          "url": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
+          "url": "https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
+          "url": "https://www.coindesk.com/markets/2026/12/24/sol-strategies-has-sold-35-of-its-solana-tokens-since-september-to-keep-its-lenders-paid"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
+          "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 9천 달러 회복, 크리스마스 랠리 속 5만 달러 테스트",
+          "summary": "비트코인이 크리스마스를 맞아 49,760달러선까지 반등하며 5만 달러 재돌파를 시도하고 있습니다. 미-중 무역 휴전과 글로벌 긴장 완화가 위험자산 심리를 지지하는 가운데, 시장은 여전히 극단적 공포(13/100) 속에 신중한 흐름을 보이고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 최근 46,761달러에서 49,965달러 사이의 24시간 거래 범위를 기록하며 5.84% 상승한 49,760달러에 거래되고 있습니다. 코인데스크와 코인텔레그래프 보도에 따르면 비트코인은 6만 달러 급락 이후 타이트한 삼각 수렴을 거치며 크리스마스 랠리를 시도하고 있습니다.",
+            "macroLink": "미-중 무역 휴전 합의로 아시아 증시와 비트코인이 동반 반등하며 위험자산 선호 심리가 일부 회복되었습니다. 다만 인플레이션 데이터가 추가 금리 인상 가능성을 시사하고 있어 거시경제적 불확실성은 여전히 상존해 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 심리적 저항선인 50,000달러 돌파 여부와 거래량 유입을 주시해야 합니다. 하방으로는 46,761달러 지지선 이탈 여부와 극단적 공포 단계(13/100)의 변동성 확대를 경계해야 합니다."
+          },
+          "highlights": [
+            "BTC 24시간 동안 5.84% 상승하며 49,760달러 기록",
+            "미-중 무역 휴전 및 글로벌 긴장 완화가 크리스마스 반등 견인",
+            "공포탐욕지수 13(극단적 공포) 속 5만 달러 저항 테스트 진행"
+          ],
+          "outlook": "단기 반등 흐름이 이어지고 있으나 거시경제 인플레이션 우려와 타이트한 박스권 움직임으로 인해 5만 달러 안착 여부를 확인하는 신중한 접근이 필요합니다."
+        },
+        "en": {
+          "title": "Bitcoin Nears $50K on Christmas Push Amid US-China Trade Truce",
+          "summary": "Bitcoin has rebounded to $49,760, staging a Christmas push toward the $50,000 psychological milestone. While easing US-China trade tensions have provided a boost to risk assets, the market remains gripped by Extreme Fear with an index reading of 13.",
+          "analysis": {
+            "keyEvents": "Bitcoin is trading at $49,760, up 5.84% over the past 24 hours within a daily range of $46,761 to $49,965. Reports indicate BTC is coiling in a tight triangle following its recent plunge from $60,000, attempting a holiday recovery.",
+            "macroLink": "Asian stocks and Bitcoin found Christmas cheer following a US-China trade truce and easing global tensions. However, underlying macro pressures persist as inflation data points to potential further rate hikes by the Fed.",
+            "watchPoints": "Over the next 6-24 hours, traders should monitor whether BTC can decisively break and hold the $50,000 resistance level. On the downside, support at $46,761 must hold to prevent a retest of lower ranges amid the Extreme Fear market sentiment."
+          },
+          "highlights": [
+            "BTC gains 5.84% over 24h, testing the upper bound near $49,965",
+            "US-China trade truce provides macro tailwind for risk assets",
+            "Fear & Greed Index remains at 13 (Extreme Fear) despite the rally"
+          ],
+          "outlook": "The market is exhibiting a cautious holiday recovery while digesting mixed macro signals regarding inflation and potential rate hikes, keeping a close eye on the $50,000 threshold."
+        },
+        "ja": {
+          "title": "ビットコイン4万9千ドル回復、米中貿易休戦を背景に5万ドルに迫る",
+          "summary": "ビットコインは24時間で5.84%上昇し49,760ドルを記録、クリスマスに向けた5万ドルへの押し上げを試みています。米中貿易休戦や世界的な緊張緩和がリスク資産を押し上げる一方、市場心理は極端な恐怖(13)を維持しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは過去24時間で46,761ドルから49,965ドルのレンジで推移し、現在は49,760ドル近辺で取引されています。6万ドルからの急落後、タイトなトライアングルを形成しながらクリスマスラリーを模索しています。",
+            "macroLink": "米中貿易休戦と地政学的緊張の緩和により、アジア株とビットコインに買い戻しの動きが見られました。しかし、インフレデータが追加利上げの可能性を示唆しており、マクロ経済の不確実性は依然として残っています。",
+            "watchPoints": "今後6〜24時間は、50,000ドルの心理的レジスタンスを突破して定着できるかが最大の焦点となります。下値では、極端な恐怖心理の中での46,761ドルのサポートラインの維持を確認する必要があります。"
+          },
+          "highlights": [
+            "BTCは24時間で5.84%上昇し49,760ドルに到達",
+            "米中貿易休戦がクリスマスラリーの好材料として作用",
+            "恐怖強欲指数は13（極端な恐怖）のまま慎重な推移"
+          ],
+          "outlook": "ホリデーシーズンの薄商いの中での反発となっていますが、インフレ懸念と利上げ観測が重しとなっており、5万ドル近辺での値動きを慎重に見極める必要があります。"
+        },
+        "zh": {
+          "title": "比特币反弹逼近5万美元，美中贸易停战支撑圣诞行情",
+          "summary": "比特币在过去24小时内上涨5.84%至49,760美元，正试图在圣诞节期间冲刺5万美元关口。尽管美中贸易停战和全球紧张局势缓和提振了风险偏好，但市场恐惧与贪婪指数仍处于13的极度恐惧状态。",
+          "analysis": {
+            "keyEvents": "比特币当前交投于49,760美元附近，24小时交易区间为46,761至49,965美元。在从6万美元上方急跌后，比特币目前正处于紧密三角形盘整中，并展开圣诞反弹尝试。",
+            "macroLink": "美中贸易停战协议使亚洲股市和比特币共同迎来了一定程度的宏观暖意。然而，通胀数据暗示可能存在更多加息预期，这表明宏观层面的逆风尚未完全消散。",
+            "watchPoints": "在未来6至24小时内，重点关注比特币能否放量突破50,000美元的关键阻力位。下行方面，需密切守住46,761美元的支撑位，防范极度恐惧情绪下的盘面反复。"
+          },
+          "highlights": [
+            "BTC 24小时上涨5.84%，触及49,760美元高位",
+            "美中贸易停战和地缘缓和改善短期风险偏好",
+            "市场情绪维持极度恐惧（指数13），反弹面临考验"
+          ],
+          "outlook": "市场在节假日期间呈现技术性反弹，但由于宏观通胀与利率路径的不确定性，投资者需警惕5万美元关口附近的抛压与波动性风险。"
+        }
+      }
+    },
     {
       "id": "2026-12-24-2029",
       "slug": "2026-12-24-2029",
