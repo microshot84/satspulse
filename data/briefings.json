@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-24T05:34:58.311Z",
+  "updatedAt": "2026-12-24T11:29:39.394Z",
   "briefings": [
+    {
+      "id": "2026-12-24-2029",
+      "slug": "2026-12-24-2029",
+      "permalink": "/briefings/2026-12-24-2029/",
+      "publishedAt": "2026-12-24T11:29:39.394Z",
+      "date": "2026-12-24",
+      "timeKst": "20:29 KST",
+      "session": {
+        "en": "US Pre-Market Briefing",
+        "ko": "미국장 개장 전 브리핑",
+        "ja": "米国市場プレ速報",
+        "zh": "美股盘前简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 48243,
+        "change24h": 2.26,
+        "low24h": 46133,
+        "high24h": 48400,
+        "fngVal": 13,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 50000,
+        "resistance1": 48400,
+        "support1": 46133,
+        "support2": 44000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+          "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Experimental crypto projects are ditching decimals to let miners train AI",
+          "url": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
+          "url": "https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
+          "url": "https://www.coindesk.com/markets/2026/12/24/sol-strategies-has-sold-35-of-its-solana-tokens-since-september-to-keep-its-lenders-paid"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
+          "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "XRP falls 19% in a month as sellers keep the upper hand on Binance",
+          "url": "https://www.coindesk.com/markets/2026/12/23/xrp-falls-19-in-a-month-as-sellers-keep-the-upper-hand-on-binance"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 8천 달러 등락 속 극단적 공포 지속",
+          "summary": "비트코인이 4만 8,243달러 선에서 등락을 거듭하는 가운데, 공포탐욕지수는 13으로 극단적 공포 상태를 기록하고 있습니다. 인플레이션 우려와 타이트한 삼각 수렴 패턴 속에서 거시경제적 압박이 가중되고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 6만 달러 고점 이후 급락을 겪은 뒤 현재 4만 6,133달러와 4만 8,400달러 사이의 타이트한 삼각 수렴 구간에서 움직이고 있습니다. 인플레이션 지표가 추가 금리 인상 가능성을 시사하면서 가격은 4만 7,000달러 부근으로 밀려나는 등 상방 압력이 제한된 모습입니다.",
+            "macroLink": "미국 인플레이션 데이터가 추가 금리 인상 가능성을 높이면서 시장에 부담을 주고 있으며, 미-중 무역 휴전 소식이 일부 아시아 증시와 비트코인에 크리스마스 훈풍을 제공하기도 했습니다. 그러나 솔라나 생태계의 대출 상환용 토큰 매도 및 솔라나 전략의 매각 압력 등 개별 자산의 유동성 이슈가 거시 환경과 맞물려 변동성을 키우고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 24시간 저점인 4만 6,133달러와 상단 저항선인 4만 8,400달러의 돌파 여부를 면밀히 모니터링해야 합니다. 극단적 공포(13/100) 속에서 추가적인 거시 지표 발표나 유동성 경색 신호가 발생할 경우 급격한 변동성에 대비해야 합니다."
+          },
+          "highlights": [
+            "비트코인 스팟 가격 48,243달러 기록 (24시간 동안 2.26% 상승)",
+            "공포탐욕지수 13으로 극단적 공포 심리 지속",
+            "인플레이션 데이터 기반 추가 금리 인상 우려와 타이트한 삼각 수렴 패턴 전개"
+          ],
+          "outlook": "단기적으로 좁은 박스권 내 변동성이 예상되는 가운데, 주요 지지선 이탈 여부와 거시경제적 금리 인상 기조를 예의주시해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Trades Near $48,200 Amid Extreme Fear and Rate Hike Worries",
+          "summary": "Bitcoin fluctuates around $48,243 while the Fear & Greed Index reads 13, signaling extreme fear. The asset remains coiled in a tight triangle following its plunge from $60,000 as inflation data points to potential rate hikes.",
+          "analysis": {
+            "keyEvents": "Bitcoin has been coiling in a tight triangle after its sharp decline from the $60,000 level, recently slipping back as inflation data pressures the market. Trading within a 24-hour range of $46,133 to $48,400, spot prices reflect hesitation among market participants.",
+            "macroLink": "Fresh inflation data pointing to more rate hikes has dampened risk sentiment, though US-China trade truce headlines provided a brief reprieve for Bitcoin and Asian equities. Meanwhile, structural liquidity pressures—such as SOL Strategies selling 35% of its Solana tokens to service lenders—highlight underlying stress in altcoin ecosystems.",
+            "watchPoints": "Monitor the $46,133 support level and the $48,400 immediate resistance over the next 6-24 hours. With the Fear & Greed Index anchored at 13, any breakdown below key supports could trigger heightened volatility amid thin holiday liquidity."
+          },
+          "highlights": [
+            "BTC spot trading at $48,243 with a 2.26% 24h gain",
+            "Fear & Greed Index at 13/100 indicating extreme market fear",
+            "Tight triangle consolidation constrained by inflation-driven rate hike fears"
+          ],
+          "outlook": "The market remains range-bound under macro headwinds, requiring close tracking of key technical boundaries and liquidity flows."
+        },
+        "ja": {
+          "title": "ビットコイン4.8万ドル近辺で推移、極端な恐怖と利上げ懸念が継続",
+          "summary": "ビットコインは48,243ドル近辺で推移し、恐怖強欲指数は13の極端な恐怖を示しています。6万ドルからの急落後、インフレデータによる追加利上げへの懸念から狭い三角保ち合いの中でこう着状態が続いています。",
+          "analysis": {
+            "keyEvents": "ビットコインは6万ドル高値からの急落を経てタイトな三角保ち合いを形成しており、インフレデータが追加利上げを示唆する中で47,000ドル付近へ押し戻される動きを見せました。直近24時間のレンジは46,133ドルから48,400ドルで推移しています。",
+            "macroLink": "インフレデータを受けた追加利上げ観測が市場の重しとなる一方、米中貿易休戦がアジア株やビットコインに一時的なクリスマスムードをもたらしました。また、貸し手への返済のためにソラナトークンの35%を売却したSOL Strategiesの動きなど、個別資産の流動性リスクも意識されています。",
+            "watchPoints": "今後6〜24時間は、24時間安値である46,133ドルのサポートと48,400ドルの抵抗線に注目が必要です。極端な恐怖心理（13/100）が続く中、さらなるマクロ経済の動向や下値ブレイクのリスクに警戒が求められます。"
+          },
+          "highlights": [
+            "BTCスポット価格は48,243ドル（24時間比2.26%高）",
+            "恐怖強欲指数は13/100の「極端な恐怖」を記録",
+            "インフレ懸念とタイトな三角保ち合いによるボラティリティ抑制"
+          ],
+          "outlook": "短期的には狭いレンジでの値動きが予想され、主要サポートラインの防衛とマクロ指標の行方を注視する必要があります。"
+        },
+        "zh": {
+          "title": "比特币交投于48,200美元附近 极度恐慌情绪与加息担忧并存",
+          "summary": "比特币现货价格交投于48,243美元附近，恐惧与贪婪指数报13，处于极度恐慌状态。在从60,000美元大跌后，市场在通胀数据暗示更多加息的背景下于紧密三角形中盘整。",
+          "analysis": {
+            "keyEvents": "比特币在自6万美元高位暴跌后，目前在一个紧密的三角形形态中盘整。随着通胀数据指向更多加息可能，价格曾滑落至47,000美元附近，24小时波动区间在46,133美元至48,400美元之间。",
+            "macroLink": "美国通胀数据引发对进一步加息的担忧，对风险资产构成压力，不过美中贸易休战消息为亚洲股市和比特币带来了短暂的圣诞利好。同时，诸如SOL Strategies为偿还贷款而出售35%Solana代币等生态系统内的流动性压力，也放大了市场的复杂情绪。",
+            "watchPoints": "在未来6至24小时内，需重点监控46,133美元的支撑位以及48,400美元的阻力位突破情况。在恐惧与贪婪指数低至13的极度恐慌环境下，防范潜在的流动性冲击和关键位失守风险至关重要。"
+          },
+          "highlights": [
+            "比特币现货报48,243美元，24小时上涨2.26%",
+            "恐惧与贪婪指数为13/100，显示市场极度恐慌",
+            "通胀担忧引发利率预期升温，盘面呈现收敛三角形态"
+          ],
+          "outlook": "短期内市场预计将维持区间震荡，需密切关注宏观利率走向及关键技术支撑的有效性。"
+        }
+      }
+    },
     {
       "id": "2026-12-24-1434",
       "slug": "2026-12-24-1434",

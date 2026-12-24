@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://satspulse.net/briefings/2026-12-24-2029/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://satspulse.net/briefings/2026-12-24-1434/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
