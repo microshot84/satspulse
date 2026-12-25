@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-25T05:37:34.656Z",
+  "updatedAt": "2026-12-25T11:24:23.098Z",
   "briefings": [
+    {
+      "id": "2026-12-25-2024",
+      "slug": "2026-12-25-2024",
+      "permalink": "/briefings/2026-12-25-2024/",
+      "publishedAt": "2026-12-25T11:24:23.098Z",
+      "date": "2026-12-25",
+      "timeKst": "20:24 KST",
+      "session": {
+        "en": "US Pre-Market Briefing",
+        "ko": "미국장 개장 전 브리핑",
+        "ja": "米国市場プレ速報",
+        "zh": "美股盘前简报"
+      },
+      "sentiment": "bullish",
+      "marketSnapshot": {
+        "priceUsd": 50274,
+        "change24h": 4.31,
+        "low24h": 48155,
+        "high24h": 50705,
+        "fngVal": 15,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 52500,
+        "resistance1": 50705,
+        "support1": 48155,
+        "support2": 46500
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Cardano asks ADA voters to update its constitution ahead of a major upgrade",
+          "url": "https://www.coindesk.com/policy/2026/12/24/cardano-asks-ada-voters-to-update-its-constitution-ahead-of-a-major-upgrade"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "China moves to ban building, selling and even storing bitcoin mining machines",
+          "url": "https://www.coindesk.com/tech/2026/12/25/china-moves-to-ban-building-selling-and-even-storing-bitcoin-mining-machines"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin jumps above $50,000 in Christmas trading as risk aversion eases",
+          "url": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin fails to reach $50,000 after earlier push",
+          "url": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+          "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Experimental crypto projects are ditching decimals to let miners train AI",
+          "url": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 5만 달러 탈환: ETF 순유입 반전 속 산타 랠리 전개",
+          "summary": "비트코인이 크리스마스 거래 중 2주 만에 5만 달러 선을 회복하며 24시간 기준 4.31% 상승세를 나타냈습니다. 공포·탐욕 지수가 15로 극단적 공포 상태에 머물러 있는 가운데, 현물 ETF의 강력한 자금 유입이 숏스퀴즈 및 반등 랠리를 견인하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 일중 저점인 $48,155에서 반등하여 고점 $50,705를 기록한 뒤 $50,274 부근에서 호가를 형성하고 있습니다. 중국의 채굴기 제조·유통·보관 금지 규제 움직임에도 불구하고, 크리스마스 이브 비트코인 현물 ETF가 2억 8,200만 달러 규모의 순유입을 기록하며 주간 유출세를 즉각 반전시켰습니다.",
+            "macroLink": "연말 휴장기를 앞두고 위험 자산 회피 심리가 완화되면서 나스닥 등 기술주 안정세와 연동된 유동성 유입이 나타났습니다. 특히 크리스마스 이브에 기록된 2억 8,200만 달러의 ETF 순유입은 기관 투자자들이 연준 금리 경로 불확실성과 강달러 환경 속에서도 저가 매수세로 대응하고 있음을 시사합니다.",
+            "watchPoints": "향후 6~24시간 동안 당일 고점인 $50,705 상단 안착 여부와 $50,000 지지선 방어가 핵심 기술적 쟁점입니다. 만약 $50,000 지지가 붕괴될 경우 일중 최저점인 $48,155 및 $46,500 지지대까지 삼각수렴 하단 테스트가 재개될 위험이 있습니다."
+          },
+          "highlights": [
+            "비트코인 2주 만에 5만 달러 돌파하며 24시간 4.31% 상승",
+            "크리스마스 이브 비트코인 현물 ETF 2억 8,200만 달러 순유입 전환",
+            "극단적 공포(15) 구간 속에서 나타난 기술적 삼각수렴 상단 돌파 시도"
+          ],
+          "outlook": "극단적 공포 지수 속에서 촉발된 이번 반등은 50,000달러 안착 여부에 따라 단기 추세의 지속성이 결정될 것입니다. 기관 자금의 재유입이 확인된 만큼 상방 저항선 돌파 시 추가 유동성 공급이 기대되나 휴일 저유동성 장세 특유의 급변동 리스크는 유의해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Reclaims $50K as $282M ETF Inflows Spark Santa Rally",
+          "summary": "Bitcoin pushed back above the crucial $50,000 threshold during Christmas trading, posting a 4.31% 24-hour gain despite persistent extreme market fear. The technical rebound is heavily reinforced by a major reversal in institutional flows via US spot ETFs.",
+          "analysis": {
+            "keyEvents": "BTC rallied from a 24-hour low of $48,155 to tap an intraday high of $50,705, currently consolidating around $50,274. Market momentum was catalyzed by Christmas Eve spot Bitcoin ETF inflows of $282M, reversing a prior string of net weekly outflows despite renewed reports of Chinese bans on mining hardware manufacturing and storage.",
+            "macroLink": "The holiday push reflects easing risk aversion across global markets, tracking broader tech sentiment and resilience against macro yield pressures. Institutional buyers capitalized on depressed liquidity to absorb spot supplies, leveraging the $282M ETF inflow to counter macro-driven USD firmness.",
+            "watchPoints": "Over the next 6 to 24 hours, market participants must monitor whether $50,000 can successfully convert into firm structural support. A confirmed breakdown below $48,155 would invalidate the immediate bull push, exposing lower consolidation bounds toward $46,500."
+          },
+          "highlights": [
+            "BTC breaks above $50K for the first time in two weeks (+4.31% 24h)",
+            "Spot Bitcoin ETFs post $282M in net inflows on Christmas Eve",
+            "Extreme Fear index reading of 15 signals contrarian momentum"
+          ],
+          "outlook": "While sentiment remains deeply anchored in Extreme Fear, sustained institutional absorption provides a foundation for extended consolidation above $50,000. Traders should remain alert to thin holiday book depth, which could amplify volatility on any test of the $50,705 resistance level."
+        },
+        "ja": {
+          "title": "ビットコインが5万ドルを奪還：ETF資金流入再開でサンタラリー継続",
+          "summary": "ビットコインはクリスマス取引の中で2週間ぶりに50,000ドルの節目を回復し、24時間比4.31%の上昇を記録しました。市場センチメントは「極度の恐怖（15）」に留まるものの、現物ETFへの大幅な資金流入が相場反発を後押ししています。",
+          "analysis": {
+            "keyEvents": "ビットコインは安値48,155ドルから高値50,705ドルまで急伸し、現在は50,274ドル近辺で推移しています。中国によるマイニング機器の製造・販売・保管禁止の動きが報じられたものの、クリスマスイブに米現物ETFが2億8,200万ドルの純流入を記録し、週間の資金流出トレンドを払拭しました。",
+            "macroLink": "年末特有のリスク回避姿勢が和らぎ、ナスダックをはじめとするリスク資産と連動する形で押し目買いが優勢となりました。ドル指数や金利水準の高止まりが懸念される中、2億8,200万ドル規模のETF資金流入は機関投資家による下値拾いの需要を証明しています。",
+            "watchPoints": "今後6〜24時間は、50,000ドルの心理的節目をサポートとして維持できるかが焦点となります。高値50,705ドルを上抜けない場合、48,155ドルや46,500ドルの主要サポート帯までレンジ調整が巻き戻されるシナリオに警戒が必要です。"
+          },
+          "highlights": [
+            "BTCが2週間ぶりに5万ドルの大台を回復（24時間比+4.31%）",
+            "米現物ビットコインETFがクリスマスイブに2億8,200万ドルの純流入を記録",
+            "市場心理が「極度の恐怖（15）」を示す中でのリバウンド展開"
+          ],
+          "outlook": "恐怖指数の極端な低水準を背景とした自律反発局面であり、50,000ドル台での定着が維持されれば短期的には底堅い展開が見込まれます。ただし、連休に伴う薄商い環境下での急激なボラティリティには十分な注意が必要です。"
+        },
+        "zh": {
+          "title": "比特币重返5万美元大关：ETF净流入逆转点燃圣诞反弹",
+          "summary": "在圣诞交易窗口期间，比特币24小时上涨4.31%，两周来首次突破50,000美元关键心理关口。尽管恐慌与贪婪指数仍处于15的极度恐慌区间，但现物ETF资金的强势回流成为此轮逆势反弹的核心动能。",
+          "analysis": {
+            "keyEvents": "BTC从日内低点48,155美元反弹至高点50,705美元，目前稳定在50,274美元附近。尽管有消息称中国进一步收紧对比特币矿机制造、销售及仓储的禁令，但平安夜美国比特币现货ETF录得2.82亿美元净流入，成功逆转了当周的资金流出态势。",
+            "macroLink": "市场避险情绪在假期期间有所降温，科技股流动性预期改善传导至加密市场。在美元高位震荡与利率预期反复的宏观背景下，单日2.82亿美元的ETF净增量显示出机构资金在低位逢低吸筹的明确倾向。",
+            "watchPoints": "未来6至24小时内，重点关注价格能否有效站稳50,000美元大关并突破50,705美元阻力。若失守50,000美元支撑，币价可能重新下探48,155美元甚至46,500美元的关键防守位。"
+          },
+          "highlights": [
+            "比特币两周来首度突破50,000美元，24小时涨幅达4.31%",
+            "平安夜比特币现货ETF逆转净流出，单日录得2.82亿美元净流入",
+            "市场处于极度恐慌状态（15），呈现逆向情绪修复特征"
+          ],
+          "outlook": "在机构资金回流与极度恐慌情绪修复的双重作用下，行情短线动能偏多，但能否彻底打开上方空间仍取决于50,000美元支撑的有效性。假期市场深度较浅，需防范流动性不足引发的双向剧烈波动。"
+        }
+      }
+    },
     {
       "id": "2026-12-25-1437",
       "slug": "2026-12-25-1437",
