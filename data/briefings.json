@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2026-12-25T17:24:09.062Z",
+  "updatedAt": "2026-12-25T23:17:45.217Z",
   "briefings": [
+    {
+      "id": "2026-12-26-0817",
+      "slug": "2026-12-26-0817",
+      "permalink": "/briefings/2026-12-26-0817/",
+      "publishedAt": "2026-12-25T23:17:45.217Z",
+      "date": "2026-12-26",
+      "timeKst": "08:17 KST",
+      "session": {
+        "en": "Asia Morning Briefing",
+        "ko": "아시아 오전 브리핑",
+        "ja": "アジア午前ブリーフィング",
+        "zh": "亚洲早盘简报"
+      },
+      "sentiment": "neutral",
+      "marketSnapshot": {
+        "priceUsd": 49944,
+        "change24h": 1.64,
+        "low24h": 49047,
+        "high24h": 50705,
+        "fngVal": 15,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 50705,
+        "resistance1": 50000,
+        "support1": 49047,
+        "support2": 48000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company",
+          "url": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "It’s time to update the store-of-value definition in the age of AI and hacking",
+          "url": "https://www.coindesk.com/opinion/2026/12/25/it-s-time-to-update-the-store-of-value-definition-in-the-age-of-ai-and-hacking"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Coinbase exploited for more than $80 million through deposit-processing bug",
+          "url": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "The SEC is breaking down the barriers between Wall Street and crypto",
+          "url": "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
+          "url": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
+          "url": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 5만 달러 터치와 산타 랠리 속 시장 진단",
+          "summary": "비트코인이 2주 만에 5만 달러를 터치하며 산타 랠리 기대감을 높이고 있으나, 공포·탐욕 지수는 15로 극단적 공포 상태를 유지하고 있습니다. 코인베이스 익스플로잇 이슈와 글래스노드의 시장 바닥 경고 등 혼조세가 이어지고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인이 24시간 범위인 49,047달러에서 50,705달러 사이를 오가며 1.64% 상승한 49,944달러를 기록해 5만 달러선을 회복했습니다. 이와 함께 크리스마스 연휴 기간 코인베이스가 8,000만 달러 이상의 예치 처리 버그로 익스플로잇 피해를 입었으나 사용자 자산은 안전하다고 확인되었습니다.",
+            "macroLink": "러시아 최대 은행 스베르방크의 모든 고객 대상 비트코인 거래 개시 및 SEC의 월스트리트와 크립토 간 장벽 완화 움직임이 전해졌습니다. 그러나 거시적 지표와 온체인 데이터 상 글래스노드는 시장의 최종 바닥이 아직 확인되지 않았을 수 있다고 경고하고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 비트코인이 5만 달러 저항선을 확실히 돌파하고 안착하는지, 혹은 49,047달러의 지지선 테스트가 재발하는지 모니터링해야 합니다. 극단적 공포(15/100) 속에서 거래소 보안 이슈와 온체인 경고가 단기 변동성을 확대할 리스크에 주의가 필요합니다."
+          },
+          "highlights": [
+            "비트코인 2주 만에 5만 달러 터치 및 24시간 내 1.64% 상승",
+            "코인베이스 크리스마스 기간 8천만 달러 규모 익스플로잇 발생",
+            "공포·탐욕 지수 15(극단적 공포) 및 글래스노드의 바닥 경고 존속"
+          ],
+          "outlook": "산타 랠리로 5만 달러선을 회복했으나 온체인 경고와 보안 이슈가 상존하므로 추가 상승 탄력과 하방 지지력을 신중히 검증해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Taps $50K Amid Santa Rally and Market Caution",
+          "summary": "Bitcoin has reclaimed the $50,000 level for the first time in two weeks, supported by holiday momentum while the Fear & Greed Index lingers at 15. Meanwhile, the market digests an $80 million Coinbase exploit and Glassnode's bottom warnings.",
+          "analysis": {
+            "keyEvents": "Bitcoin climbed 1.64% over the past 24 hours to $49,444, trading within a range of $49,047 to $50,705 and successfully tapping the $50K threshold. Concurrently, Coinbase confirmed an exploit on Christmas involving over $80 million due to a deposit-processing bug, though user funds were reported safe.",
+            "macroLink": "On the institutional and adoption front, sanctioned Russian banking giant Sberbank rolled out bitcoin trading to all clients, and the SEC continues dismantling barriers between Wall Street and crypto. Despite these moves, Glassnode cautioned that the ultimate market bottom may not be in yet, contrasting with the festive price action.",
+            "watchPoints": "Monitor whether Bitcoin can sustain its position above the $50,000 psychological level or face rejection back toward the $49,047 support. Traders should remain vigilant regarding exchange security aftermath and extreme fear sentiment (15/100) driving potential volatility."
+          },
+          "highlights": [
+            "Bitcoin touches $50K for the first time in two weeks with a 1.64% daily gain",
+            "Coinbase confirms Christmas exploit exceeding $80 million via deposit bug",
+            "Extreme Fear (15/100) persists alongside Glassnode bottom warnings"
+          ],
+          "outlook": "The Santa rally has pushed prices back to key psychological levels, but fundamental security concerns and structural warnings require cautious risk management."
+        },
+        "ja": {
+          "title": "ビットコイン5万ドル回復とサンタラリー、市場の動向",
+          "summary": "ビットコインが2週間ぶりに5万ドルに到達しサンタラリーの期待が高まる一方、恐怖・強欲指数は15の極度の恐怖を維持しています。コインベースの不正流出やグラスノードの底打ち警告など、強弱材料が交錯しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは過去24時間で1.64%上昇し49,944ドルを記録、49,047ドルから50,705ドルのレンジ内で推移し5万ドルをタップしました。クリスマス期間中にはコインベースが入金処理の不具合により8,000万ドル以上の不正流出被害に遭ったことが確認されましたが、ユーザー資産は安全と発表されています。",
+            "macroLink": "ロシアのロシア大手銀行ズベルバンクが全顧客向けにビットコイン取引を開始し、SECがウォール街と暗号資産の垣根を低くする動きを見せています。しかし、グラスノードは市場の底入れがまだ完了していない可能性を警告しており、楽観論に慎重な姿勢を促しています。",
+            "watchPoints": "今後6〜24時間は、5万ドルのレジスタンスを維持できるか、あるいは49,047ドルのサポートテストに戻るかが焦点となります。極度の恐怖心理（15）と取引所のセキュリティ問題が短期的ボラティリティを高めるリスクに警戒が必要です。"
+          },
+          "highlights": [
+            "ビットコインが2週間ぶりに5万ドルをタッチ、24時間で1.64%高",
+            "コインベースでクリスマスに8,000万ドル超の不正流出が発生",
+            "恐怖・強欲指数15の極度の恐怖とグラスノードの底打ち未確定警告"
+          ],
+          "outlook": "サンタラリーによる上昇が見られるものの、セキュリティ問題やオンチェーン上の警戒感から、慎重な市場監視が求められます。"
+        },
+        "zh": {
+          "title": "比特币触及5万美元与圣诞反弹中的市场洞察",
+          "summary": "比特币两周来首次触及5万美元大关，圣诞反弹行情显现，但恐惧与贪婪指数仍处于15的极度恐惧区间。市场同时消化了Coinbase遭黑客攻击事件及Glassnode关于市场底部未稳的警告。",
+          "analysis": {
+            "keyEvents": "比特币在过去24小时内上涨1.64%至49,944美元，交易区间位于49,047美元至50,705美元之间。与此同时，Coinbase证实其在圣诞节期间因存款处理漏洞遭到超过8000万美元的攻击，但官方称用户资金安全。",
+            "macroLink": "在宏观与机构采用方面，受制裁的俄罗斯银行业巨头联邦储蓄银行（Sberbank）向所有客户推出了比特币交易，SEC也在不断打破华尔街与加密货币之间的壁垒。尽管如此，Glassnode警告称市场真正底部可能尚未到来，与短期的节日反弹形成对比。",
+            "watchPoints": "在未来6至24小时内，需密切关注比特币能否稳守5万美元关口，或是回落测试49,047美元的支撑位。在极度恐惧（15/100）的市场情绪下，交易所安全事件的后续影响可能引发额外的波动风险。"
+          },
+          "highlights": [
+            "比特币两周来首次触及5万美元，24小时上涨1.64%",
+            "Coinbase证实圣诞期间发生超8000万美元存款漏洞攻击",
+            "极度恐惧情绪（15/100）持续，Glassnode发出底部未明警告"
+          ],
+          "outlook": "尽管价格因圣诞反弹回升至关键心理关口，但安全漏洞与链上警告表明市场仍需保持风险防范意识。"
+        }
+      }
+    },
     {
       "id": "2026-12-26-0224",
       "slug": "2026-12-26-0224",
