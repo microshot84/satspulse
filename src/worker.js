@@ -7,7 +7,7 @@ async function getJson(url, ms = 5000, extra = {}) {
   return r.json();
 }
 
-const UA = 'Mozilla/5.0 (compatible; SatsPulse/1.0; +https://satspulse.com)';
+const UA = 'Mozilla/5.0 (compatible; SatsPulse/1.0; +https://satspulse.net)';
 const FX_KEYS = ['USD', 'KRW', 'JPY', 'CNY', 'EUR', 'GBP', 'CAD', 'SEK', 'CHF'];
 const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
 
