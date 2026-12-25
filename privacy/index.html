@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" id="meta-color-scheme" content="light only" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
   <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
      crossorigin="anonymous"></script>
@@ -48,7 +48,7 @@
 
   <style>
     :root, :root[data-theme="light"] {
-      color-scheme: light only;
+      color-scheme: light;
       --bg: #FAFAFA;
       --bg-card: #FFFFFF;
       --bg-subtle: #F3F4F6;
@@ -58,6 +58,7 @@
       --border: #E5E7EB;
       --border-soft: #F3F4F6;
       --btc: #F7931A;
+      --accent: #F7931A;
       --btc-deep: #D97706;
       --btc-tint: rgba(247, 147, 26, 0.09);
       --btc-border: rgba(247, 147, 26, 0.28);
@@ -74,7 +75,7 @@
     }
 
     :root[data-theme="dark"], [data-theme="dark"] {
-      color-scheme: dark only;
+      color-scheme: dark;
       --bg: #0B0E14;
       --bg-card: #131822;
       --bg-subtle: #1B2230;
@@ -84,6 +85,7 @@
       --border: #1F2937;
       --border-soft: #18202F;
       --btc: #F7931A;
+      --accent: #F7931A;
       --btc-deep: #FB923C;
       --btc-tint: rgba(247, 147, 26, 0.12);
       --btc-border: rgba(247, 147, 26, 0.34);
@@ -112,6 +114,7 @@
     }
     a { color: inherit; text-decoration: none; }
     button { cursor: pointer; border: none; background: none; color: inherit; font-family: var(--font-sans); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
     .pulse-mini-ico { flex-shrink: 0; display: inline-block; }
@@ -350,8 +353,15 @@
       line-height: 1.6;
     }
 
-    @media (max-width: 720px) {
+    .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+    .mobile-quick-track { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 8px 14px; scrollbar-width: none; -ms-overflow-style: none; }
+    .mobile-quick-track::-webkit-scrollbar { display: none; }
+    .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
+    .mobile-quick-chip:hover, .mobile-quick-chip.active { color: var(--btc-deep); background: var(--btc-tint); border-color: var(--btc-border); }
+
+    @media (max-width: 780px) {
       .nav-links { display: none; }
+      .mobile-quick-nav { display: block; }
     }
     @media (max-width: 520px) {
       .container { padding: 0 14px; }
@@ -381,12 +391,12 @@
 
       <div class="header-controls">
         <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ko">한</button>
-          <button type="button" class="lang-btn" data-lang="ja">日</button>
-          <button type="button" class="lang-btn" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
           <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
           </svg>
@@ -397,6 +407,14 @@
         </button>
       </div>
     </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="../" class="mobile-quick-chip active" data-i18n="navBackDash">← 실시간 대시보드</a>
+        <a href="../about/" class="mobile-quick-chip" data-i18n="navAbout">서비스 소개 · 데이터 기준</a>
+        <a href="../briefings/" class="mobile-quick-chip" data-i18n="navBriefings">브리핑 아카이브</a>
+        <a href="../weekly/" class="mobile-quick-chip" data-i18n="footerWeekly">주간 리포트</a>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -585,10 +603,11 @@
     function applyTheme(next) {
       theme = next;
       document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'only light';
+      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
       const mc = $('meta-color-scheme'), mt = $('meta-theme-color');
-      if (mc) mc.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
+      if (mc) mc.setAttribute('content', theme === 'dark' ? 'dark light' : 'light dark');
       if (mt) mt.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
+      if ($('theme-toggle')) $('theme-toggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', theme);
       $('icon-moon').classList.toggle('hidden', theme === 'dark');
       $('icon-sun').classList.toggle('hidden', theme !== 'dark');
@@ -606,7 +625,9 @@
         if (typeof d[k] === 'string') el.textContent = d[k];
       });
       document.querySelectorAll('.lang-btn').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
 
       $('policy-list').innerHTML = d.sections.map(([h, p, isDisc]) => `

@@ -29,11 +29,17 @@ function fmtUsd(n) {
   return '$' + Math.round(n).toLocaleString('en-US');
 }
 
+function safeExternalUrl(u) {
+  const raw = String(u == null ? '' : u).trim();
+  return /^https?:\/\//i.test(raw) ? esc(raw) : '#';
+}
+
 const SHARED_CSS = `
-  :root {
+  :root, :root[data-theme="light"] {
+    color-scheme: light;
     --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
     --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
-    --btc: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
     --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
     --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
     --header-bg: rgba(255, 255, 255, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -41,31 +47,46 @@ const SHARED_CSS = `
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Inter', monospace;
   }
-  [data-theme="dark"] {
+  :root[data-theme="dark"], [data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
     --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
-    --btc: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
     --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
     --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
     --header-bg: rgba(11, 14, 20, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
   a { color: inherit; text-decoration: none; }
   button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .tabular { font-variant-numeric: tabular-nums; }
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
   .brand-accent { color: var(--btc-deep); }
-  .controls { display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; align-items: center; gap: 16px; }
+  .nav-links a { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.15s ease; }
+  .nav-links a:hover, .nav-links a.is-current { color: var(--btc-deep); }
+  .nav-links a.is-current { font-weight: 800; }
+  .nav-dash-btn { padding: 4px 11px; border-radius: 999px; background: var(--btc-tint); border: 1px solid var(--btc-border); color: var(--btc-deep) !important; font-weight: 700 !important; }
+  .nav-dash-btn:hover { background: var(--btc); color: #FFFFFF !important; border-color: var(--btc); }
+  .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
   .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
   .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
   .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+  .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+  .mobile-quick-track { display: flex; align-items: center; gap: 6px; padding: 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mobile-quick-track::-webkit-scrollbar { display: none; }
+  .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
+  .mobile-quick-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .mobile-quick-chip.active { background: var(--btc-tint); border-color: var(--btc-border); color: var(--btc-deep); }
   main { flex: 1; padding: 28px 0 56px; }
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
   .breadcrumb a:hover { color: var(--btc-deep); }
@@ -118,7 +139,16 @@ const SHARED_CSS = `
   .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  @media (max-width: 920px) {
+    .nav-links { gap: 11px; }
+    .nav-links a { font-size: 12px; }
+  }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: block; }
+  }
   @media (max-width: 720px) {
+    .container, .header-container { padding: 0 14px; }
     .card { padding: 20px 18px; }
     h1 { font-size: 22px; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -128,6 +158,8 @@ const SHARED_CSS = `
 
 function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, clientScript }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  const isBriefings = String(canonicalPath || '').startsWith('/briefings/');
+  const isWeekly = String(canonicalPath || '').startsWith('/weekly/');
   const jsonLdTags = (jsonLdList || [])
     .map((obj) => `<script type="application/ld+json">${safeJsonForScript(obj)}</script>`)
     .join('\n  ');
@@ -137,6 +169,8 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
+  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>
   <title>${esc(title)}</title>
   <meta name="naver-site-verification" content="${NAVER_VERIFICATION}" />
@@ -162,7 +196,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
 </head>
 <body>
   <header>
-    <div class="container header-inner">
+    <div class="header-container header-inner">
       <a href="/" class="brand-link">
         <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
           <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
@@ -172,16 +206,35 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
         </svg>
         <span>Sats<span class="brand-accent">Pulse</span></span>
       </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/" class="nav-dash-btn" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/#tools" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/"${isBriefings ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/"${isWeekly ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/about/" data-shell-i18n="about">SatsPulse란?</a>
+      </nav>
       <div class="controls">
         <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ko">한</button>
-          <button type="button" class="lang-btn" data-lang="ja">日</button>
-          <button type="button" class="lang-btn" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">◐</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">◐</button>
       </div>
     </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="/" class="mobile-quick-chip" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/#tools" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" class="mobile-quick-chip${isBriefings ? ' active' : ''}"${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" class="mobile-quick-chip${isWeekly ? ' active' : ''}"${isWeekly ? ' aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/#events" class="mobile-quick-chip" data-shell-i18n="events">일정 · 가이드</a>
+        <a href="/about/" class="mobile-quick-chip" data-shell-i18n="about">SatsPulse란?</a>
+      </div>
+    </nav>
   </header>
   <main>
     <div class="container">
@@ -191,7 +244,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a></span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></span>
     </div>
   </footer>
   <script>
@@ -202,13 +255,42 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
     let curTheme = safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light';
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
+    const SHELL_NAV_I18N = {
+      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?' },
+      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About' },
+      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは' },
+      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse' }
+    };
+
+    function syncShellNav(lang) {
+      const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
+      document.querySelectorAll('[data-shell-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-shell-i18n');
+        if (navDict[key]) el.textContent = navDict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
+    }
+
     function applyTheme(t) {
       curTheme = t;
       document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light';
+      const mc = document.getElementById('meta-color-scheme');
+      const mt = document.getElementById('meta-theme-color');
+      if (mc) mc.setAttribute('content', t === 'dark' ? 'dark light' : 'light dark');
+      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
+      const tb = document.getElementById('theme-toggle');
+      if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', t);
     }
     document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => syncShellNav(b.getAttribute('data-lang'))));
     applyTheme(curTheme);
+    syncShellNav(curLang);
 
     ${clientScript || ''}
   })();
@@ -279,7 +361,7 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
     : '<section class="hidden"><h2 id="lbl-faq"></h2><div class="faq-list" id="rp-faq"></div></section>';
 
   const sourcesHtml = Array.isArray(report.topSources) && report.topSources.length
-    ? `<div class="sources"><h4 id="lbl-sources">주요 참고 출처</h4><div class="source-chips">${report.topSources.map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
+    ? `<div class="sources"><h4 id="lbl-sources">주요 참고 출처</h4><div class="source-chips">${report.topSources.map((s) => `<a class="source-chip" href="${safeExternalUrl(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
     : '';
 
   const pagerHtml = `
@@ -338,7 +420,7 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
       curLang = lang;
       document.documentElement.lang = lang;
       safeSet('sp_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      syncShellNav(lang);
       const loc = REPORT_CONTENT[lang] || REPORT_CONTENT.ko || REPORT_CONTENT.en || {};
       const lb = LABELS[lang] || LABELS.ko;
       document.getElementById('rp-sent').textContent = (lb.sent && lb.sent[SENT_KEY]) || SENT_KEY;
@@ -433,7 +515,7 @@ export function renderWeeklyHub(reports) {
       curLang = lang;
       document.documentElement.lang = lang;
       safeSet('sp_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      syncShellNav(lang);
       if (!ITEMS.length) return;
       document.getElementById('hub-grid').innerHTML = ITEMS.map((w) => {
         const sc = w.sentiment === 'bullish' ? 'pill-green' : (w.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');
@@ -488,7 +570,7 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
     : '<div class="takeaways hidden"><h3 id="lbl-hl"></h3><ul id="bp-hl"></ul></div>';
 
   const sourcesHtml = Array.isArray(briefing.sources) && briefing.sources.length
-    ? `<div class="sources"><h4 id="lbl-src">참고 뉴스 출처</h4><div class="source-chips">${briefing.sources.map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
+    ? `<div class="sources"><h4 id="lbl-src">참고 뉴스 출처</h4><div class="source-chips">${briefing.sources.map((s) => `<a class="source-chip" href="${safeExternalUrl(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
     : '';
 
   const bodyHtml = `
@@ -537,7 +619,7 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
       curLang = lang;
       document.documentElement.lang = lang;
       safeSet('sp_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      syncShellNav(lang);
       const loc = BP_CONTENT[lang] || BP_CONTENT.ko || BP_CONTENT.en || {};
       const lb = LABELS[lang] || LABELS.ko;
       document.getElementById('bp-sess').textContent = BP_SESSION[lang] || BP_SESSION.ko || 'AI Briefing';
@@ -661,7 +743,7 @@ export function renderBriefingsHub(briefings) {
         curLang = lang;
         document.documentElement.lang = lang;
         safeSet('sp_lang', lang);
-        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+        syncShellNav(lang);
         if (!BP_ITEMS.length) return;
         document.getElementById('bp-hub-grid').innerHTML = BP_ITEMS.map((b) => {
           const sc = b.sentiment === 'bullish' ? 'pill-green' : (b.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');

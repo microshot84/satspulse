@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
+  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695" crossorigin="anonymous"></script>
   <title>비트코인 49,000달러 회복 시도 속 긴축 우려 공존 | SatsPulse AI Briefing</title>
   <meta name="naver-site-verification" content="e79098995f21bea1d3910b74cd85fd2cdf889e6c" />
@@ -25,10 +27,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
-  :root {
+  :root, :root[data-theme="light"] {
+    color-scheme: light;
     --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
     --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
-    --btc: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
     --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
     --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
     --header-bg: rgba(255, 255, 255, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -36,31 +39,46 @@
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Inter', monospace;
   }
-  [data-theme="dark"] {
+  :root[data-theme="dark"], [data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
     --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
-    --btc: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
     --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
     --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
     --header-bg: rgba(11, 14, 20, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
   a { color: inherit; text-decoration: none; }
   button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .tabular { font-variant-numeric: tabular-nums; }
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
   .brand-accent { color: var(--btc-deep); }
-  .controls { display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; align-items: center; gap: 16px; }
+  .nav-links a { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.15s ease; }
+  .nav-links a:hover, .nav-links a.is-current { color: var(--btc-deep); }
+  .nav-links a.is-current { font-weight: 800; }
+  .nav-dash-btn { padding: 4px 11px; border-radius: 999px; background: var(--btc-tint); border: 1px solid var(--btc-border); color: var(--btc-deep) !important; font-weight: 700 !important; }
+  .nav-dash-btn:hover { background: var(--btc); color: #FFFFFF !important; border-color: var(--btc); }
+  .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
   .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
   .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
   .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+  .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+  .mobile-quick-track { display: flex; align-items: center; gap: 6px; padding: 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mobile-quick-track::-webkit-scrollbar { display: none; }
+  .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
+  .mobile-quick-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .mobile-quick-chip.active { background: var(--btc-tint); border-color: var(--btc-border); color: var(--btc-deep); }
   main { flex: 1; padding: 28px 0 56px; }
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
   .breadcrumb a:hover { color: var(--btc-deep); }
@@ -113,7 +131,16 @@
   .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  @media (max-width: 920px) {
+    .nav-links { gap: 11px; }
+    .nav-links a { font-size: 12px; }
+  }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: block; }
+  }
   @media (max-width: 720px) {
+    .container, .header-container { padding: 0 14px; }
     .card { padding: 20px 18px; }
     h1 { font-size: 22px; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -123,7 +150,7 @@
 </head>
 <body>
   <header>
-    <div class="container header-inner">
+    <div class="header-container header-inner">
       <a href="/" class="brand-link">
         <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
           <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
@@ -133,16 +160,35 @@
         </svg>
         <span>Sats<span class="brand-accent">Pulse</span></span>
       </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/" class="nav-dash-btn" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/#tools" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" class="is-current" aria-current="page" data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/about/" data-shell-i18n="about">SatsPulse란?</a>
+      </nav>
       <div class="controls">
         <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ko">한</button>
-          <button type="button" class="lang-btn" data-lang="ja">日</button>
-          <button type="button" class="lang-btn" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">◐</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">◐</button>
       </div>
     </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="/" class="mobile-quick-chip" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/#tools" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" class="mobile-quick-chip active" aria-current="page" data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" class="mobile-quick-chip" data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/#events" class="mobile-quick-chip" data-shell-i18n="events">일정 · 가이드</a>
+        <a href="/about/" class="mobile-quick-chip" data-shell-i18n="about">SatsPulse란?</a>
+      </div>
+    </nav>
   </header>
   <main>
     <div class="container">
@@ -185,7 +231,7 @@
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a></span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></span>
     </div>
   </footer>
   <script>
@@ -196,13 +242,42 @@
     let curTheme = safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light';
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
+    const SHELL_NAV_I18N = {
+      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?' },
+      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About' },
+      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは' },
+      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse' }
+    };
+
+    function syncShellNav(lang) {
+      const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
+      document.querySelectorAll('[data-shell-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-shell-i18n');
+        if (navDict[key]) el.textContent = navDict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
+    }
+
     function applyTheme(t) {
       curTheme = t;
       document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light';
+      const mc = document.getElementById('meta-color-scheme');
+      const mt = document.getElementById('meta-theme-color');
+      if (mc) mc.setAttribute('content', t === 'dark' ? 'dark light' : 'light dark');
+      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
+      const tb = document.getElementById('theme-toggle');
+      if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', t);
     }
     document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => syncShellNav(b.getAttribute('data-lang'))));
     applyTheme(curTheme);
+    syncShellNav(curLang);
 
     
     const BP_CONTENT = {"ko":{"title":"비트코인 49,000달러 회복 시도 속 긴축 우려 공존","summary":"비트코인이 24시간 동안 4.22% 상승하며 49,091달러를 기록했으나, 5만 달러 돌파에 실패하고 긴축 우려와 맞물려 팽팽한 박스권을 형성하고 있습니다. 공포·탐욕 지수는 13으로 극단적 공포 상태를 지속하고 있습니다.","analysis":{"keyEvents":"비트코인은 최근 46,890달러에서 49,965달러 사이의 좁은 변동폭 속에서 움직이며 5만 달러 테스트 직후 소폭 조정을 받고 있습니다. 시장은 최근의 낙폭 이후 타이트한 삼각 수렴 패턴을 형성하며 방향성을 모색하는 국면에 진입했습니다.","macroLink":"최근 인플레이션 데이터가 추가적인 금리 인상 가능성을 시사하면서 위험자산 전반에 하방 압력을 가하고 있습니다. 글로벌 지정학적 긴장은 다소 완화되었으나, 매파적인 통화정책 우려가 공포·탐욕 지수 13의 극단적 투자심리를 유지시키고 있습니다.","watchPoints":"향후 6~24시간 동안 46,890달러의 1차 지지선 방어 여부와 50,000달러 저항선 돌파 시도가 가장 중요한 관전 포인트입니다. 추가 인플레이션 지표와 연준의 정책 경로에 따른 거시경제 변동성에 철저한 대비가 필요합니다."},"highlights":["비트코인 24시간 기준 4.22% 반등한 49,091달러 기록","공포·탐욕 지수 13(극단적 공포)로 시장 심리 위축 지속","인플레이션 데이터 기반 추가 금리 인상 우려가 상단 제한"],"outlook":"단기 반등 시도가 이어지고 있으나 인플레이션 우려와 극단적 공포 심리로 인해 5만 달러 안착 전까지는 변동성 장세가 지속될 것으로 전망됩니다."},"en":{"title":"Bitcoin Tests $49K Resistance Amid Persistent Inflation Fears","summary":"Bitcoin gained 4.22% over 24 hours to reach $49,091, failing to breach the $50,000 milestone as inflation concerns loom. The Crypto Fear \u0026 Greed Index remains locked in 'Extreme Fear' at 13/100.","analysis":{"keyEvents":"Bitcoin traded within a 24-hour range of $46,890 to $49,965, coiling in a tight range after failing its recent push toward $50,000. Market structure shows the asset consolidating following its prior steep correction from $60,000.","macroLink":"Recent inflation data pointing toward potential further rate hikes has capped aggressive upside momentum. While global tensions have somewhat eased, macro tightening fears keep the Fear \u0026 Greed Index depressed at 13.","watchPoints":"Monitor whether BTC can defend the $46,890 support level over the next 6-24 hours while attempting another run at the psychological $50,000 resistance. Watch for any unexpected macro data releases that could trigger sudden volatility."},"highlights":["BTC trades at $49,091, up 4.22% over the last 24 hours","Fear \u0026 Greed Index stays at 13/100 reflecting extreme investor caution","Inflation data points to potential further rate hikes, capping rallies"],"outlook":"The market remains range-bound with a defensive posture as macro headwinds and persistent rate hike fears challenge sustained bullish momentum."},"ja":{"title":"ビットコイン49,000ドル近辺で推移、利上げへの懸念が重荷に","summary":"ビットコインは24時間で4.22%上昇し49,091ドルを記録したものの、5万ドルの壁を突破できずにもみ合っています。市場の恐怖・貪欲指数は13の極端な恐怖状態を維持しています。","analysis":{"keyEvents":"ビットコインは直近24時間で4,6890ドルから49,965ドルのレンジ内で推移し、5万ドル手前での上値の重さを確認しました。6万ドルからの下落以降、タイトな保ち合いを形成し方向性を模索しています。","macroLink":"インフレデータが追加利上げの可能性を示唆したことで、リスク資産全体に慎重ムードが広がっています。地政学リスクはやや後退したものの、タカ派的な金融政策への懸念が恐怖指数を13に釘付けにしています。","watchPoints":"今後6〜24時間は46,890ドルのサポートライン維持と、50,000ドルのレジスタンス再挑戦の動向に注目が必要です。マクロ経済指標の発表に伴う突発的な変動リスクに警戒が求められます。"},"highlights":["BTCは過去24時間で4.22%高の49,091ドルを記録","恐怖・貪欲指数は13で極端な心理的萎縮が継続","インフレデータを受けた追加利上げ懸念が上値を抑制"],"outlook":"短期的な反発の動きはあるものの、マクロ経済の不確実性と極端な市場心理が重なり、当面は慎重な値動きが続く見通しです。"},"zh":{"title":"比特币测试49,000美元阻力，通胀担忧压制上涨动能","summary":"比特币24小时内上涨4.22%至49,091美元，未能突破5万美元关口，在通胀数据预示更多加息的背景下窄幅震荡。恐慌与贪婪指数维持在13的极度恐慌水平。","analysis":{"keyEvents":"比特币在24小时内交投于46,890美元至49,965美元之间，在试探5万美元未果后呈盘整态势。此前自6万美元暴跌后，市场目前正处于紧密三角形态的蓄势或方向选择期。","macroLink":"最新的通胀数据指向可能进一步加息，给整体风险资产带来宏观压力。尽管全球紧张局势有所缓解，但偏鹰派的货币政策预期令市场情绪保持在13的极度恐慌状态。","watchPoints":"未来6至24小时需重点观察46,890美元支撑位的有效性，以及多头是否会再度尝试冲击5万美元关口。密切关注宏观经济动态带来的潜在波动风险。"},"highlights":["比特币现报49,091美元，24小时涨幅4.22%","恐慌与贪婪指数报13，市场情绪处于极度恐慌","通胀数据暗示潜在加息，压制比特币冲高空间"],"outlook":"在宏观紧缩预期与极度恐慌情绪交织下，市场短期内或将继续维持区间震荡，等待更明确的催化剂突破方向。"}};
@@ -219,7 +294,7 @@
       curLang = lang;
       document.documentElement.lang = lang;
       safeSet('sp_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      syncShellNav(lang);
       const loc = BP_CONTENT[lang] || BP_CONTENT.ko || BP_CONTENT.en || {};
       const lb = LABELS[lang] || LABELS.ko;
       document.getElementById('bp-sess').textContent = BP_SESSION[lang] || BP_SESSION.ko || 'AI Briefing';

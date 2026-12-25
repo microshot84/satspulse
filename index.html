@@ -137,7 +137,7 @@
   <style>
     /* ==================== DESIGN TOKENS ==================== */
     :root, :root[data-theme="light"] {
-      color-scheme: light only;
+      color-scheme: light;
       --bg: #FAFAFA;
       --bg-card: #FFFFFF;
       --bg-subtle: #F3F4F6;
@@ -149,6 +149,7 @@
       --border: #E5E7EB;
       --border-soft: #F3F4F6;
       --btc: #F7931A;
+      --accent: #F7931A;
       --btc-deep: #D97706;
       --btc-tint: rgba(247, 147, 26, 0.08);
       --btc-border: rgba(247, 147, 26, 0.25);
@@ -173,7 +174,7 @@
     }
 
     :root[data-theme="dark"], [data-theme="dark"] {
-      color-scheme: dark only;
+      color-scheme: dark;
       --bg: #0B0E14;
       --bg-card: #131822;
       --bg-subtle: #1B2230;
@@ -185,6 +186,7 @@
       --border: #1F2937;
       --border-soft: #18202F;
       --btc: #F7931A;
+      --accent: #F7931A;
       --btc-deep: #FB923C;
       --btc-tint: rgba(247, 147, 26, 0.12);
       --btc-border: rgba(247, 147, 26, 0.32);
@@ -205,7 +207,7 @@
 
     /* ==================== BASE & RESET ==================== */
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background-color: var(--bg); }
+    html { scroll-behavior: smooth; background-color: var(--bg); overflow-x: clip; }
     body {
       margin: 0;
       font-family: var(--font-sans);
@@ -218,11 +220,19 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: clip;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
     a { color: inherit; text-decoration: none; }
     button, input, select, table { font-family: var(--font-sans); }
     button { cursor: pointer; border: none; background: none; color: inherit; }
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     .tabular { font-variant-numeric: tabular-nums; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .nowrap { white-space: nowrap; }
@@ -829,9 +839,14 @@
       cursor: pointer;
       outline: none;
       max-width: 100%;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .sp-tool-select:focus { border-color: var(--btc); }
+    .sp-tool-select:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
     .sp-tool-meta {
       display: flex;
       justify-content: space-between;
@@ -872,11 +887,15 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 12px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
     .sp-tool-input-box:focus-within {
       border-color: var(--btc);
       background: var(--bg-card);
+    }
+    .sp-tool-input-box:has(input:focus-visible) {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
     }
     .sp-tool-input-box.is-sats {
       background: var(--btc-tint);
@@ -885,7 +904,8 @@
     .sp-tool-input-box.is-sats:focus-within {
       border-color: var(--btc);
     }
-    .sp-tool-input-box input {
+    .sp-tool-input-box input,
+    .sp-tool-input {
       width: 100%;
       min-width: 0;
       background: transparent;
@@ -896,6 +916,14 @@
       font-size: 15px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+    }
+    .sp-tool-input:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--accent);
+      border-radius: 4px;
+    }
+    .sp-tool-input-box:has(input:focus-visible) .sp-tool-input:focus-visible {
+      box-shadow: none;
     }
     .sp-tool-input-box.is-sats input {
       color: var(--btc-deep);
@@ -1052,8 +1080,14 @@
       font-weight: 700;
       text-align: right;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .sp-tool-holding-input:focus { border-color: var(--btc); }
+    .sp-tool-holding-input:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
     .sp-tool-holding-val {
       font-family: var(--font-mono);
       font-size: 14px;
@@ -2433,14 +2467,52 @@
       flex-wrap: wrap;
       flex-shrink: 0;
     }
+    .mobile-quick-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--header-bg);
+    }
+    .mobile-quick-track {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 14px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mobile-quick-track::-webkit-scrollbar { display: none; }
+    .mobile-quick-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .mobile-quick-chip:hover,
+    .mobile-quick-chip.active {
+      color: var(--btc-deep);
+      background: var(--btc-tint);
+      border-color: var(--btc-border);
+    }
     @media (max-width: 1080px) {
       .nav-links { gap: 14px; }
       .nav-links a { font-size: 13px; }
       .nav-about-pill { padding: 4px 10px; font-size: 12px !important; }
     }
     @media (max-width: 780px) {
+      .mobile-quick-nav { display: block; }
       .mobile-about-pill { display: inline-flex; }
       .event-date-sub { min-height: 0; }
+      section[id] { scroll-margin-top: 118px !important; }
     }
     @media (max-width: 520px) {
       .tf-btn { padding: 5px 8px; font-size: 11.5px; }
@@ -2482,12 +2554,12 @@
 
       <div class="header-controls">
         <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ko">한</button>
-          <button type="button" class="lang-btn" data-lang="ja">日</button>
-          <button type="button" class="lang-btn" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
           <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
           </svg>
@@ -2498,6 +2570,18 @@
         </button>
       </div>
     </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="#overview" class="mobile-quick-chip active" aria-current="location" data-i18n="navOverview">대시보드</a>
+        <a href="#marketcap" class="mobile-quick-chip" data-i18n="navMarketCap">시총 순위</a>
+        <a href="#tools" class="mobile-quick-chip" data-i18n="navTools">계산기</a>
+        <a href="#briefing" class="mobile-quick-chip" data-i18n="navBriefing">브리핑</a>
+        <a href="#events" class="mobile-quick-chip" data-i18n="navEvents">일정 · 가이드</a>
+        <a href="#archive" class="mobile-quick-chip" data-i18n="navArchive">뉴스 아카이브</a>
+        <a href="./weekly/" class="mobile-quick-chip" data-i18n="footerWeekly">주간 리포트</a>
+        <a href="./about/" class="mobile-quick-chip" data-i18n="navAbout">SatsPulse란?</a>
+      </div>
+    </nav>
   </header>
 
   <!-- ==================== MAIN ==================== -->
@@ -2534,7 +2618,7 @@
           <!-- KPI 2: 24h Range -->
           <div class="card card-pad kpi-card">
             <div class="kpi-top">
-              <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiRange">24시간 변동폭</span><button type="button" class="info-tip-btn" data-tip="range" aria-label="Info">?</button></span>
+              <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiRange">24시간 변동폭</span><button type="button" class="info-tip-btn" data-tip="range" aria-label="Info" aria-expanded="false">?</button></span>
               <span class="pill pill-orange" data-i18n="kpiSpot">현물</span>
             </div>
             <div style="margin-top: 18px;">
@@ -2557,7 +2641,7 @@
           <!-- KPI 3: Fear & Greed -->
           <div class="card card-pad kpi-card">
             <div class="kpi-top">
-              <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiFng">공포 · 탐욕 지수</span><button type="button" class="info-tip-btn" data-tip="fng" aria-label="Info">?</button></span>
+              <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiFng">공포 · 탐욕 지수</span><button type="button" class="info-tip-btn" data-tip="fng" aria-label="Info" aria-expanded="false">?</button></span>
               <span class="pill pill-orange" id="fng-pill">--</span>
             </div>
             <div class="kpi-val tabular">
@@ -2574,7 +2658,7 @@
             <!-- KO: Kimchi Premium & USD/KRW -->
             <div id="kpi-kimchi">
               <div class="kpi-top">
-                <span class="label-with-tip"><span class="kpi-label">김치프리미엄 (업비트)</span><button type="button" class="info-tip-btn" data-tip="kimp" aria-label="Info">?</button></span>
+                <span class="label-with-tip"><span class="kpi-label">김치프리미엄 (업비트)</span><button type="button" class="info-tip-btn" data-tip="kimp" aria-label="Info" aria-expanded="false">?</button></span>
                 <span class="pill pill-orange tabular" id="kimp-pill">--</span>
               </div>
               <div class="kv-list tabular">
@@ -2587,7 +2671,7 @@
             <!-- EN: Global Macro (DXY · Dominance · Spot Vol) -->
             <div id="kpi-dominance" class="hidden">
               <div class="kpi-top">
-                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiMacroEn">GLOBAL MACRO · DXY</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info">?</button></span>
+                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiMacroEn">GLOBAL MACRO · DXY</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info" aria-expanded="false">?</button></span>
                 <span class="pill pill-blue tabular" id="en-dxy-pill">DXY --</span>
               </div>
               <div class="kv-list tabular">
@@ -2603,7 +2687,7 @@
             <!-- JA: JPY ATH Distance & USD/JPY -->
             <div id="kpi-ja" class="hidden">
               <div class="kpi-top">
-                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiJaAth">円建て ATH 比較</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info">?</button></span>
+                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiJaAth">円建て ATH 比較</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info" aria-expanded="false">?</button></span>
                 <span class="pill pill-orange tabular" id="ja-ath-pill">--</span>
               </div>
               <div class="kpi-val tabular" style="font-size: 21px; margin-top: 10px;" id="ja-btc-jpy">¥--</div>
@@ -2619,7 +2703,7 @@
             <!-- ZH: Asia Session & Liquidity -->
             <div id="kpi-zh" class="hidden">
               <div class="kpi-top">
-                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiZhAsia">亚洲盘 · 流动性</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info">?</button></span>
+                <span class="label-with-tip"><span class="kpi-label" data-i18n="kpiZhAsia">亚洲盘 · 流动性</span><button type="button" class="info-tip-btn" data-tip="dxy" aria-label="Info" aria-expanded="false">?</button></span>
                 <span class="pill pill-orange tabular" id="zh-session-pill">--</span>
               </div>
               <div class="kv-list tabular">
@@ -2652,11 +2736,11 @@
             <p class="section-sub" data-i18n="chartSubtitle">기간별 비트코인 현물 가격 흐름 (USD)</p>
           </div>
           <div class="tf-group">
-            <button type="button" class="tf-btn active" data-tf="24H">24H</button>
-            <button type="button" class="tf-btn" data-tf="7D">7D</button>
-            <button type="button" class="tf-btn" data-tf="30D">30D</button>
-            <button type="button" class="tf-btn" data-tf="90D">90D</button>
-            <button type="button" class="tf-btn" data-tf="1Y">1Y</button>
+            <button type="button" class="tf-btn active" aria-pressed="true" data-tf="24H">24H</button>
+            <button type="button" class="tf-btn" aria-pressed="false" data-tf="7D">7D</button>
+            <button type="button" class="tf-btn" aria-pressed="false" data-tf="30D">30D</button>
+            <button type="button" class="tf-btn" aria-pressed="false" data-tf="90D">90D</button>
+            <button type="button" class="tf-btn" aria-pressed="false" data-tf="1Y">1Y</button>
           </div>
         </div>
         <div class="chart-wrap" id="chart-wrap">
@@ -2680,7 +2764,7 @@
         <div class="section-head">
           <div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span class="label-with-tip"><h2 class="section-title" data-i18n="mcapTitle">글로벌 자산 시가총액 순위</h2><button type="button" class="info-tip-btn" data-tip="mcap" aria-label="Info">?</button></span>
+              <span class="label-with-tip"><h2 class="section-title" data-i18n="mcapTitle">글로벌 자산 시가총액 순위</h2><button type="button" class="info-tip-btn" data-tip="mcap" aria-label="Info" aria-expanded="false">?</button></span>
               <span class="pill pill-orange"><span class="live-dot orange"></span> LIVE</span>
             </div>
             <p class="section-sub" data-i18n="mcapSubtitle">금·은·구리, 주요 나스닥 주식 및 일론 머스크 순자산과 비트코인 실시간 시총을 비교합니다.</p>
@@ -2744,10 +2828,10 @@
 
         <!-- Category Filters -->
         <div class="filter-row">
-          <button type="button" class="filter-pill active" data-mcap-filter="all" data-i18n="fAll">전체</button>
-          <button type="button" class="filter-pill" data-mcap-filter="near" data-i18n="fNear">BTC 인근 (±5위)</button>
-          <button type="button" class="filter-pill" data-mcap-filter="metal" data-i18n="fMetal">금속 (금·은·구리)</button>
-          <button type="button" class="filter-pill" data-mcap-filter="stock" data-i18n="fStock">나스닥 · 글로벌 주식</button>
+          <button type="button" class="filter-pill active" aria-pressed="true" data-mcap-filter="all" data-i18n="fAll">전체</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-mcap-filter="near" data-i18n="fNear">BTC 인근 (±5위)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-mcap-filter="metal" data-i18n="fMetal">금속 (금·은·구리)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-mcap-filter="stock" data-i18n="fStock">나스닥 · 글로벌 주식</button>
         </div>
 
         <!-- Ranking Table -->
@@ -2779,7 +2863,7 @@
           <article class="card card-pad sp-tool-card">
             <div class="sp-tool-head">
               <div>
-                <span class="label-with-tip"><h2 class="section-title" data-i18n="convTitle">Sats 체감 변환기</h2><button type="button" class="info-tip-btn" data-tip="sats" aria-label="Info">?</button></span>
+                <span class="label-with-tip"><h2 class="section-title" data-i18n="convTitle">Sats 체감 변환기</h2><button type="button" class="info-tip-btn" data-tip="sats" aria-label="Info" aria-expanded="false">?</button></span>
                 <p class="section-sub" data-i18n="convSub">1 BTC = 100,000,000 Sats (사토시)</p>
               </div>
               <select id="sp-conv-currency" class="sp-tool-select" aria-label="Currency">
@@ -2805,7 +2889,7 @@
                   <span data-i18n="convFiatLabel">법정화폐</span>
                 </label>
                 <div class="sp-tool-input-box">
-                  <input id="sp-conv-fiat" type="number" inputmode="decimal" min="0" step="any" value="100000" />
+                  <input id="sp-conv-fiat" class="sp-tool-input" type="number" inputmode="decimal" min="0" step="any" value="100000" />
                   <span id="sp-conv-fiat-unit" class="sp-tool-unit">KRW</span>
                 </div>
               </div>
@@ -2815,7 +2899,7 @@
                   <span>BTC</span>
                 </label>
                 <div class="sp-tool-input-box">
-                  <input id="sp-conv-btc" type="number" inputmode="decimal" min="0" step="0.0001" placeholder="0" />
+                  <input id="sp-conv-btc" class="sp-tool-input" type="number" inputmode="decimal" min="0" step="0.0001" placeholder="0" />
                   <span class="sp-tool-unit">BTC</span>
                 </div>
               </div>
@@ -2827,7 +2911,7 @@
                 <span id="sp-conv-sats-hint" class="sp-tool-hint">--</span>
               </label>
               <div class="sp-tool-input-box is-sats">
-                <input id="sp-conv-sats" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+                <input id="sp-conv-sats" class="sp-tool-input" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
                 <span class="sp-tool-unit" style="color: var(--btc-deep);">Sats</span>
               </div>
               <div id="sp-conv-presets" class="sp-tool-chips" style="margin-top: 2px;"></div>
@@ -2873,11 +2957,11 @@
               </div>
               <input id="sp-sim-slider" class="sp-tool-range" type="range" min="10" max="200" step="5" value="100" aria-label="Target Market Cap Ratio" />
               <div class="sp-tool-chips" id="sp-sim-ratio-presets">
-                <button type="button" class="sp-tool-chip" data-sim-ratio="25">25%</button>
-                <button type="button" class="sp-tool-chip" data-sim-ratio="50">50%</button>
-                <button type="button" class="sp-tool-chip active" data-sim-ratio="100">100%</button>
-                <button type="button" class="sp-tool-chip" data-sim-ratio="150">150%</button>
-                <button type="button" class="sp-tool-chip" data-sim-ratio="200">200%</button>
+                <button type="button" class="sp-tool-chip" aria-pressed="false" data-sim-ratio="25">25%</button>
+                <button type="button" class="sp-tool-chip" aria-pressed="false" data-sim-ratio="50">50%</button>
+                <button type="button" class="sp-tool-chip active" aria-pressed="true" data-sim-ratio="100">100%</button>
+                <button type="button" class="sp-tool-chip" aria-pressed="false" data-sim-ratio="150">150%</button>
+                <button type="button" class="sp-tool-chip" aria-pressed="false" data-sim-ratio="200">200%</button>
               </div>
             </div>
 
@@ -2928,7 +3012,7 @@
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span class="label-with-tip">
                   <h2 class="section-title" data-i18n="dcaTitle">적립식 매수 (DCA) 백테스트 계산기</h2>
-                  <button type="button" class="info-tip-btn" data-tip="dca" aria-label="Info">?</button>
+                  <button type="button" class="info-tip-btn" data-tip="dca" aria-label="Info" aria-expanded="false">?</button>
                 </span>
                 <span class="pill pill-orange" data-i18n="dcaBadge">실제 과거 시세 연동</span>
               </div>
@@ -2953,7 +3037,7 @@
                 <span id="dca-amount-hint" class="sp-tool-hint tabular">--</span>
               </label>
               <div class="sp-tool-input-box">
-                <input id="dca-amount" type="number" inputmode="decimal" min="1" step="any" value="100000" />
+                <input id="dca-amount" class="sp-tool-input" type="number" inputmode="decimal" min="1" step="any" value="100000" />
                 <span id="dca-amount-unit" class="sp-tool-unit">KRW</span>
               </div>
               <div id="dca-amount-presets" class="sp-tool-chips"></div>
@@ -2962,10 +3046,10 @@
             <div class="dca-control-box">
               <span class="sp-tool-label" data-i18n="dcaFreqLabel">적립 주기</span>
               <div class="dca-seg-group" id="dca-freq-group">
-                <button type="button" class="dca-seg-btn" data-dca-freq="daily" data-i18n="dcaFreqDaily">매일</button>
-                <button type="button" class="dca-seg-btn active" data-dca-freq="weekly" data-i18n="dcaFreqWeekly">매주</button>
-                <button type="button" class="dca-seg-btn" data-dca-freq="biweekly" data-i18n="dcaFreqBiweekly">격주</button>
-                <button type="button" class="dca-seg-btn" data-dca-freq="monthly" data-i18n="dcaFreqMonthly">매월</button>
+                <button type="button" class="dca-seg-btn" aria-pressed="false" data-dca-freq="daily" data-i18n="dcaFreqDaily">매일</button>
+                <button type="button" class="dca-seg-btn active" aria-pressed="true" data-dca-freq="weekly" data-i18n="dcaFreqWeekly">매주</button>
+                <button type="button" class="dca-seg-btn" aria-pressed="false" data-dca-freq="biweekly" data-i18n="dcaFreqBiweekly">격주</button>
+                <button type="button" class="dca-seg-btn" aria-pressed="false" data-dca-freq="monthly" data-i18n="dcaFreqMonthly">매월</button>
               </div>
               <span class="dca-compare-note" id="dca-freq-note">--</span>
             </div>
@@ -2973,11 +3057,11 @@
             <div class="dca-control-box">
               <span class="sp-tool-label" data-i18n="dcaHorizonLabel">투자 기간 (백테스트)</span>
               <div class="dca-seg-group cols-5" id="dca-horizon-group">
-                <button type="button" class="dca-seg-btn" data-dca-horizon="6M">6M</button>
-                <button type="button" class="dca-seg-btn" data-dca-horizon="1Y">1Y</button>
-                <button type="button" class="dca-seg-btn" data-dca-horizon="2Y">2Y</button>
-                <button type="button" class="dca-seg-btn active" data-dca-horizon="3Y">3Y</button>
-                <button type="button" class="dca-seg-btn" data-dca-horizon="5Y">5Y</button>
+                <button type="button" class="dca-seg-btn" aria-pressed="false" data-dca-horizon="6M">6M</button>
+                <button type="button" class="dca-seg-btn" aria-pressed="false" data-dca-horizon="1Y">1Y</button>
+                <button type="button" class="dca-seg-btn" aria-pressed="false" data-dca-horizon="2Y">2Y</button>
+                <button type="button" class="dca-seg-btn active" aria-pressed="true" data-dca-horizon="3Y">3Y</button>
+                <button type="button" class="dca-seg-btn" aria-pressed="false" data-dca-horizon="5Y">5Y</button>
               </div>
               <span class="dca-compare-note tabular" id="dca-range-note">--</span>
             </div>
@@ -3144,7 +3228,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <a href="#guide-halving" class="btn-outline" style="padding:6px 12px;font-size:12px;" data-i18n="eventsGuideBtn">지표 상세 해설 →</a>
-            <button type="button" class="btn-outline" id="toggle-full-schedule" style="padding:6px 12px;font-size:12px;" data-i18n="eventsShowAll">2027 연간 전체 일정 ▾</button>
+            <button type="button" class="btn-outline" id="toggle-full-schedule" aria-expanded="false" aria-controls="schedule-drawer" style="padding:6px 12px;font-size:12px;" data-i18n="eventsShowAll">2027 연간 전체 일정 ▾</button>
           </div>
         </div>
 
@@ -3173,23 +3257,23 @@
             <p class="section-sub" data-i18n="archiveSubtitle">과거 가격 대신 시장을 움직인 비트코인 및 글로벌 경제 핵심 헤드라인을 모아봅니다.</p>
           </div>
           <div class="tf-group">
-            <button type="button" class="tf-btn active" data-arch-view="news" data-i18n="tabNews">뉴스 헤드라인</button>
-            <button type="button" class="tf-btn" data-arch-view="briefings" data-i18n="tabBriefings">과거 브리핑</button>
-            <button type="button" class="tf-btn" data-arch-view="weekly" data-i18n="tabWeekly">주간 리캡</button>
+            <button type="button" class="tf-btn active" aria-pressed="true" data-arch-view="news" data-i18n="tabNews">뉴스 헤드라인</button>
+            <button type="button" class="tf-btn" aria-pressed="false" data-arch-view="briefings" data-i18n="tabBriefings">과거 브리핑</button>
+            <button type="button" class="tf-btn" aria-pressed="false" data-arch-view="weekly" data-i18n="tabWeekly">주간 리캡</button>
           </div>
         </div>
 
         <div class="filter-row" id="news-filters">
-          <button type="button" class="filter-pill active" data-news-cat="all" data-i18n="catAll">전체</button>
-          <button type="button" class="filter-pill" data-news-cat="btc" data-i18n="catBtc">비트코인</button>
-          <button type="button" class="filter-pill" data-news-cat="macro" data-i18n="catMacro">거시 · 경제</button>
-          <button type="button" class="filter-pill" data-news-cat="etf" data-i18n="catEtf">ETF · 기관</button>
-          <button type="button" class="filter-pill" data-news-cat="other" data-i18n="catOther">기타 · 산업</button>
+          <button type="button" class="filter-pill active" aria-pressed="true" data-news-cat="all" data-i18n="catAll">전체</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-news-cat="btc" data-i18n="catBtc">비트코인</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-news-cat="macro" data-i18n="catMacro">거시 · 경제</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-news-cat="etf" data-i18n="catEtf">ETF · 기관</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-news-cat="other" data-i18n="catOther">기타 · 산업</button>
         </div>
 
         <div class="archive-grid" id="archive-grid"></div>
         <div class="load-more-wrap hidden" id="load-more-wrap">
-          <button type="button" class="btn-outline" id="load-more-btn"></button>
+          <button type="button" class="btn-outline" id="load-more-btn" aria-label="더 보기" hidden>더 보기</button>
         </div>
       </section>
 
@@ -3207,10 +3291,10 @@
         </div>
 
         <div class="filter-row" id="guide-filters">
-          <button type="button" class="filter-pill active" data-guide-cat="all" data-i18n="gCatAll">전체 가이드 (8)</button>
-          <button type="button" class="filter-pill" data-guide-cat="indicator" data-i18n="gCatIndicator">시장 · 심리 지표</button>
-          <button type="button" class="filter-pill" data-guide-cat="strategy" data-i18n="gCatStrategy">투자 전략 · 계산기</button>
-          <button type="button" class="filter-pill" data-guide-cat="macro" data-i18n="gCatMacro">거시경제 · 반감기</button>
+          <button type="button" class="filter-pill active" aria-pressed="true" data-guide-cat="all" data-i18n="gCatAll">전체 가이드 (8)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-guide-cat="indicator" data-i18n="gCatIndicator">시장 · 심리 지표</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-guide-cat="strategy" data-i18n="gCatStrategy">투자 전략 · 계산기</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-guide-cat="macro" data-i18n="gCatMacro">거시경제 · 반감기</button>
         </div>
 
         <div class="guide-grid" id="guide-grid">
@@ -3219,8 +3303,8 @@
             <h3>김치프리미엄(Kimchi Premium)과 90일 구간 해석법</h3>
             <p>국내 원화 거래소(업비트·빗썸)의 비트코인 시세와 글로벌 달러 시세(바이낸스)에 실시간 원/달러 환율을 곱한 환산가 사이의 괴리율입니다.</p>
             <div class="guide-tip">실전 팁: 단순 수치보다 최근 90일 분포에서 상위 20% 과열 구간인지, 평균 대비 어느 위치인지 함께 점검하는 것이 중요합니다.</div>
-            <details class="guide-deep">
-              <summary>심층 해설 더 읽기 (공식 · 발생 원인 · 주의점)</summary>
+            <details class="guide-deep" data-guide-id="guide-kimp">
+              <summary aria-expanded="false">심층 해설 더 읽기 (공식 · 발생 원인 · 주의점)</summary>
               <div class="guide-deep-body">
                 <p><strong>계산 공식:</strong> ((국내 원화 시세 ÷ (글로벌 달러 시세 × USD/KRW 환율)) − 1) × 100으로 산출됩니다.</p>
                 <p><strong>발생 배경:</strong> 외국환거래법상 해외 송금 및 차익거래(아비트라지) 제약으로 인해 국내 개인 투자자 매수세가 급증할 때 국내 가격이 글로벌 시세보다 높게 형성됩니다.</p>
@@ -3237,8 +3321,8 @@
             <h3>공포 · 탐욕 지수 (Crypto Fear &amp; Greed Index)</h3>
             <p>시장 변동성(25%), 거래량·모멘텀(25%), 소셜 미디어 여론, 비트코인 도미넌스, 검색 트렌드를 종합해 투자 심리를 0~100 점수로 수치화한 지표입니다.</p>
             <div class="guide-tip">실전 팁: 20 이하 극단적 공포 구간은 장기 분할 매집 관점에서, 80 이상 극단적 탐욕 구간은 단기 레버리지 과열 경계 신호로 참고합니다.</div>
-            <details class="guide-deep">
-              <summary>심층 해설 더 읽기 (구간별 의미 · 역발상 활용)</summary>
+            <details class="guide-deep" data-guide-id="guide-fng">
+              <summary aria-expanded="false">심층 해설 더 읽기 (구간별 의미 · 역발상 활용)</summary>
               <div class="guide-deep-body">
                 <p><strong>구간 해석:</strong> 0~24 극단적 공포(Extreme Fear), 25~49 공포(Fear), 50 중립(Neutral), 51~74 탐욕(Greed), 75~100 극단적 탐욕(Extreme Greed)으로 분류됩니다.</p>
                 <p><strong>활용 원칙:</strong> 단일 시점 점수보다 7일~30일 추세와 현물 거래량·김치프리미엄을 교차 확인하면 거짓 신호를 줄일 수 있습니다.</p>
@@ -3254,8 +3338,8 @@
             <h3>비트코인 적립식 매수(DCA) vs 거치식 비교 원리</h3>
             <p>가격 등락을 예측하지 않고 매일·매주·격주·매월 일정 금액을 꾸준히 분할 매수해 평균 매수 단가를 평준화하는 대표적 장기 투자 전략입니다.</p>
             <div class="guide-tip">실전 팁: 하락장에서 같은 금액으로 더 많은 사토시(Sats)를 자동 확보해 반등 시 손익분기점을 빠르게 낮추는 효과가 있습니다.</div>
-            <details class="guide-deep">
-              <summary>심층 해설 더 읽기 (변동성 완화 · 백테스트 해석)</summary>
+            <details class="guide-deep" data-guide-id="guide-dca">
+              <summary aria-expanded="false">심층 해설 더 읽기 (변동성 완화 · 백테스트 해석)</summary>
               <div class="guide-deep-body">
                 <p><strong>거치식(Lump Sum)과의 차이:</strong> 대세 상승장 초입에서는 첫날 일시불 투자가 유리할 수 있으나, 고점 진입 타이밍 리스크가 큽니다. DCA는 고점 매수 리스크를 분산해 심리적 지속 가능성을 높입니다.</p>
                 <p><strong>백테스트 활용:</strong> 6개월~5년 구간을 바꿔가며 내 평단가가 현재 시세 대비 얼마나 낮은지, 총 확보 사토시(Sats)가 얼마나 쌓였는지 직접 검증해 보세요.</p>
@@ -3271,8 +3355,8 @@
             <h3>글로벌 자산 시가총액 비교와 목표가 계산 원리</h3>
             <p>비트코인 실시간 시가총액(유통량 × 현재가)을 금($18.2T), 은, 애플·엔비디아·마이크로소프트 등 글로벌 대표 자산과 비교해 성장 여력을 가늠합니다.</p>
             <div class="guide-tip">실전 팁: 시총 비교 표에서 원하는 자산을 클릭하면 목표가 시뮬레이터에 자동 연동되어 도달 비율별 1 BTC 예상 가격을 즉시 계산할 수 있습니다.</div>
-            <details class="guide-deep">
-              <summary>심층 해설 더 읽기 (이론 목표가 공식 · 디지털 금 프레임)</summary>
+            <details class="guide-deep" data-guide-id="guide-mcap">
+              <summary aria-expanded="false">심층 해설 더 읽기 (이론 목표가 공식 · 디지털 금 프레임)</summary>
               <div class="guide-deep-body">
                 <p><strong>목표가 산출 공식:</strong> (비교 자산 시가총액 × 목표 도달 비율) ÷ 실시간 블록 높이 기반 비트코인 유통량으로 1 BTC 예상 가격을 역산합니다.</p>
                 <p><strong>비교 맥락:</strong> 비트코인은 희소성과 휴대성을 갖춘 디지털 가치저장 수단으로 평가받으며, 금 시총의 25%·50%·100% 도달 시나리오가 기관 밸류에이션 모델에서 자주 인용됩니다.</p>
@@ -3288,8 +3372,8 @@
             <h3>Sats(사토시) 단위 계산법과 단위 편향(Unit Bias)</h3>
             <p>1 BTC는 1억 사토시(100,000,000 Sats)로 나뉘는 비트코인의 최소 단위입니다. 소수점 대신 정수로 환산하면 일상 소비와 적립 규모가 훨씬 직관적입니다.</p>
             <div class="guide-tip">실전 팁: '비트코인 1개는 너무 비싸다'는 심리적 장벽(단위 편향)을 벗어나, 10만 원으로 오늘 몇 Sats를 모을 수 있는지 확인해 보세요.</div>
-            <details class="guide-deep">
-              <summary>심층 해설 더 읽기 (환산 공식 · 라이트닝 결제)</summary>
+            <details class="guide-deep" data-guide-id="guide-sats">
+              <summary aria-expanded="false">심층 해설 더 읽기 (환산 공식 · 라이트닝 결제)</summary>
               <div class="guide-deep-body">
                 <p><strong>환산 공식:</strong> 보유 사토시 = (투자 금액 ÷ 1 BTC 현지 가격) × 100,000,000입니다. 반대로 0.01 BTC는 정확히 1,000,000 Sats(100만 사토시)에 해당합니다.</p>
                 <p><strong>실용성:</strong> 글로벌 라이트닝 네트워크 소액 결제와 적립식 스택킹(Stacking Sats) 문화에서는 이미 Sats 단위가 표준으로 자리 잡고 있습니다.</p>
@@ -3305,8 +3389,8 @@
             <h3>달러 인덱스(DXY) · 미국 CPI · FOMC와 비트코인 상관관계</h3>
             <p>DXY는 유로·엔·파운드 등 주요 6개국 통화 대비 미국 달러의 상대 강도를 나타내며, 미국 소비자물가지수(CPI)와 연준(FOMC) 금리 경로가 그 방향을 좌우합니다.</p>
             <div class="guide-tip">실전 팁: 일반적으로 DXY 하락(약달러)과 실질금리 안정은 글로벌 유동성 확장 신호로 해석되어 비트코인 중기 추세에 우호적입니다.</div>
-            <details class="guide-deep">
-              <summary>심층 해설 더 읽기 (ICE 가중치 · 이벤트 변동성)</summary>
+            <details class="guide-deep" data-guide-id="guide-dxy">
+              <summary aria-expanded="false">심층 해설 더 읽기 (ICE 가중치 · 이벤트 변동성)</summary>
               <div class="guide-deep-body">
                 <p><strong>ICE DXY 구성:</strong> 유로(57.6%), 일본 엔(13.6%), 영국 파운드(11.9%), 캐나다 달러(9.1%), 스웨덴 크로나(4.2%), 스위스 프랑(3.6%)의 기하평균으로 산출됩니다.</p>
                 <p><strong>발표일 대응:</strong> CPI와 점도표(SEP) 포함 FOMC 발표 직후 30분은 선물 레버리지 청산으로 양방향 급변동이 잦아 현물 중심 분할 접근이 안전합니다.</p>
@@ -3322,8 +3406,8 @@
             <h3>비트코인 반감기(5차 반감기)와 2,100만 개 발행 한도</h3>
             <p>약 4년(210,000블록)마다 신규 채굴 보상이 절반으로 줄어드는 비트코인 프로토콜의 핵심 공급 축소 메커니즘입니다.</p>
             <div class="guide-tip">실전 팁: 2028년 제5차 반감기(블록 1,050,000) 이후 보상은 3.125→1.5625 BTC로 줄어 연간 신규 공급률이 0.4% 미만으로 떨어집니다.</div>
-            <details class="guide-deep">
-              <summary>심층 해설 더 읽기 (역대 반감기 · 희소성 비교)</summary>
+            <details class="guide-deep" data-guide-id="guide-halving">
+              <summary aria-expanded="false">심층 해설 더 읽기 (역대 반감기 · 희소성 비교)</summary>
               <div class="guide-deep-body">
                 <p><strong>공급 충격 구조:</strong> 1차(2012년 50→25 BTC), 2차(2016년 12.5 BTC), 3차(2020년 6.25 BTC), 4차(2024년 3.125 BTC)를 거쳐 2028년 5차 반감기에는 일일 신규 발행량이 약 225 BTC로 축소됩니다.</p>
                 <p><strong>사이클 해석:</strong> 반감기 직후 단기 재료 소멸성 변동성이 나타날 수 있으나, 누적된 공급 감소 효과는 통상 6~18개월에 걸쳐 글로벌 유동성 사이클과 맞물려 반영되었습니다.</p>
@@ -3339,8 +3423,8 @@
             <h3>비트코인 도미넌스(BTC.D)와 글로벌 현물 유동성 흐름</h3>
             <p>전체 가상자산 시가총액 중 비트코인이 차지하는 비중(BTC.D)과 24시간 현물 거래량은 자금이 안전자산 성격의 BTC로 쏠리는지 알트코인으로 순환하는지 보여줍니다.</p>
             <div class="guide-tip">실전 팁: 현물 ETF 자금 유입기나 거시 불확실성 구간에서는 BTC.D가 상승하며 비트코인 중심의 독주 장세가 강화되는 경향이 있습니다.</div>
-            <details class="guide-deep">
-              <summary>심층 해설 더 읽기 (도미넌스 상승·하락 시나리오)</summary>
+            <details class="guide-deep" data-guide-id="guide-dom">
+              <summary aria-expanded="false">심층 해설 더 읽기 (도미넌스 상승·하락 시나리오)</summary>
               <div class="guide-deep-body">
                 <p><strong>BTC 상승 + 도미넌스 상승:</strong> 기관·현물 ETF 주도의 건전한 상승 초기 국면에서 자주 나타나며, 비트코인이 시장 유동성을 먼저 흡수합니다.</p>
                 <p><strong>BTC 횡보 + 도미넌스 하락:</strong> 단기 위험 선호가 높아지며 메이저 알트코인으로 유동성이 순환하는 구간으로, 변동성 확대에 유의해야 합니다.</p>
@@ -3359,36 +3443,36 @@
           </div>
         </div>
         <div class="faq-grid" id="faq-grid">
-          <details class="faq-acc" open>
-            <summary>미국 CPI 발표 직후 비트코인이 급등락하는 이유는 무엇인가요?</summary>
+          <details class="faq-acc" data-faq-idx="0" open>
+            <summary aria-expanded="true">미국 CPI 발표 직후 비트코인이 급등락하는 이유는 무엇인가요?</summary>
             <div class="faq-acc-body">CPI(소비자물가지수)는 미 연준의 금리 결정에 직접적인 근거가 되기 때문입니다. 발표 수치가 시장 컨센서스와 0.1%p만 어긋나도 미 국채금리와 달러 인덱스(DXY)가 수 초 만에 급변하며 비트코인 현·선물 시장에 즉각 반영됩니다.</div>
           </details>
-          <details class="faq-acc" open>
-            <summary>FOMC 회의에서 점도표(SEP)가 있는 날이 왜 더 중요한가요?</summary>
+          <details class="faq-acc" data-faq-idx="1" open>
+            <summary aria-expanded="true">FOMC 회의에서 점도표(SEP)가 있는 날이 왜 더 중요한가요?</summary>
             <div class="faq-acc-body">3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 당일 금리 결정뿐 아니라 연준 위원들의 향후 1~3년 금리 전망(점도표)이 함께 공개됩니다. 시장은 현재 금리보다 향후 금리 인하 횟수 변화에 더 크게 반응합니다.</div>
           </details>
-          <details class="faq-acc">
-            <summary>김치프리미엄 90일 구간 백분위는 어떻게 해석하면 좋나요?</summary>
+          <details class="faq-acc" data-faq-idx="2">
+            <summary aria-expanded="false">김치프리미엄 90일 구간 백분위는 어떻게 해석하면 좋나요?</summary>
             <div class="faq-acc-body">절대 수치(+2% 등)만 보면 당시 시장 분위기를 놓치기 쉽습니다. SatsPulse의 90일 역사적 밴드는 최근 90일 일봉·환율 분포에서 현재 김치프리미엄이 상위 몇 % 위치인지 시각화하여, 평균 대비 과열 여부나 역프리미엄 저평가 구간을 한눈에 판단하도록 돕습니다.</div>
           </details>
-          <details class="faq-acc">
-            <summary>제5차 비트코인 반감기 날짜가 조금씩 바뀌는 이유는 무엇인가요?</summary>
+          <details class="faq-acc" data-faq-idx="3">
+            <summary aria-expanded="false">제5차 비트코인 반감기 날짜가 조금씩 바뀌는 이유는 무엇인가요?</summary>
             <div class="faq-acc-body">반감기는 특정 날짜가 아니라 정확히 블록 높이 1,050,000에 도달할 때 실행됩니다. 네트워크 해시레이트 변화에 따라 평균 블록 생성 시간(약 10분)이 미세하게 달라지므로, SatsPulse는 실시간 블록 높이를 반영해 예상 일자를 자동 계산합니다.</div>
           </details>
-          <details class="faq-acc">
-            <summary>1 Sats(사토시)는 얼마이며 왜 Sats 단위를 사용하나요?</summary>
+          <details class="faq-acc" data-faq-idx="4">
+            <summary aria-expanded="false">1 Sats(사토시)는 얼마이며 왜 Sats 단위를 사용하나요?</summary>
             <div class="faq-acc-body">1 BTC는 1억 사토시(100,000,000 Sats)로 나뉘는 비트코인의 최소 단위입니다. 소수점 단위의 BTC 대신 정수 단위의 Sats로 환산하면 일상 물가나 소액 적립식 투자 금액을 훨씬 직관적으로 체감할 수 있습니다.</div>
           </details>
-          <details class="faq-acc">
-            <summary>비트코인 시총 기반 목표가 시뮬레이터는 어떤 원리로 계산되나요?</summary>
+          <details class="faq-acc" data-faq-idx="5">
+            <summary aria-expanded="false">비트코인 시총 기반 목표가 시뮬레이터는 어떤 원리로 계산되나요?</summary>
             <div class="faq-acc-body">금($18.2T), 애플, 엔비디아 등 비교 자산의 시가총액에 사용자가 설정한 도달 비율(%)을 곱한 뒤 실시간 블록 높이 기반 비트코인 누적 발행량(유통량)으로 나누어 1 BTC당 이론 목표가와 내 보유량 예상 가치를 계산합니다.</div>
           </details>
-          <details class="faq-acc">
-            <summary>비트코인 적립식 매수(DCA) 백테스트 결과는 실제 과거 시세 기준인가요?</summary>
+          <details class="faq-acc" data-faq-idx="6">
+            <summary aria-expanded="false">비트코인 적립식 매수(DCA) 백테스트 결과는 실제 과거 시세 기준인가요?</summary>
             <div class="faq-acc-body">네. SatsPulse DCA 백테스트 계산기는 바이낸스 실제 과거 BTC/USD 주봉·일봉 데이터와 실시간 현재가를 연동해 누적 투자 원금, 평균 매수 단가, 확보 사토시(Sats), 동일 금액 첫날 일시불 투자 대비 성과를 자동 산출합니다.</div>
           </details>
-          <details class="faq-acc">
-            <summary>SatsPulse의 시황 브리핑과 주간 리포트는 언제 업데이트되나요?</summary>
+          <details class="faq-acc" data-faq-idx="7">
+            <summary aria-expanded="false">SatsPulse의 시황 브리핑과 주간 리포트는 언제 업데이트되나요?</summary>
             <div class="faq-acc-body">6시간 주기 시황 브리핑은 매일 한국 시각 02:10, 08:10, 14:10, 20:10에 발행되며, 지난 7일간의 브리핑과 주요 매크로 이벤트를 종합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 개별 아카이브 페이지로 발행됩니다.</div>
           </details>
         </div>
@@ -4345,6 +4429,9 @@
       })(),
       scheduleOpen: false,
       guideCat: 'all',
+      accordionsHydrated: false,
+      openGuides: new Set(),
+      openFaqs: new Set([0, 1]),
       usingCache: false,
       kimpHistory: {
         loaded: false,
@@ -4405,6 +4492,14 @@
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = (u) => {
+      const raw = String(u == null ? '' : u).trim();
+      return /^https?:\/\//i.test(raw) ? esc(raw) : '#';
+    };
+    const safeHref = (u) => {
+      const raw = String(u == null ? '' : u).trim();
+      return /^(\.?\/|#|https?:\/\/)/i.test(raw) ? esc(raw) : '#';
+    };
     const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
     const fmtKrw = (n) => '₩' + Math.round(n).toLocaleString('en-US');
     const fmtCapB = (b) => b >= 1000 ? '$' + (b / 1000).toFixed(2) + 'T' : '$' + b.toFixed(1) + 'B';
@@ -5101,11 +5196,12 @@
     function applyTheme(theme) {
       state.theme = theme;
       document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'only light';
+      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
       const metaCs = $('meta-color-scheme');
       const metaTc = $('meta-theme-color');
-      if (metaCs) metaCs.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
+      if (metaCs) metaCs.setAttribute('content', theme === 'dark' ? 'dark light' : 'light dark');
       if (metaTc) metaTc.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
+      if ($('theme-toggle')) $('theme-toggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', theme);
       $('icon-moon').classList.toggle('hidden', theme === 'dark');
       $('icon-sun').classList.toggle('hidden', theme !== 'dark');
@@ -5124,8 +5220,10 @@
         const k = el.getAttribute('data-i18n');
         if (typeof t[k] === 'string') el.textContent = t[k];
       });
-      document.querySelectorAll('.lang-btn').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      document.querySelectorAll('.lang-btn:not(.p-tab)').forEach((b) => {
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
 
       const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
@@ -5830,8 +5928,8 @@
       const preWrap = $('sp-conv-presets');
       if (preWrap) {
         preWrap.innerHTML = convPresets.map((pr) => {
-          const act = !state.tools.activeItemId && Math.abs(curFiatVal - pr.v) < 0.01 ? ' active' : '';
-          return `<button type="button" class="sp-tool-chip${act}" data-conv-preset="${pr.v}">${esc(pr.l)}</button>`;
+          const isAct = !state.tools.activeItemId && Math.abs(curFiatVal - pr.v) < 0.01;
+          return `<button type="button" class="sp-tool-chip${isAct ? ' active' : ''}" aria-pressed="${isAct ? 'true' : 'false'}" data-conv-preset="${pr.v}">${esc(pr.l)}</button>`;
         }).join('');
         preWrap.querySelectorAll('[data-conv-preset]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -5852,8 +5950,8 @@
         const satsTxt = (pUsd != null && pUsd > 0)
           ? `${Math.round((item.usd / pUsd) * 1e8).toLocaleString('en-US')} Sats`
           : '--';
-        const activeCls = state.tools.activeItemId === item.id ? ' active' : '';
-        return `<button type="button" class="sp-tool-chip${activeCls}" data-everyday-id="${esc(item.id)}">${item.icon} ${esc(label)} <span class="sp-tool-chip-sub">${satsTxt}</span></button>`;
+        const isAct = state.tools.activeItemId === item.id;
+        return `<button type="button" class="sp-tool-chip${isAct ? ' active' : ''}" aria-pressed="${isAct ? 'true' : 'false'}" data-everyday-id="${esc(item.id)}">${item.icon} ${esc(label)} <span class="sp-tool-chip-sub">${satsTxt}</span></button>`;
       }).join('');
 
       document.querySelectorAll('#sp-conv-items [data-everyday-id]').forEach((btn) => {
@@ -5887,8 +5985,8 @@
         const asset = ASSET_BENCHMARKS.find((a) => a.symbol === sym);
         if (!asset) return '';
         const nm = asset.name[state.lang] || asset.name.en;
-        const activeCls = state.tools.simSymbol === sym ? ' active' : '';
-        return `<button type="button" class="sp-tool-chip${activeCls}" data-sim-sym="${esc(sym)}">${esc(nm)}</button>`;
+        const isAct = state.tools.simSymbol === sym;
+        return `<button type="button" class="sp-tool-chip${isAct ? ' active' : ''}" aria-pressed="${isAct ? 'true' : 'false'}" data-sim-sym="${esc(sym)}">${esc(nm)}</button>`;
       }).join('');
 
       document.querySelectorAll('#sp-sim-quick-chips [data-sim-sym]').forEach((btn) => {
@@ -5906,7 +6004,9 @@
       $('sp-sim-slider').value = state.tools.simRatio;
       $('sp-sim-ratio-val').textContent = `${state.tools.simRatio}%`;
       document.querySelectorAll('#sp-sim-ratio-presets [data-sim-ratio]').forEach((b) => {
-        b.classList.toggle('active', Number(b.getAttribute('data-sim-ratio')) === state.tools.simRatio);
+        const isAct = Number(b.getAttribute('data-sim-ratio')) === state.tools.simRatio;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
 
       // Simulator calculation
@@ -6136,16 +6236,20 @@
       $('dca-freq-note').textContent = (t.dcaFreqNoteMap && t.dcaFreqNoteMap[state.dca.freq]) || '';
 
       document.querySelectorAll('#dca-freq-group [data-dca-freq]').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-dca-freq') === state.dca.freq);
+        const isAct = b.getAttribute('data-dca-freq') === state.dca.freq;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
       document.querySelectorAll('#dca-horizon-group [data-dca-horizon]').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-dca-horizon') === state.dca.horizon);
+        const isAct = b.getAttribute('data-dca-horizon') === state.dca.horizon;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
 
       const presets = DCA_PRESETS_BY_CUR[cur] || DCA_PRESETS_BY_CUR.USD;
       $('dca-amount-presets').innerHTML = presets.map((pr) => {
-        const act = Math.abs(amtLocal - pr.v) < 0.01 ? ' active' : '';
-        return `<button type="button" class="sp-tool-chip${act}" data-dca-preset="${pr.v}">${esc(pr.l)}</button>`;
+        const isAct = Math.abs(amtLocal - pr.v) < 0.01;
+        return `<button type="button" class="sp-tool-chip${isAct ? ' active' : ''}" aria-pressed="${isAct ? 'true' : 'false'}" data-dca-preset="${pr.v}">${esc(pr.l)}</button>`;
       }).join('');
       document.querySelectorAll('#dca-amount-presets [data-dca-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -6421,13 +6525,13 @@
       const filteredSources = rawSources.filter((s) => classifyNews(s && s.title) !== null);
       const displaySources = filteredSources.length ? filteredSources : rawSources;
       const sourcesHtml = displaySources.length
-        ? `<div class="sources-wrap"><h4>${esc(t.sourcesTitle)}</h4><div class="source-chips">${displaySources.map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
+        ? `<div class="sources-wrap"><h4>${esc(t.sourcesTitle)}</h4><div class="source-chips">${displaySources.map((s) => `<a class="source-chip" href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
         : '';
 
       const permalinkUrl = b.permalink || (b.slug ? `./briefings/${b.slug}/` : '');
       const permalinkHtml = permalinkUrl
         ? `<div class="briefing-permalink-row">
-            <a class="btn-outline" href="${esc(permalinkUrl)}" style="padding:6px 12px;font-size:12px;">${esc(t.permalinkBtn)}</a>
+            <a class="btn-outline" href="${safeHref(permalinkUrl)}" style="padding:6px 12px;font-size:12px;">${esc(t.permalinkBtn)}</a>
           </div>`
         : '';
 
@@ -6534,7 +6638,11 @@
         lnk.addEventListener('click', (e) => {
           const gid = lnk.getAttribute('data-jump-guide');
           state.guideCat = 'all';
-          document.querySelectorAll('#guide-filters [data-guide-cat]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-guide-cat') === 'all'));
+          document.querySelectorAll('#guide-filters [data-guide-cat]').forEach((b) => {
+            const isAll = b.getAttribute('data-guide-cat') === 'all';
+            b.classList.toggle('active', isAll);
+            b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+          });
           renderGuideAndFaq();
           const el = $(gid);
           if (el) {
@@ -6591,8 +6699,9 @@
       statsEl.innerHTML = pills.join('');
       statsEl.classList.toggle('hidden', !pills.length);
 
-      const href = w.permalink || (w.weekId ? `./weekly/${w.weekId}/` : './weekly/');
-      readBtn.setAttribute('href', href);
+      const rawHref = String(w.permalink || (w.weekId ? `./weekly/${w.weekId}/` : './weekly/')).trim();
+      const safeRawHref = /^(\.?\/|#|https?:\/\/)/i.test(rawHref) ? rawHref : './weekly/';
+      readBtn.setAttribute('href', safeRawHref);
       readBtn.textContent = t.weeklyReadBtn;
     }
 
@@ -6651,6 +6760,7 @@
         if (!filtered.length) {
           grid.innerHTML = `<div class="card card-pad" style="grid-column: 1 / -1; text-align:center; color:var(--text-muted); font-size:13px;">${esc(t.emptyNews)}</div>`;
           lmWrap.classList.add('hidden');
+          lmBtn.hidden = true;
           return;
         }
 
@@ -6658,7 +6768,7 @@
         grid.innerHTML = visible.map((n) => {
           const pillCls = n.cat === 'macro' ? 'pill-blue' : (n.cat === 'etf' ? 'pill-purple' : (n.cat === 'other' ? 'pill-gray' : 'pill-orange'));
           return `
-            <a class="card archive-card" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">
+            <a class="card archive-card" href="${safeUrl(n.url)}" target="_blank" rel="noopener noreferrer">
               <div>
                 <div class="kpi-top">
                   <span class="pill ${pillCls}">${esc(t.newsBadge[n.cat] || n.cat)}</span>
@@ -6676,12 +6786,18 @@
 
         const rem = filtered.length - visible.length;
         lmWrap.classList.toggle('hidden', rem <= 0);
-        if (rem > 0) lmBtn.textContent = t.loadMore(rem);
+        lmBtn.hidden = rem <= 0;
+        if (rem > 0) {
+          const lbl = t.loadMore(rem);
+          lmBtn.textContent = lbl;
+          lmBtn.setAttribute('aria-label', lbl);
+        }
       } else if (state.archView === 'weekly') {
         const reports = state.weeklyData && Array.isArray(state.weeklyData.reports) ? state.weeklyData.reports : [];
         if (!reports.length) {
           grid.innerHTML = `<div class="card card-pad" style="grid-column: 1 / -1; text-align:center; color:var(--text-muted); font-size:13px;">${esc(t.emptyWeekly)}</div>`;
           lmWrap.classList.add('hidden');
+          lmBtn.hidden = true;
           return;
         }
 
@@ -6692,7 +6808,7 @@
           const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
           const href = w.permalink || (w.weekId ? `./weekly/${w.weekId}/` : './weekly/');
           return `
-            <a class="card archive-card" href="${esc(href)}">
+            <a class="card archive-card" href="${safeHref(href)}">
               <div>
                 <div class="kpi-top">
                   <span class="pill pill-orange mono">${esc((w.weekId || '').toUpperCase())}</span>
@@ -6711,7 +6827,12 @@
 
         const rem = reports.length - visible.length;
         lmWrap.classList.toggle('hidden', rem <= 0);
-        if (rem > 0) lmBtn.textContent = t.loadMore(rem);
+        lmBtn.hidden = rem <= 0;
+        if (rem > 0) {
+          const lbl = t.loadMore(rem);
+          lmBtn.textContent = lbl;
+          lmBtn.setAttribute('aria-label', lbl);
+        }
       } else {
         const past = list.slice(1);
         if (!past.length) {
@@ -6721,6 +6842,7 @@
           const msg = state.briefingsFullLoading ? (t.cachedLabel + '...') : t.emptyBriefings;
           grid.innerHTML = `<div class="card card-pad" style="grid-column: 1 / -1; text-align:center; color:var(--text-muted); font-size:13px;">${esc(msg)}</div>`;
           lmWrap.classList.add('hidden');
+          lmBtn.hidden = true;
           return;
         }
 
@@ -6744,7 +6866,7 @@
               <div class="archive-foot">
                 <span style="color:var(--text-soft);">${esc(sess)}</span>
                 <div style="display:flex;align-items:center;gap:10px;">
-                  ${permHref ? `<a href="${esc(permHref)}" onclick="event.stopPropagation()" style="color:var(--text-muted);font-weight:700;">${esc(t.pageLinkBtn || 'Page ↗')}</a>` : ''}
+                  ${permHref ? `<a href="${safeHref(permHref)}" class="archive-perm-link" style="color:var(--text-muted);font-weight:700;">${esc(t.pageLinkBtn || 'Page ↗')}</a>` : ''}
                   <span style="color:var(--btc-deep);font-weight:700;">${esc(t.readReport)}</span>
                 </div>
               </div>
@@ -6753,12 +6875,20 @@
         }).join('');
 
         grid.querySelectorAll('article[data-bidx]').forEach((el) => {
-          el.addEventListener('click', () => openBriefingModal(past[parseInt(el.getAttribute('data-bidx'), 10)]));
+          el.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('a')) return;
+            openBriefingModal(past[parseInt(el.getAttribute('data-bidx'), 10)]);
+          });
         });
 
         const rem = past.length - visible.length;
         lmWrap.classList.toggle('hidden', rem <= 0);
-        if (rem > 0) lmBtn.textContent = t.loadMore(rem);
+        lmBtn.hidden = rem <= 0;
+        if (rem > 0) {
+          const lbl = t.loadMore(rem);
+          lmBtn.textContent = lbl;
+          lmBtn.setAttribute('aria-label', lbl);
+        }
       }
     }
 
@@ -6837,7 +6967,7 @@
         </div>` : ''}
         ${Array.isArray(loc.highlights) && loc.highlights.length ? `<div class="highlights-box"><h3>${esc(t.highlightsTitle)}</h3><ul>${loc.highlights.map((h) => `<li><span class="bullet-dot"></span><span>${esc(h)}</span></li>`).join('')}</ul></div>` : ''}
         ${loc.outlook ? `<div class="outlook-box"><h4>${esc(t.outlookTitle)}</h4><p>${esc(loc.outlook)}</p></div>` : ''}
-        ${b.permalink || b.slug ? `<div class="briefing-permalink-row"><a class="btn-primary" href="${esc(b.permalink || ('./briefings/' + b.slug + '/'))}">${esc(t.permalinkBtn)}</a></div>` : ''}
+        ${b.permalink || b.slug ? `<div class="briefing-permalink-row"><a class="btn-primary" href="${safeHref(b.permalink || ('./briefings/' + b.slug + '/'))}">${esc(t.permalinkBtn)}</a></div>` : ''}
       `);
     }
 
@@ -6847,8 +6977,8 @@
       openModal(`
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-right:34px;">
           <span class="pill pill-orange">SatsPulse · Privacy</span>
-          <div class="lang-group">
-            ${tabs.map(([c, l]) => `<button type="button" class="lang-btn p-tab ${c === pLang ? 'active' : ''}" data-pl="${c}">${l}</button>`).join('')}
+          <div class="lang-group" role="group" aria-label="Privacy Policy Language">
+            ${tabs.map(([c, l]) => `<button type="button" class="lang-btn p-tab ${c === pLang ? 'active' : ''}" aria-pressed="${c === pLang ? 'true' : 'false'}" data-pl="${c}">${l}</button>`).join('')}
           </div>
         </div>
         <h2 style="margin:12px 0 4px;font-size:20px;">${esc(p.title)}</h2>
@@ -7345,7 +7475,10 @@
 
       const toggleBtn = $('toggle-full-schedule');
       const t = I18N[lang];
-      if (toggleBtn) toggleBtn.textContent = state.scheduleOpen ? t.eventsHideAll : t.eventsShowAll;
+      if (toggleBtn) {
+        toggleBtn.textContent = state.scheduleOpen ? t.eventsHideAll : t.eventsShowAll;
+        toggleBtn.setAttribute('aria-expanded', state.scheduleOpen ? 'true' : 'false');
+      }
     }
 
     function renderGuideAndFaq() {
@@ -7356,6 +7489,31 @@
       const gGrid = $('guide-grid');
       const fGrid = $('faq-grid');
 
+      if (!state.accordionsHydrated) {
+        state.accordionsHydrated = true;
+        if (gGrid) {
+          gGrid.querySelectorAll('article.guide-card[id]').forEach((card) => {
+            const det = card.querySelector('details.guide-deep');
+            if (det && det.open) state.openGuides.add(card.id);
+          });
+        }
+        if (fGrid) {
+          const preFaqs = fGrid.querySelectorAll('details.faq-acc');
+          if (preFaqs.length) {
+            state.openFaqs.clear();
+            preFaqs.forEach((det, idx) => {
+              if (det.open) state.openFaqs.add(idx);
+            });
+          }
+        }
+      }
+
+      const activeEl = document.activeElement;
+      const focusedGuideCard = (gGrid && activeEl && gGrid.contains(activeEl)) ? activeEl.closest('article.guide-card[id]') : null;
+      const focusedGuideId = focusedGuideCard ? focusedGuideCard.id : null;
+      const focusedFaqDet = (fGrid && activeEl && fGrid.contains(activeEl)) ? activeEl.closest('details.faq-acc[data-faq-idx]') : null;
+      const focusedFaqIdx = focusedFaqDet ? focusedFaqDet.getAttribute('data-faq-idx') : null;
+
       const allGuides = ext.extraGuide ? [...dict.guides, ext.extraGuide] : dict.guides.slice();
       const filteredGuides = state.guideCat === 'all'
         ? allGuides
@@ -7364,9 +7522,10 @@
       if (gGrid) {
         gGrid.innerHTML = filteredGuides.map((g) => {
           const deepParas = (ext.deep && ext.deep[g.id]) || [];
+          const isOpen = state.openGuides.has(g.id);
           const deepHtml = deepParas.length ? `
-            <details class="guide-deep">
-              <summary>${esc(t.guideDeepMore || 'Deep-Dive Guide')}</summary>
+            <details class="guide-deep" data-guide-id="${esc(g.id)}"${isOpen ? ' open' : ''}>
+              <summary aria-expanded="${isOpen ? 'true' : 'false'}">${esc(t.guideDeepMore || 'Deep-Dive Guide')}</summary>
               <div class="guide-deep-body">${deepParas.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
             </details>` : '';
           return `
@@ -7377,20 +7536,57 @@
             <div class="guide-tip">${esc(g.tip)}</div>
             ${deepHtml}
             <div class="guide-foot">
-              <a href="${esc(g.targetHref)}" class="guide-jump">${esc(g.targetLabel)}</a>
+              <a href="${safeHref(g.targetHref)}" class="guide-jump">${esc(g.targetLabel)}</a>
             </div>
           </article>`;
         }).join('');
+
+        gGrid.querySelectorAll('details.guide-deep[data-guide-id]').forEach((det) => {
+          det.addEventListener('toggle', () => {
+            const gid = det.getAttribute('data-guide-id');
+            if (gid) {
+              if (det.open) state.openGuides.add(gid);
+              else state.openGuides.delete(gid);
+            }
+            const sum = det.querySelector('summary');
+            if (sum) sum.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+          });
+        });
+
+        if (focusedGuideId) {
+          const nextSum = gGrid.querySelector(`details.guide-deep[data-guide-id="${CSS.escape(focusedGuideId)}"] > summary`);
+          if (nextSum) nextSum.focus({ preventScroll: true });
+        }
       }
 
       const allFaqs = Array.isArray(ext.extraFaqs) ? [...dict.faqs, ...ext.extraFaqs] : dict.faqs;
       if (fGrid) {
-        fGrid.innerHTML = allFaqs.map((f, idx) => `
-          <details class="faq-acc"${idx < 2 ? ' open' : ''}>
-            <summary>${esc(f.q)}</summary>
+        fGrid.innerHTML = allFaqs.map((f, idx) => {
+          const isFaqOpen = state.openFaqs.has(idx);
+          return `
+          <details class="faq-acc" data-faq-idx="${idx}"${isFaqOpen ? ' open' : ''}>
+            <summary aria-expanded="${isFaqOpen ? 'true' : 'false'}">${esc(f.q)}</summary>
             <div class="faq-acc-body">${esc(f.a)}</div>
           </details>
-        `).join('');
+        `;
+        }).join('');
+
+        fGrid.querySelectorAll('details.faq-acc[data-faq-idx]').forEach((det) => {
+          det.addEventListener('toggle', () => {
+            const idx = parseInt(det.getAttribute('data-faq-idx'), 10);
+            if (Number.isFinite(idx)) {
+              if (det.open) state.openFaqs.add(idx);
+              else state.openFaqs.delete(idx);
+            }
+            const sum = det.querySelector('summary');
+            if (sum) sum.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+          });
+        });
+
+        if (focusedFaqIdx != null) {
+          const nextFaqSum = fGrid.querySelector(`details.faq-acc[data-faq-idx="${CSS.escape(focusedFaqIdx)}"] > summary`);
+          if (nextFaqSum) nextFaqSum.focus({ preventScroll: true });
+        }
       }
     }
 
@@ -7410,7 +7606,10 @@
     function hidePopover() {
       const pop = $('sp-popover');
       if (pop) pop.classList.add('hidden');
-      document.querySelectorAll('.info-tip-btn.active').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.info-tip-btn').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-expanded', 'false');
+      });
     }
 
     function showPopoverFor(btn) {
@@ -7425,6 +7624,7 @@
       if (wasActive) return;
 
       btn.classList.add('active');
+      btn.setAttribute('aria-expanded', 'true');
       $('sp-popover-title').textContent = tip.title;
       $('sp-popover-desc').textContent = tip.desc;
       const link = $('sp-popover-link');
@@ -7504,7 +7704,11 @@
         document.querySelectorAll('.tf-btn[data-tf]').forEach((b) => {
           b.addEventListener('click', () => {
             state.tf = b.getAttribute('data-tf');
-            document.querySelectorAll('.tf-btn[data-tf]').forEach((x) => x.classList.toggle('active', x === b));
+            document.querySelectorAll('.tf-btn[data-tf]').forEach((x) => {
+              const isAct = x === b;
+              x.classList.toggle('active', isAct);
+              x.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+            });
             renderChart();
             const cached = state.charts[state.tf];
             if (!cached || Date.now() - cached.fetchedAt > 300000) {
@@ -7516,28 +7720,44 @@
         document.querySelectorAll('[data-mcap-filter]').forEach((b) => {
           b.addEventListener('click', () => {
             state.mcapFilter = b.getAttribute('data-mcap-filter');
-            document.querySelectorAll('[data-mcap-filter]').forEach((x) => x.classList.toggle('active', x === b));
+            document.querySelectorAll('[data-mcap-filter]').forEach((x) => {
+              const isAct = x === b;
+              x.classList.toggle('active', isAct);
+              x.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+            });
             renderMarketCap();
           });
         });
 
         // Interactive Tools Event Listeners
+        const clearConvChipSelection = () => {
+          document.querySelectorAll('#sp-conv-items .sp-tool-chip, #sp-conv-presets .sp-tool-chip').forEach((c) => {
+            c.classList.remove('active');
+            c.setAttribute('aria-pressed', 'false');
+          });
+        };
         $('sp-conv-fiat').addEventListener('input', () => {
           state.tools.convSource = 'fiat';
           state.tools.activeItemId = null;
-          document.querySelectorAll('#sp-conv-items .sp-tool-chip').forEach((c) => c.classList.remove('active'));
+          clearConvChipSelection();
+          const curFiat = parseFloat($('sp-conv-fiat').value) || 0;
+          document.querySelectorAll('#sp-conv-presets [data-conv-preset]').forEach((c) => {
+            const isMatch = Math.abs(curFiat - (parseFloat(c.getAttribute('data-conv-preset')) || 0)) < 0.01;
+            c.classList.toggle('active', isMatch);
+            c.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          });
           syncConverterInputs('fiat', false);
         });
         $('sp-conv-btc').addEventListener('input', () => {
           state.tools.convSource = 'btc';
           state.tools.activeItemId = null;
-          document.querySelectorAll('#sp-conv-items .sp-tool-chip').forEach((c) => c.classList.remove('active'));
+          clearConvChipSelection();
           syncConverterInputs('btc', false);
         });
         $('sp-conv-sats').addEventListener('input', () => {
           state.tools.convSource = 'sats';
           state.tools.activeItemId = null;
-          document.querySelectorAll('#sp-conv-items .sp-tool-chip').forEach((c) => c.classList.remove('active'));
+          clearConvChipSelection();
           syncConverterInputs('sats', false);
         });
         $('sp-conv-currency').addEventListener('change', (e) => {
@@ -7600,7 +7820,11 @@
           b.addEventListener('click', () => {
             state.archView = b.getAttribute('data-arch-view');
             state.archVisible = 9;
-            document.querySelectorAll('[data-arch-view]').forEach((x) => x.classList.toggle('active', x === b));
+            document.querySelectorAll('[data-arch-view]').forEach((x) => {
+              const isAct = x === b;
+              x.classList.toggle('active', isAct);
+              x.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+            });
             if (state.archView !== 'weekly' && !state.briefingsFullLoaded) {
               ensureFullBriefingsLoaded();
             }
@@ -7612,7 +7836,11 @@
           b.addEventListener('click', () => {
             state.newsCat = b.getAttribute('data-news-cat');
             state.archVisible = 9;
-            document.querySelectorAll('[data-news-cat]').forEach((x) => x.classList.toggle('active', x === b));
+            document.querySelectorAll('[data-news-cat]').forEach((x) => {
+              const isAct = x === b;
+              x.classList.toggle('active', isAct);
+              x.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+            });
             if (!state.briefingsFullLoaded) {
               ensureFullBriefingsLoaded();
             }
@@ -7633,6 +7861,35 @@
             if (!state.briefingsFullLoaded) ensureFullBriefingsLoaded();
           });
         });
+
+        // Mobile quick nav active chip sync (click + section scroll-spy)
+        const quickSectionChips = Array.from(document.querySelectorAll('.mobile-quick-chip[href^="#"]'));
+        const setActiveQuickChip = (hash) => {
+          if (!quickSectionChips.length) return;
+          quickSectionChips.forEach((chip) => {
+            const isMatch = chip.getAttribute('href') === hash;
+            chip.classList.toggle('active', isMatch);
+            if (isMatch) chip.setAttribute('aria-current', 'location');
+            else chip.removeAttribute('aria-current');
+          });
+        };
+        quickSectionChips.forEach((chip) => {
+          chip.addEventListener('click', () => setActiveQuickChip(chip.getAttribute('href')));
+        });
+        if (quickSectionChips.length && 'IntersectionObserver' in window) {
+          const secTargets = quickSectionChips
+            .map((c) => document.querySelector(c.getAttribute('href')))
+            .filter(Boolean);
+          const navObserver = new IntersectionObserver((entries) => {
+            const visible = entries
+              .filter((en) => en.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible[0] && visible[0].target && visible[0].target.id) {
+              setActiveQuickChip('#' + visible[0].target.id);
+            }
+          }, { rootMargin: '-125px 0px -62% 0px', threshold: 0.01 });
+          secTargets.forEach((sec) => navObserver.observe(sec));
+        }
 
         const archiveSectionEl = $('archive');
         if (window.location.hash === '#archive') {
@@ -7655,6 +7912,7 @@
           $('schedule-drawer').classList.toggle('hidden', !state.scheduleOpen);
           const t = I18N[state.lang];
           $('toggle-full-schedule').textContent = state.scheduleOpen ? t.eventsHideAll : t.eventsShowAll;
+          $('toggle-full-schedule').setAttribute('aria-expanded', state.scheduleOpen ? 'true' : 'false');
         });
 
         document.querySelectorAll('.info-tip-btn').forEach((btn) => {
@@ -7670,7 +7928,11 @@
           if (gid) {
             if (state.guideCat !== 'all') {
               state.guideCat = 'all';
-              document.querySelectorAll('#guide-filters [data-guide-cat]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-guide-cat') === 'all'));
+              document.querySelectorAll('#guide-filters [data-guide-cat]').forEach((b) => {
+                const isAll = b.getAttribute('data-guide-cat') === 'all';
+                b.classList.toggle('active', isAll);
+                b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+              });
               renderGuideAndFaq();
             }
             const el = $(gid);
@@ -7708,7 +7970,11 @@
         document.querySelectorAll('#guide-filters [data-guide-cat]').forEach((b) => {
           b.addEventListener('click', () => {
             state.guideCat = b.getAttribute('data-guide-cat') || 'all';
-            document.querySelectorAll('#guide-filters [data-guide-cat]').forEach((x) => x.classList.toggle('active', x === b));
+            document.querySelectorAll('#guide-filters [data-guide-cat]').forEach((x) => {
+              const isAct = x === b;
+              x.classList.toggle('active', isAct);
+              x.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+            });
             renderGuideAndFaq();
           });
         });

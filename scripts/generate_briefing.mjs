@@ -115,19 +115,26 @@ async function fetchMarketSnapshot() {
   return snap;
 }
 
+function isPureAltcoinHeadline(title) {
+  const raw = String(title || '').trim();
+  if (!raw) return false;
+  const hasBtc = /\b(btc|bitcoin|satoshi|sats|halving|hashrate|taproot|lightning network)\b/i.test(raw);
+  const hasMacro = /\b(fed|federal reserve|fomc|powell|inflation|deflation|disinflation|cpi|pce|ppi|interest rates?|rate hikes?|rate cuts?|policy rate|gdp|treasury|treasuries|yields?|dxy|dollar|yen|boj|ecb|pboc|imf|macro|macroeconomic|economy|economic|recession|tariffs?|central banks?|payrolls?|jobs report|unemployment|bonds?|nasdaq|s&p 500|dow jones|wall street|equities|tech stocks?|tech sector|chip stocks?|crude oil|oil prices?|brent|risk aversion)\b/i.test(raw);
+  const hasAlt =
+    /\b(cardano|solana|ripple|ethereum|ether|dogecoin|shiba|pepe|avalanche|polkadot|chainlink|polygon|litecoin|toncoin|aptos|arbitrum|optimism|uniswap|aave|zcash|monero|memecoins?|nfts?|airdrops?)\b/i.test(raw) ||
+    /\b(SOL|ADA|XRP|ETH|DOGE|SHIB|AVAX|UNI|ATOM|ARB|APT|SUI|TON|LTC|TRX|ZEC|XMR|BNB)\b/.test(raw);
+  return hasAlt && !hasBtc && !hasMacro;
+}
+
 function classifyHeadline(title) {
   const raw = String(title || '').trim();
-  if (!raw) return null;
+  if (!raw || isPureAltcoinHeadline(raw)) return null;
   const s = raw.toLowerCase();
 
   const hasBtc = /\b(btc|bitcoin|satoshi|sats|halving|hashrate|taproot|lightning network)\b/i.test(raw);
   const hasMacro = /\b(fed|federal reserve|fomc|powell|inflation|deflation|disinflation|cpi|pce|ppi|interest rates?|rate hikes?|rate cuts?|policy rate|gdp|treasury|treasuries|yields?|dxy|dollar|yen|boj|ecb|pboc|imf|macro|macroeconomic|economy|economic|recession|tariffs?|central banks?|payrolls?|jobs report|unemployment|bonds?|nasdaq|s&p 500|dow jones|wall street|equities|tech stocks?|tech sector|chip stocks?|crude oil|oil prices?|brent|risk aversion)\b/i.test(raw);
   const hasEtfInst = /\b(etfs?|blackrock|ibit|fidelity|fbtc|grayscale|gbtc|vaneck|bitwise|ark invest|21shares|microstrategy|mstr|institutional|inflows?|outflows?|sec|cftc|asset managers?|pension funds?|sovereign wealth|money market fund|stock tokenization|tokenized)\b/i.test(raw);
-  const hasAlt =
-    /\b(cardano|solana|ripple|ethereum|ether|dogecoin|shiba|pepe|avalanche|polkadot|chainlink|polygon|litecoin|toncoin|aptos|arbitrum|optimism|uniswap|aave|zcash|monero|memecoins?|nfts?|airdrops?)\b/i.test(raw) ||
-    /\b(SOL|ADA|XRP|ETH|DOGE|SHIB|AVAX|UNI|ATOM|ARB|APT|SUI|TON|LTC|TRX|ZEC|XMR|BNB)\b/.test(raw);
 
-  if (hasAlt && !hasBtc && !hasMacro) return null;
   if (hasEtfInst) return 'etf';
   if (hasMacro) return 'macro';
   if (hasBtc) return 'btc';
@@ -138,7 +145,8 @@ function classifyHeadline(title) {
 }
 
 function parseRssItems(xml, source) {
-  const items = [];
+  const matched = [];
+  const fallback = [];
   const matches = xml.match(/<(?:item|entry)\b[\s\S]*?<\/(?:item|entry)>/gi) || [];
   for (const raw of matches.slice(0, 10)) {
     const titleMatch = raw.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
@@ -150,11 +158,13 @@ function parseRssItems(xml, source) {
     if (title && url && /^https?:\/\//i.test(url)) {
       const category = classifyHeadline(title);
       if (category) {
-        items.push({ source, title, url, category });
+        matched.push({ source, title, url, category });
+      } else if (!isPureAltcoinHeadline(title)) {
+        fallback.push({ source, title, url, category: 'other' });
       }
     }
   }
-  return items;
+  return { matched, fallback };
 }
 
 async function fetchNewsSources() {
@@ -162,21 +172,21 @@ async function fetchNewsSources() {
     RSS_FEEDS.map(async (f) => {
       try {
         const r = await fetchWithTimeout(f.url, {}, 10000);
-        if (!r.ok) return [];
+        if (!r.ok) return { matched: [], fallback: [] };
         const xml = await r.text();
         return parseRssItems(xml, f.source);
       } catch {
-        return [];
+        return { matched: [], fallback: [] };
       }
     })
   );
   const seen = new Set();
   const primary = [];
   const secondary = [];
-  const maxLen = Math.max(0, ...results.map((l) => l.length));
+  const maxLen = Math.max(0, ...results.map((r) => r.matched.length));
   for (let i = 0; i < maxLen; i++) {
-    for (const list of results) {
-      const item = list[i];
+    for (const res of results) {
+      const item = res.matched[i];
       if (!item) continue;
       const key = item.title.toLowerCase();
       if (seen.has(key)) continue;
@@ -185,7 +195,32 @@ async function fetchNewsSources() {
       else primary.push(item);
     }
   }
-  return [...primary, ...secondary].slice(0, 12);
+
+  const combined = [...primary, ...secondary];
+  if (combined.length > 0) {
+    return combined.slice(0, 12);
+  }
+
+  const fallbackPool = [];
+  const maxFbLen = Math.max(0, ...results.map((r) => r.fallback.length));
+  for (let i = 0; i < maxFbLen; i++) {
+    for (const res of results) {
+      const item = res.fallback[i];
+      if (!item) continue;
+      const key = item.title.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      fallbackPool.push(item);
+    }
+  }
+
+  if (fallbackPool.length > 0) {
+    console.warn(`[generate_briefing] Strict filter matched 0 headlines; falling back to ${Math.min(4, fallbackPool.length)} non-altcoin RSS headlines.`);
+    return fallbackPool.slice(0, 4);
+  }
+
+  console.warn('[generate_briefing] 0 RSS headlines available; proceeding safely with market-snapshot-only briefing.');
+  return [];
 }
 
 function getKstInfo() {
