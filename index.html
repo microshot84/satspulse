@@ -7025,13 +7025,54 @@
       const prev = state.live.priceUsd;
       let gotLive = false;
 
+      // 0. 엣지 프록시(/api/market-live) 우선 호출, 실패 시 아래 클라이언트 직접 호출로 폴백
+      let gotKrw = false;
+      try {
+        const pr = await fetch('/api/market-live', { cache: 'no-store' });
+        if (pr.ok) {
+          const pj = await pr.json();
+          const b = pj && pj.binance;
+          if (b && parseFloat(b.lastPrice) > 0) {
+            state.live.priceUsd = parseFloat(b.lastPrice);
+            state.live.change24h = parseFloat(b.priceChangePercent);
+            state.live.low24h = parseFloat(b.lowPrice);
+            state.live.high24h = parseFloat(b.highPrice);
+            const qv = parseFloat(b.quoteVolume);
+            if (qv > 0) state.live.vol24hUsd = qv;
+            gotLive = true;
+          }
+          const u = pj && pj.upbit;
+          const t = pj && pj.bithumb;
+          if (u && u.trade_price > 0) {
+            state.live.upbitKrw = u.trade_price;
+            if (typeof u.signed_change_rate === 'number') state.live.upbitChange24h = u.signed_change_rate * 100;
+            if (u.low_price > 0) state.live.upbitLow24h = u.low_price;
+            if (u.high_price > 0) state.live.upbitHigh24h = u.high_price;
+            state.live.kimpSource = '업비트';
+            gotKrw = true;
+          } else if (t && parseFloat(t.closing_price) > 0) {
+            state.live.upbitKrw = parseFloat(t.closing_price);
+            const fr = parseFloat(t.fluctate_rate_24H);
+            if (Number.isFinite(fr)) state.live.upbitChange24h = fr;
+            const lo = parseFloat(t.min_price), hi = parseFloat(t.max_price);
+            if (lo > 0) state.live.upbitLow24h = lo;
+            if (hi > 0) state.live.upbitHigh24h = hi;
+            state.live.kimpSource = '빗썸';
+            gotKrw = true;
+          }
+          if (pj && pj.fx) {
+            ['KRW','JPY','CNY','EUR','GBP','CAD','SEK','CHF'].forEach((k) => { if (pj.fx[k]) state.fx[k] = pj.fx[k]; });
+          }
+        }
+      } catch (e) {}
+
       // 1. BTC/USD 실시간 시세 (미국 IP 차단 없는 공개 서버 우선 -> 기본 서버)
       const tickerUrls = [
         'https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT',
         'https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT'
       ];
 
-      for (const url of tickerUrls) {
+      for (const url of (gotLive ? [] : tickerUrls)) {
         try {
           const r = await fetch(url);
           if (r.ok) {
@@ -7071,8 +7112,7 @@
       }
 
       // 3. 국내 거래소 원화 시세 (업비트 우선, 차단 시 빗썸으로 자동 전환)
-      let gotKrw = false;
-      try {
+      if (!gotKrw) try {
         const up = await fetch('https://api.upbit.com/v1/ticker?markets=KRW-BTC');
         if (up.ok) {
           const uj = await up.json();
