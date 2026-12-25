@@ -4694,6 +4694,21 @@
 
         const fxRates = (fxRes && fxRes.rates) ? fxRes.rates : {};
         const fxDates = Object.keys(fxRates).sort();
+        // 과거 환율 실패 시 하드코딩 기본값(1410)으로 계산하면 김프가 ~5%p 어긋나므로, 실시간 환율을 직접 확보하고 못 구하면 계산을 중단
+        let fallbackKrw = 0;
+        if (!fxDates.length) {
+          try {
+            let pj = null;
+            try { const pr = await fetch('/api/market-live'); if (pr.ok) pj = await pr.json(); } catch (e) {}
+            if (pj && pj.fx && pj.fx.KRW > 0) fallbackKrw = pj.fx.KRW;
+            else {
+              const er = await fetch('https://open.er-api.com/v6/latest/USD');
+              if (er.ok) { const ej = await er.json(); if (ej && ej.rates && ej.rates.KRW > 0) fallbackKrw = ej.rates.KRW; }
+            }
+          } catch (e) {}
+          if (!(fallbackKrw > 0)) return;
+          state.fx.KRW = fallbackKrw;
+        }
         const getNearestFx = (day) => {
           if (fxRates[day] && fxRates[day].KRW) return fxRates[day].KRW;
           for (let i = fxDates.length - 1; i >= 0; i--) {
@@ -4701,7 +4716,7 @@
               return fxRates[fxDates[i]].KRW;
             }
           }
-          return state.fx.KRW || 1410;
+          return fallbackKrw || state.fx.KRW;
         };
 
         const vals = [];

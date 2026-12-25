@@ -1,16 +1,59 @@
 const TTL = 15;
 const CACHE_CONTROL = `public, s-maxage=${TTL}, stale-while-revalidate=30`;
 
-async function getJson(url, ms = 5000) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { accept: 'application/json' } });
+async function getJson(url, ms = 5000, extra = {}) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { accept: 'application/json', ...extra } });
   if (!r.ok) throw new Error(`${url} ${r.status}`);
   return r.json();
 }
 
+const UA = 'Mozilla/5.0 (compatible; SatsPulse/1.0; +https://satspulse.com)';
+const FX_KEYS = ['USD', 'KRW', 'JPY', 'CNY', 'EUR', 'GBP', 'CAD', 'SEK', 'CHF'];
+const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
+
+async function binanceTicker() {
+  const urls = ['https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT', 'https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT'];
+  for (const u of urls) {
+    try {
+      const j = await getJson(u, 4000, { 'User-Agent': UA });
+      if (num(j.lastPrice) > 0) return j;
+    } catch (e) {}
+  }
+  throw new Error('binance');
+}
+
+async function coinbaseTicker() {
+  const j = await getJson('https://api.exchange.coinbase.com/products/BTC-USD/stats', 4000, { 'User-Agent': UA });
+  const last = num(j.last), open = num(j.open);
+  if (!(last > 0)) throw new Error('coinbase');
+  return { lastPrice: String(last), priceChangePercent: open > 0 ? String(((last - open) / open) * 100) : '0', lowPrice: String(num(j.low)), highPrice: String(num(j.high)), quoteVolume: String(num(j.volume) * last) };
+}
+
+async function bitstampTicker() {
+  const j = await getJson('https://www.bitstamp.net/api/v2/ticker/btcusd/', 4000, { 'User-Agent': UA });
+  const last = num(j.last), open = num(j.open);
+  if (!(last > 0)) throw new Error('bitstamp');
+  return { lastPrice: String(last), priceChangePercent: open > 0 ? String(((last - open) / open) * 100) : String(num(j.percent_change_24)), lowPrice: String(num(j.low)), highPrice: String(num(j.high)), quoteVolume: String(num(j.volume) * num(j.vwap || last)) };
+}
+
+async function krakenTicker() {
+  const j = await getJson('https://api.kraken.com/0/public/Ticker?pair=XBTUSD', 4000, { 'User-Agent': UA });
+  const t = j && j.result && Object.values(j.result)[0];
+  const last = t ? num(t.c[0]) : 0, open = t ? num(t.o) : 0;
+  if (!(last > 0)) throw new Error('kraken');
+  return { lastPrice: String(last), priceChangePercent: open > 0 ? String(((last - open) / open) * 100) : '0', lowPrice: String(num(t.l[1])), highPrice: String(num(t.h[1])), quoteVolume: String(num(t.v[1]) * num(t.p[1] || last)) };
+}
+
+async function globalTicker() {
+  for (const f of [binanceTicker, coinbaseTicker, bitstampTicker, krakenTicker]) {
+    try { return await f(); } catch (e) {}
+  }
+  throw new Error('no global ticker');
+}
+
 async function buildPayload() {
   const [bn, up, fx] = await Promise.allSettled([
-    getJson('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT')
-      .catch(() => getJson('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT')),
+    globalTicker(),
     getJson('https://api.upbit.com/v1/ticker?markets=KRW-BTC'),
     getJson('https://open.er-api.com/v6/latest/USD'),
   ]);
@@ -25,7 +68,7 @@ async function buildPayload() {
     binance: bn.status === 'fulfilled' ? bn.value : null,
     upbit,
     bithumb,
-    fx: fx.status === 'fulfilled' && fx.value && fx.value.rates ? fx.value.rates : null,
+    fx: fx.status === 'fulfilled' && fx.value && fx.value.rates ? Object.fromEntries(FX_KEYS.filter((k) => fx.value.rates[k] != null).map((k) => [k, fx.value.rates[k]])) : null,
   };
 }
 
