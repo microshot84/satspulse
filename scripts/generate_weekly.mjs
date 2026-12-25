@@ -122,13 +122,26 @@ function computeWeeklyStats(items) {
   };
 }
 
+function isRelevantSourceTitle(title) {
+  const raw = String(title || '').trim();
+  if (!raw) return false;
+  const hasBtc = /\b(btc|bitcoin|satoshi|sats|halving|hashrate|taproot|lightning network)\b/i.test(raw);
+  const hasMacro = /\b(fed|federal reserve|fomc|powell|inflation|deflation|disinflation|cpi|pce|ppi|interest rates?|rate hikes?|rate cuts?|policy rate|gdp|treasury|treasuries|yields?|dxy|dollar|yen|boj|ecb|pboc|imf|macro|macroeconomic|economy|economic|recession|tariffs?|central banks?|payrolls?|jobs report|unemployment|bonds?|nasdaq|s&p 500|dow jones|wall street|equities|tech stocks?|tech sector|chip stocks?|crude oil|oil prices?|brent|risk aversion)\b/i.test(raw);
+  const hasEtfInst = /\b(etfs?|blackrock|ibit|fidelity|fbtc|grayscale|gbtc|vaneck|bitwise|ark invest|21shares|microstrategy|mstr|institutional|inflows?|outflows?|sec|cftc|asset managers?|pension funds?|sovereign wealth|money market fund|stock tokenization|tokenized)\b/i.test(raw);
+  const hasAlt =
+    /\b(cardano|solana|ripple|ethereum|ether|dogecoin|shiba|pepe|avalanche|polkadot|chainlink|polygon|litecoin|toncoin|aptos|arbitrum|optimism|uniswap|aave|zcash|monero|memecoins?|nfts?|airdrops?)\b/i.test(raw) ||
+    /\b(SOL|ADA|XRP|ETH|DOGE|SHIB|AVAX|UNI|ATOM|ARB|APT|SUI|TON|LTC|TRX|ZEC|XMR|BNB)\b/.test(raw);
+  if (hasAlt && !hasBtc && !hasMacro) return false;
+  return hasBtc || hasMacro || hasEtfInst;
+}
+
 function collectTopSources(items) {
   const seen = new Set();
   const out = [];
   for (const b of items) {
     for (const s of b.sources || []) {
       const key = (s.url || s.title || '').toLowerCase().trim();
-      if (!key || seen.has(key)) continue;
+      if (!key || seen.has(key) || !isRelevantSourceTitle(s.title)) continue;
       seen.add(key);
       out.push({ source: s.source || 'News', title: s.title || '', url: s.url || '#' });
       if (out.length >= 10) return out;

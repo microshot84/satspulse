@@ -1,0 +1,11 @@
+/data/briefing-latest.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=600
+
+/data/briefings.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=600
+
+/data/weekly.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=1800
+
+/data/events.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

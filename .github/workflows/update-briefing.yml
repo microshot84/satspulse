@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/briefings.json briefings/ sitemap.xml
+          git add data/briefings.json data/briefing-latest.json briefings/ sitemap.xml
           if git diff --staged --quiet; then
             echo "No changes to commit."
             exit 0

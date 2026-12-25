@@ -5,6 +5,7 @@ import { buildSitemap } from './build_sitemap.mjs';
 
 const ROOT_DIR = process.cwd();
 const DATA_FILE = path.join(ROOT_DIR, 'data', 'briefings.json');
+const LATEST_DATA_FILE = path.join(ROOT_DIR, 'data', 'briefing-latest.json');
 const MAX_BRIEFINGS = 120; // ~30 days of 6-hour briefings
 const MAX_STATIC_PAGES = 40; // Latest 40 briefings get dedicated SEO permalink pages
 
@@ -114,10 +115,32 @@ async function fetchMarketSnapshot() {
   return snap;
 }
 
+function classifyHeadline(title) {
+  const raw = String(title || '').trim();
+  if (!raw) return null;
+  const s = raw.toLowerCase();
+
+  const hasBtc = /\b(btc|bitcoin|satoshi|sats|halving|hashrate|taproot|lightning network)\b/i.test(raw);
+  const hasMacro = /\b(fed|federal reserve|fomc|powell|inflation|deflation|disinflation|cpi|pce|ppi|interest rates?|rate hikes?|rate cuts?|policy rate|gdp|treasury|treasuries|yields?|dxy|dollar|yen|boj|ecb|pboc|imf|macro|macroeconomic|economy|economic|recession|tariffs?|central banks?|payrolls?|jobs report|unemployment|bonds?|nasdaq|s&p 500|dow jones|wall street|equities|tech stocks?|tech sector|chip stocks?|crude oil|oil prices?|brent|risk aversion)\b/i.test(raw);
+  const hasEtfInst = /\b(etfs?|blackrock|ibit|fidelity|fbtc|grayscale|gbtc|vaneck|bitwise|ark invest|21shares|microstrategy|mstr|institutional|inflows?|outflows?|sec|cftc|asset managers?|pension funds?|sovereign wealth|money market fund|stock tokenization|tokenized)\b/i.test(raw);
+  const hasAlt =
+    /\b(cardano|solana|ripple|ethereum|ether|dogecoin|shiba|pepe|avalanche|polkadot|chainlink|polygon|litecoin|toncoin|aptos|arbitrum|optimism|uniswap|aave|zcash|monero|memecoins?|nfts?|airdrops?)\b/i.test(raw) ||
+    /\b(SOL|ADA|XRP|ETH|DOGE|SHIB|AVAX|UNI|ATOM|ARB|APT|SUI|TON|LTC|TRX|ZEC|XMR|BNB)\b/.test(raw);
+
+  if (hasAlt && !hasBtc && !hasMacro) return null;
+  if (hasEtfInst) return 'etf';
+  if (hasMacro) return 'macro';
+  if (hasBtc) return 'btc';
+  if (/\b(crypto|cryptocurrency|digital assets?|stablecoins?|usdt|usdc|tether|circle|coinbase|binance|kraken|bitgo|exchange|blockchain|miners?|mining)\b/i.test(s)) {
+    return 'other';
+  }
+  return null;
+}
+
 function parseRssItems(xml, source) {
   const items = [];
   const matches = xml.match(/<(?:item|entry)\b[\s\S]*?<\/(?:item|entry)>/gi) || [];
-  for (const raw of matches.slice(0, 6)) {
+  for (const raw of matches.slice(0, 10)) {
     const titleMatch = raw.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
     const linkMatch =
       raw.match(/<link[^>]*>(?:<!\[CDATA\[)?(https?:\/\/[^<\]]+)(?:\]\]>)?<\/link>/i) ||
@@ -125,7 +148,10 @@ function parseRssItems(xml, source) {
     const title = decodeXmlEntities((titleMatch?.[1] || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
     const url = (linkMatch?.[1] || '').trim();
     if (title && url && /^https?:\/\//i.test(url)) {
-      items.push({ source, title, url });
+      const category = classifyHeadline(title);
+      if (category) {
+        items.push({ source, title, url, category });
+      }
     }
   }
   return items;
@@ -145,16 +171,21 @@ async function fetchNewsSources() {
     })
   );
   const seen = new Set();
-  const merged = [];
-  for (const list of results) {
-    for (const item of list) {
+  const primary = [];
+  const secondary = [];
+  const maxLen = Math.max(0, ...results.map((l) => l.length));
+  for (let i = 0; i < maxLen; i++) {
+    for (const list of results) {
+      const item = list[i];
+      if (!item) continue;
       const key = item.title.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
-      merged.push(item);
+      if (item.category === 'other') secondary.push(item);
+      else primary.push(item);
     }
   }
-  return merged.slice(0, 12);
+  return [...primary, ...secondary].slice(0, 12);
 }
 
 function getKstInfo() {
@@ -399,10 +430,16 @@ Return STRICT JSON matching this exact schema:
 
   const deduped = [newEntry, ...existing.briefings.filter((b) => (b.slug || b.id) !== newEntry.slug)].slice(0, MAX_BRIEFINGS);
   const nextData = { updatedAt: kst.publishedAt, briefings: deduped };
+  const latestData = {
+    updatedAt: kst.publishedAt,
+    totalCount: deduped.length,
+    briefing: deduped[0] || null,
+  };
 
   fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
   fs.writeFileSync(DATA_FILE, JSON.stringify(nextData, null, 2) + '\n', 'utf8');
-  console.log(`[generate_briefing] Saved data/briefings.json (${deduped.length} total).`);
+  fs.writeFileSync(LATEST_DATA_FILE, JSON.stringify(latestData, null, 2) + '\n', 'utf8');
+  console.log(`[generate_briefing] Saved data/briefings.json (${deduped.length} total) & data/briefing-latest.json.`);
 
   // Generate individual SEO static permalink pages for briefings that have slugs
   const withSlugs = deduped.filter((b) => b.slug).slice(0, MAX_STATIC_PAGES);
