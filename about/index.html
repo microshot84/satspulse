@@ -2,9 +2,14 @@
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" id="meta-color-scheme" content="light only" />
-  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SatsPulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>(function(){try{var t=localStorage.getItem('sp_theme')==='dark'?'dark':'light',d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='dark'?'dark':'light only';var mc=document.getElementById('meta-color-scheme'),mt=document.getElementById('meta-theme-color');if(mc)mc.setAttribute('content',t==='dark'?'dark':'light only');if(mt)mt.setAttribute('content',t==='dark'?'#0B0E14':'#FFFFFF');}catch(e){}})();</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
      crossorigin="anonymous"></script>
   <title>SatsPulse 서비스 소개 · 데이터 기준 — 비트코인 대시보드</title>
@@ -47,7 +52,10 @@
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23FFF7ED'/%3E%3Ccircle cx='18' cy='18' r='11' fill='none' stroke='%23F7931A' stroke-width='2' stroke-opacity='0.35'/%3E%3Cpath d='M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14' fill='none' stroke='%23F7931A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26.5' cy='14' r='2.3' fill='%23F7931A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,6 +88,7 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
       --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.14);
       --header-bg: rgba(255, 255, 255, 0.88);
+      --header-bg-solid: #FFFFFF;
       --hero-bg: #FAFAFA;
       --radius-lg: 18px;
       --radius-md: 12px;
@@ -113,14 +122,17 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
       --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.55);
       --header-bg: rgba(11, 14, 20, 0.88);
+      --header-bg-solid: #0B0E14;
       --hero-bg: #0B0E14;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background-color: var(--bg); }
+    html { scroll-behavior: smooth; background-color: #FAFAFA; overflow-x: clip; }
+    html[data-theme="dark"] { background-color: #0B0E14; }
     body {
       margin: 0;
       font-family: var(--font-sans);
+      background-color: #FAFAFA;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -131,6 +143,7 @@
       overflow-x: clip;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+    html[data-theme="dark"] body, [data-theme="dark"] body { background-color: #0B0E14; }
     a { color: inherit; text-decoration: none; }
     button { cursor: pointer; border: none; background: none; color: inherit; font-family: var(--font-sans); }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -169,6 +182,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
       background: var(--header-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -586,11 +600,19 @@
     .policy-section p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
     .policy-section a { color: var(--btc-deep); text-decoration: underline; }
 
-    .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+    .mobile-quick-nav { display: none; position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 39; border-top: 1px solid var(--border); background: var(--header-bg); }
     .mobile-quick-track { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 8px 14px; scrollbar-width: none; -ms-overflow-style: none; }
     .mobile-quick-track::-webkit-scrollbar { display: none; }
     .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
     .mobile-quick-chip:hover, .mobile-quick-chip.active { color: var(--btc-deep); background: var(--btc-tint); border-color: var(--btc-border); }
+
+    .sp-ptr { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; z-index: 120; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background-color: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.16); font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate3d(-50%, -60px, 0); transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease; }
+    .sp-ptr.is-dragging { transition: border-color 0.15s ease; }
+    .sp-ptr.is-armed { border-color: var(--btc-border); color: var(--btc-deep); }
+    .sp-ptr-ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--btc); transition: transform 0.18s ease; }
+    .sp-ptr.is-armed .sp-ptr-ico { transform: rotate(180deg); }
+    .sp-ptr.is-loading .sp-ptr-ico { animation: sp-ptr-spin 0.75s linear infinite; }
+    @keyframes sp-ptr-spin { to { transform: rotate(360deg); } }
 
     @media (max-width: 920px) {
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -598,10 +620,20 @@
       .grid-2 { grid-template-columns: 1fr; }
       .hero-body h1 { font-size: 26px; }
     }
+    @media (max-width: 780px), (display-mode: standalone) {
+      header, .mobile-quick-nav {
+        background-color: var(--header-bg-solid);
+        background: var(--header-bg-solid);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      :root[data-theme="light"] header, :root[data-theme="light"] .mobile-quick-nav { background-color: #FFFFFF; }
+      :root[data-theme="dark"] header, :root[data-theme="dark"] .mobile-quick-nav { background-color: #0B0E14; }
+    }
     @media (max-width: 780px) {
       .nav-links { display: none; }
       .mobile-quick-nav { display: block; }
-      section[id] { scroll-margin-top: 118px !important; }
+      section[id] { scroll-margin-top: calc(118px + env(safe-area-inset-top, 0px)) !important; }
     }
     @media (max-width: 520px) {
       .container { padding: 0 14px; }
@@ -620,11 +652,26 @@
     <div class="container header-inner">
       <div class="brand">
         <a href="../" class="brand-link">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
-            <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
-            <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
+          <svg width="32" height="32" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sp-hdr-rg" x1="76" y1="436" x2="436" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF8C00"/><stop offset="52%" stop-color="#FFB22E"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+              <radialGradient id="sp-hdr-ri" cx="256" cy="256" r="206" gradientUnits="userSpaceOnUse"><stop offset="76%" stop-color="#FF9E1B" stop-opacity="0"/><stop offset="100%" stop-color="#FFE066" stop-opacity="0.24"/></radialGradient>
+              <linearGradient id="sp-hdr-bg" x1="148" y1="396" x2="356" y2="118" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F7931A"/><stop offset="55%" stop-color="#FFAE2B"/><stop offset="100%" stop-color="#FFD447"/></linearGradient>
+              <linearGradient id="sp-hdr-bm" x1="286" y1="257" x2="376" y2="174" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0F172A" stop-opacity="0"/><stop offset="38%" stop-color="#C98A1E" stop-opacity="0.48"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+              <radialGradient id="sp-hdr-oh" cx="378" cy="172" r="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE57A" stop-opacity="0.78"/><stop offset="46%" stop-color="#FFC238" stop-opacity="0.28"/><stop offset="100%" stop-color="#FF8C00" stop-opacity="0"/></radialGradient>
+              <radialGradient id="sp-hdr-oc" cx="377" cy="171" r="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFDF2"/><stop offset="52%" stop-color="#FFE675"/><stop offset="100%" stop-color="#FFCA3A"/></radialGradient>
+            </defs>
+            <rect width="512" height="512" rx="116" fill="#0F172A"/>
+            <circle cx="256" cy="256" r="196" fill="url(#sp-hdr-ri)"/>
+            <circle cx="256" cy="256" r="206" stroke="url(#sp-hdr-rg)" stroke-width="23"/>
+            <circle cx="256" cy="256" r="195.5" stroke="#FFF099" stroke-opacity="0.44" stroke-width="1.8"/>
+            <path fill="url(#sp-hdr-bg)" fill-rule="evenodd" d="M 152 152 H 207 V 108 H 234 V 152 H 256 V 108 H 283 V 153 C 327 156 351 176 351 206 C 351 229 338 243 318 248 C 346 254 363 275 363 306 C 363 341 334 358 283 359 V 404 H 256 V 360 H 234 V 404 H 207 V 360 H 148 L 154 332 H 166 Q 184 332 184 314 V 198 Q 184 180 168 180 H 152 Z M 233 183 H 268 C 289 183 301 193 301 209.5 C 301 226 289 236 268 236 H 233 Z M 233 268 H 273 C 298 268 312 280 312 298.5 C 312 317 298 329 273 329 H 233 Z"/>
+            <path fill="#0F172A" d="M 139 292 L 198 242 L 214 265 L 239 192 L 265 287 L 283 250 L 365 174 L 376 186 L 294 263 L 263 324 L 238 233 L 216 292 L 196 263 Z"/>
+            <path stroke="url(#sp-hdr-bg)" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="8" d="M 227 227 L 239 192 L 253 243"/>
+            <path stroke="url(#sp-hdr-rg)" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="8" d="M 145 301 L 196 263 L 216 292 L 238 233 L 263 324 L 294 263 L 363 198"/>
+            <path fill="url(#sp-hdr-bm)" d="M 284 252 L 369 173 L 379 183 L 293 262 Z"/>
+            <circle cx="378" cy="172" r="46" fill="url(#sp-hdr-oh)"/>
+            <circle cx="378" cy="172" r="21" fill="url(#sp-hdr-oc)"/>
           </svg>
           <span>Sats<span class="brand-accent">Pulse</span></span>
         </a>
@@ -826,7 +873,7 @@
           <article class="feature-card">
             <span class="pill pill-orange" style="width:fit-content;">1일 4회 · 주간 결산</span>
             <h3>6시간 3단계 시황 브리핑 &amp; 주간 심층 리캡</h3>
-            <p>매일 02:10·08:10·14:10·20:10(KST) 검증된 외신 뉴스와 실측 지표를 '핵심 이벤트 → 거시 연결고리 → 관전 포인트'로 구조화하고, 매주 일요일 밤 4개 국어 주간 결산 리포트를 발행합니다.</p>
+            <p>매일 02시 · 08시 · 14시 · 20시대(KST) 검증된 외신 뉴스와 실측 지표를 '핵심 이벤트 → 거시 연결고리 → 관전 포인트'로 구조화하고, 매주 일요일 밤 4개 국어 주간 결산 리포트를 발행합니다.</p>
             <a href="../#briefing" class="feature-link">최신 시황 브리핑 보기 →</a>
           </article>
           <article class="feature-card">
@@ -903,7 +950,7 @@
           <article class="pillar-card">
             <span class="pill pill-orange" style="width:fit-content;">시황 브리핑 운영 기준</span>
             <h3>정기 발행 스케줄 및 출처 교차 검증</h3>
-            <p>6시간 시황 브리핑(매일 KST 02:10 · 08:10 · 14:10 · 20:10)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 글로벌 주요 경제·크립토 매체의 확인된 헤드라인과 해당 시점의 실측 시세·변동폭·심리 지표를 교차 정리해 독립 아카이브 URL로 발행합니다.</p>
+            <p>6시간 시황 브리핑(매일 KST 02시 · 08시 · 14시 · 20시대)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 글로벌 주요 경제·크립토 매체의 확인된 헤드라인과 해당 시점의 실측 시세·변동폭·심리 지표를 교차 정리해 독립 아카이브 URL로 발행합니다.</p>
           </article>
           <article class="pillar-card">
             <span class="pill pill-blue" style="width:fit-content;">투자 면책 · 개인정보 원칙</span>
@@ -962,11 +1009,26 @@
     <div class="container">
       <div class="footer-top">
         <div class="brand">
-          <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
-            <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
-            <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
+          <svg width="24" height="24" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sp-ftr-rg" x1="76" y1="436" x2="436" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF8C00"/><stop offset="52%" stop-color="#FFB22E"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+              <radialGradient id="sp-ftr-ri" cx="256" cy="256" r="206" gradientUnits="userSpaceOnUse"><stop offset="76%" stop-color="#FF9E1B" stop-opacity="0"/><stop offset="100%" stop-color="#FFE066" stop-opacity="0.24"/></radialGradient>
+              <linearGradient id="sp-ftr-bg" x1="148" y1="396" x2="356" y2="118" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F7931A"/><stop offset="55%" stop-color="#FFAE2B"/><stop offset="100%" stop-color="#FFD447"/></linearGradient>
+              <linearGradient id="sp-ftr-bm" x1="286" y1="257" x2="376" y2="174" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0F172A" stop-opacity="0"/><stop offset="38%" stop-color="#C98A1E" stop-opacity="0.48"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+              <radialGradient id="sp-ftr-oh" cx="378" cy="172" r="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE57A" stop-opacity="0.78"/><stop offset="46%" stop-color="#FFC238" stop-opacity="0.28"/><stop offset="100%" stop-color="#FF8C00" stop-opacity="0"/></radialGradient>
+              <radialGradient id="sp-ftr-oc" cx="377" cy="171" r="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFDF2"/><stop offset="52%" stop-color="#FFE675"/><stop offset="100%" stop-color="#FFCA3A"/></radialGradient>
+            </defs>
+            <rect width="512" height="512" rx="116" fill="#0F172A"/>
+            <circle cx="256" cy="256" r="196" fill="url(#sp-ftr-ri)"/>
+            <circle cx="256" cy="256" r="206" stroke="url(#sp-ftr-rg)" stroke-width="23"/>
+            <circle cx="256" cy="256" r="195.5" stroke="#FFF099" stroke-opacity="0.44" stroke-width="1.8"/>
+            <path fill="url(#sp-ftr-bg)" fill-rule="evenodd" d="M 152 152 H 207 V 108 H 234 V 152 H 256 V 108 H 283 V 153 C 327 156 351 176 351 206 C 351 229 338 243 318 248 C 346 254 363 275 363 306 C 363 341 334 358 283 359 V 404 H 256 V 360 H 234 V 404 H 207 V 360 H 148 L 154 332 H 166 Q 184 332 184 314 V 198 Q 184 180 168 180 H 152 Z M 233 183 H 268 C 289 183 301 193 301 209.5 C 301 226 289 236 268 236 H 233 Z M 233 268 H 273 C 298 268 312 280 312 298.5 C 312 317 298 329 273 329 H 233 Z"/>
+            <path fill="#0F172A" d="M 139 292 L 198 242 L 214 265 L 239 192 L 265 287 L 283 250 L 365 174 L 376 186 L 294 263 L 263 324 L 238 233 L 216 292 L 196 263 Z"/>
+            <path stroke="url(#sp-ftr-bg)" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="8" d="M 227 227 L 239 192 L 253 243"/>
+            <path stroke="url(#sp-ftr-rg)" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="8" d="M 145 301 L 196 263 L 216 292 L 238 233 L 263 324 L 294 263 L 363 198"/>
+            <path fill="url(#sp-ftr-bm)" d="M 284 252 L 369 173 L 379 183 L 293 262 Z"/>
+            <circle cx="378" cy="172" r="46" fill="url(#sp-ftr-oh)"/>
+            <circle cx="378" cy="172" r="21" fill="url(#sp-ftr-oc)"/>
           </svg>
           <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
           <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
@@ -1026,7 +1088,7 @@
           ['밸류에이션 · 실시간', '글로벌 자산 시총 순위 & 목표가 시뮬레이터', '금($18.2T)·은·구리·애플·엔비디아·일론 머스크 순자산과 비트코인 실시간 시총을 비교하고, 표에서 원하는 자산을 클릭하면 도달 비율별 1 BTC 예상 가격과 내 보유량 가치를 역산합니다.', '../#marketcap', '글로벌 시총 순위 보기 →'],
           ['단위 체감 · 계산기', 'Sats 체감 변환기 & 스택킹 마일스톤', '법정화폐(KRW·USD·JPY·CNY·EUR), BTC, Sats 3방향 실시간 환산과 100만 Sats(0.01 BTC) 목표 진행률, 커피부터 노트북·항공권까지 일상 물가 6종을 Sats 단위로 체감할 수 있습니다.', '../#tools', 'Sats 변환기 열기 →'],
           ['실제 과거 데이터', '적립식 매수(DCA) 백테스트 계산기', '매일·매주·격주·매월 6개월~5년 기간의 실제 바이낸스 과거 BTC/USD 시세를 바탕으로 누적 수익률, 평균 매수 단가, 확보 사토시, 첫날 일시불(거치식) 대비 성과를 듀얼 라인 차트로 검증합니다.', '../#dca-calculator', 'DCA 백테스트 실행 →'],
-          ['1일 4회 · 주간 결산', '6시간 3단계 시황 브리핑 & 주간 심층 리캡', '매일 02:10·08:10·14:10·20:10(KST) 검증된 외신 뉴스와 실측 지표를 3단계 구조로 요약하고, 매주 일요일 밤 4개 국어 주간 결산 리포트를 발행합니다.', '../#briefing', '최신 시황 브리핑 보기 →'],
+          ['1일 4회 · 주간 결산', '6시간 3단계 시황 브리핑 & 주간 심층 리캡', '매일 02시 · 08시 · 14시 · 20시대(KST) 검증된 외신 뉴스와 실측 지표를 3단계 구조로 요약하고, 매주 일요일 밤 4개 국어 주간 결산 리포트를 발행합니다.', '../#briefing', '최신 시황 브리핑 보기 →'],
           ['공식 일정 · 블록 연동', 'CPI · FOMC · 5차 반감기 카운트다운', '미 연준(Fed)·노동통계국(BLS) 공식 일정과 mempool.space 실시간 블록 높이를 연동해 다음 발표까지 D-Day·사이클 진행률과 예상치 상회/하회 시 영향 가이드를 제공합니다.', '../#events', '거시경제 일정 보기 →']
         ],
         methTitle: '공개 API 데이터 출처 및 계산 공식', methSub: '금융·가상자산 정보의 신뢰성을 위해 모든 실시간 데이터 파이프라인과 지표 산출 공식을 투명하게 공개합니다.',
@@ -1047,7 +1109,7 @@
         ],
         stdTitle: '편집 원칙 · 면책 고지 및 향후 로드맵', stdSub: 'SatsPulse는 투명한 정보 제공을 최우선 가치로 삼으며, 지속적인 기능 고도화를 이어가고 있습니다.',
         standards: [
-          ['시황 브리핑 운영 기준', 'pill-orange', '정기 발행 스케줄 및 출처 교차 검증', '6시간 시황 브리핑(매일 KST 02:10 · 08:10 · 14:10 · 20:10)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 글로벌 주요 경제·크립토 매체의 확인된 헤드라인과 해당 시점의 실측 지표를 교차 정리해 독립 아카이브 URL로 발행합니다.'],
+          ['시황 브리핑 운영 기준', 'pill-orange', '정기 발행 스케줄 및 출처 교차 검증', '6시간 시황 브리핑(매일 KST 02시 · 08시 · 14시 · 20시대)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 글로벌 주요 경제·크립토 매체의 확인된 헤드라인과 해당 시점의 실측 지표를 교차 정리해 독립 아카이브 URL로 발행합니다.'],
           ['투자 면책 · 개인정보 원칙', 'pill-blue', '정보 제공 목적 및 비식별·무로그인 운영', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며 개인을 직접 식별할 수 있는 정보를 수집하지 않습니다. 본 사이트의 모든 시세·시뮬레이션·브리핑은 정보 제공 목적이며, 특정 자산의 매수·매도를 권유하는 재무적 조언이 아닙니다.']
         ],
         roadmap: [
@@ -1087,7 +1149,7 @@
           ['Valuation', 'Global Asset Market Cap & Price Simulator', 'Ranks live Bitcoin market cap against Gold ($18.2T), Silver, Apple, NVIDIA, and Elon Musk — click any row to simulate target BTC prices and portfolio value.', '../#marketcap', 'Open Market Cap Ranking →'],
           ['Unit Clarity', 'Sats Reality Converter & Milestones', 'Instant 3-way conversion across Fiat, BTC, and Sats with stacking milestone progress (1M / 10M / 100M Sats) and 6 everyday price benchmarks.', '../#tools', 'Open Sats Converter →'],
           ['Historical Data', 'Bitcoin DCA Backtest Calculator', 'Simulate daily, weekly, biweekly, or monthly buys across 6M to 5Y on real Binance BTC/USD history and compare average cost against Day-1 lump-sum investing.', '../#dca-calculator', 'Run DCA Backtest →'],
-          ['4× Daily + Weekly', '6-Hour Briefings & Sunday Weekly Digest', 'Published 4 times daily (02:10, 08:10, 14:10, 20:10 KST) in a 3-step structure (Key Events → Macro Link → Watch Points) plus Sunday 4-language deep-dives.', '../#briefing', 'Read Latest Briefing →'],
+          ['4× Daily + Weekly', '6-Hour Briefings & Sunday Weekly Digest', 'Published 4 times daily (02:00 · 08:00 · 14:00 · 20:00 KST window) in a 3-step structure (Key Events → Macro Link → Watch Points) plus Sunday 4-language deep-dives.', '../#briefing', 'Read Latest Briefing →'],
           ['Official Calendar', 'US CPI · FOMC · 5th Halving Countdown', 'Tracks official Fed & BLS calendars alongside live mempool.space block height with cycle progress bars and hot/cool BTC impact guides.', '../#events', 'View Macro Calendar →']
         ],
         methTitle: 'Open API Sources & Calculation Formulas', methSub: 'Full transparency on every public endpoint, fallback path, and mathematical formula powering SatsPulse.',
@@ -1148,7 +1210,7 @@
           ['時価総額比較', '世界資産ランキング＆目標価格試算', '金・銀・Apple・NVIDIA・マスク氏純資産とBTCを比較し、到達割合別の1 BTC予想価格を算出します。', '../#marketcap', '時価総額表を見る →'],
           ['単位体感', 'Satsコンバーター＆目標進捗', '法定通貨・BTC・Satsの双方向換算、100万Sats目標バー、身近な物価6種のサトシ換算に対応しています。', '../#tools', 'Sats換算を開く →'],
           ['過去実データ', 'ビットコイン積立 (DCA) バックテスト', '6ヶ月〜5年の実相場データで平均取得単価・累計リターン・初日一括投資との差を比較できます。', '../#dca-calculator', 'DCA検証を開く →'],
-          ['1日4回＋週間', '6時間3段階ブリーフィング＆週間総括', '毎日02:10・08:10・14:10・20:10(KST/JST)に最新市況を整理し、毎週日曜夜に週間深掘りレポートを公開します。', '../#briefing', '最新ブリーフィング →'],
+          ['1日4回＋週間', '6時間3段階ブリーフィング＆週間総括', '毎日02時・08時・14時・20時台(KST/JST)に最新市況を整理し、毎週日曜夜に週間深掘りレポートを公開します。', '../#briefing', '最新ブリーフィング →'],
           ['公式予定', '米CPI・FOMC・第5回半減期カウントダウン', 'FRB/BLS公式日程とリアルタイムブロック高からD-Dayとサイクル進捗率を自動表示します。', '../#events', 'マクロ日程を見る →']
         ],
         methTitle: '公開APIデータ出典と計算ロジック', methSub: 'すべてのデータ取得元と計算式を透明性高く公開しています。',
@@ -1209,7 +1271,7 @@
           ['市值估值', '全球资产市值排行与目标价模拟', '动态对比黄金(18.2万亿美元)、白银、苹果、英伟达与马斯克净资产，一键测算目标比例对应的 BTC 价格。', '../#marketcap', '查看市值排行 →'],
           ['单位换算', 'Sats 体感换算器与囤聪里程碑', '法币·BTC·Sats 三向实时换算，追踪 100 万 Sats 囤聪进度，提供 6 项日常物价参考。', '../#tools', '打开 Sats 换算器 →'],
           ['真实历史', '比特币定投 (DCA) 历史回测', '基于 6 个月至 5 年真实历史行情，测算累计收益率、持仓均价、囤聪总数及对比一次性买入优势。', '../#dca-calculator', '体验 DCA 回测 →'],
-          ['每日4次＋周报', '6小时三段式简报与每周深度复盘', '每天 02:10·08:10·14:10·20:10 (KST) 梳理重点事件与宏观联动，每周日晚间发布四语深度周报。', '../#briefing', '阅读最新简报 →'],
+          ['每日4次＋周报', '6小时三段式简报与每周深度复盘', '每天 02时 · 08时 · 14时 · 20时段 (KST) 梳理重点事件与宏观联动，每周日晚间发布四语深度周报。', '../#briefing', '阅读最新简报 →'],
           ['官方日程', 'CPI · FOMC · 第5次减半倒计时', '同步美联储与美国劳工统计局官方日程及实时区块高度，附带周期进度条与行情影响指南。', '../#events', '查看宏观日程 →']
         ],
         methTitle: '公开 API 数据来源与计算公式', methSub: '全面透明公开本站所有实时接口、容灾切换策略与数学公式。',
@@ -1261,7 +1323,7 @@
       document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light only';
       const mc = $('meta-color-scheme'), mt = $('meta-theme-color');
       if (mc) mc.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
-      if (mt) mt.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
+      if (mt) mt.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FFFFFF');
       if ($('theme-toggle')) $('theme-toggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', theme);
       $('icon-moon').classList.toggle('hidden', theme === 'dark');
@@ -1402,6 +1464,77 @@
 
       applyTheme(theme);
       applyLang(lang);
+
+      (function initStandalonePtr() {
+        const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (!isStandalone) return;
+        const PTR_I18N = {
+          ko: { pull: '당겨서 새로고침', release: '놓으면 새로고침', loading: '새로고침 중…' },
+          en: { pull: 'Pull to refresh', release: 'Release to refresh', loading: 'Refreshing…' },
+          ja: { pull: '引っ張って更新', release: '離して更新', loading: '更新中…' },
+          zh: { pull: '下拉刷新', release: '松开刷新', loading: '刷新中…' }
+        };
+        const THRESHOLD = 70;
+        const IGNORE_SEL = 'input, textarea, select, button, [contenteditable="true"], canvas, .mobile-quick-nav, .mobile-quick-track, .chart-wrap, .dca-chart-wrap, .table-wrap, .modal-overlay, [role="dialog"]';
+        const el = document.createElement('div');
+        el.className = 'sp-ptr';
+        el.setAttribute('aria-hidden', 'true');
+        const ARROW_PATH = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v14m0 0l-5-5m5 5l5-5"/>';
+        const SPIN_PATH = '<path stroke-linecap="round" d="M20 12a8 8 0 11-2.34-5.66"/>';
+        el.innerHTML = '<svg class="sp-ptr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + ARROW_PATH + '</svg><span class="sp-ptr-txt"></span>';
+        document.body.appendChild(el);
+        const ico = el.querySelector('.sp-ptr-ico'), txt = el.querySelector('.sp-ptr-txt');
+        function getDict() { const l = document.documentElement.lang || lang || 'ko'; return PTR_I18N[l] || PTR_I18N.ko; }
+        function hasScrollableParent(node) {
+          let cur = node && node.nodeType === 1 ? node : (node && node.parentElement);
+          while (cur && cur !== document.body && cur !== document.documentElement) {
+            const cs = window.getComputedStyle(cur);
+            if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 2) return true;
+            if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollTop > 0) return true;
+            cur = cur.parentElement;
+          }
+          return false;
+        }
+        let tracking = false, lockedOut = false, refreshing = false, startX = 0, startY = 0, pullDist = 0;
+        function resetPtr() {
+          tracking = false; pullDist = 0;
+          el.classList.remove('is-dragging', 'is-armed');
+          el.style.opacity = '0'; el.style.transform = 'translate3d(-50%, -60px, 0)';
+        }
+        window.addEventListener('touchstart', (e) => {
+          if (refreshing || e.touches.length !== 1 || (window.scrollY || document.documentElement.scrollTop || 0) > 0) { tracking = false; return; }
+          const target = e.target;
+          if ((target && target.closest && target.closest(IGNORE_SEL)) || hasScrollableParent(target)) { tracking = false; return; }
+          tracking = true; lockedOut = false; pullDist = 0; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (!tracking || lockedOut || refreshing || e.touches.length !== 1) return;
+          if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) { lockedOut = true; resetPtr(); return; }
+          const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (dy <= 0) { if (dy < -6) lockedOut = true; if (pullDist > 0) resetPtr(); return; }
+          if (Math.abs(dx) > dy * 0.75 && pullDist < 16) { lockedOut = true; resetPtr(); return; }
+          if (dy < 10) return;
+          pullDist = dy;
+          const armed = pullDist >= THRESHOLD, d = getDict();
+          txt.textContent = armed ? d.release : d.pull;
+          el.classList.add('is-dragging'); el.classList.toggle('is-armed', armed);
+          const visY = Math.min(52, (pullDist - 10) * 0.52);
+          el.style.opacity = String(Math.min(1, (pullDist - 10) / 38));
+          el.style.transform = 'translate3d(-50%, ' + visY.toFixed(1) + 'px, 0)';
+        }, { passive: true });
+        function onEnd() {
+          if (!tracking || refreshing) return;
+          if (!lockedOut && pullDist >= THRESHOLD && (window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+            refreshing = true; tracking = false;
+            el.classList.remove('is-dragging'); el.classList.add('is-armed', 'is-loading');
+            ico.innerHTML = SPIN_PATH; txt.textContent = getDict().loading;
+            el.style.opacity = '1'; el.style.transform = 'translate3d(-50%, 16px, 0)';
+            setTimeout(() => { window.location.reload(); }, 180);
+          } else { resetPtr(); }
+        }
+        window.addEventListener('touchend', onEnd, { passive: true });
+        window.addEventListener('touchcancel', resetPtr, { passive: true });
+      })();
 
       fetch('https://mempool.space/api/blocks/tip/height')
         .then((r) => (r.ok ? r.text() : ''))

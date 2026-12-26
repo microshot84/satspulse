@@ -2,9 +2,14 @@
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" id="meta-color-scheme" content="light only" />
-  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SatsPulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>(function(){try{var t=localStorage.getItem('sp_theme')==='dark'?'dark':'light',d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='dark'?'dark':'light only';var mc=document.getElementById('meta-color-scheme'),mt=document.getElementById('meta-theme-color');if(mc)mc.setAttribute('content',t==='dark'?'dark':'light only');if(mt)mt.setAttribute('content',t==='dark'?'#0B0E14':'#FFFFFF');}catch(e){}})();</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
      crossorigin="anonymous"></script>
 <style>.ad-slot, .ad-placeholder { display: none !important; }    :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
@@ -121,13 +126,16 @@
         "name": "SatsPulse의 실시간 시세 데이터 출처와 업데이트 주기는 어떻게 되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "글로벌 현물 시세와 차트는 Binance(실패 시 CoinGecko 폴백), 국내 원화 시세는 업비트(실패 시 빗썸 폴백), 글로벌 환율은 open.er-api.com·ECB(Frankfurter), 투자 심리 지수는 Alternative.me, 실시간 블록 높이는 mempool.space 공개 API를 연동하며, 시황 브리핑은 매일 02:10·08:10·14:10·20:10(KST) 및 주간 결산으로 발행됩니다."
+          "text": "글로벌 현물 시세와 차트는 Binance(실패 시 CoinGecko 폴백), 국내 원화 시세는 업비트(실패 시 빗썸 폴백), 글로벌 환율은 open.er-api.com·ECB(Frankfurter), 투자 심리 지수는 Alternative.me, 실시간 블록 높이는 mempool.space 공개 API를 연동하며, 시황 브리핑은 매일 02시·08시·14시·20시대(KST) 및 주간 결산으로 발행됩니다."
         }
       }
     ]
   }
   </script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23FFF7ED'/%3E%3Ccircle cx='18' cy='18' r='11' fill='none' stroke='%23F7931A' stroke-width='2' stroke-opacity='0.35'/%3E%3Cpath d='M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14' fill='none' stroke='%23F7931A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26.5' cy='14' r='2.3' fill='%23F7931A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
 
   <!-- Crisp Fintech Web Fonts: Inter, Pretendard Variable, Noto Sans JP/SC, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -165,6 +173,7 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
       --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.14);
       --header-bg: rgba(255, 255, 255, 0.88);
+      --header-bg-solid: #FFFFFF;
       --spotlight-bg: #111827;
       --spotlight-text: #F9FAFB;
       --radius-lg: 16px;
@@ -202,16 +211,19 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
       --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
       --header-bg: rgba(11, 14, 20, 0.88);
+      --header-bg-solid: #0B0E14;
       --spotlight-bg: #1A2130;
       --spotlight-text: #F9FAFB;
     }
 
     /* ==================== BASE & RESET ==================== */
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background-color: var(--bg); overflow-x: clip; }
+    html { scroll-behavior: smooth; background-color: #FAFAFA; overflow-x: clip; }
+    html[data-theme="dark"] { background-color: #0B0E14; }
     body {
       margin: 0;
       font-family: var(--font-sans);
+      background-color: #FAFAFA;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -224,6 +236,7 @@
       overflow-x: clip;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+    html[data-theme="dark"] body, [data-theme="dark"] body { background-color: #0B0E14; }
     a { color: inherit; text-decoration: none; }
     button, input, select, table { font-family: var(--font-sans); }
     button { cursor: pointer; border: none; background: none; color: inherit; }
@@ -311,6 +324,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
       background: var(--header-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -2470,6 +2484,9 @@
     }
     .mobile-quick-nav {
       display: none;
+      position: sticky;
+      top: calc(64px + env(safe-area-inset-top, 0px));
+      z-index: 39;
       border-top: 1px solid var(--border);
       background: var(--header-bg);
     }
@@ -2504,16 +2521,54 @@
       background: var(--btc-tint);
       border-color: var(--btc-border);
     }
+    .sp-ptr {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 8px);
+      left: 50%;
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-50%, -60px, 0);
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease;
+    }
+    .sp-ptr.is-dragging { transition: border-color 0.15s ease; }
+    .sp-ptr.is-armed { border-color: var(--btc-border); color: var(--btc-deep); }
+    .sp-ptr-ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--btc); transition: transform 0.18s ease; }
+    .sp-ptr.is-armed .sp-ptr-ico { transform: rotate(180deg); }
+    .sp-ptr.is-loading .sp-ptr-ico { animation: sp-ptr-spin 0.75s linear infinite; }
+    @keyframes sp-ptr-spin { to { transform: rotate(360deg); } }
     @media (max-width: 1080px) {
       .nav-links { gap: 14px; }
       .nav-links a { font-size: 13px; }
       .nav-about-pill { padding: 4px 10px; font-size: 12px !important; }
     }
+    @media (max-width: 780px), (display-mode: standalone) {
+      header, .mobile-quick-nav {
+        background-color: var(--header-bg-solid);
+        background: var(--header-bg-solid);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      :root[data-theme="light"] header, :root[data-theme="light"] .mobile-quick-nav { background-color: #FFFFFF; }
+      :root[data-theme="dark"] header, :root[data-theme="dark"] .mobile-quick-nav { background-color: #0B0E14; }
+    }
     @media (max-width: 780px) {
       .mobile-quick-nav { display: block; }
       .mobile-about-pill { display: inline-flex; }
       .event-date-sub { min-height: 0; }
-      section[id] { scroll-margin-top: 118px !important; }
+      section[id] { scroll-margin-top: calc(118px + env(safe-area-inset-top, 0px)) !important; }
     }
     @media (max-width: 520px) {
       .tf-btn { padding: 5px 8px; font-size: 11.5px; }
@@ -2529,11 +2584,26 @@
     <div class="container header-inner">
       <div class="brand">
         <a href="#overview" class="brand-link">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
-            <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
-            <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
+          <svg width="32" height="32" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sp-hdr-rg" x1="76" y1="436" x2="436" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF8C00"/><stop offset="52%" stop-color="#FFB22E"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+              <radialGradient id="sp-hdr-ri" cx="256" cy="256" r="206" gradientUnits="userSpaceOnUse"><stop offset="76%" stop-color="#FF9E1B" stop-opacity="0"/><stop offset="100%" stop-color="#FFE066" stop-opacity="0.24"/></radialGradient>
+              <linearGradient id="sp-hdr-bg" x1="148" y1="396" x2="356" y2="118" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F7931A"/><stop offset="55%" stop-color="#FFAE2B"/><stop offset="100%" stop-color="#FFD447"/></linearGradient>
+              <linearGradient id="sp-hdr-bm" x1="286" y1="257" x2="376" y2="174" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0F172A" stop-opacity="0"/><stop offset="38%" stop-color="#C98A1E" stop-opacity="0.48"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+              <radialGradient id="sp-hdr-oh" cx="378" cy="172" r="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE57A" stop-opacity="0.78"/><stop offset="46%" stop-color="#FFC238" stop-opacity="0.28"/><stop offset="100%" stop-color="#FF8C00" stop-opacity="0"/></radialGradient>
+              <radialGradient id="sp-hdr-oc" cx="377" cy="171" r="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFDF2"/><stop offset="52%" stop-color="#FFE675"/><stop offset="100%" stop-color="#FFCA3A"/></radialGradient>
+            </defs>
+            <rect width="512" height="512" rx="116" fill="#0F172A"/>
+            <circle cx="256" cy="256" r="196" fill="url(#sp-hdr-ri)"/>
+            <circle cx="256" cy="256" r="206" stroke="url(#sp-hdr-rg)" stroke-width="23"/>
+            <circle cx="256" cy="256" r="195.5" stroke="#FFF099" stroke-opacity="0.44" stroke-width="1.8"/>
+            <path fill="url(#sp-hdr-bg)" fill-rule="evenodd" d="M 152 152 H 207 V 108 H 234 V 152 H 256 V 108 H 283 V 153 C 327 156 351 176 351 206 C 351 229 338 243 318 248 C 346 254 363 275 363 306 C 363 341 334 358 283 359 V 404 H 256 V 360 H 234 V 404 H 207 V 360 H 148 L 154 332 H 166 Q 184 332 184 314 V 198 Q 184 180 168 180 H 152 Z M 233 183 H 268 C 289 183 301 193 301 209.5 C 301 226 289 236 268 236 H 233 Z M 233 268 H 273 C 298 268 312 280 312 298.5 C 312 317 298 329 273 329 H 233 Z"/>
+            <path fill="#0F172A" d="M 139 292 L 198 242 L 214 265 L 239 192 L 265 287 L 283 250 L 365 174 L 376 186 L 294 263 L 263 324 L 238 233 L 216 292 L 196 263 Z"/>
+            <path stroke="url(#sp-hdr-bg)" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="8" d="M 227 227 L 239 192 L 253 243"/>
+            <path stroke="url(#sp-hdr-rg)" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="8" d="M 145 301 L 196 263 L 216 292 L 238 233 L 263 324 L 294 263 L 363 198"/>
+            <path fill="url(#sp-hdr-bm)" d="M 284 252 L 369 173 L 379 183 L 293 262 Z"/>
+            <circle cx="378" cy="172" r="46" fill="url(#sp-hdr-oh)"/>
+            <circle cx="378" cy="172" r="21" fill="url(#sp-hdr-oc)"/>
           </svg>
           <span>Sats<span class="brand-accent">Pulse</span></span>
         </a>
@@ -3149,7 +3219,7 @@
           <div class="card-pad" id="briefing-main">
             <div class="briefing-meta">
               <span class="pill pill-orange">6시간 시황 브리핑</span>
-              <span class="pill pill-gray">02:10 · 08:10 · 14:10 · 20:10 KST</span>
+              <span class="pill pill-gray">02시 · 08시 · 14시 · 20시대 KST</span>
             </div>
             <h2 class="briefing-title">SatsPulse 비트코인 · 글로벌 거시경제 시황 브리핑</h2>
             <p class="briefing-summary">글로벌 현물 시세, 김치프리미엄, 공포·탐욕 지수와 주요 경제·크립토 매체 헤드라인을 교차 분석해 하루 4회 핵심 이벤트·거시경제 연결고리·관전 포인트를 정리합니다.</p>
@@ -3178,10 +3248,10 @@
           </div>
 
           <div class="card card-pad">
-            <strong style="font-size: 14px; display: block; margin-bottom: 10px;" data-i18n="schedTitle">AI 자동 업데이트 현황</strong>
+            <strong style="font-size: 14px; display: block; margin-bottom: 10px;" data-i18n="schedTitle">뉴스 업데이트 현황</strong>
             <div class="kv-list">
               <div class="kv-row"><span data-i18n="schedFreqLabel">발행 주기</span><strong data-i18n="schedFreqVal">1일 4회 (6시간 간격)</strong></div>
-              <div class="kv-row"><span data-i18n="schedTimesLabel">발행 시각 (KST)</span><strong class="tabular">02:10 · 08:10 · 14:10 · 20:10</strong></div>
+              <div class="kv-row"><span data-i18n="schedTimesLabel">발행 시각 (KST)</span><strong class="tabular" data-i18n="schedTimesVal">02시 · 08시 · 14시 · 20시대</strong></div>
               <div class="kv-row sep"><span data-i18n="schedLastLabel">최근 발행</span><strong class="tabular" id="sched-last">--</strong></div>
             </div>
           </div>
@@ -3474,7 +3544,7 @@
           </details>
           <details class="faq-acc" data-faq-idx="7">
             <summary aria-expanded="false">SatsPulse의 시황 브리핑과 주간 리포트는 언제 업데이트되나요?</summary>
-            <div class="faq-acc-body">6시간 주기 시황 브리핑은 매일 한국 시각 02:10, 08:10, 14:10, 20:10에 발행되며, 지난 7일간의 브리핑과 주요 매크로 이벤트를 종합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 개별 아카이브 페이지로 발행됩니다.</div>
+            <div class="faq-acc-body">6시간 주기 시황 브리핑은 매일 한국 시각 02시·08시·14시·20시대에 발행되며, 지난 7일간의 브리핑과 주요 매크로 이벤트를 종합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 개별 아카이브 페이지로 발행됩니다.</div>
           </details>
         </div>
       </section>
@@ -3501,11 +3571,26 @@
     <div class="container">
       <div class="footer-top">
         <div class="brand">
-          <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
-            <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
-            <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
+          <svg width="24" height="24" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sp-ftr-rg" x1="76" y1="436" x2="436" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF8C00"/><stop offset="52%" stop-color="#FFB22E"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+              <radialGradient id="sp-ftr-ri" cx="256" cy="256" r="206" gradientUnits="userSpaceOnUse"><stop offset="76%" stop-color="#FF9E1B" stop-opacity="0"/><stop offset="100%" stop-color="#FFE066" stop-opacity="0.24"/></radialGradient>
+              <linearGradient id="sp-ftr-bg" x1="148" y1="396" x2="356" y2="118" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F7931A"/><stop offset="55%" stop-color="#FFAE2B"/><stop offset="100%" stop-color="#FFD447"/></linearGradient>
+              <linearGradient id="sp-ftr-bm" x1="286" y1="257" x2="376" y2="174" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0F172A" stop-opacity="0"/><stop offset="38%" stop-color="#C98A1E" stop-opacity="0.48"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+              <radialGradient id="sp-ftr-oh" cx="378" cy="172" r="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE57A" stop-opacity="0.78"/><stop offset="46%" stop-color="#FFC238" stop-opacity="0.28"/><stop offset="100%" stop-color="#FF8C00" stop-opacity="0"/></radialGradient>
+              <radialGradient id="sp-ftr-oc" cx="377" cy="171" r="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFDF2"/><stop offset="52%" stop-color="#FFE675"/><stop offset="100%" stop-color="#FFCA3A"/></radialGradient>
+            </defs>
+            <rect width="512" height="512" rx="116" fill="#0F172A"/>
+            <circle cx="256" cy="256" r="196" fill="url(#sp-ftr-ri)"/>
+            <circle cx="256" cy="256" r="206" stroke="url(#sp-ftr-rg)" stroke-width="23"/>
+            <circle cx="256" cy="256" r="195.5" stroke="#FFF099" stroke-opacity="0.44" stroke-width="1.8"/>
+            <path fill="url(#sp-ftr-bg)" fill-rule="evenodd" d="M 152 152 H 207 V 108 H 234 V 152 H 256 V 108 H 283 V 153 C 327 156 351 176 351 206 C 351 229 338 243 318 248 C 346 254 363 275 363 306 C 363 341 334 358 283 359 V 404 H 256 V 360 H 234 V 404 H 207 V 360 H 148 L 154 332 H 166 Q 184 332 184 314 V 198 Q 184 180 168 180 H 152 Z M 233 183 H 268 C 289 183 301 193 301 209.5 C 301 226 289 236 268 236 H 233 Z M 233 268 H 273 C 298 268 312 280 312 298.5 C 312 317 298 329 273 329 H 233 Z"/>
+            <path fill="#0F172A" d="M 139 292 L 198 242 L 214 265 L 239 192 L 265 287 L 283 250 L 365 174 L 376 186 L 294 263 L 263 324 L 238 233 L 216 292 L 196 263 Z"/>
+            <path stroke="url(#sp-ftr-bg)" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="8" d="M 227 227 L 239 192 L 253 243"/>
+            <path stroke="url(#sp-ftr-rg)" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="8" d="M 145 301 L 196 263 L 216 292 L 238 233 L 263 324 L 294 263 L 363 198"/>
+            <path fill="url(#sp-ftr-bm)" d="M 284 252 L 369 173 L 379 183 L 293 262 Z"/>
+            <circle cx="378" cy="172" r="46" fill="url(#sp-ftr-oh)"/>
+            <circle cx="378" cy="172" r="21" fill="url(#sp-ftr-oc)"/>
           </svg>
           <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
           <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
@@ -3634,7 +3719,7 @@
           { q: 'FOMC 회의에서 점도표(SEP)가 있는 날이 왜 더 중요한가요?', a: '3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 당일 금리 결정뿐 아니라 연준 위원들의 향후 1~3년 금리 전망(점도표)이 함께 공개됩니다. 시장은 현재 금리보다 향후 금리 인하 횟수 변화에 더 크게 반응합니다.' },
           { q: '제5차 비트코인 반감기 날짜가 조금씩 바뀌는 이유는 무엇인가요?', a: '반감기는 특정 날짜가 아니라 정확히 블록 높이 1,050,000에 도달할 때 실행됩니다. 네트워크 해시레이트 변화에 따라 평균 블록 생성 시간(약 10분)이 미세하게 달라지므로, SatsPulse는 실시간 블록 높이를 반영해 예상 일자를 자동 계산합니다.' },
           { q: '김치프리미엄이 높을 때와 낮을 때 투자 전략은 어떻게 다른가요?', a: '김치프리미엄이 5%를 넘는 과열 구간에서는 국내 매수세가 과도하게 몰린 상태일 수 있어 추격 매수 리스크가 커집니다. 반대로 0% 이하 역프리미엄 구간은 국내 가격 왜곡 부담이 적은 편입니다.' },
-          { q: 'SatsPulse의 AI 브리핑과 주간 리캡은 언제 업데이트되나요?', a: '6시간 주기 AI 브리핑은 매일 한국 시각 02:10, 08:10, 14:10, 20:10에 자동 발행되며, 지난 7일간의 브리핑을 종합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 개별 SEO 페이지로 자동 발행됩니다.' },
+          { q: 'SatsPulse의 AI 브리핑과 주간 리캡은 언제 업데이트되나요?', a: '6시간 주기 AI 브리핑은 매일 한국 시각 02시·08시·14시·20시대에 자동 발행되며, 지난 7일간의 브리핑을 종합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 개별 SEO 페이지로 자동 발행됩니다.' },
           { q: 'SatsPulse에서 제공하는 시세 데이터 출처는 어디인가요?', a: '글로벌 현물 시세와 차트는 Binance(실패 시 CoinGecko 폴백), 국내 원화 시세는 업비트(실패 시 빗썸 폴백), 글로벌 환율은 open.er-api.com, 투자 심리 지수는 Alternative.me, 실시간 블록 높이는 mempool.space 공개 API를 연동합니다.' }
         ]
       },
@@ -3681,7 +3766,7 @@
           { q: 'Why do FOMC meetings with a Dot Plot (SEP) move markets more?', a: 'Four 2027 FOMC meetings (March, June, September, November) release updated Summary of Economic Projections (SEP), revealing policymakers’ projected rate path for the next 1–3 years.' },
           { q: 'Why does the estimated 2028 Bitcoin Halving date shift slightly?', a: 'Halvings trigger strictly at block height 1,050,000—not a calendar date. Because average block intervals fluctuate near 10 minutes with mining hashrate, SatsPulse syncs live block height to refine the ETA.' },
           { q: 'How is the DXY Proxy calculated on SatsPulse?', a: 'SatsPulse applies the official ICE geometric weighting formula across EUR, JPY, GBP, CAD, SEK, and CHF using live USD exchange rates from open.er-api.com.' },
-          { q: 'How often are AI Briefings and Weekly Digests published?', a: 'Automated 3-step AI briefings publish 4 times daily every 6 hours (02:10, 08:10, 14:10, 20:10 KST), and 4-language Weekly Deep-Dive reports publish every Sunday night (22:00 KST).' },
+          { q: 'How often are AI Briefings and Weekly Digests published?', a: 'Automated 3-step AI briefings publish 4 times daily every 6 hours (02:00 · 08:00 · 14:00 · 20:00 KST window), and 4-language Weekly Deep-Dive reports publish every Sunday night (22:00 KST).' },
           { q: 'Does SatsPulse provide financial or investment advice?', a: 'No. All live market metrics, event calendars, simulations, and AI briefings on SatsPulse are automated informational tools only.' }
         ]
       },
@@ -3728,7 +3813,7 @@
           { q: '2027年のFOMCで特に注目すべき回はどれですか？', a: '3月・6月・9月・11月（2027年改定スケジュール）は経済見通しとドットチャート(SEP)が同時公表されるため、市場の注目度が最も高まります。' },
           { q: '第5回ビットコイン半減期の予定日が変動する理由は？', a: '半減期は日付ではなくブロック高1,050,000到達時に発動します。ハッシュレート変動で平均生成間隔（約10分）が前後するため、最新ブロック高から自動再計算しています。' },
           { q: '円建てATH（史上最高値）を別にチェックする意味は？', a: 'ドル円相場の変動により、ドル建て最高値を下回っていても円建てでは高値圏にある場合が多いため、日本の投資家にとって実質的な損益把握に不可欠です。' },
-          { q: 'AIブリーフィングと週間リキャップの更新頻度は？', a: '6時間ごとのAIブリーフィングは毎日02:10・08:10・14:10・20:10(KST/JST)に、週間総括レポートは毎週日曜22:00に自動更新されます。' },
+          { q: 'AIブリーフィングと週間リキャップの更新頻度は？', a: '6時間ごとのAIブリーフィングは毎日02時・08時・14時・20時台(KST/JST)に、週間総括レポートは毎週日曜22:00に自動更新されます。' },
           { q: '投資助言として利用できますか？', a: 'いいえ。SatsPulseのデータ・シミュレーション・AI解説はすべて情報提供のみを目的としており、最終的な投資判断はご自身の責任で行ってください。' }
         ]
       },
@@ -3775,7 +3860,7 @@
           { q: '2027 年哪几次 FOMC 会议最值得重点关注？', a: '按照美联储 2027 年修订日程，3 月、6 月、9 月与 11 月会议将同步发布经济预测与利率点阵图(SEP)，对中长期流动性预期影响最大。' },
           { q: '为什么第 5 次比特币减半的预计日期会微调？', a: '减半严格按照区块高度 1,050,000 触发而非固定日期。全网算力变化会导致平均出块时间在 10 分钟上下浮动，本站会自动同步实时区块高度更新预计时间。' },
           { q: '亚洲时段(UTC+8 08:00-16:00)行情有何特点？', a: '亚洲时段往往先消化美股收盘与亚太宏观消息，成交量相对平稳；欧美盘开盘交接时段（16:00-22:00 UTC+8）常出现趋势加速或方向反转。' },
-          { q: 'AI 市场简报与每周深度复盘何时更新？', a: '6 小时三段式 AI 简报每天于 02:10、08:10、14:10、20:10 (KST) 自动更新；综合过去 7 天数据的四语深度周报每周日晚 22:00 (KST) 自动发布。' },
+          { q: 'AI 市场简报与每周深度复盘何时更新？', a: '6 小时三段式 AI 简报每天于 02时 · 08时 · 14时 · 20时段 (KST) 自动更新；综合过去 7 天数据的四语深度周报每周日晚 22:00 (KST) 自动发布。' },
           { q: 'SatsPulse 的数据是否构成投资建议？', a: '不构成。本站所有实时行情、模拟测算与 AI 分析均仅供信息参考，请结合自身风险承受能力独立决策。' }
         ]
       }
@@ -3910,12 +3995,12 @@
       ko: [
         { pill: '검증된 공개 API', pillCls: 'pill-orange', h: '실시간 시세 · 거시 데이터 출처', p: '글로벌 BTC 현물 시세와 캔들은 Binance(장애 시 CoinGecko 폴백), 국내 원화 시세는 업비트(장애 시 빗썸 폴백), 글로벌 환율·90일 시계열은 open.er-api.com·ECB(Frankfurter), 투자 심리 지수는 Alternative.me, 실시간 블록 높이는 mempool.space 공개 API를 연동하며, 일시적 API 지연 시 브라우저 로컬 캐시로 안정적인 화면을 유지합니다.' },
         { pill: '계산 공식 공개', pillCls: 'pill-blue', h: '김치프리미엄 · 시총 · DCA 산출 기준', p: '김치프리미엄은 <code>((국내 원화가 ÷ (글로벌 달러가 × USD/KRW)) − 1) × 100</code>으로 계산하며 최근 90일 일봉·환율 분포에서 백분위를 산출합니다. BTC 시총은 실시간 블록 높이 기반 누적 발행량(<code>Σ Era_Blocks × Subsidy</code>) × 실시간 달러가 기준이며, DCA 백테스트는 실제 과거 BTC/USD 종가로 평단가·수익률·거치식 대비 성과를 검증합니다.' },
-        { pill: '편집 · 면책 원칙', pillCls: 'pill-purple', h: '시황 브리핑 운영 기준 및 문의', p: '6시간 시황 브리핑(02:10·08:10·14:10·20:10 KST)과 주간 결산 리포트는 검증된 글로벌 경제·가상자산 매체 보도와 해당 시점의 실측 지표를 교차 정리해 제공합니다. 모든 데이터와 분석 도구는 정보 제공 목적이며 투자 권유가 아닙니다. 데이터 오류 제보·문의: <strong>microshot84@gmail.com</strong>' }
+        { pill: '편집 · 면책 원칙', pillCls: 'pill-purple', h: '시황 브리핑 운영 기준 및 문의', p: '6시간 시황 브리핑(02시·08시·14시·20시대 KST)과 주간 결산 리포트는 검증된 글로벌 경제·가상자산 매체 보도와 해당 시점의 실측 지표를 교차 정리해 제공합니다. 모든 데이터와 분석 도구는 정보 제공 목적이며 투자 권유가 아닙니다. 데이터 오류 제보·문의: <strong>microshot84@gmail.com</strong>' }
       ],
       en: [
         { pill: 'Verified Public APIs', pillCls: 'pill-orange', h: 'Live Market & Macro Data Sources', p: 'Global BTC spot prices & candles stream from Binance (CoinGecko fallback), Korean KRW spot from Upbit (Bithumb fallback), global FX & 90-day historical FX from open.er-api.com and ECB (Frankfurter), sentiment from Alternative.me, and live block height from mempool.space — backed by local cache fallback for zero-downtime resilience.' },
         { pill: 'Open Formulas', pillCls: 'pill-blue', h: 'Kimchi Premium · Market Cap · DCA Methodology', p: 'Kimchi Premium is computed as <code>((KRW Spot ÷ (USD Spot × USD/KRW)) − 1) × 100</code> alongside a 90-day percentile distribution. BTC market cap uses live spot × block-height circulating supply (<code>Σ Era_Blocks × Subsidy</code>). DCA backtests simulate recurring buys against actual historical BTC/USD closes.' },
-        { pill: 'Editorial Standards', pillCls: 'pill-purple', h: 'Briefing Policy & Contact', p: 'Every 6-hour briefing (02:10, 08:10, 14:10, 20:10 KST) and Sunday Weekly Deep-Dive synthesizes verified global financial headlines with live snapshot metrics. SatsPulse provides informational tools only — never financial advice. Contact: <strong>microshot84@gmail.com</strong>' }
+        { pill: 'Editorial Standards', pillCls: 'pill-purple', h: 'Briefing Policy & Contact', p: 'Every 6-hour briefing (02:00 · 08:00 · 14:00 · 20:00 KST window) and Sunday Weekly Deep-Dive synthesizes verified global financial headlines with live snapshot metrics. SatsPulse provides informational tools only — never financial advice. Contact: <strong>microshot84@gmail.com</strong>' }
       ],
       ja: [
         { pill: '公開API連携', pillCls: 'pill-orange', h: 'リアルタイム相場・マクロデータ出典', p: '世界BTC現物はBinance（障害時CoinGecko）、韓国ウォン現物はUpbit（障害時Bithumb）、為替はopen.er-api.com・ECB、心理指数はAlternative.me、最新ブロック高はmempool.spaceの公開APIと連携し、ローカルキャッシュ保護を備えています。' },
@@ -4012,10 +4097,10 @@
         dcaFootnote: '* Simulated using real historical Binance BTC/USD prices and live FX rates. Trading fees, slippage, taxes, and historical FX shifts are excluded. Past performance does not guarantee future results.',
         aiBadge: 'AI Market Briefing', highlightsTitle: 'Key Highlights', outlookTitle: 'Market Outlook', sourcesTitle: 'Verified News Sources',
         waitTitle: 'Awaiting First Automated Briefing',
-        waitDesc: 'Automated AI briefings update every 6 hours (02:10, 08:10, 14:10, 20:10 KST) using verified live data and crypto news RSS.',
+        waitDesc: 'Automated AI briefings update every 6 hours (02:00 · 08:00 · 14:00 · 20:00 KST window) using verified live data and crypto news RSS.',
         refreshBtn: 'Refresh',
         keyLevelsTitle: 'Key Price Levels', lvlR2: 'Resistance 2 (R2)', lvlR1: 'Resistance 1 (R1)', lvlNow: 'Live Price', lvlS1: 'Support 1 (S1)', lvlS2: 'Support 2 (S2)', lvlBreakout: 'BREAKOUT', lvlBreakdown: 'BREAKDOWN', lvlRefSuffix: 'snapshot',
-        schedTitle: 'Auto-Update Schedule', schedFreqLabel: 'Frequency', schedFreqVal: '4× Daily (Every 6h)', schedTimesLabel: 'Times (KST)', schedLastLabel: 'Last Updated',
+        schedTitle: 'News Update Status', schedFreqLabel: 'Frequency', schedFreqVal: '4× Daily (Every 6h)', schedTimesLabel: 'Times (KST)', schedTimesVal: '02:00 · 08:00 · 14:00 · 20:00 window', schedLastLabel: 'Last Updated',
         archiveTitle: 'Bitcoin & Macro News Archive', archiveSubtitle: 'Verified Bitcoin and macroeconomic headlines that move the market — without stale past prices.',
         tabNews: 'News Headlines', tabBriefings: 'Past Briefings', tabWeekly: 'Weekly Digest',
         stepEvents: 'Key Events', stepMacro: 'Macro Linkage (Rates·USD·Nasdaq)', stepWatch: 'Watch Points',
@@ -4122,10 +4207,10 @@
         dcaFootnote: '* 바이낸스 BTC/USD 실제 과거 시세와 현재 실시간 환율을 기준으로 시뮬레이션한 참고 수치이며, 거래 수수료·슬리피지·세금 및 과거 환율 변동은 미반영되었습니다. 과거 수익률이 미래 성과를 보장하지 않습니다.',
         aiBadge: 'AI 시황 브리핑', highlightsTitle: '핵심 요약 포인트', outlookTitle: '시장 전망 및 관전 포인트', sourcesTitle: '참고 뉴스 출처',
         waitTitle: '첫 번째 자동 브리핑 대기 중',
-        waitDesc: '6시간마다(02:10, 08:10, 14:10, 20:10 KST) 실시간 시세와 주요 외신 뉴스를 기반으로 AI 브리핑이 자동 발행됩니다.',
+        waitDesc: '6시간마다(02시 · 08시 · 14시 · 20시대 KST) 실시간 시세와 주요 외신 뉴스를 기반으로 AI 브리핑이 자동 발행됩니다.',
         refreshBtn: '새로고침',
         keyLevelsTitle: '오늘의 핵심 가격대', lvlR2: '2차 저항선 (R2)', lvlR1: '1차 저항선 (R1)', lvlNow: '현재가 (LIVE)', lvlS1: '1차 지지선 (S1)', lvlS2: '2차 지지선 (S2)', lvlBreakout: '돌파', lvlBreakdown: '이탈', lvlRefSuffix: '기준',
-        schedTitle: 'AI 자동 업데이트 현황', schedFreqLabel: '발행 주기', schedFreqVal: '1일 4회 (6시간 간격)', schedTimesLabel: '발행 시각 (KST)', schedLastLabel: '최근 발행',
+        schedTitle: '뉴스 업데이트 현황', schedFreqLabel: '발행 주기', schedFreqVal: '1일 4회 (6시간 간격)', schedTimesLabel: '발행 시각 (KST)', schedTimesVal: '02시 · 08시 · 14시 · 20시대', schedLastLabel: '최근 발행',
         archiveTitle: '비트코인 · 거시경제 뉴스 아카이브', archiveSubtitle: '과거 가격 대신 시장을 움직인 비트코인 및 글로벌 경제 핵심 헤드라인을 모아봅니다.',
         tabNews: '뉴스 헤드라인', tabBriefings: '과거 브리핑', tabWeekly: '주간 리캡',
         stepEvents: '핵심 이벤트', stepMacro: '거시경제 연결고리 (금리·달러·나스닥)', stepWatch: '향후 관전 포인트',
@@ -4232,10 +4317,10 @@
         dcaFootnote: '* Binance BTC/USD の過去実価格と最新為替レートに基づく参考試算です。手数料・税金・過去の為替変動は含まれていません。将来の成果を保証するものではありません。',
         aiBadge: 'AI市況ブリーフィング', highlightsTitle: '重要ポイント', outlookTitle: '今後の見通し', sourcesTitle: '参照ニュースソース',
         waitTitle: '初回自動ブリーフィング待機中',
-        waitDesc: '6時間ごと（02:10、08:10、14:10、20:10 KST）にリアルタイム価格と主要ニュースを基にしたAIブリーフィングが自動発行されます。',
+        waitDesc: '6時間ごと（02時 · 08時 · 14時 · 20時台 KST）にリアルタイム価格と主要ニュースを基にしたAIブリーフィングが自動発行されます。',
         refreshBtn: '更新',
         keyLevelsTitle: '注目価格帯', lvlR2: '第2レジスタンス (R2)', lvlR1: '第1レジスタンス (R1)', lvlNow: '現在価格 (LIVE)', lvlS1: '第1サポート (S1)', lvlS2: '第2サポート (S2)', lvlBreakout: '突破', lvlBreakdown: '割れ', lvlRefSuffix: '基準',
-        schedTitle: 'AI自動更新ステータス', schedFreqLabel: '更新頻度', schedFreqVal: '1日4回 (6時間ごと)', schedTimesLabel: '配信時刻 (KST)', schedLastLabel: '最新発行',
+        schedTitle: 'ニュース更新状況', schedFreqLabel: '更新頻度', schedFreqVal: '1日4回 (6時間ごと)', schedTimesLabel: '配信時刻 (KST)', schedTimesVal: '02時 · 08時 · 14時 · 20時台', schedLastLabel: '最新発行',
         archiveTitle: 'ビットコイン・マクロ経済ニュース', archiveSubtitle: '過去の価格ではなく、市場を動かしたビットコインおよび世界経済の主要見出しを整理しています。',
         tabNews: 'ニュース見出し', tabBriefings: '過去ブリーフィング', tabWeekly: '週間リキャップ',
         stepEvents: '主要イベント', stepMacro: 'マクロ連動 (金利・ドル・ナスダック)', stepWatch: '今後の注目点',
@@ -4342,10 +4427,10 @@
         dcaFootnote: '* 基于 Binance 真实历史 BTC/USD 行情与当前实时汇率测算，未计入手续费、滑点、税费及历史汇率波动。历史回测仅供信息参考，不代表未来收益保证。',
         aiBadge: 'AI 市场简报', highlightsTitle: '核心要点', outlookTitle: '后市展望', sourcesTitle: '参考新闻来源',
         waitTitle: '等待首篇自动简报生成',
-        waitDesc: '系统每 6 小时（02:10、08:10、14:10、20:10 KST）基于实时行情与主流媒体新闻自动生成 AI 简报。',
+        waitDesc: '系统每 6 小时（02时 · 08时 · 14时 · 20时段 KST）基于实时行情与主流媒体新闻自动生成 AI 简报。',
         refreshBtn: '刷新',
         keyLevelsTitle: '关键价位', lvlR2: '第二阻力位 (R2)', lvlR1: '第一阻力位 (R1)', lvlNow: '当前价格 (LIVE)', lvlS1: '第一支撑位 (S1)', lvlS2: '第二支撑位 (S2)', lvlBreakout: '突破', lvlBreakdown: '跌破', lvlRefSuffix: '基准',
-        schedTitle: 'AI 自动更新状态', schedFreqLabel: '更新周期', schedFreqVal: '每日 4 次 (每 6 小时)', schedTimesLabel: '发布时间 (KST)', schedLastLabel: '最新简报',
+        schedTitle: '新闻更新状态', schedFreqLabel: '更新周期', schedFreqVal: '每日 4 次 (每 6 小时)', schedTimesLabel: '发布时间 (KST)', schedTimesVal: '02时 · 08时 · 14时 · 20时段', schedLastLabel: '最新简报',
         archiveTitle: '比特币 · 宏观经济新闻归档', archiveSubtitle: '摒弃过时的历史币价，聚焦真正影响市场的比特币与全球宏观经济核心头条。',
         tabNews: '新闻头条', tabBriefings: '历史简报', tabWeekly: '每周深评',
         stepEvents: '核心事件', stepMacro: '宏观联动 (利率·美元·纳指)', stepWatch: '关注要点',
@@ -5216,7 +5301,7 @@
       const metaCs = $('meta-color-scheme');
       const metaTc = $('meta-theme-color');
       if (metaCs) metaCs.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
-      if (metaTc) metaTc.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
+      if (metaTc) metaTc.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FFFFFF');
       if ($('theme-toggle')) $('theme-toggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', theme);
       $('icon-moon').classList.toggle('hidden', theme === 'dark');
@@ -8062,6 +8147,77 @@
           }
           renderEvents(false);
         }, 1000);
+
+        (function initStandalonePtr() {
+          const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+          if (!isStandalone) return;
+          const PTR_I18N = {
+            ko: { pull: '당겨서 새로고침', release: '놓으면 새로고침', loading: '새로고침 중…' },
+            en: { pull: 'Pull to refresh', release: 'Release to refresh', loading: 'Refreshing…' },
+            ja: { pull: '引っ張って更新', release: '離して更新', loading: '更新中…' },
+            zh: { pull: '下拉刷新', release: '松开刷新', loading: '刷新中…' }
+          };
+          const THRESHOLD = 70;
+          const IGNORE_SEL = 'input, textarea, select, button, [contenteditable="true"], canvas, .mobile-quick-nav, .mobile-quick-track, .chart-wrap, .dca-chart-wrap, .table-wrap, .modal-overlay, [role="dialog"]';
+          const el = document.createElement('div');
+          el.className = 'sp-ptr';
+          el.setAttribute('aria-hidden', 'true');
+          const ARROW_PATH = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v14m0 0l-5-5m5 5l5-5"/>';
+          const SPIN_PATH = '<path stroke-linecap="round" d="M20 12a8 8 0 11-2.34-5.66"/>';
+          el.innerHTML = '<svg class="sp-ptr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + ARROW_PATH + '</svg><span class="sp-ptr-txt"></span>';
+          document.body.appendChild(el);
+          const ico = el.querySelector('.sp-ptr-ico'), txt = el.querySelector('.sp-ptr-txt');
+          function getDict() { const l = document.documentElement.lang || state.lang || 'ko'; return PTR_I18N[l] || PTR_I18N.ko; }
+          function hasScrollableParent(node) {
+            let cur = node && node.nodeType === 1 ? node : (node && node.parentElement);
+            while (cur && cur !== document.body && cur !== document.documentElement) {
+              const cs = window.getComputedStyle(cur);
+              if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 2) return true;
+              if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollTop > 0) return true;
+              cur = cur.parentElement;
+            }
+            return false;
+          }
+          let tracking = false, lockedOut = false, refreshing = false, startX = 0, startY = 0, pullDist = 0;
+          function resetPtr() {
+            tracking = false; pullDist = 0;
+            el.classList.remove('is-dragging', 'is-armed');
+            el.style.opacity = '0'; el.style.transform = 'translate3d(-50%, -60px, 0)';
+          }
+          window.addEventListener('touchstart', (e) => {
+            if (refreshing || e.touches.length !== 1 || (window.scrollY || document.documentElement.scrollTop || 0) > 0) { tracking = false; return; }
+            const target = e.target;
+            if ((target && target.closest && target.closest(IGNORE_SEL)) || hasScrollableParent(target)) { tracking = false; return; }
+            tracking = true; lockedOut = false; pullDist = 0; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+          }, { passive: true });
+          window.addEventListener('touchmove', (e) => {
+            if (!tracking || lockedOut || refreshing || e.touches.length !== 1) return;
+            if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) { lockedOut = true; resetPtr(); return; }
+            const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+            if (dy <= 0) { if (dy < -6) lockedOut = true; if (pullDist > 0) resetPtr(); return; }
+            if (Math.abs(dx) > dy * 0.75 && pullDist < 16) { lockedOut = true; resetPtr(); return; }
+            if (dy < 10) return;
+            pullDist = dy;
+            const armed = pullDist >= THRESHOLD, d = getDict();
+            txt.textContent = armed ? d.release : d.pull;
+            el.classList.add('is-dragging'); el.classList.toggle('is-armed', armed);
+            const visY = Math.min(52, (pullDist - 10) * 0.52);
+            el.style.opacity = String(Math.min(1, (pullDist - 10) / 38));
+            el.style.transform = 'translate3d(-50%, ' + visY.toFixed(1) + 'px, 0)';
+          }, { passive: true });
+          function onEnd() {
+            if (!tracking || refreshing) return;
+            if (!lockedOut && pullDist >= THRESHOLD && (window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+              refreshing = true; tracking = false;
+              el.classList.remove('is-dragging'); el.classList.add('is-armed', 'is-loading');
+              ico.innerHTML = SPIN_PATH; txt.textContent = getDict().loading;
+              el.style.opacity = '1'; el.style.transform = 'translate3d(-50%, 16px, 0)';
+              setTimeout(() => { window.location.reload(); }, 180);
+            } else { resetPtr(); }
+          }
+          window.addEventListener('touchend', onEnd, { passive: true });
+          window.addEventListener('touchcancel', resetPtr, { passive: true });
+        })();
       } catch (err) {
         console.error('SatsPulse init error:', err);
       }

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="sp-ring-grad" x1="76" y1="436" x2="436" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8C00"/>
+      <stop offset="52%" stop-color="#FFB22E"/>
+      <stop offset="100%" stop-color="#FFE066"/>
+    </linearGradient>
+    <radialGradient id="sp-ring-inner" cx="256" cy="256" r="206" gradientUnits="userSpaceOnUse">
+      <stop offset="76%" stop-color="#FF9E1B" stop-opacity="0"/>
+      <stop offset="93%" stop-color="#FFB838" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFE066" stop-opacity="0.24"/>
+    </radialGradient>
+    <linearGradient id="sp-btc-grad" x1="148" y1="396" x2="356" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7931A"/>
+      <stop offset="55%" stop-color="#FFAE2B"/>
+      <stop offset="100%" stop-color="#FFD447"/>
+    </linearGradient>
+    <linearGradient id="sp-beam-grad" x1="286" y1="257" x2="376" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#C98A1E" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFE066"/>
+    </linearGradient>
+    <radialGradient id="sp-orb-halo" cx="378" cy="172" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE57A" stop-opacity="0.78"/>
+      <stop offset="46%" stop-color="#FFC238" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FF8C00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sp-orb-core" cx="377" cy="171" r="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="52%" stop-color="#FFE675"/>
+      <stop offset="100%" stop-color="#FFCA3A"/>
+    </radialGradient>
+    <filter id="sp-ring-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Solid Opaque Deep Navy Square Background -->
+  <rect width="512" height="512" fill="#0F172A"/>
+
+  <!-- Outer Ring Soft Glow & Subtle Inner Rim Glow -->
+  <circle cx="256" cy="256" r="206" stroke="url(#sp-ring-grad)" stroke-width="24" stroke-opacity="0.32" filter="url(#sp-ring-glow)"/>
+  <circle cx="256" cy="256" r="196" fill="url(#sp-ring-inner)"/>
+
+  <!-- Crisp Outer Gradient Ring + Inner Highlight Bevel -->
+  <circle cx="256" cy="256" r="206" stroke="url(#sp-ring-grad)" stroke-width="22"/>
+  <circle cx="256" cy="256" r="195.5" stroke="#FFF099" stroke-opacity="0.44" stroke-width="1.8"/>
+
+  <!-- Bold Central Bitcoin Symbol -->
+  <path fill="url(#sp-btc-grad)" fill-rule="evenodd" stroke="#FFD966" stroke-opacity="0.34" stroke-width="1.4" d="
+    M 152 152 H 207 V 108 H 234 V 152 H 256 V 108 H 283 V 153
+    C 327 156 351 176 351 206
+    C 351 229 338 243 318 248
+    C 346 254 363 275 363 306
+    C 363 341 334 358 283 359
+    V 404 H 256 V 360 H 234 V 404 H 207 V 360 H 148
+    L 154 332 H 166 Q 184 332 184 314 V 198 Q 184 180 168 180 H 152 Z
+    M 233 183 H 268 C 289 183 301 193 301 209.5 C 301 226 289 236 268 236 H 233 Z
+    M 233 268 H 273 C 298 268 312 280 312 298.5 C 312 317 298 329 273 329 H 233 Z
+  "/>
+
+  <!-- Upward ECG Negative-Space Cutout (#0F172A) -->
+  <path fill="#0F172A" d="
+    M 139 292
+    L 198 242
+    L 214 265
+    L 239 192
+    L 265 287
+    L 283 250
+    L 365 174
+    L 376 186
+    L 294 263
+    L 263 324
+    L 238 233
+    L 216 292
+    L 196 263
+    Z
+  "/>
+
+  <!-- Crisp Gold ECG Rim Accents (Upper R-Peak + Lower Pulse Channel) -->
+  <path stroke="url(#sp-btc-grad)" stroke-width="2.2" stroke-linejoin="miter" stroke-miterlimit="8" stroke-opacity="0.92" d="
+    M 227 227 L 239 192 L 253 243
+  "/>
+  <path stroke="url(#sp-ring-grad)" stroke-width="2.3" stroke-linejoin="miter" stroke-miterlimit="8" stroke-opacity="0.9" d="
+    M 145 301
+    L 196 263
+    L 216 292
+    L 238 233
+    L 263 324
+    L 294 263
+    L 363 198
+  "/>
+
+  <!-- Ascending Golden Beam Emerging into Glowing Gold Orb -->
+  <path fill="url(#sp-beam-grad)" d="
+    M 284 252
+    L 369 173
+    L 379 183
+    L 293 262
+    Z
+  "/>
+
+  <!-- Luminous Gold Endpoint Orb (#FFE066) -->
+  <circle cx="378" cy="172" r="46" fill="url(#sp-orb-halo)"/>
+  <circle cx="378" cy="172" r="20.5" fill="url(#sp-orb-core)"/>
+</svg>

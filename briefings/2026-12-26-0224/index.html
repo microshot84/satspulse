@@ -2,9 +2,14 @@
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" id="meta-color-scheme" content="light only" />
-  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SatsPulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>(function(){try{var t=localStorage.getItem('sp_theme')==='dark'?'dark':'light',d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='dark'?'dark':'light only';var mc=document.getElementById('meta-color-scheme'),mt=document.getElementById('meta-theme-color');if(mc)mc.setAttribute('content',t==='dark'?'dark':'light only');if(mt)mt.setAttribute('content',t==='dark'?'#0B0E14':'#FFFFFF');}catch(e){}})();</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695" crossorigin="anonymous"></script>
   <title>비트코인 5만 달러 테스트, 크리스마스 ETF 유입과 매크로 분석 | SatsPulse AI Briefing</title>
   <meta name="naver-site-verification" content="e79098995f21bea1d3910b74cd85fd2cdf889e6c" />
@@ -22,6 +27,10 @@
   <meta name="twitter:description" content="비트코인이 2주 만에 5만 달러를 터치했으나 크리스마스 이브 ETF 유입 반전에도 불구하고 공포 탐욕 지수는 극단적 공포를 유지하고 있습니다. 코인베이스의 보안 이슈와 글래스노드의 바닥론 경고가 엇갈리는 혼조세 장세입니다." />
   <meta name="twitter:image" content="https://satspulse.net/og-image.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"비트코인 5만 달러 테스트, 크리스마스 ETF 유입과 매크로 분석","description":"비트코인이 2주 만에 5만 달러를 터치했으나 크리스마스 이브 ETF 유입 반전에도 불구하고 공포 탐욕 지수는 극단적 공포를 유지하고 있습니다. 코인베이스의 보안 이슈와 글래스노드의 바닥론 경고가 엇갈리는 혼조세 장세입니다.","datePublished":"2026-12-25T17:24:09.062Z","author":{"@type":"Organization","name":"SatsPulse"},"publisher":{"@type":"Organization","name":"SatsPulse","url":"https://satspulse.net"},"mainEntityOfPage":"https://satspulse.net/briefings/2026-12-26-0224/"}</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
@@ -34,7 +43,7 @@
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
     --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
     --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
-    --header-bg: rgba(255, 255, 255, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --header-bg: rgba(255, 255, 255, 0.88); --header-bg-solid: #FFFFFF; --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     --radius-lg: 16px; --radius-md: 12px;
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Inter', monospace;
@@ -46,10 +55,13 @@
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
     --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
     --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
-    --header-bg: rgba(11, 14, 20, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --header-bg: rgba(11, 14, 20, 0.88); --header-bg-solid: #0B0E14; --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+  html { scroll-behavior: smooth; background-color: #FAFAFA; overflow-x: clip; }
+  html[data-theme="dark"] { background-color: #0B0E14; }
+  body { margin: 0; font-family: var(--font-sans); background-color: #FAFAFA; background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+  html[data-theme="dark"] body, [data-theme="dark"] body { background-color: #0B0E14; }
   a { color: inherit; text-decoration: none; }
   button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -59,7 +71,7 @@
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
   .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  header { position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px); background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
   .brand-accent { color: var(--btc-deep); }
@@ -74,7 +86,7 @@
   .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
   .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
   .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
-  .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+  .mobile-quick-nav { display: none; position: sticky; top: calc(62px + env(safe-area-inset-top, 0px)); z-index: 39; border-top: 1px solid var(--border); background: var(--header-bg); }
   .mobile-quick-track { display: flex; align-items: center; gap: 6px; padding: 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .mobile-quick-track::-webkit-scrollbar { display: none; }
   .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
@@ -132,9 +144,26 @@
   .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  .sp-ptr { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; z-index: 120; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background-color: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.16); font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate3d(-50%, -60px, 0); transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease; }
+  .sp-ptr.is-dragging { transition: border-color 0.15s ease; }
+  .sp-ptr.is-armed { border-color: var(--btc-border); color: var(--btc-deep); }
+  .sp-ptr-ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--btc); transition: transform 0.18s ease; }
+  .sp-ptr.is-armed .sp-ptr-ico { transform: rotate(180deg); }
+  .sp-ptr.is-loading .sp-ptr-ico { animation: sp-ptr-spin 0.75s linear infinite; }
+  @keyframes sp-ptr-spin { to { transform: rotate(360deg); } }
   @media (max-width: 920px) {
     .nav-links { gap: 11px; }
     .nav-links a { font-size: 12px; }
+  }
+  @media (max-width: 780px), (display-mode: standalone) {
+    header, .mobile-quick-nav {
+      background-color: var(--header-bg-solid);
+      background: var(--header-bg-solid);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    :root[data-theme="light"] header, :root[data-theme="light"] .mobile-quick-nav { background-color: #FFFFFF; }
+    :root[data-theme="dark"] header, :root[data-theme="dark"] .mobile-quick-nav { background-color: #0B0E14; }
   }
   @media (max-width: 780px) {
     .nav-links { display: none; }
@@ -153,11 +182,26 @@
   <header>
     <div class="header-container header-inner">
       <a href="/" class="brand-link">
-        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
-          <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
-          <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
+        <svg width="28" height="28" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sp-hdr-rg" x1="76" y1="436" x2="436" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF8C00"/><stop offset="52%" stop-color="#FFB22E"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+            <radialGradient id="sp-hdr-ri" cx="256" cy="256" r="206" gradientUnits="userSpaceOnUse"><stop offset="76%" stop-color="#FF9E1B" stop-opacity="0"/><stop offset="100%" stop-color="#FFE066" stop-opacity="0.24"/></radialGradient>
+            <linearGradient id="sp-hdr-bg" x1="148" y1="396" x2="356" y2="118" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F7931A"/><stop offset="55%" stop-color="#FFAE2B"/><stop offset="100%" stop-color="#FFD447"/></linearGradient>
+            <linearGradient id="sp-hdr-bm" x1="286" y1="257" x2="376" y2="174" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0F172A" stop-opacity="0"/><stop offset="38%" stop-color="#C98A1E" stop-opacity="0.48"/><stop offset="100%" stop-color="#FFE066"/></linearGradient>
+            <radialGradient id="sp-hdr-oh" cx="378" cy="172" r="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE57A" stop-opacity="0.78"/><stop offset="46%" stop-color="#FFC238" stop-opacity="0.28"/><stop offset="100%" stop-color="#FF8C00" stop-opacity="0"/></radialGradient>
+            <radialGradient id="sp-hdr-oc" cx="377" cy="171" r="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFDF2"/><stop offset="52%" stop-color="#FFE675"/><stop offset="100%" stop-color="#FFCA3A"/></radialGradient>
+          </defs>
+          <rect width="512" height="512" rx="116" fill="#0F172A"/>
+          <circle cx="256" cy="256" r="196" fill="url(#sp-hdr-ri)"/>
+          <circle cx="256" cy="256" r="206" stroke="url(#sp-hdr-rg)" stroke-width="23"/>
+          <circle cx="256" cy="256" r="195.5" stroke="#FFF099" stroke-opacity="0.44" stroke-width="1.8"/>
+          <path fill="url(#sp-hdr-bg)" fill-rule="evenodd" d="M 152 152 H 207 V 108 H 234 V 152 H 256 V 108 H 283 V 153 C 327 156 351 176 351 206 C 351 229 338 243 318 248 C 346 254 363 275 363 306 C 363 341 334 358 283 359 V 404 H 256 V 360 H 234 V 404 H 207 V 360 H 148 L 154 332 H 166 Q 184 332 184 314 V 198 Q 184 180 168 180 H 152 Z M 233 183 H 268 C 289 183 301 193 301 209.5 C 301 226 289 236 268 236 H 233 Z M 233 268 H 273 C 298 268 312 280 312 298.5 C 312 317 298 329 273 329 H 233 Z"/>
+          <path fill="#0F172A" d="M 139 292 L 198 242 L 214 265 L 239 192 L 265 287 L 283 250 L 365 174 L 376 186 L 294 263 L 263 324 L 238 233 L 216 292 L 196 263 Z"/>
+          <path stroke="url(#sp-hdr-bg)" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="8" d="M 227 227 L 239 192 L 253 243"/>
+          <path stroke="url(#sp-hdr-rg)" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="8" d="M 145 301 L 196 263 L 216 292 L 238 233 L 263 324 L 294 263 L 363 198"/>
+          <path fill="url(#sp-hdr-bm)" d="M 284 252 L 369 173 L 379 183 L 293 262 Z"/>
+          <circle cx="378" cy="172" r="46" fill="url(#sp-hdr-oh)"/>
+          <circle cx="378" cy="172" r="21" fill="url(#sp-hdr-oc)"/>
         </svg>
         <span>Sats<span class="brand-accent">Pulse</span></span>
       </a>
@@ -277,7 +321,7 @@
       const mc = document.getElementById('meta-color-scheme');
       const mt = document.getElementById('meta-theme-color');
       if (mc) mc.setAttribute('content', t === 'dark' ? 'dark' : 'light only');
-      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
+      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FFFFFF');
       const tb = document.getElementById('theme-toggle');
       if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
       const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
@@ -289,6 +333,77 @@
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => syncShellNav(b.getAttribute('data-lang'))));
     applyTheme(curTheme);
     syncShellNav(curLang);
+
+    (function initStandalonePtr() {
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (!isStandalone) return;
+      const PTR_I18N = {
+        ko: { pull: '당겨서 새로고침', release: '놓으면 새로고침', loading: '새로고침 중…' },
+        en: { pull: 'Pull to refresh', release: 'Release to refresh', loading: 'Refreshing…' },
+        ja: { pull: '引っ張って更新', release: '離して更新', loading: '更新中…' },
+        zh: { pull: '下拉刷新', release: '松开刷新', loading: '刷新中…' }
+      };
+      const THRESHOLD = 70;
+      const IGNORE_SEL = 'input, textarea, select, button, [contenteditable="true"], canvas, .mobile-quick-nav, .mobile-quick-track, .chart-wrap, .dca-chart-wrap, .table-wrap, .modal-overlay, [role="dialog"]';
+      const el = document.createElement('div');
+      el.className = 'sp-ptr';
+      el.setAttribute('aria-hidden', 'true');
+      const ARROW_PATH = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v14m0 0l-5-5m5 5l5-5"/>';
+      const SPIN_PATH = '<path stroke-linecap="round" d="M20 12a8 8 0 11-2.34-5.66"/>';
+      el.innerHTML = '<svg class="sp-ptr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + ARROW_PATH + '</svg><span class="sp-ptr-txt"></span>';
+      document.body.appendChild(el);
+      const ico = el.querySelector('.sp-ptr-ico'), txt = el.querySelector('.sp-ptr-txt');
+      function getDict() { const l = document.documentElement.lang || curLang || 'ko'; return PTR_I18N[l] || PTR_I18N.ko; }
+      function hasScrollableParent(node) {
+        let cur = node && node.nodeType === 1 ? node : (node && node.parentElement);
+        while (cur && cur !== document.body && cur !== document.documentElement) {
+          const cs = window.getComputedStyle(cur);
+          if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 2) return true;
+          if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollTop > 0) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+      let tracking = false, lockedOut = false, refreshing = false, startX = 0, startY = 0, pullDist = 0;
+      function resetPtr() {
+        tracking = false; pullDist = 0;
+        el.classList.remove('is-dragging', 'is-armed');
+        el.style.opacity = '0'; el.style.transform = 'translate3d(-50%, -60px, 0)';
+      }
+      window.addEventListener('touchstart', (e) => {
+        if (refreshing || e.touches.length !== 1 || (window.scrollY || document.documentElement.scrollTop || 0) > 0) { tracking = false; return; }
+        const target = e.target;
+        if ((target && target.closest && target.closest(IGNORE_SEL)) || hasScrollableParent(target)) { tracking = false; return; }
+        tracking = true; lockedOut = false; pullDist = 0; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!tracking || lockedOut || refreshing || e.touches.length !== 1) return;
+        if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) { lockedOut = true; resetPtr(); return; }
+        const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+        if (dy <= 0) { if (dy < -6) lockedOut = true; if (pullDist > 0) resetPtr(); return; }
+        if (Math.abs(dx) > dy * 0.75 && pullDist < 16) { lockedOut = true; resetPtr(); return; }
+        if (dy < 10) return;
+        pullDist = dy;
+        const armed = pullDist >= THRESHOLD, d = getDict();
+        txt.textContent = armed ? d.release : d.pull;
+        el.classList.add('is-dragging'); el.classList.toggle('is-armed', armed);
+        const visY = Math.min(52, (pullDist - 10) * 0.52);
+        el.style.opacity = String(Math.min(1, (pullDist - 10) / 38));
+        el.style.transform = 'translate3d(-50%, ' + visY.toFixed(1) + 'px, 0)';
+      }, { passive: true });
+      function onEnd() {
+        if (!tracking || refreshing) return;
+        if (!lockedOut && pullDist >= THRESHOLD && (window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+          refreshing = true; tracking = false;
+          el.classList.remove('is-dragging'); el.classList.add('is-armed', 'is-loading');
+          ico.innerHTML = SPIN_PATH; txt.textContent = getDict().loading;
+          el.style.opacity = '1'; el.style.transform = 'translate3d(-50%, 16px, 0)';
+          setTimeout(() => { window.location.reload(); }, 180);
+        } else { resetPtr(); }
+      }
+      window.addEventListener('touchend', onEnd, { passive: true });
+      window.addEventListener('touchcancel', resetPtr, { passive: true });
+    })();
 
     
     const BP_CONTENT = {"ko":{"title":"비트코인 5만 달러 테스트, 크리스마스 ETF 유입과 매크로 분석","summary":"비트코인이 2주 만에 5만 달러를 터치했으나 크리스마스 이브 ETF 유입 반전에도 불구하고 공포 탐욕 지수는 극단적 공포를 유지하고 있습니다. 코인베이스의 보안 이슈와 글래스노드의 바닥론 경고가 엇갈리는 혼조세 장세입니다.","analysis":{"keyEvents":"비트코인은 24시간 내 $48,201과 $50,705 사이에서 움직이며 일시적으로 5만 달러선을 회복했습니다. 이와 동시에 크리스마스 당일 코인베이스의 8,000만 달러 규모 예치 처리 버그 발생 및 러시아 스베르방크의 비트코인 거래 도입 뉴스가 혼재되었습니다.","macroLink":"크리스마스 이브 비트코인 현물 ETF가 2억 8,200만 달러의 순유입을 기록하며 주간 유출세를 역전시켰습니다. 그러나 시장 전반의 공포 탐욕 지수는 15/100으로 극단적 공포 상태를 지속하며 기관 유입과 소매 투자 심리 간의 괴리가 발생하고 있습니다.","watchPoints":"향후 6~24시간 동안 비트코인이 5만 달러 저항선을 확실히 돌파 안착하는지, 또는 4만 8,200만 달러 지지선을 테스트하러 내려갈지 모니터링해야 합니다. 코인베이스 보안 사고 후속 조치와 글래스노드가 경고한 추가 하락 가능성에 대비한 리스크 관리가 필요합니다."},"highlights":["비트코인 2주 만에 5만 달러 터치 후 49,494달러 선 등락","크리스마스 이브 비트코인 ETF 2억 8,200만 달러 순유입 기록","코인베이스 8,000만 달러 보안 사고 및 공포 탐욕 지수 15 유지"],"outlook":"단기 반등 시도가 나타나고 있으나 글래스노드의 바닥 미확정 경고와 보안 이슈로 인해 변동성이 높은 구간입니다. 주요 지지선과 저항선 테스트 결과를 확인하며 신중한 접근이 요구됩니다."},"en":{"title":"Bitcoin Tests $50K Amid ETF Inflows and Coinbase Security Focus","summary":"Bitcoin briefly tapped $50,000 for the first time in two weeks, supported by $282M in Christmas Eve ETF inflows. However, Extreme Fear persists at 15/100 alongside a notable Coinbase deposit-processing exploit.","analysis":{"keyEvents":"Bitcoin traded within a 24-hour range of $48,201 to $50,705, touching the $50k milestone amid a holiday Santa rally. Simultaneously, markets digested news of an $80M exploit on Coinbase and Sberbank rolling out crypto trading in Russia.","macroLink":"Spot Bitcoin ETFs reversed weekly outflows by drawing $282 million on Christmas Eve, signaling institutional re-accumulation. Despite this, the Crypto Fear \u0026 Greed Index remains deep in Extreme Fear at 15/100, reflecting lingering macro and structural anxiety.","watchPoints":"Monitor whether BTC can sustain momentum above the $50,000 psychological barrier or if it will retest the lower boundary near $48,201. Traders should watch post-exploit updates from Coinbase and Glassnode's warnings regarding the broader market bottom."},"highlights":["BTC spots $50,000 resistance while holding near $49,494 (-0.66%)","Christmas Eve ETF inflows hit $282M, breaking weekly outflow trend","Extreme Fear index at 15/100 despite holiday recovery attempts"],"outlook":"The market remains in a delicate equilibrium between institutional ETF demand and structural risk concerns. Clear break of current range boundaries will dictate the short-term directional bias."},"ja":{"title":"ビットコイン5万ドル試す、ETF流入とコインベースのセキュリティ問題","summary":"クリスマスイブのETF流入に支えられ、ビットコインは2週間ぶりに5万ドルを回復しました。しかし、極端な恐怖指数とコインベースのセキュリティ問題により、市場は慎重姿勢を保っています。","analysis":{"keyEvents":"ビットコインは24時間レンジ48,201ドル～50,705ドルで推移し、一時5万ドルに到達しました。同時に、コインベースでの8,000万ドル規模のデポジット処理バグやロシア・スベルバンクのビットコイン取引開始などが報じられました。","macroLink":"クリスマスイブの現물ビットコインETFには2億8,200万ドルが流入し、週間流出トレンドを反転させました。しかし、市場の恐怖強欲指数は15/100の極端な恐怖に留まり、機関投資家の動きと慎重な市場心理が対立しています。","watchPoints":"今後6〜24時間は、5万ドルのレジスタンス突破を確認するか、48,201ドルのサポート再テストに備える必要があります。コインベースの続報やグラスノードが指摘する市場底打ちへの懸念を注視すべきです。"},"highlights":["ビットコインが2週間ぶりに5万ドルをタッチし49,494ドル付近で推移","クリスマスイブのETF流入額が2億8,200万ドルに達し流出から転換","恐怖指数は15を維持、コインベースのセキュリティ問題が重しに"],"outlook":"機関投資家の買い意欲と構造的リスクへの警戒感が交錯しています。主要レンジのブレイクアウトを見極める慎重な局面です。"},"zh":{"title":"比特币触及5万美元，ETF资金回流与安全事件交织","summary":"在平安夜ETF资金流入的推动下，比特币两周来首次触及5万美元。然而，极度恐慌情绪持续，加之Coinbase安全漏洞事件，市场仍充满不确定性。","analysis":{"keyEvents":"比特币在24小时内交投于48,201美元至50,705美元之间，盘中一度收复5万美元大关。与此同时，市场消化了Coinbase发生超8000万美元存款处理漏洞以及俄罗斯联邦储蓄银行推出加密货币交易的消息。","macroLink":"现货比特币ETF在平安夜录得2.82亿美元的净流入，逆转了先前的周度流出态势。尽管如此，加密货币恐慌与贪婪指数仍维持在15的极度恐慌水平，显示机构资金与市场散户情绪之间存在背离。","watchPoints":"未来6至24小时需密切关注BTC能否有效站稳5万美元上方，或者是否会回测48,201美元支撑位。同时应关注Coinbase安全事件的后续进展以及Glassnode对市场底部可能尚未确立的警示。"},"highlights":["比特币触及5万美元后交投于49,494美元附近","平安夜比特币ETF净流入2.82亿美元，扭转流出势头","恐慌与贪婪指数维持15极度恐慌，安全风险引发关注"],"outlook":"市场在机构ETF买盘与结构性风险警示之间寻找平衡。短期内需根据关键支撑与阻力位的突破情况来调整风险敞口。"}};
