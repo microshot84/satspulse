@@ -396,7 +396,8 @@ async function main() {
 
   const prompt = `You are the Chief Bitcoin & Macro Market Strategist for SatsPulse.net.
 Write an original, high-depth 6-hour market briefing in 4 languages (en, ko, ja, zh) using ONLY the verified data below.
-Do NOT invent fake prices or unverified news. Instead of shallow news summaries, follow a strict 3-stage analytical structure:
+Do NOT invent fake prices or unverified news. Never refer to yourself or this report as "AI", "AI briefing", or "AI-generated" in titles, summaries, analysis, highlights, or outlooks — write as neutral institutional market research ("시장 브리핑", "Market Briefing", "市場ブリーフィング", "市场简报").
+Instead of shallow news summaries, follow a strict 3-stage analytical structure:
 Stage 1 (keyEvents): What specific Bitcoin/crypto catalyst or price action happened right now.
 Stage 2 (macroLink): How it connects to global macro (US Treasury yields, Fed rate expectations, USD/DXY, Nasdaq/tech equities, institutional ETF flows).
 Stage 3 (watchPoints): Concrete technical levels, upcoming triggers, or risk scenarios to monitor over the next 6-24 hours.

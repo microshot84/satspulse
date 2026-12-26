@@ -1,0 +1,24 @@
+{
+  "name": "SatsPulse",
+  "short_name": "SatsPulse",
+  "description": "Live Bitcoin Market Intelligence, Kimchi Premium, Sats Tools & Macro Briefings",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

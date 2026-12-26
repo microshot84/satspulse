@@ -2,32 +2,37 @@
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" id="meta-color-scheme" content="light only" />
-  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SatsPulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>(function(){try{var t=localStorage.getItem('sp_theme')==='dark'?'dark':'light',d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='dark'?'dark':'light only';var mc=document.getElementById('meta-color-scheme'),mt=document.getElementById('meta-theme-color');if(mc)mc.setAttribute('content',t==='dark'?'dark':'light only');if(mt)mt.setAttribute('content',t==='dark'?'#0B0E14':'#FFFFFF');}catch(e){}})();</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
      crossorigin="anonymous"></script>
   <title>SatsPulse 서비스 소개 · 데이터 기준 — 비트코인 대시보드</title>
   <link rel="canonical" href="https://satspulse.net/about/" />
-  <meta name="description" content="SatsPulse는 실시간 비트코인 시세, 90일 김치프리미엄 구간 분석, 글로벌 자산 시총 순위, Sats 변환기, DCA 적립식 백테스트 및 6시간 주기 시황 브리핑을 투명한 공개 API와 계산 공식으로 제공합니다." />
+  <meta name="description" content="SatsPulse는 Cloudflare Workers 엣지 캐시 프록시(/api/market-live) 기반 다중 거래소·환율 공개 API, 90일 김치프리미엄 구간 분석, 글로벌 자산 시총 순위, Sats 변환기, DCA 백테스트 및 6시간 시장 브리핑 산출 공식을 투명하게 공개합니다." />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SatsPulse" />
   <meta property="og:title" content="SatsPulse 소개 — 노이즈는 덜어내고, 비트코인의 진짜 맥박만 읽습니다" />
-  <meta property="og:description" content="SatsPulse의 제품 철학, 6대 핵심 기능, 공개 API 데이터 출처 및 김치프리미엄·DXY·시총·DCA 산출 공식을 투명하게 공개합니다." />
+  <meta property="og:description" content="SatsPulse의 제품 철학, 6대 핵심 기능, Cloudflare Workers 엣지 캐시 프록시·다중 거래소 폴백 구조 및 김치프리미엄·DXY·시총·DCA 산출 공식을 투명하게 공개합니다." />
   <meta property="og:url" content="https://satspulse.net/about/" />
-  <meta property="og:image" content="https://satspulse.net/about/about-hero.png" />
-  <meta property="og:image:width" content="1920" />
-  <meta property="og:image:height" content="1080" />
+  <meta property="og:image" content="https://satspulse.net/og-image.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="ko_KR" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SatsPulse 소개 — 데이터 출처 · 산출 공식 · 제품 철학" />
-  <meta name="twitter:description" content="실시간 비트코인 대시보드 SatsPulse의 공개 API 구조, 계산 공식 및 6시간 시황 브리핑 운영 기준을 확인하세요." />
-  <meta name="twitter:image" content="https://satspulse.net/about/about-hero.png" />
+  <meta name="twitter:description" content="실시간 비트코인 대시보드 SatsPulse의 공개 API 구조, 계산 공식 및 6시간 시장 브리핑 운영 기준을 확인하세요." />
+  <meta name="twitter:image" content="https://satspulse.net/og-image.png?v=2" />
 
   <!-- Structured Data (AboutPage + Organization) -->
   <script type="application/ld+json">
@@ -47,7 +52,11 @@
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23FFF7ED'/%3E%3Ccircle cx='18' cy='18' r='11' fill='none' stroke='%23F7931A' stroke-width='2' stroke-opacity='0.35'/%3E%3Cpath d='M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14' fill='none' stroke='%23F7931A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26.5' cy='14' r='2.3' fill='%23F7931A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,6 +89,7 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
       --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.14);
       --header-bg: rgba(255, 255, 255, 0.88);
+      --header-bg-solid: #FFFFFF;
       --hero-bg: #FAFAFA;
       --radius-lg: 18px;
       --radius-md: 12px;
@@ -113,14 +123,17 @@
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
       --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.55);
       --header-bg: rgba(11, 14, 20, 0.88);
+      --header-bg-solid: #0B0E14;
       --hero-bg: #0B0E14;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background-color: var(--bg); }
+    html { scroll-behavior: smooth; background-color: #FAFAFA; overflow-x: clip; }
+    html[data-theme="dark"] { background-color: #0B0E14; }
     body {
       margin: 0;
       font-family: var(--font-sans);
+      background-color: #FAFAFA;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -131,6 +144,7 @@
       overflow-x: clip;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+    html[data-theme="dark"] body, [data-theme="dark"] body { background-color: #0B0E14; }
     a { color: inherit; text-decoration: none; }
     button { cursor: pointer; border: none; background: none; color: inherit; font-family: var(--font-sans); }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -169,6 +183,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
       background: var(--header-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -251,11 +266,16 @@
       box-shadow: var(--shadow);
     }
     .card-pad { padding: 26px 28px; }
-    .pulse-mini-ico { flex-shrink: 0; display: inline-block; }
+    .brand-icon { display: block; flex-shrink: 0; border-radius: 22.65%; object-fit: cover; }
+    .brand-mini-icon { display: block; width: 17px; height: 17px; flex-shrink: 0; border-radius: 5px; object-fit: cover; align-self: center; }
+    .brand-icon-light { display: block; }
+    .brand-icon-dark { display: none !important; }
+    :root[data-theme="dark"] .brand-icon-light { display: none !important; }
+    :root[data-theme="dark"] .brand-icon-dark { display: block !important; }
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
@@ -321,16 +341,14 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 520px;
       background: var(--hero-bg);
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
     .hero-visual-wrap img {
+      aspect-ratio: 16 / 9;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      height: auto;
       display: block;
     }
     .hero-fallback-svg {
@@ -586,11 +604,19 @@
     .policy-section p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
     .policy-section a { color: var(--btc-deep); text-decoration: underline; }
 
-    .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+    .mobile-quick-nav { display: none; position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 39; border-top: 1px solid var(--border); background: var(--header-bg); }
     .mobile-quick-track { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 8px 14px; scrollbar-width: none; -ms-overflow-style: none; }
     .mobile-quick-track::-webkit-scrollbar { display: none; }
     .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
     .mobile-quick-chip:hover, .mobile-quick-chip.active { color: var(--btc-deep); background: var(--btc-tint); border-color: var(--btc-border); }
+
+    .sp-ptr { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; z-index: 120; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background-color: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.16); font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate3d(-50%, -60px, 0); transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease; }
+    .sp-ptr.is-dragging { transition: border-color 0.15s ease; }
+    .sp-ptr.is-armed { border-color: var(--btc-border); color: var(--btc-deep); }
+    .sp-ptr-ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--btc); transition: transform 0.18s ease; }
+    .sp-ptr.is-armed .sp-ptr-ico { transform: rotate(180deg); }
+    .sp-ptr.is-loading .sp-ptr-ico { animation: sp-ptr-spin 0.75s linear infinite; }
+    @keyframes sp-ptr-spin { to { transform: rotate(360deg); } }
 
     @media (max-width: 920px) {
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -598,10 +624,34 @@
       .grid-2 { grid-template-columns: 1fr; }
       .hero-body h1 { font-size: 26px; }
     }
+    @media (max-width: 780px), (display-mode: standalone) {
+      header, .mobile-quick-nav {
+        background-color: var(--header-bg-solid);
+        background: var(--header-bg-solid);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      :root[data-theme="light"] header, :root[data-theme="light"] .mobile-quick-nav { background-color: #FFFFFF; background: #FFFFFF; }
+      :root[data-theme="dark"] header, :root[data-theme="dark"] .mobile-quick-nav { background-color: #0B0E14; background: #0B0E14; }
+    }
     @media (max-width: 780px) {
+      header { overflow: visible; }
+      header::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 120px;
+        background: inherit;
+        pointer-events: none;
+      }
       .nav-links { display: none; }
       .mobile-quick-nav { display: block; }
-      section[id] { scroll-margin-top: 118px !important; }
+      section[id] { scroll-margin-top: calc(118px + env(safe-area-inset-top, 0px)) !important; }
+    }
+    @media (display-mode: standalone) {
+      header::before { display: none; }
     }
     @media (max-width: 520px) {
       .container { padding: 0 14px; }
@@ -620,12 +670,8 @@
     <div class="container header-inner">
       <div class="brand">
         <a href="../" class="brand-link">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
-            <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
-            <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
-          </svg>
+          <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="32" height="32" alt="" decoding="async" />
+          <img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="32" height="32" alt="" decoding="async" />
           <span>Sats<span class="brand-accent">Pulse</span></span>
         </a>
       </div>
@@ -675,8 +721,8 @@
       <!-- SECTION 1: HERO & BRAND VISUAL -->
       <section class="hero-card" aria-label="SatsPulse Brand Hero">
         <div class="hero-visual-wrap" id="hero-visual-wrap">
-          <img id="about-hero-light" class="hero-media-light" src="./about-hero-light.png" alt="SatsPulse — 실시간 비트코인 마켓 펄스 라이트 모드 브랜딩 배너" />
-          <img id="about-hero-dark" class="hero-media-dark" src="./about-hero.png" alt="SatsPulse — 실시간 비트코인 마켓 펄스 다크 모드 브랜딩 배너" />
+          <img id="about-hero-light" class="hero-media-light" src="./about-hero-light.webp" width="1600" height="900" loading="eager" decoding="async" alt="SatsPulse — 실시간 비트코인 마켓 펄스 라이트 모드 브랜딩 배너" />
+          <img id="about-hero-dark" class="hero-media-dark" src="./about-hero-dark.webp" width="1600" height="900" loading="eager" decoding="async" alt="SatsPulse — 실시간 비트코인 마켓 펄스 다크 모드 브랜딩 배너" />
 
           <svg id="about-hero-fb-light" class="hero-fallback-svg hero-fb-light" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="1600" height="900" fill="#FAFAFA"/>
@@ -729,7 +775,7 @@
 
         <div class="hero-body">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="pill pill-orange"><svg class="pulse-mini-ico" width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.5 10H4.8L6.9 4.5L9.8 13.2L12.1 7.6L15.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="5.5" r="1.7" fill="currentColor"/></svg><span data-i18n="heroBadge">ABOUT SATSPULSE</span></span>
+            <span class="pill pill-orange"><img class="brand-mini-icon brand-icon-light" src="/brand-icon-light.png" width="17" height="17" alt="" decoding="async" /><img class="brand-mini-icon brand-icon-dark" src="/brand-icon-dark.png" width="17" height="17" alt="" decoding="async" /><span data-i18n="heroBadge">ABOUT SATSPULSE</span></span>
             <span class="pill pill-green" data-i18n="heroTrustBadge">Transparency · Open Public APIs</span>
           </div>
           <h1 data-i18n="heroTitle">노이즈는 덜어내고, 비트코인의 진짜 맥박만 읽습니다.</h1>
@@ -744,11 +790,11 @@
             </div>
             <div class="stat-box">
               <strong>4× Daily</strong>
-              <span data-i18n="stat2">6시간 주기 시황 브리핑 · 주간 리캡</span>
+              <span data-i18n="stat2">6시간 시장 브리핑 · 주간 리캡</span>
             </div>
             <div class="stat-box">
-              <strong>7+ APIs</strong>
-              <span data-i18n="stat3">검증된 공개 시세·환율·블록 데이터</span>
+              <strong>Edge + 8+ APIs</strong>
+              <span data-i18n="stat3">15초 엣지 캐시 · 다중 거래소 폴백</span>
             </div>
             <div class="stat-box">
               <strong>0 Login</strong>
@@ -825,9 +871,9 @@
           </article>
           <article class="feature-card">
             <span class="pill pill-orange" style="width:fit-content;">1일 4회 · 주간 결산</span>
-            <h3>6시간 3단계 시황 브리핑 &amp; 주간 심층 리캡</h3>
-            <p>매일 02:10·08:10·14:10·20:10(KST) 검증된 외신 뉴스와 실측 지표를 '핵심 이벤트 → 거시 연결고리 → 관전 포인트'로 구조화하고, 매주 일요일 밤 4개 국어 주간 결산 리포트를 발행합니다.</p>
-            <a href="../#briefing" class="feature-link">최신 시황 브리핑 보기 →</a>
+            <h3>6시간 3단계 시장 브리핑 &amp; 주간 심층 리캡</h3>
+            <p>매일 02시 · 08시 · 14시 · 20시대(KST) 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트' 3단계 구조로 종합·정리하고, 매주 일요일 밤 4개 국어 주간 결산 리포트를 발행합니다.</p>
+            <a href="../#briefing" class="feature-link">최신 시장 브리핑 보기 →</a>
           </article>
           <article class="feature-card">
             <span class="pill pill-orange" style="width:fit-content;">공식 일정 · 블록 연동</span>
@@ -843,7 +889,7 @@
         <div class="section-head">
           <span class="pill pill-green">DATA TRANSPARENCY · E-E-A-T</span>
           <h2 data-i18n="methTitle">공개 API 데이터 출처 및 계산 공식</h2>
-          <p data-i18n="methSub">금융·가상자산 정보의 신뢰성을 위해 모든 실시간 데이터 파이프라인과 지표 산출 공식을 투명하게 공개합니다.</p>
+          <p data-i18n="methSub">실시간 시세는 무상태 Cloudflare Workers 엣지 캐시 프록시(/api/market-live, 15초 캐싱)와 다중 거래소·클라이언트 폴백 구조로 안정성을 보장하며, 모든 지표 산출 공식을 투명하게 공개합니다.</p>
         </div>
 
         <div class="table-wrap">
@@ -857,12 +903,13 @@
               </tr>
             </thead>
             <tbody id="api-tbody">
-              <tr><td><strong>Binance Public API</strong></td><td>BTC/USD 실시간 시세, 24H~1Y 차트, 5년 DCA 과거 주봉·일봉</td><td>data-api.binance.vision → api.binance.com → CoinGecko 자동 전환</td><td class="mono">15초 / 5분</td></tr>
-              <tr><td><strong>Upbit / Bithumb API</strong></td><td>국내 원화(KRW) BTC 현물 시세, 24H 고저가, 90일 일봉</td><td>업비트 우선 조회 → 제한 시 빗썸 자동 전환</td><td class="mono">15초 / 6시간</td></tr>
-              <tr><td><strong>open.er-api.com &amp; ECB (Frankfurter)</strong></td><td>글로벌 실시간 환율(KRW·JPY·CNY·EUR 등 8개 통화), 90일 원/달러 환율 시계열</td><td>브라우저 로컬 캐시(sp_live_cache_v1 / sp_kimp90_v1) 보존</td><td class="mono">10분 / 6시간</td></tr>
-              <tr><td><strong>CoinGecko API</strong></td><td>글로벌 BTC 도미넌스(BTC.D), 엔화(JPY) 역대 최고가(ATH), 시세 백업</td><td>6시간 로컬 캐시(sp_jpy_ath_v1) 및 안전 폴백</td><td class="mono">10분 / 6시간</td></tr>
+              <tr><td><strong>Cloudflare Workers Edge Proxy (<code>/api/market-live</code>)</strong></td><td>글로벌 BTC/USD 현물, 국내 KRW 현물, 주요 8개국 실시간 환율 통합 중계 (무상태 15초 엣지 캐싱)</td><td>글로벌(Binance → Coinbase → Bitstamp → Kraken) · 국내(Upbit → Bithumb) 서버 폴백 후 장애 시 브라우저 직접 폴백</td><td class="mono">15초 (s-maxage=15)</td></tr>
+              <tr><td><strong>Binance / Coinbase / Bitstamp / Kraken</strong></td><td>BTC/USD 실시간 시세·거래량, 24H~1Y 차트, 5년 DCA 과거 주봉·일봉</td><td>엣지 다중 거래소 체인 → 브라우저 직접 호출(data-api.binance.vision → api.binance.com → CoinGecko)</td><td class="mono">15초 / 5분</td></tr>
+              <tr><td><strong>Upbit / Bithumb API</strong></td><td>국내 원화(KRW) BTC 현물 시세, 24H 고저가, 90일 일봉</td><td>엣지·브라우저 모두 업비트 우선 조회 → 제한 시 빗썸 자동 전환</td><td class="mono">15초 / 6시간</td></tr>
+              <tr><td><strong>open.er-api.com &amp; ECB (Frankfurter)</strong></td><td>글로벌 실시간 환율(KRW·JPY·CNY·EUR 등 8개 통화), 90일 실측 원/달러 환율 시계열</td><td>실시간 환율 교차 검증 및 브라우저 로컬 캐시(sp_live_cache_v1 / sp_kimp90_v1) 보존</td><td class="mono">15초~10분 / 6시간</td></tr>
+              <tr><td><strong>CoinGecko API</strong></td><td>글로벌 BTC 도미넌스(BTC.D), 엔화(JPY) 역대 최고가(ATH), 클라이언트 시세 백업</td><td>6시간 로컬 캐시(sp_jpy_ath_v1) 및 안전 폴백</td><td class="mono">10분 / 6시간</td></tr>
               <tr><td><strong>Alternative.me API</strong></td><td>크립토 공포 · 탐욕 지수 (Fear &amp; Greed Index, 0–100)</td><td>최근 정상 수신값 로컬 캐시 유지</td><td class="mono">10분</td></tr>
-              <tr><td><strong>mempool.space API</strong></td><td>비트코인 실시간 블록 높이(Tip Height) 및 5차 반감기 잔여 블록</td><td>블록 1,050,000 기준 평균 생성 주기(598초) 자동 산출</td><td class="mono">페이지 로드</td></tr>
+              <tr><td><strong>mempool.space API</strong></td><td>비트코인 실시간 블록 높이(Tip Height), 누적 발행량(유통량) 및 5차 반감기 잔여 블록</td><td>반감기 에폭별 누적 발행량 동적 산출 및 블록 높이 캐시(sp_btc_height_v1)</td><td class="mono">페이지 로드</td></tr>
             </tbody>
           </table>
         </div>
@@ -871,7 +918,7 @@
           <article class="formula-card">
             <h3>1. 김치프리미엄 &amp; 90일 백분위</h3>
             <div class="formula-code">Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100</div>
-            <p>최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB 일별 원/달러 환율을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율이 상위 몇 % 구간에 위치하는지 계산합니다.</p>
+            <p>최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB 실측 일별 원/달러 환율(지연 시 실시간 검증 환율 연동, 임의 고정 환율 미사용)을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율의 백분위 위치를 계산합니다.</p>
           </article>
           <article class="formula-card">
             <h3>2. ICE 달러 인덱스 (DXY Proxy)</h3>
@@ -881,7 +928,7 @@
           <article class="formula-card">
             <h3>3. 비트코인 시가총액 &amp; 이론 목표가</h3>
             <div class="formula-code">Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)</div>
-            <p>mempool.space 실시간 블록 높이로 반감기 구간별 누적 발행량을 동적 계산해 글로벌 대표 자산(금·은·구리·나스닥 빅테크) 대비 1 BTC 이론 가격과 내 보유량 예상 가치를 산출합니다.</p>
+            <p>고정 수치가 아닌 mempool.space 실시간 블록 높이 기반 반감기 에폭별(210,000블록마다 보상 절반) 누적 발행량을 동적 계산해 글로벌 대표 자산 대비 1 BTC 이론 목표가와 보유량 가치를 산출합니다.</p>
           </article>
           <article class="formula-card">
             <h3>4. 적립식 매수 (DCA) 백테스트 &amp; 거치식 비교</h3>
@@ -901,34 +948,34 @@
 
         <div class="grid-2" id="std-grid">
           <article class="pillar-card">
-            <span class="pill pill-orange" style="width:fit-content;">시황 브리핑 운영 기준</span>
-            <h3>정기 발행 스케줄 및 출처 교차 검증</h3>
-            <p>6시간 시황 브리핑(매일 KST 02:10 · 08:10 · 14:10 · 20:10)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 글로벌 주요 경제·크립토 매체의 확인된 헤드라인과 해당 시점의 실측 시세·변동폭·심리 지표를 교차 정리해 독립 아카이브 URL로 발행합니다.</p>
+            <span class="pill pill-orange" style="width:fit-content;">시장 브리핑 운영 기준</span>
+            <h3>정기 발행 스케줄 및 3단계 구조화 원칙</h3>
+            <p>6시간 시장 브리핑(매일 KST 02시 · 08시 · 14시 · 20시대)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트' 3단계 구조로 종합·정리해 독립 아카이브 URL로 발행합니다.</p>
           </article>
           <article class="pillar-card">
             <span class="pill pill-blue" style="width:fit-content;">투자 면책 · 개인정보 원칙</span>
-            <h3>정보 제공 목적 및 비식별·무로그인 운영</h3>
-            <p>SatsPulse는 회원가입이나 로그인을 요구하지 않으며 개인을 직접 식별할 수 있는 정보를 수집하지 않습니다. 본 사이트의 모든 시세·시뮬레이션·브리핑은 정보 제공 목적이며, 특정 자산의 매수·매도를 권유하는 재무적 조언이 아닙니다.</p>
+            <h3>정보 제공 목적 및 무상태·무로그인 운영</h3>
+            <p>SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 시세 중계 엣지 프록시(<code>/api/market-live</code>) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다. 본 사이트의 모든 시세·시뮬레이션·시장 브리핑은 정보 제공 목적이며 재무적 조언이 아닙니다.</p>
           </article>
         </div>
 
         <div class="roadmap-list" id="roadmap-list">
           <div class="roadmap-item">
             <span class="pill pill-green" style="width:fit-content;">Phase 1 · 완료</span>
-            <h4>핵심 대시보드 &amp; 자동 브리핑 구축</h4>
+            <h4>핵심 대시보드 &amp; 시장 브리핑 구축</h4>
             <ul>
               <li>4개 국어(한·EN·日·中) 및 다크/라이트 테마</li>
               <li>실시간 시세·차트(24H~1Y) 및 글로벌 시총 순위</li>
-              <li>6시간 주기 3단계 시황 브리핑 &amp; 주간 리캡</li>
+              <li>6시간 3단계 시장 브리핑 &amp; 주간 심층 리캡</li>
             </ul>
           </div>
           <div class="roadmap-item">
             <span class="pill pill-orange" style="width:fit-content;">Phase 2 · 최신 반영</span>
-            <h4>검증 도구 &amp; 지역 특화 인텔리전스</h4>
+            <h4>검증 도구 · 엣지 프록시 &amp; 모바일 웹 앱</h4>
             <ul>
-              <li>90일 김치프리미엄 역사적 밴드 &amp; 원화 체감 분석</li>
-              <li>Sats 변환기 마일스톤 &amp; 5년 DCA 백테스트</li>
-              <li>CPI · FOMC · 5차 반감기 카운트다운 및 심층 가이드</li>
+              <li>Cloudflare 15초 엣지 캐시 프록시 &amp; 다중 거래소 폴백</li>
+              <li>90일 김치프리미엄 밴드 · Sats 변환기 · 5년 DCA 백테스트</li>
+              <li>홈 화면 웹 앱(Standalone) 모드 및 당겨서 새로고침 지원</li>
             </ul>
           </div>
           <div class="roadmap-item">
@@ -962,12 +1009,8 @@
     <div class="container">
       <div class="footer-top">
         <div class="brand">
-          <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
-            <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
-            <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
-          </svg>
+          <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" />
+          <img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
           <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
           <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
         </div>
@@ -980,7 +1023,7 @@
         </div>
       </div>
       <p class="footer-disclaimer" data-i18n="footerDisclaimer">
-        SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시황 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.
+        SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.
       </p>
     </div>
   </footer>
@@ -1012,7 +1055,7 @@
         heroBadge: 'ABOUT SATSPULSE', heroTrustBadge: 'Transparency · Open Public APIs',
         heroTitle: '노이즈는 덜어내고, 비트코인의 진짜 맥박만 읽습니다.',
         heroLead: 'SatsPulse는 자극적인 단타 리딩과 알트코인 소음에서 벗어나, 비트코인(BTC)의 실시간 현물 흐름·글로벌 거시경제(금리·달러·CPI)·한국 김치프리미엄·글로벌 자산 시가총액 위치·적립식 투자(DCA) 성과를 한 화면에서 직관적으로 검증할 수 있도록 설계된 글로벌 4개 국어 마켓 인텔리전스 대시보드입니다.',
-        stat1: '한 · EN · 日 · 中 지역 특화 지표', stat2: '6시간 주기 시황 브리핑 · 주간 리캡', stat3: '검증된 공개 시세·환율·블록 데이터', stat4: '회원가입·개인정보 수집 없는 무료 도구',
+        stat1: '한 · EN · 日 · 中 지역 특화 지표', stat2: '6시간 시장 브리핑 · 주간 리캡', stat3: '15초 엣지 캐시 · 다중 거래소 폴백', stat4: '회원가입·개인정보 수집 없는 무료 도구',
         ctaDashboard: '실시간 대시보드 열기 →', ctaFormula: '데이터 출처 · 계산 공식 보기 ↓',
         philTitle: '왜 기존 코인 시세판과 다른가요?', philSub: '투자자가 매일 확인해야 하는 핵심 본질에만 집중해 의사결정의 피로도를 낮춥니다.',
         pillars: [
@@ -1026,44 +1069,45 @@
           ['밸류에이션 · 실시간', '글로벌 자산 시총 순위 & 목표가 시뮬레이터', '금($18.2T)·은·구리·애플·엔비디아·일론 머스크 순자산과 비트코인 실시간 시총을 비교하고, 표에서 원하는 자산을 클릭하면 도달 비율별 1 BTC 예상 가격과 내 보유량 가치를 역산합니다.', '../#marketcap', '글로벌 시총 순위 보기 →'],
           ['단위 체감 · 계산기', 'Sats 체감 변환기 & 스택킹 마일스톤', '법정화폐(KRW·USD·JPY·CNY·EUR), BTC, Sats 3방향 실시간 환산과 100만 Sats(0.01 BTC) 목표 진행률, 커피부터 노트북·항공권까지 일상 물가 6종을 Sats 단위로 체감할 수 있습니다.', '../#tools', 'Sats 변환기 열기 →'],
           ['실제 과거 데이터', '적립식 매수(DCA) 백테스트 계산기', '매일·매주·격주·매월 6개월~5년 기간의 실제 바이낸스 과거 BTC/USD 시세를 바탕으로 누적 수익률, 평균 매수 단가, 확보 사토시, 첫날 일시불(거치식) 대비 성과를 듀얼 라인 차트로 검증합니다.', '../#dca-calculator', 'DCA 백테스트 실행 →'],
-          ['1일 4회 · 주간 결산', '6시간 3단계 시황 브리핑 & 주간 심층 리캡', '매일 02:10·08:10·14:10·20:10(KST) 검증된 외신 뉴스와 실측 지표를 3단계 구조로 요약하고, 매주 일요일 밤 4개 국어 주간 결산 리포트를 발행합니다.', '../#briefing', '최신 시황 브리핑 보기 →'],
+          ['1일 4회 · 주간 결산', '6시간 3단계 시장 브리핑 & 주간 심층 리캡', '매일 02시 · 08시 · 14시 · 20시대(KST) 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리하고, 매주 일요일 밤 4개 국어 주간 결산 리포트를 발행합니다.', '../#briefing', '최신 시장 브리핑 보기 →'],
           ['공식 일정 · 블록 연동', 'CPI · FOMC · 5차 반감기 카운트다운', '미 연준(Fed)·노동통계국(BLS) 공식 일정과 mempool.space 실시간 블록 높이를 연동해 다음 발표까지 D-Day·사이클 진행률과 예상치 상회/하회 시 영향 가이드를 제공합니다.', '../#events', '거시경제 일정 보기 →']
         ],
-        methTitle: '공개 API 데이터 출처 및 계산 공식', methSub: '금융·가상자산 정보의 신뢰성을 위해 모든 실시간 데이터 파이프라인과 지표 산출 공식을 투명하게 공개합니다.',
+        methTitle: '공개 API 데이터 출처 및 계산 공식', methSub: '실시간 시세는 무상태 Cloudflare Workers 엣지 캐시 프록시(/api/market-live, 15초 캐싱)와 다중 거래소·클라이언트 폴백 구조로 안정성을 보장하며, 모든 지표 산출 공식을 투명하게 공개합니다.',
         thSource: '데이터 출처', thRole: '담당 지표', thFallback: '장애 대응 · 폴백', thRefresh: '갱신 주기',
         apis: [
-          ['Binance Public API', 'BTC/USD 실시간 시세, 24H~1Y 차트, 5년 DCA 과거 주봉·일봉', 'data-api.binance.vision → api.binance.com → CoinGecko 자동 전환', '15초 / 5분'],
-          ['Upbit / Bithumb API', '국내 원화(KRW) BTC 현물 시세, 24H 고저가, 90일 일봉', '업비트 우선 조회 → 제한 시 빗썸 자동 전환', '15초 / 6시간'],
-          ['open.er-api.com & ECB', '글로벌 실시간 환율(8개 통화), 90일 원/달러 환율 시계열', '브라우저 로컬 캐시(sp_live_cache_v1 / sp_kimp90_v1) 보존', '10분 / 6시간'],
-          ['CoinGecko API', '글로벌 BTC 도미넌스(BTC.D), 엔화(JPY) 역대 최고가(ATH), 시세 백업', '6시간 로컬 캐시(sp_jpy_ath_v1) 및 안전 폴백', '10분 / 6시간'],
+          ['Cloudflare Workers Edge Proxy (/api/market-live)', '글로벌 BTC/USD 현물, 국내 KRW 현물, 주요 8개국 실시간 환율 통합 중계 (무상태 15초 엣지 캐싱)', '글로벌(Binance → Coinbase → Bitstamp → Kraken) · 국내(Upbit → Bithumb) 서버 폴백 후 장애 시 브라우저 직접 폴백', '15초'],
+          ['Binance / Coinbase / Bitstamp / Kraken', 'BTC/USD 실시간 시세·거래량, 24H~1Y 차트, 5년 DCA 과거 주봉·일봉', '엣지 다중 거래소 체인 → 브라우저 직접 호출(data-api.binance.vision → api.binance.com → CoinGecko)', '15초 / 5분'],
+          ['Upbit / Bithumb API', '국내 원화(KRW) BTC 현물 시세, 24H 고저가, 90일 일봉', '엣지·브라우저 모두 업비트 우선 조회 → 제한 시 빗썸 자동 전환', '15초 / 6시간'],
+          ['open.er-api.com & ECB (Frankfurter)', '글로벌 실시간 환율(8개 통화), 90일 실측 원/달러 환율 시계열', '실시간 환율 교차 검증 및 브라우저 로컬 캐시(sp_live_cache_v1 / sp_kimp90_v1) 보존', '15초~10분 / 6시간'],
+          ['CoinGecko API', '글로벌 BTC 도미넌스(BTC.D), 엔화(JPY) 역대 최고가(ATH), 클라이언트 시세 백업', '6시간 로컬 캐시(sp_jpy_ath_v1) 및 안전 폴백', '10분 / 6시간'],
           ['Alternative.me API', '크립토 공포 · 탐욕 지수 (Fear & Greed Index, 0–100)', '최근 정상 수신값 로컬 캐시 유지', '10분'],
-          ['mempool.space API', '비트코인 실시간 블록 높이(Tip Height), 누적 발행량(유통량) 및 5차 반감기 잔여 블록', '블록 1,050,000 기준 평균 생성 주기(598초) 및 반감기 구간별 누적 발행량 자동 산출', '페이지 로드']
+          ['mempool.space API', '비트코인 실시간 블록 높이(Tip Height), 누적 발행량(유통량) 및 5차 반감기 잔여 블록', '반감기 에폭별 누적 발행량 동적 산출 및 블록 높이 캐시(sp_btc_height_v1)', '페이지 로드']
         ],
         formulas: [
-          ['1. 김치프리미엄 & 90일 백분위', 'Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB 일별 원/달러 환율을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율이 상위 몇 % 구간에 위치하는지 계산합니다.'],
+          ['1. 김치프리미엄 & 90일 백분위', 'Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB 실측 일별 원/달러 환율(지연 시 실시간 검증 환율 연동, 임의 고정 환율 미사용)을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율의 백분위 위치를 계산합니다.'],
           ['2. ICE 달러 인덱스 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', '미국 ICE 공식 6개국 통화 기하평균 가중치를 실시간 USD 환율에 그대로 적용해 글로벌 달러 강세·약세 흐름을 추적합니다.'],
-          ['3. 비트코인 시가총액 & 이론 목표가', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'mempool.space 실시간 블록 높이로 반감기 구간별(21만 블록마다 보상 절반) 누적 발행량을 동적 계산해 목표 시총 도달 비율별 1 BTC 이론 가격을 산출합니다.'],
+          ['3. 비트코인 시가총액 & 이론 목표가', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', '고정 수치가 아닌 mempool.space 실시간 블록 높이 기반 반감기 에폭별(210,000블록마다 보상 절반) 누적 발행량을 동적 계산해 목표 시총 도달 비율별 1 BTC 이론 가격을 산출합니다.'],
           ['4. 적립식 매수 (DCA) 백테스트', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '실제 과거 종가 기준으로 매회 확보된 BTC(Sats)를 누적 합산해 현재가 평가액, 연환산 수익률(CAGR), 동일 원금 첫날 일시불(Lump Sum) 대비 우위를 비교합니다.']
         ],
         stdTitle: '편집 원칙 · 면책 고지 및 향후 로드맵', stdSub: 'SatsPulse는 투명한 정보 제공을 최우선 가치로 삼으며, 지속적인 기능 고도화를 이어가고 있습니다.',
         standards: [
-          ['시황 브리핑 운영 기준', 'pill-orange', '정기 발행 스케줄 및 출처 교차 검증', '6시간 시황 브리핑(매일 KST 02:10 · 08:10 · 14:10 · 20:10)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 글로벌 주요 경제·크립토 매체의 확인된 헤드라인과 해당 시점의 실측 지표를 교차 정리해 독립 아카이브 URL로 발행합니다.'],
-          ['투자 면책 · 개인정보 원칙', 'pill-blue', '정보 제공 목적 및 비식별·무로그인 운영', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며 개인을 직접 식별할 수 있는 정보를 수집하지 않습니다. 본 사이트의 모든 시세·시뮬레이션·브리핑은 정보 제공 목적이며, 특정 자산의 매수·매도를 권유하는 재무적 조언이 아닙니다.']
+          ['시장 브리핑 운영 기준', 'pill-orange', '정기 발행 스케줄 및 3단계 구조화 원칙', '6시간 시장 브리핑(매일 KST 02시 · 08시 · 14시 · 20시대)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리해 독립 아카이브 URL로 발행합니다.'],
+          ['투자 면책 · 개인정보 원칙', 'pill-blue', '정보 제공 목적 및 무상태·무로그인 운영', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 시세 중계 엣지 프록시(/api/market-live) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다. 본 사이트의 모든 시세·시뮬레이션·시장 브리핑은 정보 제공 목적이며 재무적 조언이 아닙니다.']
         ],
         roadmap: [
-          ['Phase 1 · 완료', 'pill-green', '핵심 대시보드 & 자동 브리핑 구축', ['4개 국어(한·EN·日·中) 및 다크/라이트 테마', '실시간 시세·차트(24H~1Y) 및 글로벌 시총 순위', '6시간 주기 3단계 시황 브리핑 & 주간 리캡']],
-          ['Phase 2 · 최신 반영', 'pill-orange', '검증 도구 & 지역 특화 인텔리전스', ['90일 김치프리미엄 역사적 밴드 & 원화 체감 분석', 'Sats 변환기 마일스톤 & 5년 DCA 백테스트', 'CPI · FOMC · 5차 반감기 카운트다운 및 심층 가이드']],
+          ['Phase 1 · 완료', 'pill-green', '핵심 대시보드 & 시장 브리핑 구축', ['4개 국어(한·EN·日·中) 및 다크/라이트 테마', '실시간 시세·차트(24H~1Y) 및 글로벌 시총 순위', '6시간 3단계 시장 브리핑 & 주간 심층 리캡']],
+          ['Phase 2 · 최신 반영', 'pill-orange', '검증 도구 · 엣지 프록시 & 모바일 웹 앱', ['Cloudflare 15초 엣지 캐시 프록시 & 다중 거래소 폴백', '90일 김치프리미엄 밴드 · Sats 변환기 · 5년 DCA 백테스트', '홈 화면 웹 앱(Standalone) 모드 및 당겨서 새로고침 지원']],
           ['Phase 3 · 예정', 'pill-blue', '심층 리서치 & 공유 경험 확장', ['DCA·시총 시뮬레이션 결과 이미지/URL 공유 카드', '주제별 독립 비트코인 리서치 아티클 허브 확장', '비트코인 사이클 ATH 낙폭 · 온체인 보조 지표 추가']]
         ],
         contactTitle: '운영자 문의 및 데이터 오류 제보', contactDesc: '서비스 피드백, 지표 개선 아이디어 또는 제휴 문의는 아래 이메일로 편하게 연락해 주세요. (영업일 기준 2일 이내 회신)',
         copyEmail: '이메일 복사', copied: '복사됨!',
         footerDash: '실시간 대시보드', footerBriefings: '브리핑 아카이브', footerWeekly: '주간 리포트', footerGuide: '지표 가이드', footerPrivacy: '개인정보처리방침',
-        footerDisclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시황 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.',
-        privacyTitle: '개인정보처리방침', privacyDate: '시행일: 2026년 12월',
+        footerDisclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.',
+        privacyTitle: '개인정보처리방침', privacyDate: '최종 수정일: 2026년 12월',
         privacySections: [
-          ['1. 직접적인 개인정보 미수집', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며 성명·연락처·결제정보 등 개인 식별 정보를 수집하지 않습니다.'],
-          ['2. 쿠키(Cookie) 및 Google AdSense', '본 사이트는 Google AdSense를 통해 광고를 게재하며, 이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 맞춤형 광고를 관리할 수 있습니다.'],
-          ['3. 로컬 스토리지', '화면 테마(라이트/다크), 언어 선택 및 API 일시 장애 대비 시세 캐시만 브라우저 내부에 저장됩니다.'],
+          ['1. 직접적인 개인정보 미수집 및 무상태 프록시', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 실시간 시세 엣지 프록시(<code>/api/market-live</code>) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다.'],
+          ['2. 쿠키, Google AdSense 및 웹 분석', '본 사이트는 Google AdSense 광고 쿠키 및 비식별 통계(Google Analytics 4, 쿠키 없는 Cloudflare 웹 분석)를 활용할 수 있으며, <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 맞춤형 광고를 비활성화할 수 있습니다.'],
+          ['3. 로컬 스토리지', '언어(<code>sp_lang</code>), 테마(<code>sp_theme</code>) 및 일시 장애 대비 시세·김프·블록 높이 캐시(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>)만 브라우저 내부에 저장됩니다.'],
           ['4. 문의처', '개인정보 및 데이터 관련 문의는 <strong>microshot84@gmail.com</strong>로 연락해 주세요.']
         ]
       },
@@ -1073,7 +1117,7 @@
         heroBadge: 'ABOUT SATSPULSE', heroTrustBadge: 'Transparency · Open Public APIs',
         heroTitle: 'Cut the noise. Read the real pulse of Bitcoin.',
         heroLead: 'Built to replace noisy altcoin tickers and hype feeds, SatsPulse is a 4-language Bitcoin market intelligence dashboard uniting live spot liquidity, US macro catalysts (CPI · FOMC · ICE DXY), global asset market cap rankings, Sats reality conversion, and actual historical DCA backtesting.',
-        stat1: 'Localized KO · EN · JA · ZH Metrics', stat2: '6-Hour Briefings & Weekly Deep-Dive', stat3: 'Verified Public Market & Block APIs', stat4: 'Zero Login · Zero Personal Data Collection',
+        stat1: 'Localized KO · EN · JA · ZH Metrics', stat2: '6-Hour Market Briefings & Weekly Digest', stat3: '15s Edge Cache & Multi-Exchange Failover', stat4: 'Zero Login · Zero Personal Data Collection',
         ctaDashboard: 'Open Live Dashboard →', ctaFormula: 'Inspect Data & Formulas ↓',
         philTitle: 'How SatsPulse Differs from Generic Tickers', philSub: 'Focused strictly on high-signal metrics that anchor long-term Bitcoin and macro conviction.',
         pillars: [
@@ -1087,44 +1131,45 @@
           ['Valuation', 'Global Asset Market Cap & Price Simulator', 'Ranks live Bitcoin market cap against Gold ($18.2T), Silver, Apple, NVIDIA, and Elon Musk — click any row to simulate target BTC prices and portfolio value.', '../#marketcap', 'Open Market Cap Ranking →'],
           ['Unit Clarity', 'Sats Reality Converter & Milestones', 'Instant 3-way conversion across Fiat, BTC, and Sats with stacking milestone progress (1M / 10M / 100M Sats) and 6 everyday price benchmarks.', '../#tools', 'Open Sats Converter →'],
           ['Historical Data', 'Bitcoin DCA Backtest Calculator', 'Simulate daily, weekly, biweekly, or monthly buys across 6M to 5Y on real Binance BTC/USD history and compare average cost against Day-1 lump-sum investing.', '../#dca-calculator', 'Run DCA Backtest →'],
-          ['4× Daily + Weekly', '6-Hour Briefings & Sunday Weekly Digest', 'Published 4 times daily (02:10, 08:10, 14:10, 20:10 KST) in a 3-step structure (Key Events → Macro Link → Watch Points) plus Sunday 4-language deep-dives.', '../#briefing', 'Read Latest Briefing →'],
+          ['4× Daily + Weekly', '6-Hour Market Briefings & Sunday Weekly Digest', 'Published 4 times daily (02:00 · 08:00 · 14:00 · 20:00 KST window), synthesizing public market metrics and global financial media coverage into Key Events → Macro Linkage → Watch Points plus Sunday 4-language deep-dives.', '../#briefing', 'Read Latest Market Briefing →'],
           ['Official Calendar', 'US CPI · FOMC · 5th Halving Countdown', 'Tracks official Fed & BLS calendars alongside live mempool.space block height with cycle progress bars and hot/cool BTC impact guides.', '../#events', 'View Macro Calendar →']
         ],
-        methTitle: 'Open API Sources & Calculation Formulas', methSub: 'Full transparency on every public endpoint, fallback path, and mathematical formula powering SatsPulse.',
+        methTitle: 'Open API Architecture & Calculation Formulas', methSub: 'Live quotes run through a stateless Cloudflare Workers edge cache proxy (/api/market-live, 15s cache) with multi-exchange and client-side failover, backed by fully transparent formulas.',
         thSource: 'Data Source', thRole: 'Metrics Covered', thFallback: 'Resilience & Fallback', thRefresh: 'Refresh',
         apis: [
-          ['Binance Public API', 'Live BTC/USD spot, 24H–1Y charts, 5-year DCA weekly/daily candles', 'data-api.binance.vision → api.binance.com → CoinGecko', '15s / 5m'],
-          ['Upbit / Bithumb API', 'Korean KRW BTC spot price, 24H range, 90-day daily candles', 'Upbit primary → Bithumb automatic failover', '15s / 6h'],
-          ['open.er-api.com & ECB', 'Live USD FX rates (8 currencies) & 90-day USD/KRW history', 'Browser local cache (sp_live_cache_v1 / sp_kimp90_v1)', '10m / 6h'],
-          ['CoinGecko API', 'Global BTC Dominance (BTC.D), JPY All-Time High (ATH), price backup', '6h local cache (sp_jpy_ath_v1) + fallback', '10m / 6h'],
+          ['Cloudflare Workers Edge Proxy (/api/market-live)', 'Unified relay for global BTC/USD spot, Korean KRW spot & 8 major USD FX rates (stateless 15s edge cache)', 'Global (Binance → Coinbase → Bitstamp → Kraken) & KRW (Upbit → Bithumb) failover + direct client fallback', '15s'],
+          ['Binance / Coinbase / Bitstamp / Kraken', 'Live BTC/USD spot & volume, 24H–1Y charts, 5-year DCA weekly/daily candles', 'Edge multi-exchange chain → client direct fallback (data-api.binance.vision → api.binance.com → CoinGecko)', '15s / 5m'],
+          ['Upbit / Bithumb API', 'Korean KRW BTC spot price, 24H range, 90-day daily candles', 'Upbit primary → Bithumb automatic failover on edge & client', '15s / 6h'],
+          ['open.er-api.com & ECB (Frankfurter)', 'Live USD FX rates (8 currencies) & 90-day actual USD/KRW reference series', 'Live FX cross-verification + browser local cache (sp_live_cache_v1 / sp_kimp90_v1)', '15s–10m / 6h'],
+          ['CoinGecko API', 'Global BTC Dominance (BTC.D), JPY All-Time High (ATH), client price backup', '6h local cache (sp_jpy_ath_v1) + fallback', '10m / 6h'],
           ['Alternative.me API', 'Crypto Fear & Greed Index (0–100)', 'Retains last verified value in local cache', '10m'],
-          ['mempool.space API', 'Live Bitcoin block tip height, circulating supply & 5th Halving countdown', 'Halving-epoch supply accumulation & 598s block projection', 'On load']
+          ['mempool.space API', 'Live Bitcoin block tip height, circulating supply & 5th Halving countdown', 'Dynamic halving-epoch supply calculation & block height cache (sp_btc_height_v1)', 'On load']
         ],
         formulas: [
-          ['1. Kimchi Premium & 90-Day Percentile', 'Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', 'Cross-matches 90 daily candles from Upbit and Binance with ECB daily USD/KRW rates to rank the live spread across its 90-day distribution.'],
+          ['1. Kimchi Premium & 90-Day Percentile', 'Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', 'Cross-matches 90 daily closes from Upbit and Binance against actual ECB daily USD/KRW reference rates (with live verified USD/KRW fallback rather than fixed constants) to rank the live spread across its 90-day distribution.'],
           ['2. ICE US Dollar Index (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', 'Applies the official ICE 6-currency geometric weighting formula to live USD exchange rates.'],
-          ['3. Bitcoin Market Cap & Target Price', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'Computes exact circulating BTC dynamically across 210,000-block halving epochs from live mempool.space block height to derive implied 1 BTC target prices.'],
+          ['3. Bitcoin Market Cap & Target Price', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'Dynamically computes circulating BTC across 210,000-block halving epochs from live mempool.space block height (never a stale fixed supply) to derive implied 1 BTC target prices.'],
           ['4. DCA Backtest & Lump-Sum Comparison', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', 'Accumulates real BTC/Sats bought at each historical close to compute ROI, annualized CAGR, and outperformance vs. Day-1 lump-sum investing.']
         ],
         stdTitle: 'Editorial Standards, Disclaimer & Roadmap', stdSub: 'Built for clarity, transparency, and continuous iteration.',
         standards: [
-          ['Editorial Schedule', 'pill-orange', 'Verified Headlines & Snapshot Context', 'Every 6-hour briefing and Sunday Weekly Deep-Dive pairs verified global financial news with live snapshot metrics and publishes to standalone crawlable archive URLs.'],
-          ['Disclaimer & Privacy', 'pill-blue', 'Informational Only · Zero-Login Architecture', 'SatsPulse requires no account and collects no personally identifiable data. All metrics, backtests, and briefings are strictly informational — never financial or investment advice.']
+          ['Market Briefing Standards', 'pill-orange', '3-Step Synthesis & Schedule', 'Every 6-Hour Market Briefing (02:00 · 08:00 · 14:00 · 20:00 KST window) and Sunday Weekly Deep-Dive (22:00 KST) synthesizes public market metrics and global financial media coverage into Key Events → Macro Linkage → Watch Points on standalone archive URLs.'],
+          ['Disclaimer & Privacy', 'pill-blue', 'Informational Only · Stateless Zero-Login', 'SatsPulse requires no account, and our stateless /api/market-live edge proxy stores no personal data, IP addresses, or cookies. All metrics, backtests, and market briefings are strictly informational — never financial advice.']
         ],
         roadmap: [
-          ['Phase 1 · Live', 'pill-green', 'Core Dashboard & Briefing Engine', ['4-language (KO/EN/JA/ZH) & Light/Dark sync', 'Live spot, 24H–1Y chart & Global Market Cap table', '6-hour 3-step briefings & Weekly Deep-Dives']],
-          ['Phase 2 · Shipped', 'pill-orange', 'Verification Tools & Regional Lenses', ['90-day Kimchi Premium band & KRW delta bars', 'Sats converter milestones & 5-year DCA backtest', 'CPI · FOMC · 5th Halving countdowns & deep guides']],
+          ['Phase 1 · Live', 'pill-green', 'Core Dashboard & Market Briefings', ['4-language (KO/EN/JA/ZH) & Light/Dark sync', 'Live spot, 24H–1Y chart & Global Market Cap table', '6-hour 3-step market briefings & Weekly Deep-Dives']],
+          ['Phase 2 · Shipped', 'pill-orange', 'Edge Proxy, Tools & Mobile Web App', ['Cloudflare 15s edge cache proxy & multi-exchange failover', '90-day Kimchi Premium band, Sats converter & 5Y DCA backtest', 'Home Screen Web App (Standalone) mode with pull-to-refresh']],
           ['Phase 3 · Planned', 'pill-blue', 'Research Hub & Shareable Insights', ['Shareable DCA & Market Cap simulation cards', 'Expanded standalone Bitcoin research articles', 'ATH drawdown & on-chain cycle indicators']]
         ],
         contactTitle: 'Contact & Data Feedback', contactDesc: 'Questions, bug reports, or partnership inquiries? Reach out anytime — we respond within 2 business days.',
         copyEmail: 'Copy Email', copied: 'Copied!',
         footerDash: 'Live Dashboard', footerBriefings: 'Briefings Archive', footerWeekly: 'Weekly Reports', footerGuide: 'Indicator Guides', footerPrivacy: 'Privacy Policy',
         footerDisclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.',
-        privacyTitle: 'Privacy Policy', privacyDate: 'Effective Date: December 2026',
+        privacyTitle: 'Privacy Policy', privacyDate: 'Last Updated: December 2026',
         privacySections: [
-          ['1. No Personal Data Collection', 'SatsPulse requires no login and does not directly collect personally identifiable information.'],
-          ['2. Cookies & Google AdSense', 'This site uses Google AdSense. Manage personalized ads anytime via <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.'],
-          ['3. Local Storage', 'Only theme, language, and short-lived market fallback cache are stored locally in your browser.'],
+          ['1. No Personal Data & Stateless Proxy', 'SatsPulse requires no login, and our stateless <code>/api/market-live</code> edge cache proxy stores no personal data, IP addresses, or cookies.'],
+          ['2. Cookies, Google AdSense & Analytics', 'This site uses Google AdSense cookies and aggregate analytics (Google Analytics 4 & cookie-free Cloudflare Web Analytics). Manage personalized ads anytime via <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.'],
+          ['3. Local Storage', 'Only language (<code>sp_lang</code>), theme (<code>sp_theme</code>), and market/spread/block fallback caches (<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>) are stored locally in your browser.'],
           ['4. Contact', 'Reach us at <strong>microshot84@gmail.com</strong>.']
         ]
       },
@@ -1134,7 +1179,7 @@
         heroBadge: 'ABOUT SATSPULSE', heroTrustBadge: 'Transparency · Open Public APIs',
         heroTitle: 'ノイズを削ぎ落とし、ビットコインの本物の鼓動だけを読む。',
         heroLead: 'SatsPulseはアルトコインの雑音を排し、ビットコイン現物動向・米CPI/FOMC・ドル円＆円建てATH・世界資産時価総額比較・実データDCA積立検証を一画面で把握できる4言語マーケットインテリジェンスです。',
-        stat1: '日・EN・韓・中 地域特化指標', stat2: '6時間ブリーフィング・週間総括', stat3: '公開市場・為替・ブロックAPI連携', stat4: '登録不要・個人情報非収集の無料設計',
+        stat1: '日・EN・韓・中 地域特化指標', stat2: '6時間市場ブリーフィング・週間総括', stat3: '15秒エッジキャッシュ・複数取引所切替', stat4: '登録不要・個人情報非収集の無料設計',
         ctaDashboard: 'リアルタイム市場を見る →', ctaFormula: 'データ出典・計算式を見る ↓',
         philTitle: '既存チャートサイトとの違い', philSub: '本当に重要な本質指標だけに絞り、日々の判断コストを最小化します。',
         pillars: [
@@ -1148,44 +1193,45 @@
           ['時価総額比較', '世界資産ランキング＆目標価格試算', '金・銀・Apple・NVIDIA・マスク氏純資産とBTCを比較し、到達割合別の1 BTC予想価格を算出します。', '../#marketcap', '時価総額表を見る →'],
           ['単位体感', 'Satsコンバーター＆目標進捗', '法定通貨・BTC・Satsの双方向換算、100万Sats目標バー、身近な物価6種のサトシ換算に対応しています。', '../#tools', 'Sats換算を開く →'],
           ['過去実データ', 'ビットコイン積立 (DCA) バックテスト', '6ヶ月〜5年の実相場データで平均取得単価・累計リターン・初日一括投資との差を比較できます。', '../#dca-calculator', 'DCA検証を開く →'],
-          ['1日4回＋週間', '6時間3段階ブリーフィング＆週間総括', '毎日02:10・08:10・14:10・20:10(KST/JST)に最新市況を整理し、毎週日曜夜に週間深掘りレポートを公開します。', '../#briefing', '最新ブリーフィング →'],
+          ['1日4回＋週間', '6時間3段階市場ブリーフィング＆週間総括', '毎日02時・08時・14時・20時台(KST/JST)に公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で整理し、日曜夜に週間レポートを公開します。', '../#briefing', '最新市場ブリーフィング →'],
           ['公式予定', '米CPI・FOMC・第5回半減期カウントダウン', 'FRB/BLS公式日程とリアルタイムブロック高からD-Dayとサイクル進捗率を自動表示します。', '../#events', 'マクロ日程を見る →']
         ],
-        methTitle: '公開APIデータ出典と計算ロジック', methSub: 'すべてのデータ取得元と計算式を透明性高く公開しています。',
+        methTitle: '公開APIアーキテクチャと計算ロジック', methSub: 'リアルタイム相場はステートレスなCloudflare Workersエッジキャッシュプロキシ（/api/market-live、15秒キャッシュ）と複数取引所・クライアントフォールバック構成で安定配信し、全計算式を公開しています。',
         thSource: 'データ出典', thRole: '担当指標', thFallback: 'フォールバック・耐障害性', thRefresh: '更新頻度',
         apis: [
-          ['Binance Public API', 'BTC/USD現物、24H〜1Yチャート、5年DCA過去足', 'data-api.binance.vision → api.binance.com → CoinGecko', '15秒 / 5分'],
-          ['Upbit / Bithumb API', '韓国KRW現物、90日日足（乖離率算出）', 'Upbit優先 → 障害時Bithumb切替', '15秒 / 6時間'],
-          ['open.er-api.com & ECB', '主要8通貨為替・90日為替時系列', 'ブラウザローカルキャッシュ保護', '10分 / 6時間'],
-          ['CoinGecko API', 'BTCドミナンス、円建てATH、現物バックアップ', '6時間キャッシュ＋フォールバック', '10分 / 6時間'],
+          ['Cloudflare Workers Edge Proxy (/api/market-live)', 'BTC/USD現物・韓国KRW現物・主要8通貨為替の統合中継（ステートレス15秒エッジキャッシュ）', '海外(Binance → Coinbase → Bitstamp → Kraken)・韓国(Upbit → Bithumb)切替＋障害時ブラウザ直接フォールバック', '15秒'],
+          ['Binance / Coinbase / Bitstamp / Kraken', 'BTC/USD現物・出来高、24H〜1Yチャート、5年DCA過去足', 'エッジ複数取引所チェーン → ブラウザ直接取得(Binance → CoinGecko)', '15秒 / 5分'],
+          ['Upbit / Bithumb API', '韓国KRW現物、90日日足（乖離率算出）', 'エッジ・ブラウザともUpbit優先 → 障害時Bithumb切替', '15秒 / 6時間'],
+          ['open.er-api.com & ECB (Frankfurter)', '主要8通貨リアルタイム為替・90日実測為替時系列', '実測為替の相互検証＆ブラウザローカルキャッシュ保護', '15秒〜10分 / 6時間'],
+          ['CoinGecko API', 'BTCドミナンス、円建てATH、クライアント相場バックアップ', '6時間キャッシュ(sp_jpy_ath_v1)＋フォールバック', '10分 / 6時間'],
           ['Alternative.me API', '恐怖・強欲指数 (0–100)', '直近正常値をローカル保持', '10分'],
-          ['mempool.space API', '最新ブロック高・動的BTC流通量・第5回半減期残ブロック', '半減期エポック累積発行量＆ブロック1,050,000推計', '読込時']
+          ['mempool.space API', '最新ブロック高・動的BTC流通量・第5回半減期残ブロック', '半減期エポック累積発行量の動的算出＆キャッシュ(sp_btc_height_v1)', '読込時']
         ],
         formulas: [
-          ['1. キムチプレミアム・90日順位', 'Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '90日間の日足・為替分布と照合して現在水準の過熱度を可視化します。'],
+          ['1. キムチプレミアム・90日順位', 'Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '90日間のUpbit・Binance日足終値とECB実測日次為替レート（遅延時はリアルタイム検証為替を参照、固定値不使用）を照合して過熱度順位を算出します。'],
           ['2. ICE ドル指数 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', 'ICE公式6通貨幾何加重平均を最新為替レートに適用しています。'],
-          ['3. 時価総額・理論目標価格', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'mempool.spaceの最新ブロック高から半減期区間ごとの累積発行量を動的に算出し、比較資産の時価総額と到達割合から1 BTC理論価格を計算します。'],
+          ['3. 時価総額・理論目標価格', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', '固定値ではなくmempool.spaceの最新ブロック高から21万ブロック半減期区間ごとの累積発行量を動的に算出し、1 BTC理論価格を計算します。'],
           ['4. DCA積立バックテスト', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '実際の過去終値で購入数量を合算し、平均取得単価と一括投資比を比較します。']
         ],
         stdTitle: '編集基準・免責事項とロードマップ', stdSub: '中立的かつ透明なデータ提供を最優先に継続アップデートしています。',
         standards: [
-          ['配信・編集基準', 'pill-orange', '定期更新と出典確認', '6時間ブリーフィングおよび日曜夜の週間レポートは、主要経済・暗号資産メディアの報道と実測データを整理して独立ページとして公開しています。'],
-          ['免責・プライバシー', 'pill-blue', '情報提供専用・登録不要', '会員登録不要で個人情報は収集しません。本サイトのすべての情報は投資助言ではなく参考情報です。']
+          ['市場ブリーフィング基準', 'pill-orange', '定期配信と3段階構造化', '6時間市場ブリーフィング（毎日02時・08時・14時・20時台 KST/JST）および日曜夜22:00の週間レポートは、公開市場データ・指標と世界の主要経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で整理し独立ページとして公開します。'],
+          ['免責・プライバシー', 'pill-blue', '情報提供専用・ステートレス運用', '会員登録不要で、相場中継プロキシ（/api/market-live）も利用者の個人情報・IP・Cookieを保存しません。当サイトのすべての情報は参考情報であり投資助言ではありません。']
         ],
         roadmap: [
-          ['Phase 1 · 完了', 'pill-green', '基盤ダッシュボード構築', ['4言語＆ダーク/ライト対応', '24H〜1Yチャート＆世界時価総額表', '6時間ブリーフィング＆週間総括']],
-          ['Phase 2 · 公開済', 'pill-orange', '検証ツール＆地域特化', ['円建てATH・90日乖離バンド', 'Sats目標バー＆5年DCA検証', 'CPI・FOMC・半減期カウントダウン']],
+          ['Phase 1 · 完了', 'pill-green', '基盤ダッシュボード＆市場ブリーフィング', ['4言語＆ダーク/ライト対応', '24H〜1Yチャート＆世界時価総額表', '6時間3段階市場ブリーフィング＆週間総括']],
+          ['Phase 2 · 公開済', 'pill-orange', 'エッジ中継・検証ツール＆モバイルWebアプリ', ['Cloudflare 15秒エッジキャッシュ＆複数取引所切替', '円建てATH・90日乖離バンド・Sats換算・5年DCA検証', 'ホーム画面追加（Webアプリ表示＆引っ張って更新）対応']],
           ['Phase 3 · 予定', 'pill-blue', 'リサーチ＆共有機能拡張', ['DCA・目標価格シェアカード生成', 'トピック別独立ガイド記事拡充', 'ATH下落率・オンチェーン補助指標']]
         ],
         contactTitle: 'お問い合わせ・データのご指摘', contactDesc: 'ご意見や提携のご相談は下記メールまでご連絡ください。（通常2営業日以内に返信）',
         copyEmail: 'メールをコピー', copied: 'コピー完了!',
         footerDash: 'リアルタイム市場', footerBriefings: 'ブリーフィング一覧', footerWeekly: '週間レポート', footerGuide: '指標ガイド', footerPrivacy: 'プライバシーポリシー',
-        footerDisclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市況レポートを提供しています。投資助言ではありません。',
-        privacyTitle: 'プライバシーポリシー', privacyDate: '施行日: 2026年12月',
+        footerDisclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。',
+        privacyTitle: 'プライバシーポリシー', privacyDate: '最終改定日: 2026年12月',
         privacySections: [
-          ['1. 個人情報の非収集', 'SatsPulseは会員登録不要で個人を特定できる情報を収集しません。'],
-          ['2. CookieおよびGoogle AdSense', '当サイトはGoogle AdSenseを利用しています。<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google広告設定</a>から設定可能です。'],
-          ['3. ローカルストレージ', 'テーマ・言語設定および障害時の市場キャッシュのみブラウザ内に保持します。'],
+          ['1. 個人情報の非収集とステートレス中継', 'SatsPulseは会員登録不要であり、公開相場プロキシ（<code>/api/market-live</code>）も個人情報・IP・Cookieを保存しません。'],
+          ['2. Cookie・Google AdSense・解析', 'Google AdSense広告Cookieおよび非識別統計（Google Analytics 4・Cookie不要のCloudflare Web Analytics）を利用する場合があります。<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google広告設定</a>から管理可能です。'],
+          ['3. ローカルストレージ', '言語（<code>sp_lang</code>）・テーマ（<code>sp_theme</code>）および相場・乖離率・ブロック高キャッシュ（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）のみブラウザ内に保持します。'],
           ['4. お問い合わせ', 'ご連絡先: <strong>microshot84@gmail.com</strong>']
         ]
       },
@@ -1195,7 +1241,7 @@
         heroBadge: 'ABOUT SATSPULSE', heroTrustBadge: 'Transparency · Open Public APIs',
         heroTitle: '剔除市场噪音，只读比特币的真实脉搏。',
         heroLead: 'SatsPulse 摒弃喧嚣的山寨币喊单，是一款专注比特币(BTC)与全球宏观流动性的四语行情与分析看板，将实时现货、美国 CPI/FOMC 日程、全球资产市值对标、Sats 换算与真实历史 DCA 定投回测融于一体。',
-        stat1: '中 · EN · 韩 · 日 区域定制指标', stat2: '6小时市场简报 · 每周深度复盘', stat3: '公开行情·汇率·区块 API 验证', stat4: '免登录 · 不收集个人隐私数据',
+        stat1: '中 · EN · 韩 · 日 区域定制指标', stat2: '6小时市场简报 · 每周深度复盘', stat3: '15秒边缘缓存 · 多交易所容灾', stat4: '免登录 · 不收集个人隐私数据',
         ctaDashboard: '进入实时看板 →', ctaFormula: '查看数据源与计算公式 ↓',
         philTitle: '为什么 SatsPulse 与普通行情页不同？', philSub: '聚焦决定比特币中长期趋势的核心信号，降低信息过载。',
         pillars: [
@@ -1209,44 +1255,45 @@
           ['市值估值', '全球资产市值排行与目标价模拟', '动态对比黄金(18.2万亿美元)、白银、苹果、英伟达与马斯克净资产，一键测算目标比例对应的 BTC 价格。', '../#marketcap', '查看市值排行 →'],
           ['单位换算', 'Sats 体感换算器与囤聪里程碑', '法币·BTC·Sats 三向实时换算，追踪 100 万 Sats 囤聪进度，提供 6 项日常物价参考。', '../#tools', '打开 Sats 换算器 →'],
           ['真实历史', '比特币定投 (DCA) 历史回测', '基于 6 个月至 5 年真实历史行情，测算累计收益率、持仓均价、囤聪总数及对比一次性买入优势。', '../#dca-calculator', '体验 DCA 回测 →'],
-          ['每日4次＋周报', '6小时三段式简报与每周深度复盘', '每天 02:10·08:10·14:10·20:10 (KST) 梳理重点事件与宏观联动，每周日晚间发布四语深度周报。', '../#briefing', '阅读最新简报 →'],
+          ['每日4次＋周报', '6小时三阶段市场简报与每周深度复盘', '每天 02时 · 08时 · 14时 · 20时段 (KST) 将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理，每周日晚间发布四语深度周报。', '../#briefing', '阅读最新市场简报 →'],
           ['官方日程', 'CPI · FOMC · 第5次减半倒计时', '同步美联储与美国劳工统计局官方日程及实时区块高度，附带周期进度条与行情影响指南。', '../#events', '查看宏观日程 →']
         ],
-        methTitle: '公开 API 数据来源与计算公式', methSub: '全面透明公开本站所有实时接口、容灾切换策略与数学公式。',
+        methTitle: '公开 API 架构与计算公式', methSub: '实时行情通过无状态 Cloudflare Workers 边缘缓存代理（/api/market-live，15秒缓存）与多交易所及浏览器直连回退架构保障高可用，并全面公开数学公式。',
         thSource: '数据来源', thRole: '覆盖指标', thFallback: '容灾与缓存策略', thRefresh: '更新频率',
         apis: [
-          ['Binance Public API', 'BTC/USD 实时行情、24H–1Y 图表、5年 DCA 历史 K 线', 'data-api.binance.vision → api.binance.com → CoinGecko', '15秒 / 5分钟'],
-          ['Upbit / Bithumb API', '韩国韩元现货行情与 90 日日线', 'Upbit 优先 → 异常切换 Bithumb', '15秒 / 6小时'],
-          ['open.er-api.com & ECB', '8 种主要货币实时汇率与 90 日历史汇率', '本地缓存兜底 (sp_live_cache_v1)', '10分钟 / 6小时'],
-          ['CoinGecko API', 'BTC 市占率 (BTC.D)、日元历史最高价与备用行情', '6小时本地缓存 + 自动切换', '10分钟 / 6小时'],
+          ['Cloudflare Workers Edge Proxy (/api/market-live)', '全球 BTC/USD 现货、韩国 KRW 现货与 8 种主流货币实时汇率聚合中继（无状态 15 秒边缘缓存）', '全球(Binance → Coinbase → Bitstamp → Kraken) · 韩国(Upbit → Bithumb)切换 + 故障时浏览器直连回退', '15秒'],
+          ['Binance / Coinbase / Bitstamp / Kraken', 'BTC/USD 实时行情与成交额、24H–1Y 图表、5年 DCA 历史 K 线', '边缘多交易所链路 → 浏览器直连回退 (Binance → CoinGecko)', '15秒 / 5分钟'],
+          ['Upbit / Bithumb API', '韩国韩元现货行情与 90 日日线', '边缘与客户端均 Upbit 优先 → 异常自动切换 Bithumb', '15秒 / 6小时'],
+          ['open.er-api.com & ECB (Frankfurter)', '8 种主要货币实时汇率与 90 日实测历史汇率', '实时汇率交叉校验与本地缓存兜底 (sp_live_cache_v1 / sp_kimp90_v1)', '15秒–10分钟 / 6小时'],
+          ['CoinGecko API', 'BTC 市占率 (BTC.D)、日元历史最高价与客户端备用行情', '6小时本地缓存 (sp_jpy_ath_v1) + 自动切换', '10分钟 / 6小时'],
           ['Alternative.me API', '加密恐惧与贪婪指数 (0–100)', '本地缓存保留最近有效值', '10分钟'],
-          ['mempool.space API', '比特币实时区块高度、动态流通量与减半剩余区块', '按减半周期动态累计流通量并推算区块 1,050,000', '加载时']
+          ['mempool.space API', '比特币实时区块高度、动态流通量与减半剩余区块', '按减半周期动态累计流通量并缓存区块高度 (sp_btc_height_v1)', '加载时']
         ],
         formulas: [
-          ['1. 区域溢价与 90 日分位', 'Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '结合 90 日真实日线与欧洲央行历史汇率，判断当前溢价在近 90 日分布中的相对热度。'],
+          ['1. 区域溢价与 90 日分位', 'Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '结合 90 日 Upbit、Binance 真实日线与欧洲央行实测历史汇率（延迟时衔接实时校验汇率，绝不使用固定汇率常数），计算当前溢价在近 90 日分布中的分位热度。'],
           ['2. ICE 美元指数 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', '严格遵循 ICE 官方六大货币几何加权公式，基于实时汇率动态测算。'],
-          ['3. 比特币市值与理论目标价', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', '结合 mempool.space 实时区块高度按每 21 万区块减半周期动态累计流通量，反推目标市值比例对应的单枚 BTC 理论价格。'],
+          ['3. 比特币市值与理论目标价', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', '摒弃固定流通量常数，结合 mempool.space 实时区块高度按每 21 万区块减半周期动态累计流通量，反推目标市值比例对应的单枚 BTC 理论价格。'],
           ['4. 定投 (DCA) 回测均价', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '按历史真实收盘价累加各期买入数量，计算累计收益、年化 CAGR 与一次性买入差额。']
         ],
         stdTitle: '内容标准、免责声明与产品路线图', stdSub: '坚持数据透明与持续打磨，提供长期可靠的比特币分析工具。',
         standards: [
-          ['简报整理原则', 'pill-orange', '定时发布与多源交叉整理', '6 小时市场简报与周日晚间深度周报均基于主流财经与加密媒体报道及实时快照指标交叉整理，并生成独立归档页面。'],
-          ['免责与隐私承诺', 'pill-blue', '仅供信息参考 · 无需登录', '本站无需注册或登录，不直接收集个人身份信息。所有数据、模拟与简报均不构成任何投资或财务建议。']
+          ['市场简报整理标准', 'pill-orange', '定时发布与三阶段结构化', '6 小时市场简报（每天 02时 · 08时 · 14时 · 20时段 KST）与周日晚 22:00 深度周报均将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理，生成独立归档页面。'],
+          ['免责与隐私承诺', 'pill-blue', '仅供信息参考 · 无状态免登录', '本站无需注册或登录，无状态行情代理（/api/market-live）也不保存用户个人信息、IP 或 Cookie。所有数据、模拟与市场简报均不构成任何投资或财务建议。']
         ],
         roadmap: [
-          ['Phase 1 · 已完成', 'pill-green', '核心看板与自动简报体系', ['四语切换与明暗主题同步', '24H–1Y 实时图表与全球市值排行', '6小时三段式简报与每周深度复盘']],
-          ['Phase 2 · 最新上线', 'pill-orange', '策略验证与区域洞察升级', ['90日溢价带与区域专属监控面板', 'Sats 里程碑与 5年 DCA 真实回测', 'CPI · FOMC · 减半倒计时与深度指南']],
+          ['Phase 1 · 已完成', 'pill-green', '核心看板与市场简报体系', ['四语切换与明暗主题同步', '24H–1Y 实时图表与全球市值排行', '6小时三阶段市场简报与每周深度复盘']],
+          ['Phase 2 · 最新上线', 'pill-orange', '边缘代理、验证工具与移动 Web 应用', ['Cloudflare 15秒边缘缓存代理与多交易所容灾', '90日溢价带、Sats 换算器与 5年 DCA 真实回测', '主屏幕 Web 应用 (Standalone) 模式与下拉刷新支持']],
           ['Phase 3 · 规划中', 'pill-blue', '深度研究与分享体验', ['DCA 与市值模拟结果分享卡片', '主题化独立比特币研究文章库', '历史回撤与链上周期辅助指标']]
         ],
         contactTitle: '联系我们与数据反馈', contactDesc: '欢迎发送功能建议、数据纠错或合作咨询，我们通常在 2 个工作日内回复。',
         copyEmail: '复制邮箱', copied: '已复制!',
         footerDash: '实时看板', footerBriefings: '简报归档', footerWeekly: '每周深评', footerGuide: '指标指南', footerPrivacy: '隐私政策',
         footerDisclaimer: 'SatsPulse 整合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与全球财经报道，仅供信息参考与数据分析使用，不构成任何投资或财务建议。',
-        privacyTitle: '隐私政策', privacyDate: '生效日期：2026年12月',
+        privacyTitle: '隐私政策', privacyDate: '最后更新：2026年12月',
         privacySections: [
-          ['1. 不收集个人身份信息', 'SatsPulse 无需注册登录，不收集姓名、电话或支付信息。'],
-          ['2. Cookie 与 Google AdSense', '本站使用 Google AdSense 展示广告，您可在 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 广告设置</a> 中管理偏好。'],
-          ['3. 本地存储', '仅在您的浏览器本地保存语言、主题及短时行情兜底缓存。'],
+          ['1. 不收集个人身份信息与无状态代理', 'SatsPulse 无需注册登录，无状态行情边缘代理（<code>/api/market-live</code>）也不保存个人信息、IP 或 Cookie。'],
+          ['2. Cookie、Google AdSense 与统计分析', '本站使用 Google AdSense 广告 Cookie 及非识别统计（Google Analytics 4 与无 Cookie 的 Cloudflare Web Analytics），可在 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 广告设置</a> 中管理偏好。'],
+          ['3. 本地存储', '仅在浏览器本地保存语言（<code>sp_lang</code>）、主题（<code>sp_theme</code>）及行情、溢价与区块高度兜底缓存（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）。'],
           ['4. 联系方式', '邮箱：<strong>microshot84@gmail.com</strong>']
         ]
       }
@@ -1261,7 +1308,7 @@
       document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light only';
       const mc = $('meta-color-scheme'), mt = $('meta-theme-color');
       if (mc) mc.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
-      if (mt) mt.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
+      if (mt) mt.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FFFFFF');
       if ($('theme-toggle')) $('theme-toggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', theme);
       $('icon-moon').classList.toggle('hidden', theme === 'dark');
@@ -1402,6 +1449,77 @@
 
       applyTheme(theme);
       applyLang(lang);
+
+      (function initStandalonePtr() {
+        const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (!isStandalone) return;
+        const PTR_I18N = {
+          ko: { pull: '당겨서 새로고침', release: '놓으면 새로고침', loading: '새로고침 중…' },
+          en: { pull: 'Pull to refresh', release: 'Release to refresh', loading: 'Refreshing…' },
+          ja: { pull: '引っ張って更新', release: '離して更新', loading: '更新中…' },
+          zh: { pull: '下拉刷新', release: '松开刷新', loading: '刷新中…' }
+        };
+        const THRESHOLD = 70;
+        const IGNORE_SEL = 'input, textarea, select, button, [contenteditable="true"], canvas, .mobile-quick-nav, .mobile-quick-track, .chart-wrap, .dca-chart-wrap, .table-wrap, .modal-overlay, [role="dialog"]';
+        const el = document.createElement('div');
+        el.className = 'sp-ptr';
+        el.setAttribute('aria-hidden', 'true');
+        const ARROW_PATH = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v14m0 0l-5-5m5 5l5-5"/>';
+        const SPIN_PATH = '<path stroke-linecap="round" d="M20 12a8 8 0 11-2.34-5.66"/>';
+        el.innerHTML = '<svg class="sp-ptr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + ARROW_PATH + '</svg><span class="sp-ptr-txt"></span>';
+        document.body.appendChild(el);
+        const ico = el.querySelector('.sp-ptr-ico'), txt = el.querySelector('.sp-ptr-txt');
+        function getDict() { const l = document.documentElement.lang || lang || 'ko'; return PTR_I18N[l] || PTR_I18N.ko; }
+        function hasScrollableParent(node) {
+          let cur = node && node.nodeType === 1 ? node : (node && node.parentElement);
+          while (cur && cur !== document.body && cur !== document.documentElement) {
+            const cs = window.getComputedStyle(cur);
+            if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 2) return true;
+            if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollTop > 0) return true;
+            cur = cur.parentElement;
+          }
+          return false;
+        }
+        let tracking = false, lockedOut = false, refreshing = false, startX = 0, startY = 0, pullDist = 0;
+        function resetPtr() {
+          tracking = false; pullDist = 0;
+          el.classList.remove('is-dragging', 'is-armed');
+          el.style.opacity = '0'; el.style.transform = 'translate3d(-50%, -60px, 0)';
+        }
+        window.addEventListener('touchstart', (e) => {
+          if (refreshing || e.touches.length !== 1 || (window.scrollY || document.documentElement.scrollTop || 0) > 0) { tracking = false; return; }
+          const target = e.target;
+          if ((target && target.closest && target.closest(IGNORE_SEL)) || hasScrollableParent(target)) { tracking = false; return; }
+          tracking = true; lockedOut = false; pullDist = 0; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (!tracking || lockedOut || refreshing || e.touches.length !== 1) return;
+          if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) { lockedOut = true; resetPtr(); return; }
+          const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (dy <= 0) { if (dy < -6) lockedOut = true; if (pullDist > 0) resetPtr(); return; }
+          if (Math.abs(dx) > dy * 0.75 && pullDist < 16) { lockedOut = true; resetPtr(); return; }
+          if (dy < 10) return;
+          pullDist = dy;
+          const armed = pullDist >= THRESHOLD, d = getDict();
+          txt.textContent = armed ? d.release : d.pull;
+          el.classList.add('is-dragging'); el.classList.toggle('is-armed', armed);
+          const visY = Math.min(52, (pullDist - 10) * 0.52);
+          el.style.opacity = String(Math.min(1, (pullDist - 10) / 38));
+          el.style.transform = 'translate3d(-50%, ' + visY.toFixed(1) + 'px, 0)';
+        }, { passive: true });
+        function onEnd() {
+          if (!tracking || refreshing) return;
+          if (!lockedOut && pullDist >= THRESHOLD && (window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+            refreshing = true; tracking = false;
+            el.classList.remove('is-dragging'); el.classList.add('is-armed', 'is-loading');
+            ico.innerHTML = SPIN_PATH; txt.textContent = getDict().loading;
+            el.style.opacity = '1'; el.style.transform = 'translate3d(-50%, 16px, 0)';
+            setTimeout(() => { window.location.reload(); }, 180);
+          } else { resetPtr(); }
+        }
+        window.addEventListener('touchend', onEnd, { passive: true });
+        window.addEventListener('touchcancel', resetPtr, { passive: true });
+      })();
 
       fetch('https://mempool.space/api/blocks/tip/height')
         .then((r) => (r.ok ? r.text() : ''))

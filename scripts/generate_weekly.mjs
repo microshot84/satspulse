@@ -228,6 +228,7 @@ Synthesize the past week's (${week.dateRange}, ${week.weekId.toUpperCase()}) ${r
 QUALITY REQUIREMENTS:
 - Each language version must read like a genuine 1,500~2,000-character (or ~350-500 English word) research column — NOT a shallow bullet copy.
 - Ground every claim strictly in the provided weekly briefings and stats. Never hallucinate prices or events.
+- Never refer to yourself, the daily briefings, or this report as "AI", "AI briefing", or "AI-generated" — use neutral market research terminology ("6시간 시장 브리핑", "6-Hour Market Briefing", "6時間市場ブリーフィング", "6小时市场简报").
 - Structure into exactly 4 deep sections:
   1. 주간 핵심 이벤트 복기 / Weekly Key Events Recap
   2. 거시경제 연결고리 (금리·달러·나스닥·유동성) / Macro Linkage (Rates, USD, Nasdaq & Liquidity)

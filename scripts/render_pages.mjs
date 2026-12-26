@@ -44,7 +44,7 @@ const SHARED_CSS = `
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
     --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
     --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
-    --header-bg: rgba(255, 255, 255, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --header-bg: rgba(255, 255, 255, 0.88); --header-bg-solid: #FFFFFF; --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     --radius-lg: 16px; --radius-md: 12px;
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Inter', monospace;
@@ -56,10 +56,13 @@ const SHARED_CSS = `
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
     --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
     --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
-    --header-bg: rgba(11, 14, 20, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --header-bg: rgba(11, 14, 20, 0.88); --header-bg-solid: #0B0E14; --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+  html { scroll-behavior: smooth; background-color: #FAFAFA; overflow-x: clip; }
+  html[data-theme="dark"] { background-color: #0B0E14; }
+  body { margin: 0; font-family: var(--font-sans); background-color: #FAFAFA; background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+  html[data-theme="dark"] body, [data-theme="dark"] body { background-color: #0B0E14; }
   a { color: inherit; text-decoration: none; }
   button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -69,7 +72,7 @@ const SHARED_CSS = `
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
   .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  header { position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px); background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
   .brand-accent { color: var(--btc-deep); }
@@ -84,7 +87,7 @@ const SHARED_CSS = `
   .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
   .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
   .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
-  .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+  .mobile-quick-nav { display: none; position: sticky; top: calc(62px + env(safe-area-inset-top, 0px)); z-index: 39; border-top: 1px solid var(--border); background: var(--header-bg); }
   .mobile-quick-track { display: flex; align-items: center; gap: 6px; padding: 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .mobile-quick-track::-webkit-scrollbar { display: none; }
   .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
@@ -142,13 +145,49 @@ const SHARED_CSS = `
   .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  .sp-ptr { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; z-index: 120; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background-color: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.16); font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate3d(-50%, -60px, 0); transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease; }
+  .sp-ptr.is-dragging { transition: border-color 0.15s ease; }
+  .sp-ptr.is-armed { border-color: var(--btc-border); color: var(--btc-deep); }
+  .sp-ptr-ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--btc); transition: transform 0.18s ease; }
+  .sp-ptr.is-armed .sp-ptr-ico { transform: rotate(180deg); }
+  .sp-ptr.is-loading .sp-ptr-ico { animation: sp-ptr-spin 0.75s linear infinite; }
+  @keyframes sp-ptr-spin { to { transform: rotate(360deg); } }
+  .brand-icon { display: block; flex-shrink: 0; border-radius: 22.65%; object-fit: cover; }
+  .brand-icon-light { display: block; }
+  .brand-icon-dark { display: none !important; }
+  :root[data-theme="dark"] .brand-icon-light { display: none !important; }
+  :root[data-theme="dark"] .brand-icon-dark { display: block !important; }
   @media (max-width: 920px) {
     .nav-links { gap: 11px; }
     .nav-links a { font-size: 12px; }
   }
+  @media (max-width: 780px), (display-mode: standalone) {
+    header, .mobile-quick-nav {
+      background-color: var(--header-bg-solid);
+      background: var(--header-bg-solid);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    :root[data-theme="light"] header, :root[data-theme="light"] .mobile-quick-nav { background-color: #FFFFFF; background: #FFFFFF; }
+    :root[data-theme="dark"] header, :root[data-theme="dark"] .mobile-quick-nav { background-color: #0B0E14; background: #0B0E14; }
+  }
   @media (max-width: 780px) {
+    header { overflow: visible; }
+    header::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 120px;
+      background: inherit;
+      pointer-events: none;
+    }
     .nav-links { display: none; }
     .mobile-quick-nav { display: block; }
+  }
+  @media (display-mode: standalone) {
+    header::before { display: none; }
   }
   @media (max-width: 720px) {
     .container, .header-container { padding: 0 14px; }
@@ -158,6 +197,10 @@ const SHARED_CSS = `
     .hub-grid { grid-template-columns: 1fr; }
   }
 `;
+
+function renderBrandIcon(size) {
+  return `<img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="${size}" height="${size}" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="${size}" height="${size}" alt="" decoding="async" />`;
+}
 
 function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, clientScript }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
@@ -171,9 +214,14 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" id="meta-color-scheme" content="light only" />
-  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SatsPulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>(function(){try{var t=localStorage.getItem('sp_theme')==='dark'?'dark':'light',d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='dark'?'dark':'light only';var mc=document.getElementById('meta-color-scheme'),mt=document.getElementById('meta-theme-color');if(mc)mc.setAttribute('content',t==='dark'?'dark':'light only');if(mt)mt.setAttribute('content',t==='dark'?'#0B0E14':'#FFFFFF');}catch(e){}})();</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>
   <title>${esc(title)}</title>
   <meta name="naver-site-verification" content="${NAVER_VERIFICATION}" />
@@ -185,12 +233,19 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonicalUrl)}" />
-  <meta property="og:image" content="${SITE_URL}/og-image.png" />
+  <meta property="og:image" content="${SITE_URL}/og-image.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
-  <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
+  <meta name="twitter:image" content="${SITE_URL}/og-image.png?v=2" />
   ${jsonLdTags}
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
@@ -201,12 +256,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
   <header>
     <div class="header-container header-inner">
       <a href="/" class="brand-link">
-        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
-          <circle cx="18" cy="18" r="11" stroke="#F7931A" stroke-width="1.8" stroke-opacity="0.35" />
-          <path d="M9.5 19.5H13.5L16.2 13.5L19.6 22.5L22.2 16.5L26.5 14" stroke="#F7931A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="26.5" cy="14" r="2.2" fill="#F7931A" />
-        </svg>
+        ${renderBrandIcon(28)}
         <span>Sats<span class="brand-accent">Pulse</span></span>
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
@@ -249,7 +299,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
   </main>
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
+      <span>© 2026 SatsPulse · Bitcoin &amp; Macro Market Intelligence</span>
       <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
     </div>
   </footer>
@@ -262,10 +312,10 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
     const SHELL_NAV_I18N = {
-      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 AI 브리핑 아카이브', hubBpSub: '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브' },
-      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour AI briefings', hubBpH1: '6-Hour AI Briefings Archive', hubBpSub: 'Archive of 3-step analysis: key events → macro link → watch points' },
-      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間AIブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間AIブリーフィング アーカイブ', hubBpSub: '重要イベント → マクロ連動 → 注目ポイントの3段階分析アーカイブ' },
-      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时AI简报的每周深度报告归档', hubBpH1: '6小时AI简报归档', hubBpSub: '核心事件 → 宏观联动 → 关注要点 三步分析归档' }
+      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브' },
+      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points' },
+      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング' },
+      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档' }
     };
 
     const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
@@ -292,7 +342,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
       const mc = document.getElementById('meta-color-scheme');
       const mt = document.getElementById('meta-theme-color');
       if (mc) mc.setAttribute('content', t === 'dark' ? 'dark' : 'light only');
-      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
+      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FFFFFF');
       const tb = document.getElementById('theme-toggle');
       if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
       const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
@@ -304,6 +354,77 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => syncShellNav(b.getAttribute('data-lang'))));
     applyTheme(curTheme);
     syncShellNav(curLang);
+
+    (function initStandalonePtr() {
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (!isStandalone) return;
+      const PTR_I18N = {
+        ko: { pull: '당겨서 새로고침', release: '놓으면 새로고침', loading: '새로고침 중…' },
+        en: { pull: 'Pull to refresh', release: 'Release to refresh', loading: 'Refreshing…' },
+        ja: { pull: '引っ張って更新', release: '離して更新', loading: '更新中…' },
+        zh: { pull: '下拉刷新', release: '松开刷新', loading: '刷新中…' }
+      };
+      const THRESHOLD = 70;
+      const IGNORE_SEL = 'input, textarea, select, button, [contenteditable="true"], canvas, .mobile-quick-nav, .mobile-quick-track, .chart-wrap, .dca-chart-wrap, .table-wrap, .modal-overlay, [role="dialog"]';
+      const el = document.createElement('div');
+      el.className = 'sp-ptr';
+      el.setAttribute('aria-hidden', 'true');
+      const ARROW_PATH = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v14m0 0l-5-5m5 5l5-5"/>';
+      const SPIN_PATH = '<path stroke-linecap="round" d="M20 12a8 8 0 11-2.34-5.66"/>';
+      el.innerHTML = '<svg class="sp-ptr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + ARROW_PATH + '</svg><span class="sp-ptr-txt"></span>';
+      document.body.appendChild(el);
+      const ico = el.querySelector('.sp-ptr-ico'), txt = el.querySelector('.sp-ptr-txt');
+      function getDict() { const l = document.documentElement.lang || curLang || 'ko'; return PTR_I18N[l] || PTR_I18N.ko; }
+      function hasScrollableParent(node) {
+        let cur = node && node.nodeType === 1 ? node : (node && node.parentElement);
+        while (cur && cur !== document.body && cur !== document.documentElement) {
+          const cs = window.getComputedStyle(cur);
+          if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 2) return true;
+          if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollTop > 0) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+      let tracking = false, lockedOut = false, refreshing = false, startX = 0, startY = 0, pullDist = 0;
+      function resetPtr() {
+        tracking = false; pullDist = 0;
+        el.classList.remove('is-dragging', 'is-armed');
+        el.style.opacity = '0'; el.style.transform = 'translate3d(-50%, -60px, 0)';
+      }
+      window.addEventListener('touchstart', (e) => {
+        if (refreshing || e.touches.length !== 1 || (window.scrollY || document.documentElement.scrollTop || 0) > 0) { tracking = false; return; }
+        const target = e.target;
+        if ((target && target.closest && target.closest(IGNORE_SEL)) || hasScrollableParent(target)) { tracking = false; return; }
+        tracking = true; lockedOut = false; pullDist = 0; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!tracking || lockedOut || refreshing || e.touches.length !== 1) return;
+        if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) { lockedOut = true; resetPtr(); return; }
+        const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+        if (dy <= 0) { if (dy < -6) lockedOut = true; if (pullDist > 0) resetPtr(); return; }
+        if (Math.abs(dx) > dy * 0.75 && pullDist < 16) { lockedOut = true; resetPtr(); return; }
+        if (dy < 10) return;
+        pullDist = dy;
+        const armed = pullDist >= THRESHOLD, d = getDict();
+        txt.textContent = armed ? d.release : d.pull;
+        el.classList.add('is-dragging'); el.classList.toggle('is-armed', armed);
+        const visY = Math.min(52, (pullDist - 10) * 0.52);
+        el.style.opacity = String(Math.min(1, (pullDist - 10) / 38));
+        el.style.transform = 'translate3d(-50%, ' + visY.toFixed(1) + 'px, 0)';
+      }, { passive: true });
+      function onEnd() {
+        if (!tracking || refreshing) return;
+        if (!lockedOut && pullDist >= THRESHOLD && (window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+          refreshing = true; tracking = false;
+          el.classList.remove('is-dragging'); el.classList.add('is-armed', 'is-loading');
+          ico.innerHTML = SPIN_PATH; txt.textContent = getDict().loading;
+          el.style.opacity = '1'; el.style.transform = 'translate3d(-50%, 16px, 0)';
+          setTimeout(() => { window.location.reload(); }, 180);
+        } else { resetPtr(); }
+      }
+      window.addEventListener('touchend', onEnd, { passive: true });
+      window.addEventListener('touchcancel', resetPtr, { passive: true });
+    })();
 
     ${clientScript || ''}
   })();
@@ -471,7 +592,7 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
 export function renderWeeklyHub(reports) {
   const canonicalPath = '/weekly/';
   const title = 'Weekly Bitcoin & Macro Deep-Dive Archive | SatsPulse';
-  const description = '매주 일요일 밤 자동 발행되는 비트코인 및 글로벌 거시경제 심층 결산 리포트 아카이브 (4개 국어 지원).';
+  const description = '매주 일요일 밤 발행되는 비트코인 및 글로벌 거시경제 심층 결산 리포트 아카이브 (4개 국어 지원).';
   const list = Array.isArray(reports) ? reports : [];
 
   const cardsHtml = list.length
@@ -496,7 +617,7 @@ export function renderWeeklyHub(reports) {
         </a>`;
       }).join('')
     : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">
-         <p style="margin:0 0 12px;">첫 번째 주간 심층 리포트가 매주 일요일 밤(22:00 KST) 자동 발행됩니다.</p>
+         <p style="margin:0 0 12px;">첫 번째 주간 심층 리포트가 매주 일요일 밤(22:00 KST) 발행됩니다.</p>
          <a class="btn btn-primary" href="/">실시간 대시보드로 돌아가기 →</a>
        </div>`;
 
@@ -505,7 +626,7 @@ export function renderWeeklyHub(reports) {
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
         <h1 style="margin:0 0 6px;" data-shell-i18n="hubWkH1">주간 비트코인·거시경제 심층 결산</h1>
-        <p class="subtitle" style="margin:0;" data-shell-i18n="hubWkSub">매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브</p>
+        <p class="subtitle" style="margin:0;" data-shell-i18n="hubWkSub">매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브</p>
       </div>
       <a class="btn btn-primary" href="/" data-shell-i18n="dash">← 실시간 대시보드</a>
     </div>
@@ -564,8 +685,8 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
   if (!slug) return;
   const canonicalPath = `/briefings/${slug}/`;
   const ko = briefing.content?.ko || briefing.content?.en || {};
-  const title = `${ko.title || slug} | SatsPulse AI Briefing`;
-  const description = ko.summary || 'SatsPulse 6-Hour Bitcoin & Macro AI Market Briefing';
+  const title = `${ko.title || slug} | SatsPulse Market Briefing`;
+  const description = ko.summary || 'SatsPulse 6-Hour Bitcoin & Macro Market Briefing';
   const sk = briefing.sentiment || 'neutral';
   const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
 
@@ -594,7 +715,7 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
     </nav>
     <article class="card">
       <div class="meta-row">
-        <span class="pill pill-orange" id="bp-sess">${esc(briefing.session?.ko || 'AI Briefing')}</span>
+        <span class="pill pill-orange" id="bp-sess">${esc(briefing.session?.ko || '시장 브리핑')}</span>
         <span class="pill ${sc}" id="bp-sent">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
         <span class="pill pill-gray tabular">${esc(briefing.date || '')} ${esc(briefing.timeKst || '')}</span>
       </div>
@@ -622,10 +743,10 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
     const BP_SESSION = ${safeJsonForScript(briefing.session || {})};
     const SENT_KEY = ${safeJsonForScript(sk)};
     const LABELS = {
-      ko: { s1: '01 · 핵심 이벤트', s2: '02 · 거시경제 연결고리 (금리·달러·나스닥)', s3: '03 · 향후 관전 포인트', hl: '핵심 요약 포인트', src: '참고 뉴스 출처', sent: { bullish: '강세', neutral: '중립', bearish: '약세' } },
-      en: { s1: '01 · Key Events', s2: '02 · Macro Linkage (Rates · USD · Nasdaq)', s3: '03 · Watch Points', hl: 'Key Highlights', src: 'Verified Sources', sent: { bullish: 'Bullish', neutral: 'Neutral', bearish: 'Bearish' } },
-      ja: { s1: '01 · 主要イベント', s2: '02 · マクロ連動 (金利・ドル・ナスダック)', s3: '03 · 今後の注目点', hl: '重要ポイント', src: '参照ニュースソース', sent: { bullish: '強気', neutral: '中立', bearish: '弱気' } },
-      zh: { s1: '01 · 核心事件', s2: '02 · 宏观联动 (利率·美元·纳指)', s3: '03 · 关注要点', hl: '核心要点', src: '参考新闻来源', sent: { bullish: '看涨', neutral: '中性', bearish: '看跌' } }
+      ko: { fbSess: '시장 브리핑', s1: '01 · 핵심 이벤트', s2: '02 · 거시경제 연결고리 (금리·달러·나스닥)', s3: '03 · 향후 관전 포인트', hl: '핵심 요약 포인트', src: '참고 뉴스 출처', sent: { bullish: '강세', neutral: '중립', bearish: '약세' } },
+      en: { fbSess: 'Market Briefing', s1: '01 · Key Events', s2: '02 · Macro Linkage (Rates · USD · Nasdaq)', s3: '03 · Watch Points', hl: 'Key Highlights', src: 'Verified Sources', sent: { bullish: 'Bullish', neutral: 'Neutral', bearish: 'Bearish' } },
+      ja: { fbSess: '市場ブリーフィング', s1: '01 · 主要イベント', s2: '02 · マクロ連動 (金利・ドル・ナスダック)', s3: '03 · 今後の注目点', hl: '重要ポイント', src: '参照ニュースソース', sent: { bullish: '強気', neutral: '中立', bearish: '弱気' } },
+      zh: { fbSess: '市场简报', s1: '01 · 核心事件', s2: '02 · 宏观联动 (利率·美元·纳指)', s3: '03 · 关注要点', hl: '核心要点', src: '参考新闻来源', sent: { bullish: '看涨', neutral: '中性', bearish: '看跌' } }
     };
     function escClient(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
     function applyLang(lang) {
@@ -635,7 +756,7 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
       syncShellNav(lang);
       const loc = BP_CONTENT[lang] || BP_CONTENT.ko || BP_CONTENT.en || {};
       const lb = LABELS[lang] || LABELS.ko;
-      document.getElementById('bp-sess').textContent = BP_SESSION[lang] || BP_SESSION.ko || 'AI Briefing';
+      document.getElementById('bp-sess').textContent = BP_SESSION[lang] || BP_SESSION.ko || lb.fbSess;
       document.getElementById('bp-sent').textContent = (lb.sent && lb.sent[SENT_KEY]) || SENT_KEY;
       if (loc.title) document.getElementById('bp-title').textContent = loc.title;
       if (loc.summary != null) document.getElementById('bp-summary').textContent = loc.summary;
@@ -685,8 +806,8 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
 
 export function renderBriefingsHub(briefings) {
   const canonicalPath = '/briefings/';
-  const title = '6-Hour Bitcoin & Macro AI Briefings Archive | SatsPulse';
-  const description = '6시간마다 자동 발행되는 비트코인 · 거시경제 3단 구조화 AI 시황 브리핑 전체 아카이브.';
+  const title = '6-Hour Bitcoin & Macro Market Briefings Archive | SatsPulse';
+  const description = '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 6시간 시장 브리핑 전체 아카이브.';
   const list = (Array.isArray(briefings) ? briefings : []).filter((b) => b.slug);
 
   const cardsHtml = list.length
@@ -704,13 +825,13 @@ export function renderBriefingsHub(briefings) {
             <p>${esc(ko.summary || '')}</p>
           </div>
           <div class="hub-foot">
-            <span style="color:var(--text-soft);">${esc(b.session?.ko || 'AI Briefing')}</span>
+            <span style="color:var(--text-soft);">${esc(b.session?.ko || '시장 브리핑')}</span>
             <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a>`;
       }).join('')
     : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">
-         <p style="margin:0 0 12px;">새로운 6시간 주기 브리핑이 발행되면 개별 아카이브 페이지가 자동으로 쌓입니다.</p>
+         <p style="margin:0 0 12px;">새로운 6시간 시장 브리핑이 발행되면 개별 아카이브 페이지가 이곳에 정리됩니다.</p>
          <a class="btn btn-primary" href="/">실시간 대시보드로 돌아가기 →</a>
        </div>`;
 
@@ -718,8 +839,8 @@ export function renderBriefingsHub(briefings) {
     <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span data-shell-i18n="crumbBp">브리핑 아카이브</span></nav>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1 style="margin:0 0 6px;" data-shell-i18n="hubBpH1">6시간 AI 브리핑 아카이브</h1>
-        <p class="subtitle" style="margin:0;" data-shell-i18n="hubBpSub">핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브</p>
+        <h1 style="margin:0 0 6px;" data-shell-i18n="hubBpH1">6시간 시장 브리핑 아카이브</h1>
+        <p class="subtitle" style="margin:0;" data-shell-i18n="hubBpSub">공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="/weekly/">Weekly Digest</a>
@@ -751,6 +872,7 @@ export function renderBriefingsHub(briefings) {
     bodyHtml,
     clientScript: `
       const BP_ITEMS = ${safeJsonForScript(compactBriefings)};
+      const FB_SESS = { ko: '시장 브리핑', en: 'Market Briefing', ja: '市場ブリーフィング', zh: '市场简报' };
       function escClient(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
       function applyLang(lang) {
         curLang = lang;
@@ -762,7 +884,7 @@ export function renderBriefingsHub(briefings) {
           const sc = b.sentiment === 'bullish' ? 'pill-green' : (b.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');
           const title = (b.titles && (b.titles[lang] || b.titles.ko || b.titles.en)) || b.slug;
           const desc = (b.descs && (b.descs[lang] || b.descs.ko || b.descs.en)) || '';
-          const sess = (b.session && (b.session[lang] || b.session.ko || b.session.en)) || 'AI Briefing';
+          const sess = (b.session && (b.session[lang] || b.session.ko || b.session.en)) || FB_SESS[lang] || '시장 브리핑';
           return '<a class="hub-card" href="/briefings/' + escClient(b.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-gray tabular">' + escClient(b.date) + '</span><span class="pill ' + sc + '">' + escClient(shellSent(b.sentiment)) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span style="color:var(--text-soft);">' + escClient(sess) + '</span><span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span></div></a>';
         }).join('');
         syncShellNav(lang);
@@ -775,4 +897,33 @@ export function renderBriefingsHub(briefings) {
   const outDir = path.join(ROOT_DIR, 'briefings');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, 'scripts', 'render_pages.mjs')) {
+  const bpFile = path.join(ROOT_DIR, 'data', 'briefings.json');
+  const wkFile = path.join(ROOT_DIR, 'data', 'weekly.json');
+  let bpCount = 0;
+  let wkCount = 0;
+  if (fs.existsSync(bpFile)) {
+    const bpData = JSON.parse(fs.readFileSync(bpFile, 'utf8'));
+    const withSlugs = (Array.isArray(bpData.briefings) ? bpData.briefings : []).filter((b) => b.slug).slice(0, 40);
+    for (let i = 0; i < withSlugs.length; i++) {
+      renderBriefingPage(withSlugs[i], withSlugs[i + 1] || null, withSlugs[i - 1] || null);
+    }
+    renderBriefingsHub(withSlugs);
+    bpCount = withSlugs.length;
+  }
+  if (fs.existsSync(wkFile)) {
+    const wkData = JSON.parse(fs.readFileSync(wkFile, 'utf8'));
+    const reports = (Array.isArray(wkData.reports) ? wkData.reports : []).filter((r) => r.slug || r.weekId);
+    for (let i = 0; i < reports.length; i++) {
+      renderWeeklyPage(reports[i], reports[i + 1] || null, reports[i - 1] || null);
+    }
+    renderWeeklyHub(reports);
+    wkCount = reports.length;
+  }
+  import('./build_sitemap.mjs').then(({ buildSitemap }) => {
+    buildSitemap();
+    console.log(`[render_pages] Re-rendered ${bpCount} briefing pages (+hub), ${wkCount} weekly pages (+hub), and sitemap.xml.`);
+  });
 }
