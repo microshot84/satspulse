@@ -55,6 +55,7 @@
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .tabular { font-variant-numeric: tabular-nums; }
+  :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
   .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -175,7 +176,10 @@
           <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">◐</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
+          <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
       </div>
     </div>
     <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
@@ -195,13 +199,13 @@
       
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">SatsPulse</a><span>/</span>
-      <a href="/briefings/">Briefings</a><span>/</span>
+      <a href="/briefings/" data-shell-i18n="briefings">브리핑</a><span>/</span>
       <span class="mono">2026-12-20-2023</span>
     </nav>
     <article class="card">
       <div class="meta-row">
         <span class="pill pill-orange" id="bp-sess">미국장 개장 전 브리핑</span>
-        <span class="pill pill-red" id="bp-sent">BEARISH</span>
+        <span class="pill pill-red" id="bp-sent">약세</span>
         <span class="pill pill-gray tabular">2026-12-20 20:23 KST</span>
       </div>
       <h1 id="bp-title">비트코인 4만 6천 달러선 등락 속 극단적 공포 지속</h1>
@@ -217,12 +221,12 @@
     </article>
     <div class="nav-pager">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/briefings/2026-12-20-1427/">← Previous</a>
-        <a class="btn" href="/briefings/2026-12-21-0244/">Next →</a>
+        <a class="btn" href="/briefings/2026-12-20-1427/" data-shell-i18n="prev">← 이전</a>
+        <a class="btn" href="/briefings/2026-12-21-0244/" data-shell-i18n="next">다음 →</a>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/briefings/">All Briefings</a>
-        <a class="btn btn-primary" href="/">Live Dashboard →</a>
+        <a class="btn" href="/briefings/" data-shell-i18n="allBp">전체 브리핑</a>
+        <a class="btn btn-primary" href="/" data-shell-i18n="dashFwd">실시간 대시보드 →</a>
       </div>
     </div>
   
@@ -231,7 +235,7 @@
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
     </div>
   </footer>
   <script>
@@ -243,11 +247,15 @@
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
     const SHELL_NAV_I18N = {
-      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?' },
-      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About' },
-      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは' },
-      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse' }
+      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 AI 브리핑 아카이브', hubBpSub: '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브' },
+      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour AI briefings', hubBpH1: '6-Hour AI Briefings Archive', hubBpSub: 'Archive of 3-step analysis: key events → macro link → watch points' },
+      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間AIブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間AIブリーフィング アーカイブ', hubBpSub: '重要イベント → マクロ連動 → 注目ポイントの3段階分析アーカイブ' },
+      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时AI简报的每周深度报告归档', hubBpH1: '6小时AI简报归档', hubBpSub: '核心事件 → 宏观联动 → 关注要点 三步分析归档' }
     };
+
+    const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
+    function shellT(k) { return (SHELL_NAV_I18N[curLang] || SHELL_NAV_I18N.ko)[k] || ''; }
+    function shellSent(k) { return ((SHELL_SENT[curLang] || SHELL_SENT.ko)[k]) || String(k || '').toUpperCase(); }
 
     function syncShellNav(lang) {
       const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
@@ -272,6 +280,9 @@
       if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
       const tb = document.getElementById('theme-toggle');
       if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
+      if (im) im.classList.toggle('hidden', t === 'dark');
+      if (isn) isn.classList.toggle('hidden', t !== 'dark');
       safeSet('sp_theme', t);
     }
     document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));

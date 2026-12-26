@@ -6,6 +6,8 @@ const ROOT_DIR = process.cwd();
 const ADSENSE_CLIENT = 'ca-pub-8996860436632695';
 const NAVER_VERIFICATION = 'e79098995f21bea1d3910b74cd85fd2cdf889e6c';
 
+const KO_SENT = { bullish: '강세', neutral: '중립', bearish: '약세' };
+
 function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;')
@@ -63,6 +65,7 @@ const SHARED_CSS = `
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .tabular { font-variant-numeric: tabular-nums; }
+  :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
   .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -221,7 +224,10 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
           <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">◐</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
+          <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
       </div>
     </div>
     <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
@@ -244,7 +250,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
     </div>
   </footer>
   <script>
@@ -256,11 +262,15 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
     const SHELL_NAV_I18N = {
-      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?' },
-      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About' },
-      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは' },
-      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse' }
+      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 AI 브리핑 아카이브', hubBpSub: '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브' },
+      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour AI briefings', hubBpH1: '6-Hour AI Briefings Archive', hubBpSub: 'Archive of 3-step analysis: key events → macro link → watch points' },
+      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間AIブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間AIブリーフィング アーカイブ', hubBpSub: '重要イベント → マクロ連動 → 注目ポイントの3段階分析アーカイブ' },
+      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时AI简报的每周深度报告归档', hubBpH1: '6小时AI简报归档', hubBpSub: '核心事件 → 宏观联动 → 关注要点 三步分析归档' }
     };
+
+    const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
+    function shellT(k) { return (SHELL_NAV_I18N[curLang] || SHELL_NAV_I18N.ko)[k] || ''; }
+    function shellSent(k) { return ((SHELL_SENT[curLang] || SHELL_SENT.ko)[k]) || String(k || '').toUpperCase(); }
 
     function syncShellNav(lang) {
       const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
@@ -285,6 +295,9 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
       if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
       const tb = document.getElementById('theme-toggle');
       if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
+      if (im) im.classList.toggle('hidden', t === 'dark');
+      if (isn) isn.classList.toggle('hidden', t !== 'dark');
       safeSet('sp_theme', t);
     }
     document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
@@ -371,7 +384,7 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
         ${nextReport ? `<a class="btn" href="/weekly/${esc(nextReport.slug || nextReport.weekId)}/">${esc((nextReport.weekId || '').toUpperCase())} →</a>` : ''}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/weekly/">Weekly Archive</a>
+        <a class="btn" href="/weekly/" data-shell-i18n="wkArchive">주간 아카이브</a>
         <a class="btn btn-primary" href="/#tools">Live Dashboard &amp; Sats Tools →</a>
       </div>
     </div>`;
@@ -379,13 +392,13 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
   const bodyHtml = `
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">SatsPulse</a><span>/</span>
-      <a href="/weekly/">Weekly Digest</a><span>/</span>
+      <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a><span>/</span>
       <span class="mono">${esc((report.weekId || slug).toUpperCase())}</span>
     </nav>
     <article class="card">
       <div class="meta-row">
         <span class="pill pill-orange mono">${esc((report.weekId || slug).toUpperCase())}</span>
-        <span class="pill ${sc}" id="rp-sent">${esc(sk.toUpperCase())}</span>
+        <span class="pill ${sc}" id="rp-sent">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
         <span class="pill pill-gray tabular">${esc(report.dateRange || '')}</span>
         ${report.sourceCount ? `<span class="pill pill-blue tabular">${report.sourceCount} briefings</span>` : ''}
       </div>
@@ -471,7 +484,7 @@ export function renderWeeklyHub(reports) {
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-orange mono">${esc((w.weekId || slug).toUpperCase())}</span>
-              <span class="pill ${sc}">${esc(sk.toUpperCase())}</span>
+              <span class="pill ${sc}">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
             </div>
             <h2>${esc(ko.title || slug)}</h2>
             <p>${esc(ko.executiveSummary || ko.subtitle || '')}</p>
@@ -488,13 +501,13 @@ export function renderWeeklyHub(reports) {
        </div>`;
 
   const bodyHtml = `
-    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span>Weekly Digest Archive</span></nav>
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span data-shell-i18n="crumbWk">주간 리포트 아카이브</span></nav>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1 style="margin:0 0 6px;">Weekly Bitcoin &amp; Macro Deep-Dive</h1>
-        <p class="subtitle" style="margin:0;">매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브</p>
+        <h1 style="margin:0 0 6px;" data-shell-i18n="hubWkH1">주간 비트코인·거시경제 심층 결산</h1>
+        <p class="subtitle" style="margin:0;" data-shell-i18n="hubWkSub">매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브</p>
       </div>
-      <a class="btn btn-primary" href="/">← Live Dashboard</a>
+      <a class="btn btn-primary" href="/" data-shell-i18n="dash">← 실시간 대시보드</a>
     </div>
     <div class="hub-grid" id="hub-grid">${cardsHtml}</div>
   `;
@@ -521,7 +534,7 @@ export function renderWeeklyHub(reports) {
         const sc = w.sentiment === 'bullish' ? 'pill-green' : (w.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');
         const title = (w.titles && (w.titles[lang] || w.titles.ko || w.titles.en)) || w.weekId;
         const desc = (w.descs && (w.descs[lang] || w.descs.ko || w.descs.en)) || '';
-        return '<a class="hub-card" href="/weekly/' + escClient(w.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-orange mono">' + escClient(w.weekId) + '</span><span class="pill ' + sc + '">' + escClient(w.sentiment.toUpperCase()) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span class="tabular" style="color:var(--text-soft);">' + escClient(w.dateRange) + '</span><span style="color:var(--btc-deep);font-weight:700;">Read →</span></div></a>';
+        return '<a class="hub-card" href="/weekly/' + escClient(w.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-orange mono">' + escClient(w.weekId) + '</span><span class="pill ' + sc + '">' + escClient(shellSent(w.sentiment)) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span class="tabular" style="color:var(--text-soft);">' + escClient(w.dateRange) + '</span><span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span></div></a>';
       }).join('');
     }
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
@@ -576,13 +589,13 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
   const bodyHtml = `
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">SatsPulse</a><span>/</span>
-      <a href="/briefings/">Briefings</a><span>/</span>
+      <a href="/briefings/" data-shell-i18n="briefings">브리핑</a><span>/</span>
       <span class="mono">${esc(slug)}</span>
     </nav>
     <article class="card">
       <div class="meta-row">
         <span class="pill pill-orange" id="bp-sess">${esc(briefing.session?.ko || 'AI Briefing')}</span>
-        <span class="pill ${sc}" id="bp-sent">${esc(sk.toUpperCase())}</span>
+        <span class="pill ${sc}" id="bp-sent">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
         <span class="pill pill-gray tabular">${esc(briefing.date || '')} ${esc(briefing.timeKst || '')}</span>
       </div>
       <h1 id="bp-title">${esc(ko.title || '')}</h1>
@@ -594,12 +607,12 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
     </article>
     <div class="nav-pager">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        ${prevBriefing?.slug ? `<a class="btn" href="/briefings/${esc(prevBriefing.slug)}/">← Previous</a>` : ''}
-        ${nextBriefing?.slug ? `<a class="btn" href="/briefings/${esc(nextBriefing.slug)}/">Next →</a>` : ''}
+        ${prevBriefing?.slug ? `<a class="btn" href="/briefings/${esc(prevBriefing.slug)}/" data-shell-i18n="prev">← 이전</a>` : ''}
+        ${nextBriefing?.slug ? `<a class="btn" href="/briefings/${esc(nextBriefing.slug)}/" data-shell-i18n="next">다음 →</a>` : ''}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/briefings/">All Briefings</a>
-        <a class="btn btn-primary" href="/">Live Dashboard →</a>
+        <a class="btn" href="/briefings/" data-shell-i18n="allBp">전체 브리핑</a>
+        <a class="btn btn-primary" href="/" data-shell-i18n="dashFwd">실시간 대시보드 →</a>
       </div>
     </div>
   `;
@@ -685,14 +698,14 @@ export function renderBriefingsHub(briefings) {
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">${esc(b.date || '')} ${esc(b.timeKst || '')}</span>
-              <span class="pill ${sc}">${esc(sk.toUpperCase())}</span>
+              <span class="pill ${sc}">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
             </div>
             <h2>${esc(ko.title || b.slug)}</h2>
             <p>${esc(ko.summary || '')}</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">${esc(b.session?.ko || 'AI Briefing')}</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a>`;
       }).join('')
@@ -702,15 +715,15 @@ export function renderBriefingsHub(briefings) {
        </div>`;
 
   const bodyHtml = `
-    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span>Briefings Archive</span></nav>
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span data-shell-i18n="crumbBp">브리핑 아카이브</span></nav>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1 style="margin:0 0 6px;">6-Hour AI Briefings Archive</h1>
-        <p class="subtitle" style="margin:0;">핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브</p>
+        <h1 style="margin:0 0 6px;" data-shell-i18n="hubBpH1">6시간 AI 브리핑 아카이브</h1>
+        <p class="subtitle" style="margin:0;" data-shell-i18n="hubBpSub">핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="/weekly/">Weekly Digest</a>
-        <a class="btn btn-primary" href="/">← Live Dashboard</a>
+        <a class="btn btn-primary" href="/" data-shell-i18n="dash">← 실시간 대시보드</a>
       </div>
     </div>
     <div class="hub-grid" id="bp-hub-grid">${cardsHtml}</div>
@@ -750,8 +763,9 @@ export function renderBriefingsHub(briefings) {
           const title = (b.titles && (b.titles[lang] || b.titles.ko || b.titles.en)) || b.slug;
           const desc = (b.descs && (b.descs[lang] || b.descs.ko || b.descs.en)) || '';
           const sess = (b.session && (b.session[lang] || b.session.ko || b.session.en)) || 'AI Briefing';
-          return '<a class="hub-card" href="/briefings/' + escClient(b.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-gray tabular">' + escClient(b.date) + '</span><span class="pill ' + sc + '">' + escClient(b.sentiment.toUpperCase()) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span style="color:var(--text-soft);">' + escClient(sess) + '</span><span style="color:var(--btc-deep);font-weight:700;">Read →</span></div></a>';
+          return '<a class="hub-card" href="/briefings/' + escClient(b.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-gray tabular">' + escClient(b.date) + '</span><span class="pill ' + sc + '">' + escClient(shellSent(b.sentiment)) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span style="color:var(--text-soft);">' + escClient(sess) + '</span><span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span></div></a>';
         }).join('');
+        syncShellNav(lang);
       }
       document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
       applyLang(curLang);

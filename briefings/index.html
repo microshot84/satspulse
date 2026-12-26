@@ -55,6 +55,7 @@
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .tabular { font-variant-numeric: tabular-nums; }
+  :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
   .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -175,7 +176,10 @@
           <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">◐</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
+          <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
       </div>
     </div>
     <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
@@ -193,341 +197,341 @@
   <main>
     <div class="container">
       
-    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span>Briefings Archive</span></nav>
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span data-shell-i18n="crumbBp">브리핑 아카이브</span></nav>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1 style="margin:0 0 6px;">6-Hour AI Briefings Archive</h1>
-        <p class="subtitle" style="margin:0;">핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브</p>
+        <h1 style="margin:0 0 6px;" data-shell-i18n="hubBpH1">6시간 AI 브리핑 아카이브</h1>
+        <p class="subtitle" style="margin:0;" data-shell-i18n="hubBpSub">핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="/weekly/">Weekly Digest</a>
-        <a class="btn btn-primary" href="/">← Live Dashboard</a>
+        <a class="btn btn-primary" href="/" data-shell-i18n="dash">← 실시간 대시보드</a>
       </div>
     </div>
     <div class="hub-grid" id="bp-hub-grid"><a class="hub-card" href="/briefings/2026-12-26-0817/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-26 08:17 KST</span>
-              <span class="pill pill-gray">NEUTRAL</span>
+              <span class="pill pill-gray">중립</span>
             </div>
             <h2>비트코인 5만 달러 터치와 산타 랠리 속 시장 진단</h2>
             <p>비트코인이 2주 만에 5만 달러를 터치하며 산타 랠리 기대감을 높이고 있으나, 공포·탐욕 지수는 15로 극단적 공포 상태를 유지하고 있습니다. 코인베이스 익스플로잇 이슈와 글래스노드의 시장 바닥 경고 등 혼조세가 이어지고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">아시아 오전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-26-0224/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-26 02:24 KST</span>
-              <span class="pill pill-gray">NEUTRAL</span>
+              <span class="pill pill-gray">중립</span>
             </div>
             <h2>비트코인 5만 달러 테스트, 크리스마스 ETF 유입과 매크로 분석</h2>
             <p>비트코인이 2주 만에 5만 달러를 터치했으나 크리스마스 이브 ETF 유입 반전에도 불구하고 공포 탐욕 지수는 극단적 공포를 유지하고 있습니다. 코인베이스의 보안 이슈와 글래스노드의 바닥론 경고가 엇갈리는 혼조세 장세입니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 마감 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-25-2024/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-25 20:24 KST</span>
-              <span class="pill pill-green">BULLISH</span>
+              <span class="pill pill-green">강세</span>
             </div>
             <h2>비트코인 5만 달러 탈환: ETF 순유입 반전 속 산타 랠리 전개</h2>
             <p>비트코인이 크리스마스 거래 중 2주 만에 5만 달러 선을 회복하며 24시간 기준 4.31% 상승세를 나타냈습니다. 공포·탐욕 지수가 15로 극단적 공포 상태에 머물러 있는 가운데, 현물 ETF의 강력한 자금 유입이 숏스퀴즈 및 반등 랠리를 견인하고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 개장 전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-25-1437/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-25 14:37 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 5만 달러 목전서 후퇴... 인플레이션 우려 속 극단적 공포 지속</h2>
             <p>비트코인이 5만 달러 돌파를 시도했으나 실패하고 4만 7천 달러 선으로 밀려났으며, 인플레이션 데이터에 따른 금리 인상 우려와 극단적 공포 심리가 시장을 압박하고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">유럽장 개장 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-25-0823/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-25 08:23 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 49,000달러 회복 시도 속 긴축 우려 공존</h2>
             <p>비트코인이 24시간 동안 4.22% 상승하며 49,091달러를 기록했으나, 5만 달러 돌파에 실패하고 긴축 우려와 맞물려 팽팽한 박스권을 형성하고 있습니다. 공포·탐욕 지수는 13으로 극단적 공포 상태를 지속하고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">아시아 오전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-25-0225/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-25 02:25 KST</span>
-              <span class="pill pill-gray">NEUTRAL</span>
+              <span class="pill pill-gray">중립</span>
             </div>
             <h2>비트코인 4만 9천 달러 회복, 크리스마스 랠리 속 5만 달러 테스트</h2>
             <p>비트코인이 크리스마스를 맞아 49,760달러선까지 반등하며 5만 달러 재돌파를 시도하고 있습니다. 미-중 무역 휴전과 글로벌 긴장 완화가 위험자산 심리를 지지하는 가운데, 시장은 여전히 극단적 공포(13/100) 속에 신중한 흐름을 보이고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 마감 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-24-2029/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-24 20:29 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 4만 8천 달러 등락 속 극단적 공포 지속</h2>
             <p>비트코인이 4만 8,243달러 선에서 등락을 거듭하는 가운데, 공포탐욕지수는 13으로 극단적 공포 상태를 기록하고 있습니다. 인플레이션 우려와 타이트한 삼각 수렴 패턴 속에서 거시경제적 압박이 가중되고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 개장 전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-24-1434/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-24 14:34 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 47,000달러 선 등락 속 극단적 공포 지속</h2>
             <p>비트코인이 인플레이션 우려와 금리 인상 전망 속에서 47,535달러 부근에서 등락을 거듭하고 있습니다. 시장 내 공포 탐욕 지수는 13으로 극단적 공포를 가리키며, 106억 달러 규모의 옵션 만기를 앞두고 하방 헤지 물량이 집중되고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">유럽장 개장 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-24-0854/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-24 08:54 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 47,000달러 하회, 인플레이션 우려 속 극단적 공포 지속</h2>
             <p>비트코인이 인플레이션 압력과 추가 금리 인상 전망 속에서 47,000달러 선으로 후퇴했습니다. 시장 심리는 10/100의 극단적 공포를 기록 중이며, 106억 달러 규모의 옵션 만기를 앞두고 하방 헷지 수요가 집중되고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">아시아 오전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-24-0301/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-24 03:01 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 4만 7천 달러선 등락 속 인플레이션 및 파생상품 압박 직면</h2>
             <p>비트코인이 46,945달러 부근에서 거래되며 24시간 동안 4.1% 반등했으나, 인플레이션 데이터에 따른 금리 인상 우려와 106억 달러 규모의 옵션 만기를 앞두고 극단적 공포 심리가 지속되고 있습니다. 시장은 거시경제적 압박과 하방 헤지 수요 속에서 변동성 확대 국면에 진입했습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 마감 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-23-2130/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-23 21:30 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인, 양자 암호화 호재로 4만 9천 달러 터치 후 되돌림</h2>
             <p>비트코인이 앤트로픽 클로드의 양자 보안 분석 호재로 일시적으로 4만 9천 달러를 터치했으나, 대규모 옵션 만기와 극단적 공포 속에서 상승분을 일부 반납했습니다. 106억 달러 규모의 만기를 앞두고 시장은 여전히 3만 5천 달러 선까지의 하방 헤지를 유지하고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 개장 전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-23-1440/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-23 14:40 KST</span>
-              <span class="pill pill-gray">NEUTRAL</span>
+              <span class="pill pill-gray">중립</span>
             </div>
             <h2>비트코인 47,038달러 회복... 앤스로픽 암호화 연구 노트 영향</h2>
             <p>비트코인이 4.48% 상승하며 47,038달러를 기록했습니다. 앤스로픽의 클로드 연구 노트에서 암호화 업그레이드에 대한 긍정적 평가가 나오며 반등을 이끌었습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">유럽장 개장 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-23-0826/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-23 08:26 KST</span>
-              <span class="pill pill-green">BULLISH</span>
+              <span class="pill pill-green">강세</span>
             </div>
             <h2>비트코인 4만8천 달러 회복: 암호화폐 시장 6시간 브리핑</h2>
             <p>비트코인이 앤트로픽의 클로드 암호화 업그레이드 호평에 힘입어 24시간 동안 7.53% 급등하며 4만8,349달러를 기록했습니다. 공포탐욕지수는 12로 여전히 극단적 공포 상태이나, 단기 반등 모멘텀이 유입되는 모습입니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">아시아 오전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-23-0235/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-23 02:35 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 4만 5천 달러선 유지 속 극단적 공포 지속</h2>
             <p>비트코인은 기술주 하락과 미국 인플레이션 지표 대기 속에서 4만 5천 달러 부근을 유지하고 있습니다. 시장 내 공포탐욕지수는 12로 극단적 공포 단계를 기록 중입니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 마감 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-22-2034/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-22 20:34 KST</span>
-              <span class="pill pill-gray">NEUTRAL</span>
+              <span class="pill pill-gray">중립</span>
             </div>
             <h2>비트코인 45,500달러 정체… 아시아 증시 및 거시경제 분석</h2>
             <p>비트코인은 24시간 고점인 45,917달러와 저점 44,468달러 사이에서 45,518달러 부근에 머물고 있습니다. 공포탐욕지수는 12로 극단적 공포 상태를 유지하는 가운데, 아시아 증시 하락과 규제 이슈가 시장에 혼조세를 더하고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 개장 전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-22-1441/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-22 14:41 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 45,000달러 공방… 아시아 증시 및 거시 악재 직면</h2>
             <p>비트코인이 24시간 동안 1.33% 하락하며 45,025달러 부근에서 정체 양상을 보이고 있습니다. 극단적 공포(12/100) 심리 속에서 아시아 반도체 주가 하락과 중국 관련 규제 뉴스가 거시적 부담으로 작용하고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">유럽장 개장 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-22-0827/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-22 08:27 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 44,900달러 하회... 극단적 공포 속 매크로 분석</h2>
             <p>비트코인이 24시간 동안 3.02% 하락하며 44,947달러를 기록했습니다. 공포탐욕지수는 14로 극단적 공포를 가리키고 있으며, 규제 및 시장 구조 변화 속에서 하방 압력이 지속되고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">아시아 오전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-22-0232/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-22 02:32 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 4만 5천 달러선 테스트… 극단적 공포 지속</h2>
             <p>비트코인이 24시간 동안 3.8% 하락하며 4만 5천 달러선을 테스트하고 있으며, 공포탐욕지수는 14로 극단적 공포 상태를 기록하고 있습니다. 시장은 사상 첫 2년 연속 연간 하락세와 월스트리트 증시와의 디커플링 우려에 직면해 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 마감 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-21-2038/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-21 20:38 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 4만 5천 달러 후퇴, 9억 달러 ETF 유출 타격</h2>
             <p>비트코인이 주간 9억 달러 규모의 ETF 순유출 속에서 4만 6천 달러를 하회하며 4만 5천 달러 부근으로 밀려났습니다. 공포·탐욕 지수는 14로 극단적 공포를 나타내며 시장 전반의 침체 국면이 이어지고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 개장 전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-21-1452/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-21 14:52 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 45,743달러 기록… 극단적 공포 속 6시간 시장 브리핑</h2>
             <p>비트코인이 24시간 동안 1.43% 하락하며 4만 5,743달러를 기록한 가운데, 시장은 공포탐욕지수 14의 극단적 공포 국면을 지나고 있습니다. 도지코인 브리지 해킹과 미국 상원의 SEC·CFTC 지명자 인준 등 규제 이슈가 맞물리고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">유럽장 개장 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-21-0830/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-21 08:30 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 46,300달러선 등락 속 공포 지수 13 기록</h2>
             <p>비트코인이 46,364달러 부근에서 24시간 전 대비 1.6% 하락세를 보이며 극단적 공포 상태를 이어가고 있습니다. 미 상원의 SEC·CFTC 인명 승인과 테더의 준비금 운용 적정성 논란 등이 시장의 주요 변수로 작용하고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">아시아 오전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-21-0244/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-21 02:44 KST</span>
-              <span class="pill pill-gray">NEUTRAL</span>
+              <span class="pill pill-gray">중립</span>
             </div>
             <h2>비트코인 4만 7천 달러선 터치, 극단적 공포 속 숏 청산 발생</h2>
             <p>비트코인이 6% 급등하며 47,000달러를 터치했고, 이 과정에서 3억 1,300만 달러 규모의 숏 포지션이 청산되었습니다. 공포탐욕지수는 13으로 극단적 공포를 나타내고 있으며, 테더의 비트코인 및 금 투자에 대한 시장 감시가 지속되고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 마감 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-20-2023/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-20 20:23 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 4만 6천 달러선 등락 속 극단적 공포 지속</h2>
             <p>비트코인이 4만 6천 달러선에서 24시간 기준 1.51% 하락하며 약세를 보이고 있으며, 시장 심리는 공포와 탐욕 지수 13의 &#39;극단적 공포&#39; 상태에 머물러 있습니다. 최근 4만 7천 달러를 터치하며 숏 포지션을 청산시키는 등 변동성이 확대된 가운데 거시경제적 불확실성이 지속되고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">미국장 개장 전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-20-1427/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-20 14:27 KST</span>
-              <span class="pill pill-red">BEARISH</span>
+              <span class="pill pill-red">약세</span>
             </div>
             <h2>비트코인 4만6천불대 등락, 극단적 공포 속 매크로 점검</h2>
             <p>비트코인이 46,355달러선에서 1.25% 하락세를 보이는 가운데, 공포탐욕지수는 13으로 극단적 공포를 나타내고 있습니다. Hylo 예치금 해킹 사태와 바이낸스의 쿠코인 거래 제한 등 규제 이슈가 시장 전반의 투자 심리를 압박하고 있습니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">유럽장 개장 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/briefings/2026-12-20-0627/">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">2026-12-20 06:27 KST</span>
-              <span class="pill pill-green">BULLISH</span>
+              <span class="pill pill-green">강세</span>
             </div>
             <h2>비트코인 47,000달러 돌파: 숏 스퀴즈와 제도권 토큰화 호재</h2>
             <p>비트코인이 3억 1,300만 달러 규모의 숏 포지션 청산에 힘입어 47,000달러를 돌파하며 47,209달러에 도달했습니다. 극단적 공포(12) 속에서 발생한 이번 반등은 전통 금융 토큰화 진전과 파생상품 숏 스퀴즈가 복합적으로 작용한 결과입니다.</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">아시아 오전 브리핑</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a></div>
   
@@ -536,7 +540,7 @@
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
     </div>
   </footer>
   <script>
@@ -548,11 +552,15 @@
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
     const SHELL_NAV_I18N = {
-      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?' },
-      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About' },
-      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは' },
-      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse' }
+      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 AI 브리핑 아카이브', hubBpSub: '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브' },
+      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour AI briefings', hubBpH1: '6-Hour AI Briefings Archive', hubBpSub: 'Archive of 3-step analysis: key events → macro link → watch points' },
+      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間AIブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間AIブリーフィング アーカイブ', hubBpSub: '重要イベント → マクロ連動 → 注目ポイントの3段階分析アーカイブ' },
+      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时AI简报的每周深度报告归档', hubBpH1: '6小时AI简报归档', hubBpSub: '核心事件 → 宏观联动 → 关注要点 三步分析归档' }
     };
+
+    const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
+    function shellT(k) { return (SHELL_NAV_I18N[curLang] || SHELL_NAV_I18N.ko)[k] || ''; }
+    function shellSent(k) { return ((SHELL_SENT[curLang] || SHELL_SENT.ko)[k]) || String(k || '').toUpperCase(); }
 
     function syncShellNav(lang) {
       const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
@@ -577,6 +585,9 @@
       if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
       const tb = document.getElementById('theme-toggle');
       if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
+      if (im) im.classList.toggle('hidden', t === 'dark');
+      if (isn) isn.classList.toggle('hidden', t !== 'dark');
       safeSet('sp_theme', t);
     }
     document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
@@ -598,8 +609,9 @@
           const title = (b.titles && (b.titles[lang] || b.titles.ko || b.titles.en)) || b.slug;
           const desc = (b.descs && (b.descs[lang] || b.descs.ko || b.descs.en)) || '';
           const sess = (b.session && (b.session[lang] || b.session.ko || b.session.en)) || 'AI Briefing';
-          return '<a class="hub-card" href="/briefings/' + escClient(b.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-gray tabular">' + escClient(b.date) + '</span><span class="pill ' + sc + '">' + escClient(b.sentiment.toUpperCase()) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span style="color:var(--text-soft);">' + escClient(sess) + '</span><span style="color:var(--btc-deep);font-weight:700;">Read →</span></div></a>';
+          return '<a class="hub-card" href="/briefings/' + escClient(b.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-gray tabular">' + escClient(b.date) + '</span><span class="pill ' + sc + '">' + escClient(shellSent(b.sentiment)) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span style="color:var(--text-soft);">' + escClient(sess) + '</span><span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span></div></a>';
         }).join('');
+        syncShellNav(lang);
       }
       document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
       applyLang(curLang);
