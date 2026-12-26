@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light only" />
+  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695" crossorigin="anonymous"></script>
   <title>비트코인 45,500달러 정체… 아시아 증시 및 거시경제 분석 | SatsPulse AI Briefing</title>
   <meta name="naver-site-verification" content="e79098995f21bea1d3910b74cd85fd2cdf889e6c" />
@@ -25,10 +27,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
-  :root {
+  :root { color-scheme: light only; }
+  :root, :root[data-theme="light"] {
     --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
     --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
-    --btc: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
     --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
     --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
     --header-bg: rgba(255, 255, 255, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -36,31 +39,47 @@
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Inter', monospace;
   }
-  [data-theme="dark"] {
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="dark"], [data-theme="dark"] {
     --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
     --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
-    --btc: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
     --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
     --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
     --header-bg: rgba(11, 14, 20, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
   a { color: inherit; text-decoration: none; }
   button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .tabular { font-variant-numeric: tabular-nums; }
+  :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
   .brand-accent { color: var(--btc-deep); }
-  .controls { display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; align-items: center; gap: 16px; }
+  .nav-links a { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.15s ease; }
+  .nav-links a:hover, .nav-links a.is-current { color: var(--btc-deep); }
+  .nav-links a.is-current { font-weight: 800; }
+  .nav-dash-btn { padding: 4px 11px; border-radius: 999px; background: var(--btc-tint); border: 1px solid var(--btc-border); color: var(--btc-deep) !important; font-weight: 700 !important; }
+  .nav-dash-btn:hover { background: var(--btc); color: #FFFFFF !important; border-color: var(--btc); }
+  .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
   .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
   .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
   .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+  .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+  .mobile-quick-track { display: flex; align-items: center; gap: 6px; padding: 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mobile-quick-track::-webkit-scrollbar { display: none; }
+  .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
+  .mobile-quick-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .mobile-quick-chip.active { background: var(--btc-tint); border-color: var(--btc-border); color: var(--btc-deep); }
   main { flex: 1; padding: 28px 0 56px; }
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
   .breadcrumb a:hover { color: var(--btc-deep); }
@@ -113,7 +132,16 @@
   .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  @media (max-width: 920px) {
+    .nav-links { gap: 11px; }
+    .nav-links a { font-size: 12px; }
+  }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: block; }
+  }
   @media (max-width: 720px) {
+    .container, .header-container { padding: 0 14px; }
     .card { padding: 20px 18px; }
     h1 { font-size: 22px; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -123,7 +151,7 @@
 </head>
 <body>
   <header>
-    <div class="container header-inner">
+    <div class="header-container header-inner">
       <a href="/" class="brand-link">
         <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
           <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
@@ -133,29 +161,51 @@
         </svg>
         <span>Sats<span class="brand-accent">Pulse</span></span>
       </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/" class="nav-dash-btn" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/#tools" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" class="is-current" aria-current="page" data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/about/" data-shell-i18n="about">SatsPulse란?</a>
+      </nav>
       <div class="controls">
         <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ko">한</button>
-          <button type="button" class="lang-btn" data-lang="ja">日</button>
-          <button type="button" class="lang-btn" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">◐</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
+          <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="/" class="mobile-quick-chip" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/#tools" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" class="mobile-quick-chip active" aria-current="page" data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" class="mobile-quick-chip" data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/#events" class="mobile-quick-chip" data-shell-i18n="events">일정 · 가이드</a>
+        <a href="/about/" class="mobile-quick-chip" data-shell-i18n="about">SatsPulse란?</a>
+      </div>
+    </nav>
   </header>
   <main>
     <div class="container">
       
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">SatsPulse</a><span>/</span>
-      <a href="/briefings/">Briefings</a><span>/</span>
+      <a href="/briefings/" data-shell-i18n="briefings">브리핑</a><span>/</span>
       <span class="mono">2026-12-22-2034</span>
     </nav>
     <article class="card">
       <div class="meta-row">
         <span class="pill pill-orange" id="bp-sess">미국장 개장 전 브리핑</span>
-        <span class="pill pill-gray" id="bp-sent">NEUTRAL</span>
+        <span class="pill pill-gray" id="bp-sent">중립</span>
         <span class="pill pill-gray tabular">2026-12-22 20:34 KST</span>
       </div>
       <h1 id="bp-title">비트코인 45,500달러 정체… 아시아 증시 및 거시경제 분석</h1>
@@ -171,12 +221,12 @@
     </article>
     <div class="nav-pager">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/briefings/2026-12-22-1441/">← Previous</a>
-        <a class="btn" href="/briefings/2026-12-23-0235/">Next →</a>
+        <a class="btn" href="/briefings/2026-12-22-1441/" data-shell-i18n="prev">← 이전</a>
+        <a class="btn" href="/briefings/2026-12-23-0235/" data-shell-i18n="next">다음 →</a>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/briefings/">All Briefings</a>
-        <a class="btn btn-primary" href="/">Live Dashboard →</a>
+        <a class="btn" href="/briefings/" data-shell-i18n="allBp">전체 브리핑</a>
+        <a class="btn btn-primary" href="/" data-shell-i18n="dashFwd">실시간 대시보드 →</a>
       </div>
     </div>
   
@@ -185,7 +235,7 @@
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a></span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
     </div>
   </footer>
   <script>
@@ -196,13 +246,49 @@
     let curTheme = safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light';
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
+    const SHELL_NAV_I18N = {
+      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 AI 브리핑 아카이브', hubBpSub: '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브' },
+      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour AI briefings', hubBpH1: '6-Hour AI Briefings Archive', hubBpSub: 'Archive of 3-step analysis: key events → macro link → watch points' },
+      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間AIブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間AIブリーフィング アーカイブ', hubBpSub: '重要イベント → マクロ連動 → 注目ポイントの3段階分析アーカイブ' },
+      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时AI简报的每周深度报告归档', hubBpH1: '6小时AI简报归档', hubBpSub: '核心事件 → 宏观联动 → 关注要点 三步分析归档' }
+    };
+
+    const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
+    function shellT(k) { return (SHELL_NAV_I18N[curLang] || SHELL_NAV_I18N.ko)[k] || ''; }
+    function shellSent(k) { return ((SHELL_SENT[curLang] || SHELL_SENT.ko)[k]) || String(k || '').toUpperCase(); }
+
+    function syncShellNav(lang) {
+      const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
+      document.querySelectorAll('[data-shell-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-shell-i18n');
+        if (navDict[key]) el.textContent = navDict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
+    }
+
     function applyTheme(t) {
       curTheme = t;
       document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light only';
+      const mc = document.getElementById('meta-color-scheme');
+      const mt = document.getElementById('meta-theme-color');
+      if (mc) mc.setAttribute('content', t === 'dark' ? 'dark' : 'light only');
+      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
+      const tb = document.getElementById('theme-toggle');
+      if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
+      if (im) im.classList.toggle('hidden', t === 'dark');
+      if (isn) isn.classList.toggle('hidden', t !== 'dark');
       safeSet('sp_theme', t);
     }
     document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => syncShellNav(b.getAttribute('data-lang'))));
     applyTheme(curTheme);
+    syncShellNav(curLang);
 
     
     const BP_CONTENT = {"ko":{"title":"비트코인 45,500달러 정체… 아시아 증시 및 거시경제 분석","summary":"비트코인은 24시간 고점인 45,917달러와 저점 44,468달러 사이에서 45,518달러 부근에 머물고 있습니다. 공포탐욕지수는 12로 극단적 공포 상태를 유지하는 가운데, 아시아 증시 하락과 규제 이슈가 시장에 혼조세를 더하고 있습니다.","analysis":{"keyEvents":"비트코인은 아시아 칩 주식의 하락과 신규 중국 규제 영향 속에서도 45,000달러선을 회복하며 45,518달러 부근에서 등락을 거듭하고 있습니다.더불어 미국 정부의 가상자산 연계 폰지사기 도메인 압수와 Bitmax의 비트코인 매각 계획 발표 등이 주요 뉴스로 다뤄졌습니다.","macroLink":"아시아 증시가 신규 미국 칩 법안 및 중국 규제로 인해 하락 압력을 받은 것과 연동되어 비트코인도 단기 변동성을 보였습니다. 기관 자금 흐름 측면에서는더 이더리움 ETF가 3일 연속 유입세를 기록한 반면, 비트코인 현물 ETF는 유출세가 재개되는 엇갈린 양상이 나타났습니다.","watchPoints":"향후 6~24시간 동안 24시간 고점인 45,917달러 돌파 여부와 저점인 44,468달러의 지지 테스트를 주시해야 합니다. 12를 기록한 극단적 공포 상태의 시장 심리와 추가 규제 뉴스에 따른 변동성에 대비할 필요가 있습니다."},"highlights":["비트코인 45,518달러 기록, 24시간 범위 44,468~45,917달러","공포탐욕지수 12 (극단적 공포) 지속","아시아 증시 칩 관련 규제 하락 속 45,000달러선 방어"],"outlook":"거시경제적 불확실성과 아시아 시장의 규제 압박이 공존하는 가운데, 단기적으로는 45,000달러 선을 중심으로 한 박스권 등락세가 이어질 것으로 전망됩니다."},"en":{"title":"Bitcoin Stalls Near $45,500 Amid Regional Chip Stocks Slide","summary":"Bitcoin trades around $45,518, moving within a 24-hour range of $44,468 to $45,917. With the Fear \u0026 Greed Index lingering at 12 in Extreme Fear, markets are balancing regional equity pressures and crypto-specific regulatory developments.","analysis":{"keyEvents":"Bitcoin rebounded above $45,000 to stall near $45,518 as Asian chip stocks slid on new China curbs and US chip legislation. Meanwhile, regulatory and corporate actions, including U.S. domain seizures of crypto-linked Ponzi schemes and Bitmax's planned BTC liquidation, populated the news cycle.","macroLink":"The correlation with regional equity weakness highlights ongoing macro sensitivity to tech and chip sector curbs. Divergent institutional flows were observed, as Ether ETFs notched a 3-day inflow streak while Bitcoin outflows resumed.","watchPoints":"Monitor the $45,917 immediate resistance and the $44,468 support level over the next 6-24 hours. Traders should account for the Persistent Extreme Fear sentiment (index at 12) amplifying potential volatility from macro headlines."},"highlights":["BTC Spot at $45,518, up 1.15% over 24 hours","Fear \u0026 Greed Index at 12 (Extreme Fear)","Divergent ETF flows: Ether inflows vs. Bitcoin outflows"],"outlook":"Markets are likely to consolidate near current levels as traders weigh macroeconomic equity pressures against mixed institutional crypto flows."},"ja":{"title":"ビットコイン45,500ドル近辺で停滞、アジア株下落の影響受ける","summary":"ビットコインは24時間レンジ44,468ドル〜45,917ドルの間で推移し、足元では45,518ドル付近となっています。恐怖貪欲指数は12（極度の恐怖）を維持し、アジア株の軟調さや規制関連のニュースが相場の背景にあります。","analysis":{"keyEvents":"中国の新規規制や米国のチップ法案を背景としたアジアの半導体関連株の下落を受けつつも、ビットコインは45,000ドルを回復し45,518ドル付近で推移しています。また、米当局による暗号資産関連ポンジスキームのドメイン押収や、BitmaxによるBTC売却計画などが報じられました。","macroLink":"アジア市場の株安とハイテク・半導체セクターの規制懸念がマクロ的な重しとなっています。機関投資家の動向では、イーサリアムETFが3日連続の資金流入を記録した一方、ビットコインETFでは資金流出が再開するなど、まちまちの動きが見られます。","watchPoints":"今後6〜24時間は、24時間高値の45,917ドルの上抜けと、安値44,468ドルのサポート維持を注視する必要があります。指数12の「極度の恐怖」心理が継続する中、ヘッドラインに敏感な値動きに警戒が求められます。"},"highlights":["BTCスポット45,518ドル、24時間変動率+1.15%","恐怖貪欲指数は12の「極度の恐怖」","ETF動向：イーサリアム流入継続に対しビットコインは流出再開"],"outlook":"マクロ経済の不確実性とセクター別の規制リスクが意識される中、当面は45,000ドル近辺での方向感模索の展開が予想されます。"},"zh":{"title":"比特币于45,500美元附近盘整 亚股芯片板块走低受关注","summary":"比特币现交投于45,518美元附近，24小时波动区间为44,468至45,917美元。恐慌与贪婪指数维持在12的极度恐慌水平，市场在区域股市压力与加密监管消息交织中震荡。","analysis":{"keyEvents":"受中国新规及美国芯片法案影响，亚洲芯片股走低，但比特币仍回升至45,000美元上方，现报45,518美元。同时，美国司法执法部门查封加密相关庞氏骗局域名以及Bitmax计划抛售全部BTC的消息也受到市场关注。","macroLink":"宏观层面，亚洲股市因科技与芯片限制面临压力，对比特币产生了一定的情绪传导。机构资金流向出现分化，以太坊ETF实现3天资金净流入，而比特币ETF则恢复资金流出态势。","watchPoints":"未来6至24小时内，需密切关注24小时高点45,917美元的突破情况以及44,468美元支撑位的有效性。鉴于恐慌指数为12的极度恐慌状态，应防范宏观头寸及突发消息引起的短线波动风险。"},"highlights":["BTC现货报45,518美元，24小时上涨1.15%","恐慌与贪婪指数报12（极度恐慌）","机构ETF资金流向分化：以太坊净流入对阵比特币净流出"],"outlook":"在宏观情绪谨慎及区域股市承压的背景下，市场短期内预计将围绕45,000美元关键关口进行震荡整理。"}};
@@ -219,7 +305,7 @@
       curLang = lang;
       document.documentElement.lang = lang;
       safeSet('sp_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      syncShellNav(lang);
       const loc = BP_CONTENT[lang] || BP_CONTENT.ko || BP_CONTENT.en || {};
       const lb = LABELS[lang] || LABELS.ko;
       document.getElementById('bp-sess').textContent = BP_SESSION[lang] || BP_SESSION.ko || 'AI Briefing';

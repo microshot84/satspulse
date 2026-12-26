@@ -80,8 +80,12 @@ async function callGemini(prompt) {
         continue;
       }
       const data = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+      const parts = Array.isArray(data?.candidates?.[0]?.content?.parts) ? data.candidates[0].content.parts : [];
+      const rawText = parts.filter((p) => !p.thought && typeof p.text === 'string').map((p) => p.text).join('');
       const parsed = extractJson(rawText);
+      if (!parsed?.content?.ko?.title || !parsed?.content?.en?.title) {
+        throw new Error(`${model}: Incomplete weekly JSON schema`);
+      }
       console.log(`[generate_weekly] Generated successfully via ${model}`);
       return parsed;
     } catch (err) {
@@ -122,19 +126,56 @@ function computeWeeklyStats(items) {
   };
 }
 
+function isPureAltcoinSource(title) {
+  const raw = String(title || '').trim();
+  if (!raw) return false;
+  const hasBtc = /\b(btc|bitcoin|satoshi|sats|halving|hashrate|taproot|lightning network)\b/i.test(raw);
+  const hasMacro = /\b(fed|federal reserve|fomc|powell|inflation|deflation|disinflation|cpi|pce|ppi|interest rates?|rate hikes?|rate cuts?|policy rate|gdp|treasury|treasuries|yields?|dxy|dollar|yen|boj|ecb|pboc|imf|macro|macroeconomic|economy|economic|recession|tariffs?|central banks?|payrolls?|jobs report|unemployment|bonds?|nasdaq|s&p 500|dow jones|wall street|equities|tech stocks?|tech sector|chip stocks?|crude oil|oil prices?|brent|risk aversion)\b/i.test(raw);
+  const hasAlt =
+    /\b(cardano|solana|ripple|ethereum|ether|dogecoin|shiba|pepe|avalanche|polkadot|chainlink|polygon|litecoin|toncoin|aptos|arbitrum|optimism|uniswap|aave|zcash|monero|memecoins?|nfts?|airdrops?)\b/i.test(raw) ||
+    /\b(SOL|ADA|XRP|ETH|DOGE|SHIB|AVAX|UNI|ATOM|ARB|APT|SUI|TON|LTC|TRX|ZEC|XMR|BNB)\b/.test(raw);
+  return hasAlt && !hasBtc && !hasMacro;
+}
+
+function isRelevantSourceTitle(title) {
+  const raw = String(title || '').trim();
+  if (!raw || isPureAltcoinSource(raw)) return false;
+  const hasBtc = /\b(btc|bitcoin|satoshi|sats|halving|hashrate|taproot|lightning network)\b/i.test(raw);
+  const hasMacro = /\b(fed|federal reserve|fomc|powell|inflation|deflation|disinflation|cpi|pce|ppi|interest rates?|rate hikes?|rate cuts?|policy rate|gdp|treasury|treasuries|yields?|dxy|dollar|yen|boj|ecb|pboc|imf|macro|macroeconomic|economy|economic|recession|tariffs?|central banks?|payrolls?|jobs report|unemployment|bonds?|nasdaq|s&p 500|dow jones|wall street|equities|tech stocks?|tech sector|chip stocks?|crude oil|oil prices?|brent|risk aversion)\b/i.test(raw);
+  const hasEtfInst = /\b(etfs?|blackrock|ibit|fidelity|fbtc|grayscale|gbtc|vaneck|bitwise|ark invest|21shares|microstrategy|mstr|institutional|inflows?|outflows?|sec|cftc|asset managers?|pension funds?|sovereign wealth|money market fund|stock tokenization|tokenized)\b/i.test(raw);
+  return hasBtc || hasMacro || hasEtfInst;
+}
+
 function collectTopSources(items) {
   const seen = new Set();
   const out = [];
-  for (const b of items) {
-    for (const s of b.sources || []) {
-      const key = (s.url || s.title || '').toLowerCase().trim();
-      if (!key || seen.has(key)) continue;
-      seen.add(key);
-      out.push({ source: s.source || 'News', title: s.title || '', url: s.url || '#' });
-      if (out.length >= 10) return out;
+  const secondary = [];
+  for (const b of Array.isArray(items) ? items : []) {
+    for (const s of Array.isArray(b?.sources) ? b.sources : []) {
+      const key = (s?.url || s?.title || '').toLowerCase().trim();
+      if (!key || seen.has(key) || isPureAltcoinSource(s?.title)) continue;
+      const entry = {
+        source: s.source || 'News',
+        title: s.title || '',
+        url: /^https?:\/\//i.test(String(s.url || '').trim()) ? String(s.url).trim() : '#',
+      };
+      if (isRelevantSourceTitle(s.title)) {
+        seen.add(key);
+        out.push(entry);
+        if (out.length >= 10) return out;
+      } else if (entry.title && /\b(crypto|cryptocurrency|digital assets?|stablecoins?|exchange|blockchain|miners?|mining)\b/i.test(entry.title)) {
+        seen.add(key);
+        secondary.push(entry);
+      }
     }
   }
-  return out;
+  if (out.length > 0) return out;
+  if (secondary.length > 0) {
+    console.warn(`[generate_weekly] Primary BTC/Macro source filter matched 0 items; using ${Math.min(6, secondary.length)} general crypto sources.`);
+    return secondary.slice(0, 6);
+  }
+  console.warn('[generate_weekly] 0 verified news sources found across weekly briefings; proceeding safely with empty topSources.');
+  return [];
 }
 
 async function main() {

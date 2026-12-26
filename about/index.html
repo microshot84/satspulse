@@ -55,8 +55,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
   <style>
+    :root { color-scheme: light only; }
     :root, :root[data-theme="light"] {
-      color-scheme: light only;
       --bg: #FAFAFA;
       --bg-card: #FFFFFF;
       --bg-subtle: #F3F4F6;
@@ -67,6 +67,7 @@
       --border: #E5E7EB;
       --border-soft: #F3F4F6;
       --btc: #F7931A;
+      --accent: #F7931A;
       --btc-deep: #D97706;
       --btc-tint: rgba(247, 147, 26, 0.09);
       --btc-border: rgba(247, 147, 26, 0.28);
@@ -87,8 +88,8 @@
       --font-mono: 'JetBrains Mono', 'Inter', monospace;
     }
 
+    :root[data-theme="dark"] { color-scheme: dark; }
     :root[data-theme="dark"], [data-theme="dark"] {
-      color-scheme: dark only;
       --bg: #0B0E14;
       --bg-card: #131822;
       --bg-subtle: #1B2230;
@@ -99,6 +100,7 @@
       --border: #1F2937;
       --border-soft: #18202F;
       --btc: #F7931A;
+      --accent: #F7931A;
       --btc-deep: #FB923C;
       --btc-tint: rgba(247, 147, 26, 0.12);
       --btc-border: rgba(247, 147, 26, 0.34);
@@ -131,6 +133,7 @@
     }
     a { color: inherit; text-decoration: none; }
     button { cursor: pointer; border: none; background: none; color: inherit; font-family: var(--font-sans); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
@@ -583,6 +586,12 @@
     .policy-section p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
     .policy-section a { color: var(--btc-deep); text-decoration: underline; }
 
+    .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+    .mobile-quick-track { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 8px 14px; scrollbar-width: none; -ms-overflow-style: none; }
+    .mobile-quick-track::-webkit-scrollbar { display: none; }
+    .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
+    .mobile-quick-chip:hover, .mobile-quick-chip.active { color: var(--btc-deep); background: var(--btc-tint); border-color: var(--btc-border); }
+
     @media (max-width: 920px) {
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3, .roadmap-list { grid-template-columns: 1fr; }
@@ -591,6 +600,8 @@
     }
     @media (max-width: 780px) {
       .nav-links { display: none; }
+      .mobile-quick-nav { display: block; }
+      section[id] { scroll-margin-top: 118px !important; }
     }
     @media (max-width: 520px) {
       .container { padding: 0 14px; }
@@ -598,6 +609,7 @@
       .hero-body h1 { font-size: 22px; }
       .hero-stats { grid-template-columns: 1fr 1fr; }
     }
+      :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
   </style>
 </head>
 <body>
@@ -628,12 +640,12 @@
 
       <div class="header-controls">
         <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ko">한</button>
-          <button type="button" class="lang-btn" data-lang="ja">日</button>
-          <button type="button" class="lang-btn" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
           <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
           </svg>
@@ -644,6 +656,17 @@
         </button>
       </div>
     </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="../" class="mobile-quick-chip active" data-i18n="navBackDash">← 실시간 대시보드</a>
+        <a href="#philosophy" class="mobile-quick-chip" data-i18n="navPhil">서비스 철학</a>
+        <a href="#features" class="mobile-quick-chip" data-i18n="navFeat">핵심 기능</a>
+        <a href="#methodology" class="mobile-quick-chip" data-i18n="navMeth">데이터 · 공식</a>
+        <a href="#standards" class="mobile-quick-chip" data-i18n="navStd">편집 · 로드맵</a>
+        <a href="../briefings/" class="mobile-quick-chip" data-i18n="footerBriefings">브리핑 아카이브</a>
+        <a href="../weekly/" class="mobile-quick-chip" data-i18n="footerWeekly">주간 리포트</a>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -857,8 +880,8 @@
           </article>
           <article class="formula-card">
             <h3>3. 비트코인 시가총액 &amp; 이론 목표가</h3>
-            <div class="formula-code">Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply (~19.96M BTC)</div>
-            <p>실시간 BTC 시총을 글로벌 대표 자산(금·은·구리·나스닥 빅테크)과 비교해, 목표 시총 도달 비율별 1 BTC 이론 가격과 내 보유량 예상 가치를 계산합니다.</p>
+            <div class="formula-code">Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)</div>
+            <p>mempool.space 실시간 블록 높이로 반감기 구간별 누적 발행량을 동적 계산해 글로벌 대표 자산(금·은·구리·나스닥 빅테크) 대비 1 BTC 이론 가격과 내 보유량 예상 가치를 산출합니다.</p>
           </article>
           <article class="formula-card">
             <h3>4. 적립식 매수 (DCA) 백테스트 &amp; 거치식 비교</h3>
@@ -1014,12 +1037,12 @@
           ['open.er-api.com & ECB', '글로벌 실시간 환율(8개 통화), 90일 원/달러 환율 시계열', '브라우저 로컬 캐시(sp_live_cache_v1 / sp_kimp90_v1) 보존', '10분 / 6시간'],
           ['CoinGecko API', '글로벌 BTC 도미넌스(BTC.D), 엔화(JPY) 역대 최고가(ATH), 시세 백업', '6시간 로컬 캐시(sp_jpy_ath_v1) 및 안전 폴백', '10분 / 6시간'],
           ['Alternative.me API', '크립토 공포 · 탐욕 지수 (Fear & Greed Index, 0–100)', '최근 정상 수신값 로컬 캐시 유지', '10분'],
-          ['mempool.space API', '비트코인 실시간 블록 높이(Tip Height) 및 5차 반감기 잔여 블록', '블록 1,050,000 기준 평균 생성 주기(598초) 자동 산출', '페이지 로드']
+          ['mempool.space API', '비트코인 실시간 블록 높이(Tip Height), 누적 발행량(유통량) 및 5차 반감기 잔여 블록', '블록 1,050,000 기준 평균 생성 주기(598초) 및 반감기 구간별 누적 발행량 자동 산출', '페이지 로드']
         ],
         formulas: [
           ['1. 김치프리미엄 & 90일 백분위', 'Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB 일별 원/달러 환율을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율이 상위 몇 % 구간에 위치하는지 계산합니다.'],
           ['2. ICE 달러 인덱스 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', '미국 ICE 공식 6개국 통화 기하평균 가중치를 실시간 USD 환율에 그대로 적용해 글로벌 달러 강세·약세 흐름을 추적합니다.'],
-          ['3. 비트코인 시가총액 & 이론 목표가', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply (~19.96M BTC)', '실시간 BTC 시총을 글로벌 대표 자산(금·은·구리·나스닥 빅테크)과 비교해, 목표 시총 도달 비율별 1 BTC 이론 가격과 내 보유량 예상 가치를 계산합니다.'],
+          ['3. 비트코인 시가총액 & 이론 목표가', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'mempool.space 실시간 블록 높이로 반감기 구간별(21만 블록마다 보상 절반) 누적 발행량을 동적 계산해 목표 시총 도달 비율별 1 BTC 이론 가격을 산출합니다.'],
           ['4. 적립식 매수 (DCA) 백테스트', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '실제 과거 종가 기준으로 매회 확보된 BTC(Sats)를 누적 합산해 현재가 평가액, 연환산 수익률(CAGR), 동일 원금 첫날 일시불(Lump Sum) 대비 우위를 비교합니다.']
         ],
         stdTitle: '편집 원칙 · 면책 고지 및 향후 로드맵', stdSub: 'SatsPulse는 투명한 정보 제공을 최우선 가치로 삼으며, 지속적인 기능 고도화를 이어가고 있습니다.',
@@ -1075,12 +1098,12 @@
           ['open.er-api.com & ECB', 'Live USD FX rates (8 currencies) & 90-day USD/KRW history', 'Browser local cache (sp_live_cache_v1 / sp_kimp90_v1)', '10m / 6h'],
           ['CoinGecko API', 'Global BTC Dominance (BTC.D), JPY All-Time High (ATH), price backup', '6h local cache (sp_jpy_ath_v1) + fallback', '10m / 6h'],
           ['Alternative.me API', 'Crypto Fear & Greed Index (0–100)', 'Retains last verified value in local cache', '10m'],
-          ['mempool.space API', 'Live Bitcoin block tip height & 5th Halving block countdown', '598s avg block interval projection to block 1,050,000', 'On load']
+          ['mempool.space API', 'Live Bitcoin block tip height, circulating supply & 5th Halving countdown', 'Halving-epoch supply accumulation & 598s block projection', 'On load']
         ],
         formulas: [
           ['1. Kimchi Premium & 90-Day Percentile', 'Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', 'Cross-matches 90 daily candles from Upbit and Binance with ECB daily USD/KRW rates to rank the live spread across its 90-day distribution.'],
           ['2. ICE US Dollar Index (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', 'Applies the official ICE 6-currency geometric weighting formula to live USD exchange rates.'],
-          ['3. Bitcoin Market Cap & Target Price', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply (~19.96M BTC)', 'Derives implied 1 BTC price and personal holding valuation at any percentage of Gold, Silver, or Nasdaq megacap market caps.'],
+          ['3. Bitcoin Market Cap & Target Price', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'Computes exact circulating BTC dynamically across 210,000-block halving epochs from live mempool.space block height to derive implied 1 BTC target prices.'],
           ['4. DCA Backtest & Lump-Sum Comparison', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', 'Accumulates real BTC/Sats bought at each historical close to compute ROI, annualized CAGR, and outperformance vs. Day-1 lump-sum investing.']
         ],
         stdTitle: 'Editorial Standards, Disclaimer & Roadmap', stdSub: 'Built for clarity, transparency, and continuous iteration.',
@@ -1136,12 +1159,12 @@
           ['open.er-api.com & ECB', '主要8通貨為替・90日為替時系列', 'ブラウザローカルキャッシュ保護', '10分 / 6時間'],
           ['CoinGecko API', 'BTCドミナンス、円建てATH、現物バックアップ', '6時間キャッシュ＋フォールバック', '10分 / 6時間'],
           ['Alternative.me API', '恐怖・強欲指数 (0–100)', '直近正常値をローカル保持', '10分'],
-          ['mempool.space API', '最新ブロック高・第5回半減期残ブロック', 'ブロック1,050,000基準自動推計', '読込時']
+          ['mempool.space API', '最新ブロック高・動的BTC流通量・第5回半減期残ブロック', '半減期エポック累積発行量＆ブロック1,050,000推計', '読込時']
         ],
         formulas: [
           ['1. キムチプレミアム・90日順位', 'Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '90日間の日足・為替分布と照合して現在水準の過熱度を可視化します。'],
           ['2. ICE ドル指数 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', 'ICE公式6通貨幾何加重平均を最新為替レートに適用しています。'],
-          ['3. 時価総額・理論目標価格', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply (~19.96M BTC)', '比較資産の時価総額と到達割合から1 BTC理論価格と保有資産評価額を算出します。'],
+          ['3. 時価総額・理論目標価格', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'mempool.spaceの最新ブロック高から半減期区間ごとの累積発行量を動的に算出し、比較資産の時価総額と到達割合から1 BTC理論価格を計算します。'],
           ['4. DCA積立バックテスト', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '実際の過去終値で購入数量を合算し、平均取得単価と一括投資比を比較します。']
         ],
         stdTitle: '編集基準・免責事項とロードマップ', stdSub: '中立的かつ透明なデータ提供を最優先に継続アップデートしています。',
@@ -1197,12 +1220,12 @@
           ['open.er-api.com & ECB', '8 种主要货币实时汇率与 90 日历史汇率', '本地缓存兜底 (sp_live_cache_v1)', '10分钟 / 6小时'],
           ['CoinGecko API', 'BTC 市占率 (BTC.D)、日元历史最高价与备用行情', '6小时本地缓存 + 自动切换', '10分钟 / 6小时'],
           ['Alternative.me API', '加密恐惧与贪婪指数 (0–100)', '本地缓存保留最近有效值', '10分钟'],
-          ['mempool.space API', '比特币实时区块高度与减半剩余区块', '基于区块 1,050,000 自动推算', '加载时']
+          ['mempool.space API', '比特币实时区块高度、动态流通量与减半剩余区块', '按减半周期动态累计流通量并推算区块 1,050,000', '加载时']
         ],
         formulas: [
           ['1. 区域溢价与 90 日分位', 'Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '结合 90 日真实日线与欧洲央行历史汇率，判断当前溢价在近 90 日分布中的相对热度。'],
           ['2. ICE 美元指数 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', '严格遵循 ICE 官方六大货币几何加权公式，基于实时汇率动态测算。'],
-          ['3. 比特币市值与理论目标价', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply (~19.96M BTC)', '按目标资产市值与设定比例反推单枚 BTC 理论价格与个人持仓估值。'],
+          ['3. 比特币市值与理论目标价', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', '结合 mempool.space 实时区块高度按每 21 万区块减半周期动态累计流通量，反推目标市值比例对应的单枚 BTC 理论价格。'],
           ['4. 定投 (DCA) 回测均价', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '按历史真实收盘价累加各期买入数量，计算累计收益、年化 CAGR 与一次性买入差额。']
         ],
         stdTitle: '内容标准、免责声明与产品路线图', stdSub: '坚持数据透明与持续打磨，提供长期可靠的比特币分析工具。',
@@ -1235,13 +1258,38 @@
     function applyTheme(next) {
       theme = next;
       document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'only light';
+      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light only';
       const mc = $('meta-color-scheme'), mt = $('meta-theme-color');
       if (mc) mc.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
       if (mt) mt.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
+      if ($('theme-toggle')) $('theme-toggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', theme);
       $('icon-moon').classList.toggle('hidden', theme === 'dark');
       $('icon-sun').classList.toggle('hidden', theme !== 'dark');
+    }
+
+    function getCirculatingSupply(blockHeight, fallback = 19960000) {
+      if (!Number.isFinite(blockHeight) || blockHeight <= 0) return fallback;
+      let remaining = Math.floor(blockHeight);
+      let subsidy = 50;
+      let supply = 0;
+      while (remaining > 0 && subsidy > 0) {
+        const blocksInEra = Math.min(remaining, 210000);
+        supply += blocksInEra * subsidy;
+        remaining -= blocksInEra;
+        subsidy /= 2;
+      }
+      return supply;
+    }
+
+    const cachedH = parseInt(safeGet('sp_btc_height_v1', ''), 10);
+    let liveBlockHeight = (cachedH > 840000 && cachedH < 2000000) ? cachedH : null;
+
+    function formatSupplyCode(code) {
+      if (!String(code || '').includes('Circulating_Supply(blockHeight)')) return code;
+      const supM = (getCirculatingSupply(liveBlockHeight) / 1e6).toFixed(2);
+      const tag = liveBlockHeight ? `~${supM}M BTC @ #${liveBlockHeight.toLocaleString('en-US')}` : `fallback ~${supM}M BTC`;
+      return code.replace('Circulating_Supply(blockHeight)', `Circulating_Supply [${tag}]`);
     }
 
     function applyLang(next) {
@@ -1256,7 +1304,9 @@
         if (typeof d[k] === 'string') el.textContent = d[k];
       });
       document.querySelectorAll('.lang-btn').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
 
       $('phil-grid').innerHTML = d.pillars.map(([tag, cls, h, p]) => `
@@ -1280,7 +1330,7 @@
       $('formula-grid').innerHTML = d.formulas.map(([h, code, p]) => `
         <article class="formula-card">
           <h3>${esc(h)}</h3>
-          <div class="formula-code">${esc(code)}</div>
+          <div class="formula-code">${esc(formatSupplyCode(code))}</div>
           <p>${esc(p)}</p>
         </article>`).join('');
 
@@ -1352,6 +1402,18 @@
 
       applyTheme(theme);
       applyLang(lang);
+
+      fetch('https://mempool.space/api/blocks/tip/height')
+        .then((r) => (r.ok ? r.text() : ''))
+        .then((txt) => {
+          const h = parseInt(String(txt || '').trim(), 10);
+          if (h > 840000 && h < 2000000) {
+            liveBlockHeight = h;
+            safeSet('sp_btc_height_v1', String(h));
+            applyLang(lang);
+          }
+        })
+        .catch(() => {});
     });
   })();
   </script>

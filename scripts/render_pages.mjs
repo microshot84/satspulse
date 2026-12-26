@@ -6,6 +6,8 @@ const ROOT_DIR = process.cwd();
 const ADSENSE_CLIENT = 'ca-pub-8996860436632695';
 const NAVER_VERIFICATION = 'e79098995f21bea1d3910b74cd85fd2cdf889e6c';
 
+const KO_SENT = { bullish: '강세', neutral: '중립', bearish: '약세' };
+
 function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;')
@@ -29,11 +31,17 @@ function fmtUsd(n) {
   return '$' + Math.round(n).toLocaleString('en-US');
 }
 
+function safeExternalUrl(u) {
+  const raw = String(u == null ? '' : u).trim();
+  return /^https?:\/\//i.test(raw) ? esc(raw) : '#';
+}
+
 const SHARED_CSS = `
-  :root {
+  :root { color-scheme: light only; }
+  :root, :root[data-theme="light"] {
     --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
     --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
-    --btc: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
     --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
     --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
     --header-bg: rgba(255, 255, 255, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -41,31 +49,47 @@ const SHARED_CSS = `
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Inter', monospace;
   }
-  [data-theme="dark"] {
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="dark"], [data-theme="dark"] {
     --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
     --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
-    --btc: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
     --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
     --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
     --header-bg: rgba(11, 14, 20, 0.88); --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
   a { color: inherit; text-decoration: none; }
   button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .tabular { font-variant-numeric: tabular-nums; }
+  :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
   .hidden { display: none !important; }
   .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
   .brand-accent { color: var(--btc-deep); }
-  .controls { display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; align-items: center; gap: 16px; }
+  .nav-links a { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.15s ease; }
+  .nav-links a:hover, .nav-links a.is-current { color: var(--btc-deep); }
+  .nav-links a.is-current { font-weight: 800; }
+  .nav-dash-btn { padding: 4px 11px; border-radius: 999px; background: var(--btc-tint); border: 1px solid var(--btc-border); color: var(--btc-deep) !important; font-weight: 700 !important; }
+  .nav-dash-btn:hover { background: var(--btc); color: #FFFFFF !important; border-color: var(--btc); }
+  .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
   .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
   .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
   .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+  .mobile-quick-nav { display: none; border-top: 1px solid var(--border); background: var(--header-bg); }
+  .mobile-quick-track { display: flex; align-items: center; gap: 6px; padding: 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mobile-quick-track::-webkit-scrollbar { display: none; }
+  .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
+  .mobile-quick-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .mobile-quick-chip.active { background: var(--btc-tint); border-color: var(--btc-border); color: var(--btc-deep); }
   main { flex: 1; padding: 28px 0 56px; }
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
   .breadcrumb a:hover { color: var(--btc-deep); }
@@ -118,7 +142,16 @@ const SHARED_CSS = `
   .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  @media (max-width: 920px) {
+    .nav-links { gap: 11px; }
+    .nav-links a { font-size: 12px; }
+  }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: block; }
+  }
   @media (max-width: 720px) {
+    .container, .header-container { padding: 0 14px; }
     .card { padding: 20px 18px; }
     h1 { font-size: 22px; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -128,6 +161,8 @@ const SHARED_CSS = `
 
 function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, clientScript }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  const isBriefings = String(canonicalPath || '').startsWith('/briefings/');
+  const isWeekly = String(canonicalPath || '').startsWith('/weekly/');
   const jsonLdTags = (jsonLdList || [])
     .map((obj) => `<script type="application/ld+json">${safeJsonForScript(obj)}</script>`)
     .join('\n  ');
@@ -137,6 +172,8 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light only" />
+  <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>
   <title>${esc(title)}</title>
   <meta name="naver-site-verification" content="${NAVER_VERIFICATION}" />
@@ -162,7 +199,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
 </head>
 <body>
   <header>
-    <div class="container header-inner">
+    <div class="header-container header-inner">
       <a href="/" class="brand-link">
         <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
           <rect width="36" height="36" rx="10" fill="rgba(247,147,26,0.12)" />
@@ -172,16 +209,38 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
         </svg>
         <span>Sats<span class="brand-accent">Pulse</span></span>
       </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/" class="nav-dash-btn" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/#tools" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/"${isBriefings ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/"${isWeekly ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/about/" data-shell-i18n="about">SatsPulse란?</a>
+      </nav>
       <div class="controls">
         <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ko">한</button>
-          <button type="button" class="lang-btn" data-lang="ja">日</button>
-          <button type="button" class="lang-btn" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">◐</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
+          <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="/" class="mobile-quick-chip" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/#tools" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" class="mobile-quick-chip${isBriefings ? ' active' : ''}"${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" class="mobile-quick-chip${isWeekly ? ' active' : ''}"${isWeekly ? ' aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/#events" class="mobile-quick-chip" data-shell-i18n="events">일정 · 가이드</a>
+        <a href="/about/" class="mobile-quick-chip" data-shell-i18n="about">SatsPulse란?</a>
+      </div>
+    </nav>
   </header>
   <main>
     <div class="container">
@@ -191,7 +250,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <span>© 2026 SatsPulse · Automated Bitcoin & Macro Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;">Live Dashboard</a> · <a href="/weekly/">Weekly Digest</a> · <a href="/briefings/">Briefings</a></span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
     </div>
   </footer>
   <script>
@@ -202,13 +261,49 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
     let curTheme = safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light';
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
+    const SHELL_NAV_I18N = {
+      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 AI 브리핑 아카이브', hubBpSub: '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브' },
+      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour AI briefings', hubBpH1: '6-Hour AI Briefings Archive', hubBpSub: 'Archive of 3-step analysis: key events → macro link → watch points' },
+      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間AIブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間AIブリーフィング アーカイブ', hubBpSub: '重要イベント → マクロ連動 → 注目ポイントの3段階分析アーカイブ' },
+      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时AI简报的每周深度报告归档', hubBpH1: '6小时AI简报归档', hubBpSub: '核心事件 → 宏观联动 → 关注要点 三步分析归档' }
+    };
+
+    const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
+    function shellT(k) { return (SHELL_NAV_I18N[curLang] || SHELL_NAV_I18N.ko)[k] || ''; }
+    function shellSent(k) { return ((SHELL_SENT[curLang] || SHELL_SENT.ko)[k]) || String(k || '').toUpperCase(); }
+
+    function syncShellNav(lang) {
+      const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
+      document.querySelectorAll('[data-shell-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-shell-i18n');
+        if (navDict[key]) el.textContent = navDict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
+    }
+
     function applyTheme(t) {
       curTheme = t;
       document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light only';
+      const mc = document.getElementById('meta-color-scheme');
+      const mt = document.getElementById('meta-theme-color');
+      if (mc) mc.setAttribute('content', t === 'dark' ? 'dark' : 'light only');
+      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
+      const tb = document.getElementById('theme-toggle');
+      if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
+      if (im) im.classList.toggle('hidden', t === 'dark');
+      if (isn) isn.classList.toggle('hidden', t !== 'dark');
       safeSet('sp_theme', t);
     }
     document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => syncShellNav(b.getAttribute('data-lang'))));
     applyTheme(curTheme);
+    syncShellNav(curLang);
 
     ${clientScript || ''}
   })();
@@ -279,7 +374,7 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
     : '<section class="hidden"><h2 id="lbl-faq"></h2><div class="faq-list" id="rp-faq"></div></section>';
 
   const sourcesHtml = Array.isArray(report.topSources) && report.topSources.length
-    ? `<div class="sources"><h4 id="lbl-sources">주요 참고 출처</h4><div class="source-chips">${report.topSources.map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
+    ? `<div class="sources"><h4 id="lbl-sources">주요 참고 출처</h4><div class="source-chips">${report.topSources.map((s) => `<a class="source-chip" href="${safeExternalUrl(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
     : '';
 
   const pagerHtml = `
@@ -289,7 +384,7 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
         ${nextReport ? `<a class="btn" href="/weekly/${esc(nextReport.slug || nextReport.weekId)}/">${esc((nextReport.weekId || '').toUpperCase())} →</a>` : ''}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/weekly/">Weekly Archive</a>
+        <a class="btn" href="/weekly/" data-shell-i18n="wkArchive">주간 아카이브</a>
         <a class="btn btn-primary" href="/#tools">Live Dashboard &amp; Sats Tools →</a>
       </div>
     </div>`;
@@ -297,13 +392,13 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
   const bodyHtml = `
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">SatsPulse</a><span>/</span>
-      <a href="/weekly/">Weekly Digest</a><span>/</span>
+      <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a><span>/</span>
       <span class="mono">${esc((report.weekId || slug).toUpperCase())}</span>
     </nav>
     <article class="card">
       <div class="meta-row">
         <span class="pill pill-orange mono">${esc((report.weekId || slug).toUpperCase())}</span>
-        <span class="pill ${sc}" id="rp-sent">${esc(sk.toUpperCase())}</span>
+        <span class="pill ${sc}" id="rp-sent">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
         <span class="pill pill-gray tabular">${esc(report.dateRange || '')}</span>
         ${report.sourceCount ? `<span class="pill pill-blue tabular">${report.sourceCount} briefings</span>` : ''}
       </div>
@@ -338,7 +433,7 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
       curLang = lang;
       document.documentElement.lang = lang;
       safeSet('sp_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      syncShellNav(lang);
       const loc = REPORT_CONTENT[lang] || REPORT_CONTENT.ko || REPORT_CONTENT.en || {};
       const lb = LABELS[lang] || LABELS.ko;
       document.getElementById('rp-sent').textContent = (lb.sent && lb.sent[SENT_KEY]) || SENT_KEY;
@@ -389,7 +484,7 @@ export function renderWeeklyHub(reports) {
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-orange mono">${esc((w.weekId || slug).toUpperCase())}</span>
-              <span class="pill ${sc}">${esc(sk.toUpperCase())}</span>
+              <span class="pill ${sc}">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
             </div>
             <h2>${esc(ko.title || slug)}</h2>
             <p>${esc(ko.executiveSummary || ko.subtitle || '')}</p>
@@ -406,13 +501,13 @@ export function renderWeeklyHub(reports) {
        </div>`;
 
   const bodyHtml = `
-    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span>Weekly Digest Archive</span></nav>
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span data-shell-i18n="crumbWk">주간 리포트 아카이브</span></nav>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1 style="margin:0 0 6px;">Weekly Bitcoin &amp; Macro Deep-Dive</h1>
-        <p class="subtitle" style="margin:0;">매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브</p>
+        <h1 style="margin:0 0 6px;" data-shell-i18n="hubWkH1">주간 비트코인·거시경제 심층 결산</h1>
+        <p class="subtitle" style="margin:0;" data-shell-i18n="hubWkSub">매주 7일간의 6시간 AI 브리핑을 종합한 주간 심층 결산 리포트 아카이브</p>
       </div>
-      <a class="btn btn-primary" href="/">← Live Dashboard</a>
+      <a class="btn btn-primary" href="/" data-shell-i18n="dash">← 실시간 대시보드</a>
     </div>
     <div class="hub-grid" id="hub-grid">${cardsHtml}</div>
   `;
@@ -433,13 +528,13 @@ export function renderWeeklyHub(reports) {
       curLang = lang;
       document.documentElement.lang = lang;
       safeSet('sp_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      syncShellNav(lang);
       if (!ITEMS.length) return;
       document.getElementById('hub-grid').innerHTML = ITEMS.map((w) => {
         const sc = w.sentiment === 'bullish' ? 'pill-green' : (w.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');
         const title = (w.titles && (w.titles[lang] || w.titles.ko || w.titles.en)) || w.weekId;
         const desc = (w.descs && (w.descs[lang] || w.descs.ko || w.descs.en)) || '';
-        return '<a class="hub-card" href="/weekly/' + escClient(w.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-orange mono">' + escClient(w.weekId) + '</span><span class="pill ' + sc + '">' + escClient(w.sentiment.toUpperCase()) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span class="tabular" style="color:var(--text-soft);">' + escClient(w.dateRange) + '</span><span style="color:var(--btc-deep);font-weight:700;">Read →</span></div></a>';
+        return '<a class="hub-card" href="/weekly/' + escClient(w.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-orange mono">' + escClient(w.weekId) + '</span><span class="pill ' + sc + '">' + escClient(shellSent(w.sentiment)) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span class="tabular" style="color:var(--text-soft);">' + escClient(w.dateRange) + '</span><span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span></div></a>';
       }).join('');
     }
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
@@ -488,19 +583,19 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
     : '<div class="takeaways hidden"><h3 id="lbl-hl"></h3><ul id="bp-hl"></ul></div>';
 
   const sourcesHtml = Array.isArray(briefing.sources) && briefing.sources.length
-    ? `<div class="sources"><h4 id="lbl-src">참고 뉴스 출처</h4><div class="source-chips">${briefing.sources.map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
+    ? `<div class="sources"><h4 id="lbl-src">참고 뉴스 출처</h4><div class="source-chips">${briefing.sources.map((s) => `<a class="source-chip" href="${safeExternalUrl(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.source || 'News')}</b><span>${esc(s.title || '')}</span></a>`).join('')}</div></div>`
     : '';
 
   const bodyHtml = `
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">SatsPulse</a><span>/</span>
-      <a href="/briefings/">Briefings</a><span>/</span>
+      <a href="/briefings/" data-shell-i18n="briefings">브리핑</a><span>/</span>
       <span class="mono">${esc(slug)}</span>
     </nav>
     <article class="card">
       <div class="meta-row">
         <span class="pill pill-orange" id="bp-sess">${esc(briefing.session?.ko || 'AI Briefing')}</span>
-        <span class="pill ${sc}" id="bp-sent">${esc(sk.toUpperCase())}</span>
+        <span class="pill ${sc}" id="bp-sent">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
         <span class="pill pill-gray tabular">${esc(briefing.date || '')} ${esc(briefing.timeKst || '')}</span>
       </div>
       <h1 id="bp-title">${esc(ko.title || '')}</h1>
@@ -512,12 +607,12 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
     </article>
     <div class="nav-pager">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        ${prevBriefing?.slug ? `<a class="btn" href="/briefings/${esc(prevBriefing.slug)}/">← Previous</a>` : ''}
-        ${nextBriefing?.slug ? `<a class="btn" href="/briefings/${esc(nextBriefing.slug)}/">Next →</a>` : ''}
+        ${prevBriefing?.slug ? `<a class="btn" href="/briefings/${esc(prevBriefing.slug)}/" data-shell-i18n="prev">← 이전</a>` : ''}
+        ${nextBriefing?.slug ? `<a class="btn" href="/briefings/${esc(nextBriefing.slug)}/" data-shell-i18n="next">다음 →</a>` : ''}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/briefings/">All Briefings</a>
-        <a class="btn btn-primary" href="/">Live Dashboard →</a>
+        <a class="btn" href="/briefings/" data-shell-i18n="allBp">전체 브리핑</a>
+        <a class="btn btn-primary" href="/" data-shell-i18n="dashFwd">실시간 대시보드 →</a>
       </div>
     </div>
   `;
@@ -537,7 +632,7 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
       curLang = lang;
       document.documentElement.lang = lang;
       safeSet('sp_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      syncShellNav(lang);
       const loc = BP_CONTENT[lang] || BP_CONTENT.ko || BP_CONTENT.en || {};
       const lb = LABELS[lang] || LABELS.ko;
       document.getElementById('bp-sess').textContent = BP_SESSION[lang] || BP_SESSION.ko || 'AI Briefing';
@@ -603,14 +698,14 @@ export function renderBriefingsHub(briefings) {
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
               <span class="pill pill-gray tabular">${esc(b.date || '')} ${esc(b.timeKst || '')}</span>
-              <span class="pill ${sc}">${esc(sk.toUpperCase())}</span>
+              <span class="pill ${sc}">${esc(KO_SENT[sk] || sk.toUpperCase())}</span>
             </div>
             <h2>${esc(ko.title || b.slug)}</h2>
             <p>${esc(ko.summary || '')}</p>
           </div>
           <div class="hub-foot">
             <span style="color:var(--text-soft);">${esc(b.session?.ko || 'AI Briefing')}</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a>`;
       }).join('')
@@ -620,15 +715,15 @@ export function renderBriefingsHub(briefings) {
        </div>`;
 
   const bodyHtml = `
-    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span>Briefings Archive</span></nav>
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span data-shell-i18n="crumbBp">브리핑 아카이브</span></nav>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1 style="margin:0 0 6px;">6-Hour AI Briefings Archive</h1>
-        <p class="subtitle" style="margin:0;">핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브</p>
+        <h1 style="margin:0 0 6px;" data-shell-i18n="hubBpH1">6시간 AI 브리핑 아카이브</h1>
+        <p class="subtitle" style="margin:0;" data-shell-i18n="hubBpSub">핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단 구조 분석 아카이브</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="/weekly/">Weekly Digest</a>
-        <a class="btn btn-primary" href="/">← Live Dashboard</a>
+        <a class="btn btn-primary" href="/" data-shell-i18n="dash">← 실시간 대시보드</a>
       </div>
     </div>
     <div class="hub-grid" id="bp-hub-grid">${cardsHtml}</div>
@@ -661,15 +756,16 @@ export function renderBriefingsHub(briefings) {
         curLang = lang;
         document.documentElement.lang = lang;
         safeSet('sp_lang', lang);
-        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+        syncShellNav(lang);
         if (!BP_ITEMS.length) return;
         document.getElementById('bp-hub-grid').innerHTML = BP_ITEMS.map((b) => {
           const sc = b.sentiment === 'bullish' ? 'pill-green' : (b.sentiment === 'bearish' ? 'pill-red' : 'pill-gray');
           const title = (b.titles && (b.titles[lang] || b.titles.ko || b.titles.en)) || b.slug;
           const desc = (b.descs && (b.descs[lang] || b.descs.ko || b.descs.en)) || '';
           const sess = (b.session && (b.session[lang] || b.session.ko || b.session.en)) || 'AI Briefing';
-          return '<a class="hub-card" href="/briefings/' + escClient(b.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-gray tabular">' + escClient(b.date) + '</span><span class="pill ' + sc + '">' + escClient(b.sentiment.toUpperCase()) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span style="color:var(--text-soft);">' + escClient(sess) + '</span><span style="color:var(--btc-deep);font-weight:700;">Read →</span></div></a>';
+          return '<a class="hub-card" href="/briefings/' + escClient(b.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-gray tabular">' + escClient(b.date) + '</span><span class="pill ' + sc + '">' + escClient(shellSent(b.sentiment)) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span style="color:var(--text-soft);">' + escClient(sess) + '</span><span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span></div></a>';
         }).join('');
+        syncShellNav(lang);
       }
       document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
       applyLang(curLang);

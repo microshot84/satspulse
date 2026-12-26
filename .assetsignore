@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.assetsignore
+src
+scripts
+node_modules
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+package.json
+package-lock.json
+*.md
