@@ -1,6 +1,135 @@
 {
-  "updatedAt": "2026-12-26T11:14:18.277Z",
+  "updatedAt": "2026-12-26T17:14:40.268Z",
   "briefings": [
+    {
+      "id": "2026-12-27-0214",
+      "slug": "2026-12-27-0214",
+      "permalink": "/briefings/2026-12-27-0214/",
+      "publishedAt": "2026-12-26T17:14:40.268Z",
+      "date": "2026-12-27",
+      "timeKst": "02:14 KST",
+      "session": {
+        "en": "US Close Briefing",
+        "ko": "미국장 마감 브리핑",
+        "ja": "米国市場クローズ速報",
+        "zh": "美股收盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 49424,
+        "change24h": -0.16,
+        "low24h": 48688,
+        "high24h": 50299,
+        "fngVal": 15,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 50299,
+        "resistance1": 50000,
+        "support1": 48688,
+        "support2": 48000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
+          "url": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
+          "category": "btc"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Finance",
+          "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+          "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+          "category": "macro"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
+          "url": "https://www.coindesk.com/tech/2026/12/26/japan-s-biggest-power-company-sold-its-bitcoin-miner-business-an-onsen-may-give-it-a-second-life",
+          "category": "btc"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+          "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "category": "btc"
+        },
+        {
+          "source": "Decrypt",
+          "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
+          "url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
+          "category": "macro"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 5만 달러 공방전 속 극단적 공포 지속",
+          "summary": "비트코인이 5만 달러선을 테스트했으나 글래스노드는 바닥 확인이 아직 아닐 수 있다고 경고했다. 시장 심리는 극단적 공포 상태를 유지하고 있다.",
+          "analysis": {
+            "keyEvents": "비트코인이 24시간 동안 48,688달러에서 50,299달러 사이를 오가며 5만 달러선 회복을 시도했으나, 글래스노드는 온체인 지표상 진정한 시장 바닥이 아직 형성되지 않았을 가능성을 제기했다.",
+            "macroLink": "미국 연준의 선호 물가 지표에서 코어 인플레이션이 3년 최고치로 가속화되고 뉴욕 연은 총재 윌리엄스와 시카고 연은 총재 굴스비가 AI 기반 인플레이션 위험으로 인한 고금리 장기화를 경고하면서 거시경제적 압박이 가중되고 있다.",
+            "watchPoints": "향후 6~24시간 동안 48,688달러 지지선 방어 여부와 5만 달러 저항선 돌파 시도를 면밀히 모니터링해야 하며, 글로벌 금리 인상 기조에 따른 유동성 축소 리스크에 대비해야 한다."
+          },
+          "highlights": [
+            "비트코인 5만 달러 터치 후 49,400달러 부근 횡보",
+            "공포탐욕지수 15로 극단적 공포 단계 지속",
+            "미 연준 인사들의 AI 인플레이션 및 고금리 경고"
+          ],
+          "outlook": "거시경제적 인플레이션 압박과 매크로 긴축 기조가 맞물려 단기 변동성이 확대될 것으로 예상된다. 주요 지지선 이탈 여부에 따른 리스크 관리가 필수적이다."
+        },
+        "en": {
+          "title": "Bitcoin Tests $50K Amid Persistent Extreme Fear and Macro Pressures",
+          "summary": "Bitcoin briefly tapped the $50,000 mark while Glassnode warned that the market bottom may not be in yet. Market sentiment remains locked in extreme fear.",
+          "analysis": {
+            "keyEvents": "Bitcoin traded within a 24-hour range of $48,688 to $50,299, briefly touching $50,000 before settling near $49,424. However, Glassnode cautioned that on-chain metrics indicate the ultimate market bottom might still be ahead.",
+            "macroLink": "Macro pressures intensified as core inflation accelerated to a three-year high, while Fed officials Williams and Goolsbee warned that AI-driven inflation will likely require higher interest rates for longer.",
+            "watchPoints": "Monitor the $48,688 support level and the $50,000 resistance ceiling over the next 6-24 hours. Watch for spillover effects from global monetary tightening and inflation data."
+          },
+          "highlights": [
+            "Bitcoin tests $50,000 resistance level",
+            "Fear and Greed Index reads 15 (Extreme Fear)",
+            "Fed warns of AI-driven inflation keeping rates higher"
+          ],
+          "outlook": "Persistent macroeconomic inflation concerns and tighter monetary outlooks suggest continued high volatility. Risk management around key technical support levels remains critical."
+        },
+        "ja": {
+          "title": "ビットコイン5万ドル攻防戦、極端な恐怖心理が継続",
+          "summary": "ビットコインは5万ドルを一時的に回復したものの、グラスノードは市場の底打ちがまだ完了していない可能性を警告している。市場心理は極端な恐怖状態にある。",
+          "analysis": {
+            "keyEvents": "ビットコインは過去24時間で48,688ドルから50,299ドルのレンジで推移し5万ドルをタップしたが、グラスノードは真の市場底値がまだ形成されていない可能性があると指摘した。",
+            "macroLink": "コアインフレ率が3年ぶり高水準に加速し、FRBのウィリアムズ総裁やグールスビー総裁がAI主導のインフレによる高金利継続を警告したことで、マクロ経済の逆風が強まっている。",
+            "watchPoints": "今後6〜24時間は48,688ドルの支持線維持と5万ドルのレジスタンス突破の動きに注目し、金利環境の変化にともなうボラティリティに警戒が必要である。"
+          },
+          "highlights": [
+            "ビットコインが5万ドルを一時回復",
+            "恐怖貪欲指数は15で極端な恐怖を維持",
+            "FRB要人がAIインフレと高金利維持を警告"
+          ],
+          "outlook": "マクロインフレ圧力と引き締め姿勢が重なり、短期的な市場の不安定さは続く見通し。主要サポートラインの防衛に注目が集まる。"
+        },
+        "zh": {
+          "title": "比特币测试5万美元关口 市场维持极度恐慌情绪",
+          "summary": "比特币盘中触及5万美元但Glassnode警告市场底部或未探明。当前市场情绪持续处于极度恐慌状态。",
+          "analysis": {
+            "keyEvents": "比特币在过去24小时内交投于48,688美元至50,299美元之间，盘中触及5万美元关口后回落。与此同时，Glassnode警告链上数据显示市场可能尚未到底。",
+            "macroLink": "核心通胀率加速至三年新高，且美联储官员威廉姆斯和古尔斯比警告称AI驱动的通胀可能需要更高、更持久的利率，宏观紧缩压力不断加大。",
+            "watchPoints": "未来6至24小时需密切关注48,688美元支撑位的有效性以及5万美元阻力区的突破情况，防范宏观流动性收紧带来的下行风险。"
+          },
+          "highlights": [
+            "比特币盘中一度触及5万美元",
+            "恐惧与贪婪指数报15维持极度恐慌",
+            "美联储警示AI通胀风险与高利率预期"
+          ],
+          "outlook": "宏观通胀压力与紧缩预期交织，短期市场波动性预计将维持高位。投资者需严格监控关键技术支撑位的得失。"
+        }
+      }
+    },
     {
       "id": "2026-12-26-2014",
       "slug": "2026-12-26-2014",
