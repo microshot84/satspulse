@@ -136,8 +136,8 @@
 
   <style>
     /* ==================== DESIGN TOKENS ==================== */
+    :root { color-scheme: light only; }
     :root, :root[data-theme="light"] {
-      color-scheme: light;
       --bg: #FAFAFA;
       --bg-card: #FFFFFF;
       --bg-subtle: #F3F4F6;
@@ -173,8 +173,8 @@
       --font-mono: 'JetBrains Mono', 'Inter', monospace;
     }
 
+    :root[data-theme="dark"] { color-scheme: dark; }
     :root[data-theme="dark"], [data-theme="dark"] {
-      color-scheme: dark;
       --bg: #0B0E14;
       --bg-card: #131822;
       --bg-subtle: #1B2230;
@@ -5211,10 +5211,10 @@
     function applyTheme(theme) {
       state.theme = theme;
       document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light only';
       const metaCs = $('meta-color-scheme');
       const metaTc = $('meta-theme-color');
-      if (metaCs) metaCs.setAttribute('content', theme === 'dark' ? 'dark light' : 'light dark');
+      if (metaCs) metaCs.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
       if (metaTc) metaTc.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
       if ($('theme-toggle')) $('theme-toggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', theme);

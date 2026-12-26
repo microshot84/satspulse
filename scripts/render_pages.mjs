@@ -35,8 +35,8 @@ function safeExternalUrl(u) {
 }
 
 const SHARED_CSS = `
+  :root { color-scheme: light only; }
   :root, :root[data-theme="light"] {
-    color-scheme: light;
     --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
     --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
@@ -47,8 +47,8 @@ const SHARED_CSS = `
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Inter', monospace;
   }
+  :root[data-theme="dark"] { color-scheme: dark; }
   :root[data-theme="dark"], [data-theme="dark"] {
-    color-scheme: dark;
     --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
     --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
@@ -169,7 +169,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light only" />
   <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>
   <title>${esc(title)}</title>
@@ -278,10 +278,10 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
     function applyTheme(t) {
       curTheme = t;
       document.documentElement.setAttribute('data-theme', t);
-      document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light only';
       const mc = document.getElementById('meta-color-scheme');
       const mt = document.getElementById('meta-theme-color');
-      if (mc) mc.setAttribute('content', t === 'dark' ? 'dark light' : 'light dark');
+      if (mc) mc.setAttribute('content', t === 'dark' ? 'dark' : 'light only');
       if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FAFAFA');
       const tb = document.getElementById('theme-toggle');
       if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');

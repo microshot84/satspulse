@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light only" />
   <meta name="theme-color" id="meta-theme-color" content="#FAFAFA" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
      crossorigin="anonymous"></script>
@@ -47,8 +47,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
   <style>
+    :root { color-scheme: light only; }
     :root, :root[data-theme="light"] {
-      color-scheme: light;
       --bg: #FAFAFA;
       --bg-card: #FFFFFF;
       --bg-subtle: #F3F4F6;
@@ -74,8 +74,8 @@
       --font-mono: 'JetBrains Mono', 'Inter', monospace;
     }
 
+    :root[data-theme="dark"] { color-scheme: dark; }
     :root[data-theme="dark"], [data-theme="dark"] {
-      color-scheme: dark;
       --bg: #0B0E14;
       --bg-card: #131822;
       --bg-subtle: #1B2230;
@@ -603,9 +603,9 @@
     function applyTheme(next) {
       theme = next;
       document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light only';
       const mc = $('meta-color-scheme'), mt = $('meta-theme-color');
-      if (mc) mc.setAttribute('content', theme === 'dark' ? 'dark light' : 'light dark');
+      if (mc) mc.setAttribute('content', theme === 'dark' ? 'dark' : 'light only');
       if (mt) mt.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#FAFAFA');
       if ($('theme-toggle')) $('theme-toggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       safeSet('sp_theme', theme);
