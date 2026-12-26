@@ -1,6 +1,135 @@
 {
-  "updatedAt": "2026-12-26T17:14:40.268Z",
+  "updatedAt": "2026-12-26T23:13:43.037Z",
   "briefings": [
+    {
+      "id": "2026-12-27-0813",
+      "slug": "2026-12-27-0813",
+      "permalink": "/briefings/2026-12-27-0813/",
+      "publishedAt": "2026-12-26T23:13:43.037Z",
+      "date": "2026-12-27",
+      "timeKst": "08:13 KST",
+      "session": {
+        "en": "Asia Morning Briefing",
+        "ko": "아시아 오전 브리핑",
+        "ja": "アジア午前ブリーフィング",
+        "zh": "亚洲早盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 49258,
+        "change24h": -1.49,
+        "low24h": 48688,
+        "high24h": 50143,
+        "fngVal": 15,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 50143,
+        "resistance1": 49258,
+        "support1": 48688,
+        "support2": 48000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+          "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
+          "category": "btc"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Finance",
+          "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+          "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+          "category": "macro"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
+          "url": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
+          "category": "btc"
+        },
+        {
+          "source": "Decrypt",
+          "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
+          "url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+          "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+          "category": "macro"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만9천달러 하락, 거시경제 인플레이션 우려 고조",
+          "summary": "비트코인은 24시간 동안 1.49% 하락한 4만9,258달러를 기록하며 공포 탐욕 지수 15의 극단적 공포 국면을 지속하고 있습니다. 가속화된 코어 인플레이션과 연은 총재들의 AI 기반 인플레이션 경고가 위험자산 전반에 하방 압력을 가하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 4만8,688달러에서 5만143달러 사이의 좁은 박스권에서 움직이며 1.49% 하락한 4만9,258달러를 기록했습니다. 시장 내 공포 탐욕 지수는 15를 기록하며 투자 심리가 극단적인 위축 상태에 머물러 있습니다.",
+            "macroLink": "미국 코어 인플레이션이 3년 만에 최고치로 가속화되고 뉴욕 연은 총재 윌리엄스와 시카고 연은 총재 굴스비가 AI 주도 인플레이션이 고금리를 요구할 수 있다고 경고했습니다. 또한 일본이 금리를 31년 만에 최고치로 인상하고 중국의 채권 수익률이 사상 최저치를 기록하는 등 글로벌 통화 긴축 및 경기 침체 우려가 겹쳤습니다.",
+            "watchPoints": "향후 6~24시간 동안 4만8,688달러 지지선 방어 여부와 추가적인 거시 경제 지표 발표에 따른 변동성을 면밀히 모니터링해야 합니다. 극단적 공포 상태에서의 투매 발생 가능성과 기술적 반발 매수세 유입 여부가 주요 관전 포인트입니다."
+          },
+          "highlights": [
+            "비트코인 4만9,258달러 기록, 24시간 전 대비 1.49% 하락",
+            "공포 탐욕 지수 15(극단적 공포) 지속",
+            "연준 인사들의 AI 주도 인플레이션 및 고금리 장기화 경고"
+          ],
+          "outlook": "거시 경제적 인플레이션 압박과 연준의 긴축 기조 우려로 인해 단기적으로 변동성이 높은 장세가 이어질 것으로 예상됩니다. 주요 지지선 이탈 여부에 따른 리스크 관리가 필수적입니다."
+        },
+        "en": {
+          "title": "Bitcoin Slips to $49,258 Amid Macro Inflation Concerns",
+          "summary": "Bitcoin fell 1.49% over 24 hours to trade at $49,258, with the Fear & Greed Index lingering at 15 in Extreme Fear. Accelerating core inflation and Fed warnings regarding AI-driven price pressures continue to weigh on risk assets.",
+          "analysis": {
+            "keyEvents": "Bitcoin traded within a 24-hour range of $48,688 to $50,143, dropping 1.49% to $49,258. Market sentiment remains severely depressed, with the Fear & Greed Index staying at 15/100.",
+            "macroLink": "US core inflation accelerated to a three-year high, while New York Fed President Williams and Chicago Fed's Goolsbee warned that AI-driven inflation will likely require higher interest rates. Globally, Japan hiked rates to a 31-year high and China's record-low bond yields sparked stagnation fears.",
+            "watchPoints": "Monitor the $48,688 support level over the next 6 to 24 hours for potential breakdown risks amid extreme market fear. Watch for broader equity correlation and reaction to persistent monetary tightening signals."
+          },
+          "highlights": [
+            "Bitcoin spot price drops 1.49% to $49,258",
+            "Fear & Greed Index stays at 15/100 Extreme Fear",
+            "Fed officials warn of AI-driven inflation and higher rate needs"
+          ],
+          "outlook": "Persistent macroeconomic inflation pressures and hawkish central bank rhetoric suggest continued short-term volatility and defensive trading conditions."
+        },
+        "ja": {
+          "title": "ビットコイン4万9258ドルへ下落、マクロ経済のインフレ懸念が重荷",
+          "summary": "ビットコインは24時間で1.49%下落し4万9,258ドルを記録し、恐怖強欲指数は15の極端な恐怖状態を維持しています。コアインフレの加速と連銀高官によるAI駆動型インフレへの警告がリスク資産全体に下押し圧力をかけています。",
+          "analysis": {
+            "keyEvents": "ビットコインは24時間レンジ4万8,688ドル〜5万143ドルの間で推移し、1.49%安の4万9,258ドルを記録しました。市場心理は極度に冷え込んでおり、恐怖強欲指数は15/100となっています。",
+            "macroLink": "米国のコアインフレ率が3年ぶりの高水準に加速し、ニューヨーク連銀のウィリアムズ総裁やシカゴ連銀のグールズビー総裁がAI主導のインフレにはより高い金利が必要になると警告しました。さらに、日本が31年ぶりの高水準へ利上げを行い、中国の債券利回りが過去最低を記録するなど、世界的なマクロ環境の緊張が続いています。",
+            "watchPoints": "今後6〜24時間は、4万8,688ドルのサポートラインの防衛状況と、極端な恐怖状態における売り圧力の強まりを注視する必要があります。テクニカルな下値リスクへの警戒が求められます。"
+          },
+          "highlights": [
+            "ビットコインスポット価格が1.49%下落し4万9,258ドルに",
+            "恐怖強欲指数は15（極端な恐怖）を維持",
+            "FRB高官によるAIインフレと高金利維持の警告"
+          ],
+          "outlook": "マクロ経済のインフレ圧力と中央銀行の引き締め姿勢を背景に、短期的には慎重な値動きと高いボラティリティが継続する見込みです。"
+        },
+        "zh": {
+          "title": "比特币跌至49258美元，宏观通胀担忧持续发酵",
+          "summary": "比特币24小时内下跌1.49%至49,258美元，恐惧与贪婪指数停留在15的极度恐惧水平。核心通胀加速以及美联储官员对AI驱动通胀的警告继续对风险资产构成下行压力。",
+          "analysis": {
+            "keyEvents": "比特币在48,688美元至50,143美元的窄幅区间内波动，24小时下跌1.49%报49,258美元。市场情绪持续低迷，恐惧与贪婪指数维持在15/100的极度恐惧状态。",
+            "macroLink": "美国核心通胀加速至三年高位，纽约联储主席威廉姆斯和芝加哥联储主席古尔斯比警告称，AI驱动的通胀可能需要更高利率。同时，日本将利率上调至31年高位，中国创纪录的低国债收益率引发了对停滞的担忧，全球宏观环境偏向紧缩。",
+            "watchPoints": "在未来6至24小时内，需重点关注48,688美元支撑位的有效性以及市场在极度恐惧情绪下的抛售风险。宏观政策走向和流动性变化将是主要的监测指标。"
+          },
+          "highlights": [
+            "比特币现货价格下跌1.49%至49,258美元",
+            "恐惧与贪婪指数报15（极度恐惧）",
+            "美联储官员警告AI通胀或需更高利率"
+          ],
+          "outlook": "受宏观通胀压力与央行鹰派立场影响，市场短期内预计将保持防御姿态，波动性风险依然较高。"
+        }
+      }
+    },
     {
       "id": "2026-12-27-0214",
       "slug": "2026-12-27-0214",
