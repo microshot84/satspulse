@@ -1,24 +1,24 @@
 {
-  "updatedAt": "2026-12-25T23:17:45.217Z",
-  "totalCount": 30,
+  "updatedAt": "2026-12-26T05:25:08.701Z",
+  "totalCount": 31,
   "briefing": {
-    "id": "2026-12-26-0817",
-    "slug": "2026-12-26-0817",
-    "permalink": "/briefings/2026-12-26-0817/",
-    "publishedAt": "2026-12-25T23:17:45.217Z",
+    "id": "2026-12-26-1425",
+    "slug": "2026-12-26-1425",
+    "permalink": "/briefings/2026-12-26-1425/",
+    "publishedAt": "2026-12-26T05:25:08.701Z",
     "date": "2026-12-26",
-    "timeKst": "08:17 KST",
+    "timeKst": "14:25 KST",
     "session": {
-      "en": "Asia Morning Briefing",
-      "ko": "아시아 오전 브리핑",
-      "ja": "アジア午前ブリーフィング",
-      "zh": "亚洲早盘简报"
+      "en": "Europe Open Briefing",
+      "ko": "유럽장 개장 브리핑",
+      "ja": "欧州市場オープン速報",
+      "zh": "欧盘开盘简报"
     },
-    "sentiment": "neutral",
+    "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 49944,
-      "change24h": 1.64,
-      "low24h": 49047,
+      "priceUsd": 49014,
+      "change24h": -1.19,
+      "low24h": 48741,
       "high24h": 50705,
       "fngVal": 15,
       "fngClass": "Extreme Fear"
@@ -26,101 +26,107 @@
     "keyLevels": {
       "resistance2": 50705,
       "resistance1": 50000,
-      "support1": 49047,
+      "support1": 48741,
       "support2": 48000
     },
     "sources": [
       {
         "source": "CoinDesk",
+        "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
+        "url": "https://www.coindesk.com/tech/2026/12/26/japan-s-biggest-power-company-sold-its-bitcoin-miner-business-an-onsen-may-give-it-a-second-life",
+        "category": "btc"
+      },
+      {
+        "source": "Cointelegraph",
+        "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+        "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "category": "btc"
+      },
+      {
+        "source": "CNBC Markets",
+        "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+        "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+        "category": "macro"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+        "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+        "category": "macro"
+      },
+      {
+        "source": "CoinDesk",
         "title": "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company",
-        "url": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company"
+        "url": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company",
+        "category": "btc"
       },
       {
-        "source": "CoinDesk",
-        "title": "It’s time to update the store-of-value definition in the age of AI and hacking",
-        "url": "https://www.coindesk.com/opinion/2026/12/25/it-s-time-to-update-the-store-of-value-definition-in-the-age-of-ai-and-hacking"
-      },
-      {
-        "source": "CoinDesk",
-        "title": "Coinbase exploited for more than $80 million through deposit-processing bug",
-        "url": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
-      },
-      {
-        "source": "CoinDesk",
-        "title": "The SEC is breaking down the barriers between Wall Street and crypto",
-        "url": "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto"
-      },
-      {
-        "source": "CoinDesk",
-        "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
-        "url": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients"
-      },
-      {
-        "source": "CoinDesk",
-        "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
-        "url": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target"
+        "source": "Cointelegraph",
+        "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
+        "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "category": "btc"
       }
     ],
     "content": {
       "ko": {
-        "title": "비트코인 5만 달러 터치와 산타 랠리 속 시장 진단",
-        "summary": "비트코인이 2주 만에 5만 달러를 터치하며 산타 랠리 기대감을 높이고 있으나, 공포·탐욕 지수는 15로 극단적 공포 상태를 유지하고 있습니다. 코인베이스 익스플로잇 이슈와 글래스노드의 시장 바닥 경고 등 혼조세가 이어지고 있습니다.",
+        "title": "비트코인 49K 하회 및 공포 지수 15 기록: 매크로 긴축 압박 점검",
+        "summary": "비트코인이 4만 9천 달러 선으로 하락하며 24시간 동안 약세를 보이고 있으며, 시장 공포 지수는 15를 기록했습니다. 인플레이션 가속화와 연준의 금리 경로 불확실성이 복합적으로 작용하고 있습니다.",
         "analysis": {
-          "keyEvents": "비트코인이 24시간 범위인 49,047달러에서 50,705달러 사이를 오가며 1.64% 상승한 49,944달러를 기록해 5만 달러선을 회복했습니다. 이와 함께 크리스마스 연휴 기간 코인베이스가 8,000만 달러 이상의 예치 처리 버그로 익스플로잇 피해를 입었으나 사용자 자산은 안전하다고 확인되었습니다.",
-          "macroLink": "러시아 최대 은행 스베르방크의 모든 고객 대상 비트코인 거래 개시 및 SEC의 월스트리트와 크립토 간 장벽 완화 움직임이 전해졌습니다. 그러나 거시적 지표와 온체인 데이터 상 글래스노드는 시장의 최종 바닥이 아직 확인되지 않았을 수 있다고 경고하고 있습니다.",
-          "watchPoints": "향후 6~24시간 동안 비트코인이 5만 달러 저항선을 확실히 돌파하고 안착하는지, 혹은 49,047달러의 지지선 테스트가 재발하는지 모니터링해야 합니다. 극단적 공포(15/100) 속에서 거래소 보안 이슈와 온체인 경고가 단기 변동성을 확대할 리스크에 주의가 필요합니다."
+          "keyEvents": "비트코인은 48,741달러에서 50,705달러 사이의 좁은 밴드에서 거래되며 5만 달러 테스트 후 하방 압력을 받고 있습니다. 공포 및 탐욕 지수가 15로 극단적 공포 상태를 나타내는 가운데, 글래스노드는 시장 바닥이 아직 형성되지 않았을 가능성을 경고했습니다.",
+          "macroLink": "미국 코어 인플레이션이 3년 만에 최고치로 가속화되고 뉴욕 연은 총재 윌리스 및 시카고 연은 총재 굴스비가 AI 주도 인플레이션으로 인한 고금리 장기화 가능성을 경고했습니다. 또한 일본이 31년 만에 최고 수준으로 금리를 인상하고 중국의 저금리 기조가 맞물려 글로벌 유동성에 부담을 주고 있습니다.",
+          "watchPoints": "향후 6~24시간 동안 48,741달러의 24시간 저점 방어 여부와 50,000달러 회복 여부가 핵심 관전 포인트입니다. 연준의 통화정책 시그널 변화와 글로벌 금리 인상 기조에 따른 리스크 관리가 필수적입니다."
         },
         "highlights": [
-          "비트코인 2주 만에 5만 달러 터치 및 24시간 내 1.64% 상승",
-          "코인베이스 크리스마스 기간 8천만 달러 규모 익스플로잇 발생",
-          "공포·탐욕 지수 15(극단적 공포) 및 글래스노드의 바닥 경고 존속"
+          "BTC/USD 49,014달러 기록, 24시간 변동률 -1.19%",
+          "공포 & 탐욕 지수 15(극단적 공포) 지속",
+          "미국 코어 인플레이션 가속화 및 연준 고금리 경고 매크로 부담"
         ],
-        "outlook": "산타 랠리로 5만 달러선을 회복했으나 온체인 경고와 보안 이슈가 상존하므로 추가 상승 탄력과 하방 지지력을 신중히 검증해야 합니다."
+        "outlook": "거시경제적 긴축 압박과 인플레이션 우려가 상존하는 가운데, 단기적으로 주요 지지선의 방어력 테스트가 이어질 것으로 전망됩니다."
       },
       "en": {
-        "title": "Bitcoin Taps $50K Amid Santa Rally and Market Caution",
-        "summary": "Bitcoin has reclaimed the $50,000 level for the first time in two weeks, supported by holiday momentum while the Fear & Greed Index lingers at 15. Meanwhile, the market digests an $80 million Coinbase exploit and Glassnode's bottom warnings.",
+        "title": "Bitcoin Dips Below $49K Amid Extreme Fear and Macro Headwinds",
+        "summary": "Bitcoin traded near $49,014 with a 24-hour decline of 1.19%, while the Fear & Greed Index plummeted to 15, signaling extreme fear. Persistent inflation concerns and hawkish macro signals continue to pressure risk assets.",
         "analysis": {
-          "keyEvents": "Bitcoin climbed 1.64% over the past 24 hours to $49,444, trading within a range of $49,047 to $50,705 and successfully tapping the $50K threshold. Concurrently, Coinbase confirmed an exploit on Christmas involving over $80 million due to a deposit-processing bug, though user funds were reported safe.",
-          "macroLink": "On the institutional and adoption front, sanctioned Russian banking giant Sberbank rolled out bitcoin trading to all clients, and the SEC continues dismantling barriers between Wall Street and crypto. Despite these moves, Glassnode cautioned that the ultimate market bottom may not be in yet, contrasting with the festive price action.",
-          "watchPoints": "Monitor whether Bitcoin can sustain its position above the $50,000 psychological level or face rejection back toward the $49,047 support. Traders should remain vigilant regarding exchange security aftermath and extreme fear sentiment (15/100) driving potential volatility."
+          "keyEvents": "Bitcoin tested the $50,000 psychological level before slipping, trading within a 24-hour range of $48,741 to $50,705. Glassnode has warned that the structural market bottom may not be in yet despite recent price action.",
+          "macroLink": "Core inflation accelerating to a three-year high, alongside warnings from Fed officials Williams and Goolsbee regarding AI-driven inflation, point to higher-for-longer interest rates. Meanwhile, Japan raised rates to a 31-year high, intensifying global monetary tightening pressures.",
+          "watchPoints": "Monitor the immediate support level at $48,741 and the critical resistance at $50,000 over the next 6-24 hours. Watch for further macroeconomic commentary regarding Fed signaling and global bond yield movements."
         },
         "highlights": [
-          "Bitcoin touches $50K for the first time in two weeks with a 1.64% daily gain",
-          "Coinbase confirms Christmas exploit exceeding $80 million via deposit bug",
-          "Extreme Fear (15/100) persists alongside Glassnode bottom warnings"
+          "BTC Spot at $49,014 down 1.19% over 24 hours",
+          "Fear & Greed Index reads 15 (Extreme Fear)",
+          "Stubborn core inflation and Fed warnings keep macro pressure high"
         ],
-        "outlook": "The Santa rally has pushed prices back to key psychological levels, but fundamental security concerns and structural warnings require cautious risk management."
+        "outlook": "The market remains vulnerable to macro tightening fears, with short-term direction hinging on key technical support levels holding firm."
       },
       "ja": {
-        "title": "ビットコイン5万ドル回復とサンタラリー、市場の動向",
-        "summary": "ビットコインが2週間ぶりに5万ドルに到達しサンタラリーの期待が高まる一方、恐怖・強欲指数は15の極度の恐怖を維持しています。コインベースの不正流出やグラスノードの底打ち警告など、強弱材料が交錯しています。",
+        "title": "ビットコイン4.9万ドル割れ、極度の恐怖とマクロ引き締め懸念が重石",
+        "summary": "ビットコインは4万9,014ドル付近で推移し、24時間で1.19%下落しました。恐怖貪欲指数は15を記録し、市場全体のセンチメントは極度の恐怖に陥っています。",
         "analysis": {
-          "keyEvents": "ビットコインは過去24時間で1.64%上昇し49,944ドルを記録、49,047ドルから50,705ドルのレンジ内で推移し5万ドルをタップしました。クリスマス期間中にはコインベースが入金処理の不具合により8,000万ドル以上の不正流出被害に遭ったことが確認されましたが、ユーザー資産は安全と発表されています。",
-          "macroLink": "ロシアのロシア大手銀行ズベルバンクが全顧客向けにビットコイン取引を開始し、SECがウォール街と暗号資産の垣根を低くする動きを見せています。しかし、グラスノードは市場の底入れがまだ完了していない可能性を警告しており、楽観論に慎重な姿勢を促しています。",
-          "watchPoints": "今後6〜24時間は、5万ドルのレジスタンスを維持できるか、あるいは49,047ドルのサポートテストに戻るかが焦点となります。極度の恐怖心理（15）と取引所のセキュリティ問題が短期的ボラティリティを高めるリスクに警戒が必要です。"
+          "keyEvents": "ビットコインは5万ドルを一時タッチしたものの売り戻され、24時間レンジは48,741ドルから50,705ドルを記録しました。グラスノードは、市場の底入れがまだ完了していない可能性を警告しています。",
+          "macroLink": "米国のコアインフレ率が3年ぶりの高水準に加速し、FRB高官らがAI主導のインフレに対応するため高金利の継続が必要になると警告しました。さらに、日本が31年ぶりの高水準へ利上げを実施するなど、グローバルな金融引き締め圧力が強まっています。",
+          "watchPoints": "今後6〜24時間は、24時間安値である48,741ドルのサポートライン維持と50,000ドルの回復状況に注目が必要です。FRBの金利シグナルやマクロ経済指標の動向が鍵となります。"
         },
         "highlights": [
-          "ビットコインが2週間ぶりに5万ドルをタッチ、24時間で1.64%高",
-          "コインベースでクリスマスに8,000万ドル超の不正流出が発生",
-          "恐怖・強欲指数15の極度の恐怖とグラスノードの底打ち未確定警告"
+          "BTCスポット価格49,014ドル（24時間変動率-1.19%）",
+          "恐怖貪欲指数は15（極度の恐怖）を維持",
+          "インフレ加速とFRBの高金利警告がリスクオフムードを誘発"
         ],
-        "outlook": "サンタラリーによる上昇が見られるものの、セキュリティ問題やオンチェーン上の警戒感から、慎重な市場監視が求められます。"
+        "outlook": "マクロ経済の不確実性と引き締め懸念が重なり、短期的には主要なサポートラインの攻防が続く見通しです。"
       },
       "zh": {
-        "title": "比特币触及5万美元与圣诞反弹中的市场洞察",
-        "summary": "比特币两周来首次触及5万美元大关，圣诞反弹行情显现，但恐惧与贪婪指数仍处于15的极度恐惧区间。市场同时消化了Coinbase遭黑客攻击事件及Glassnode关于市场底部未稳的警告。",
+        "title": "比特币跌破4.9万美元并伴随极度恐慌：宏观紧缩压力解析",
+        "summary": "比特币回落至49,014美元附近，24小时跌幅为1.19%，恐慌与贪婪指数降至15的极度恐慌水平。核心通胀加速与美联储鹰派信号持续对市场构成压力。",
         "analysis": {
-          "keyEvents": "比特币在过去24小时内上涨1.64%至49,944美元，交易区间位于49,047美元至50,705美元之间。与此同时，Coinbase证实其在圣诞节期间因存款处理漏洞遭到超过8000万美元的攻击，但官方称用户资金安全。",
-          "macroLink": "在宏观与机构采用方面，受制裁的俄罗斯银行业巨头联邦储蓄银行（Sberbank）向所有客户推出了比特币交易，SEC也在不断打破华尔街与加密货币之间的壁垒。尽管如此，Glassnode警告称市场真正底部可能尚未到来，与短期的节日反弹形成对比。",
-          "watchPoints": "在未来6至24小时内，需密切关注比特币能否稳守5万美元关口，或是回落测试49,047美元的支撑位。在极度恐惧（15/100）的市场情绪下，交易所安全事件的后续影响可能引发额外的波动风险。"
+          "keyEvents": "比特币在触及5万美元关口后承压下行，24小时交易区间为48,741至50,705美元。Glassnode警告称，尽管近期价格有所波动，但市场可能尚未筑底。",
+          "macroLink": "美国核心通胀率加速至三年新高，纽约联储主席威廉姆斯和芝加哥联储主席古尔斯比均警告称人工智能驱动的通胀可能需要更高的利率。与此同时，日本加息至31年高位，全球宏观紧缩环境对风险资产形成压制。",
+          "watchPoints": "未来6至24小时内，需重点监控48,741美元的24小时低点支撑力度以及50,000美元的收复情况。密切关注美联储政策走向及全球债券收益率的表现。"
         },
         "highlights": [
-          "比特币两周来首次触及5万美元，24小时上涨1.64%",
-          "Coinbase证实圣诞期间发生超8000万美元存款漏洞攻击",
-          "极度恐惧情绪（15/100）持续，Glassnode发出底部未明警告"
+          "比特币现货报49,014美元，24小时下跌1.19%",
+          "恐慌与贪婪指数跌至15（极度恐慌）",
+          "通胀升温与美联储高利率警告加剧宏观抛压"
         ],
-        "outlook": "尽管价格因圣诞反弹回升至关键心理关口，但安全漏洞与链上警告表明市场仍需保持风险防范意识。"
+        "outlook": "在宏观经济逆风与通胀忧虑的笼罩下，市场短期内预计将继续测试关键技术支撑位的有效性。"
       }
     }
   }
