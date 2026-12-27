@@ -1,47 +1,35 @@
 {
-  "updatedAt": "2026-12-27T17:15:36.004Z",
-  "totalCount": 37,
+  "updatedAt": "2026-12-27T23:14:40.289Z",
+  "totalCount": 38,
   "briefing": {
-    "id": "2026-12-28-0215",
-    "slug": "2026-12-28-0215",
-    "permalink": "/briefings/2026-12-28-0215/",
-    "publishedAt": "2026-12-27T17:15:36.004Z",
+    "id": "2026-12-28-0814",
+    "slug": "2026-12-28-0814",
+    "permalink": "/briefings/2026-12-28-0814/",
+    "publishedAt": "2026-12-27T23:14:40.289Z",
     "date": "2026-12-28",
-    "timeKst": "02:15 KST",
+    "timeKst": "08:14 KST",
     "session": {
-      "en": "US Close Briefing",
-      "ko": "미국장 마감 브리핑",
-      "ja": "米国市場クローズ速報",
-      "zh": "美股收盘简报"
+      "en": "Asia Morning Briefing",
+      "ko": "아시아 오전 브리핑",
+      "ja": "アジア午前ブリーフィング",
+      "zh": "亚洲早盘简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 49922,
-      "change24h": 0.98,
-      "low24h": 48967,
-      "high24h": 50228,
+      "priceUsd": 49208,
+      "change24h": -0.07,
+      "low24h": 49081,
+      "high24h": 50419,
       "fngVal": 16,
       "fngClass": "Extreme Fear"
     },
     "keyLevels": {
-      "resistance2": 50228,
-      "resistance1": 49922,
-      "support1": 48967,
-      "support2": 48000
+      "resistance2": 50419,
+      "resistance1": 49800,
+      "support1": 49081,
+      "support2": 48500
     },
     "sources": [
-      {
-        "source": "CoinDesk",
-        "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
-        "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
-        "category": "btc"
-      },
-      {
-        "source": "Cointelegraph",
-        "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
-        "url": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "category": "btc"
-      },
       {
         "source": "CNBC Markets",
         "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
@@ -56,8 +44,14 @@
       },
       {
         "source": "CoinDesk",
-        "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
-        "url": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
+        "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+        "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
+        "category": "btc"
+      },
+      {
+        "source": "Cointelegraph",
+        "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
+        "url": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "category": "btc"
       },
       {
@@ -65,68 +59,74 @@
         "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
         "url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
         "category": "macro"
+      },
+      {
+        "source": "CNBC Markets",
+        "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+        "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+        "category": "macro"
       }
     ],
     "content": {
       "ko": {
-        "title": "비트코인 4만9천달러 선 공방…극단적 공포 속 거시 지표 주시",
-        "summary": "비트코인이 4만9,922달러 부근에서 보합세를 보이는 가운데, 공포탐욕지수는 16으로 극단적 공포 상태를 지속하고 있습니다. 인플레이션 압력과 글로벌 금리 인상 기조가 자산 시장 전반의 변동성을 키우고 있습니다.",
+        "title": "비트코인 4만 9천 달러선 등락…글로벌 긴축 및 매크로 경계감 지속",
+        "summary": "비트코인은 극단적 공포 속에서 49,208달러 부근에서 횡보세를 보이고 있습니다. 글로벌 중앙은행의 금리 인상 기조와 AI 주도 인플레이션 우려가 위험자산 심리를 압박하고 있습니다.",
         "analysis": {
-          "keyEvents": "비트코인은 24시간 동안 4만8,967달러와 5만228달러 사이에서 등락을 거듭하며 0.98% 상승한 4만9,922달러를 기록했습니다. 시장에서는 '산타 랠리'의 역사적 실효성에 대한 의문과 함께 2026년 정부 채택 비용 및 규제 환경 변화가 주목받고 있습니다.",
-          "macroLink": "미국 코어 인플레이션이 3년 만에 최고치로 가속화되고 뉴욕 연은 총재 윌리엄스 및 시카고 연은 총재 굴스비가 AI 주도 인플레이션으로 인한 고금리 유지 가능성을 경고했습니다. 한편 일본은 31년 만에 최고 수준으로 금리를 인상하고 중국의 채권 수익률이 기록적 저점을 기록하는 등 글로벌 거시 환경이 긴축적으로 전개되고 있습니다.",
-          "watchPoints": "향후 6~24시간 동안 4만8,900달러 선의 지지력 테스트와 함께 추가적인 거시경제 지표 발표 및 연준의 통화 정책 시그널 변화에 주목해야 합니다. 극단적 공포 심리 속에서 파생상품 시장의 변동성 확대 및 주요 저항선 돌파 여부를 면밀히 모니터링해야 합니다."
+          "keyEvents": "비트코인은 24시간 동안 49,081달러와 50,419달러 사이에서 등락을 거듭하며 49,208달러를 기록 중입니다. 공포탐욕지수는 16으로 '극단적 공포' 단계를 유지하며 산타 랠리 기대감이 약화된 상태입니다.",
+          "macroLink": "미 연준과 ECB의 금리 인상 및 일본의 31년 만의 금리 인상 등 글로벌 긴축 기조가 강화되고 있습니다. 뉴욕 연은 총재 윌리엄스와 구스비 총재 등이 지적한 AI 기반 인플레이션 압박이 고금리 장기화 우려를 키우고 있습니다.",
+          "watchPoints": "향후 6~24시간 동안 49,081달러 지지선 방어 여부와 50,419달러 저항선 돌파 가능성을 모니터링해야 합니다. 글로벌 인플레이션 지표와 통화당국의 발언에 따른 변동성에 주의가 필요합니다."
         },
         "highlights": [
-          "BTC 현물 가격 4만9,922달러, 24시간 변동률 +0.98%",
-          "공포탐욕지수 16(극단적 공포) 기록",
-          "연준 고위 인사들의 AI 주도 인플레이션 및 고금리 경고 지속"
+          "비트코인 49,208달러 기록, 24시간 변동성 제한적",
+          "공포탐욕지수 16(극단적 공포)로 투자 심리 위축",
+          "글로벌 금리 인상 및 AI 인플레이션 우려 상존"
         ],
-        "outlook": "거시경제적 인플레이션 압력과 연준의 매파적 스탠스가 암호화폐 시장의 상단을 제한하고 있습니다. 단기적으로 주요 지지선의 방어 여부와 글로벌 금리 변동성에 따른 시장 반응을 신중히 관찰해야 합니다."
+        "outlook": "거시경제적 긴축 기조와 매크로 지표의 불확실성으로 인해 단기 박스권 장세가 이어질 가능성이 높습니다. 주요 지지선 이탈 여부를 주의 깊게 관찰해야 합니다."
       },
       "en": {
-        "title": "Bitcoin Holds Near $49.9K Amid Extreme Fear and Macro Pressures",
-        "summary": "Bitcoin traded near $49,922 as the Crypto Fear & Greed Index remained deeply entrenched in 'Extreme Fear' at 16. Persistent core inflation acceleration and central bank hawkish warnings continue to dictate broader market sentiment.",
+        "title": "Bitcoin Hovers Near $49K Amid Global Rate Hikes and Macro Pressures",
+        "summary": "Bitcoin trades around $49,208 under extreme market fear. Global central bank rate hikes and AI-driven inflation concerns continue to weigh on risk assets.",
         "analysis": {
-          "keyEvents": "Bitcoin ranged between $48,967 and $50,228 over the past 24 hours, posting a modest 0.98% gain. Market participants digested historical realities regarding the 'Santa rally' myth alongside 2026 developments in government adoption costs and regulatory dynamics.",
-          "macroLink": "US core inflation accelerated to a three-year high, prompting Fed officials including New York Fed President Williams and Chicago Fed's Goolsbee to warn that AI-driven inflation will likely necessitate higher interest rates. Globally, Japan raised rates to a 31-year high amid surging inflation, while China's record-low bond yields sparked stagnation worries.",
-          "watchPoints": "Over the next 6 to 24 hours, traders should monitor whether support around the $48,900 region holds firm. Extreme market fear combined with heightened macro sensitivity leaves risk assets vulnerable to sudden volatility spikes around key technical boundaries."
+          "keyEvents": "Bitcoin ranged between $49,081 and $50,419 over the past 24 hours, currently holding at $49,208. The Fear & Greed Index sits at 16, reflecting extreme fear as historical 'Santa rally' expectations fade.",
+          "macroLink": "Global monetary tightening persists as central banks like the ECB and Japan raise rates, with Japan hitting a 31-year high. Fed officials warning of AI-driven inflation pressures reinforce expectations for prolonged higher interest rates.",
+          "watchPoints": "Monitor the $49,081 support level and $50,419 resistance over the next 6 to 24 hours. Traders should remain cautious of macro headlines regarding inflation and central bank policy shifts."
         },
         "highlights": [
-          "BTC Spot at $49,922, up 0.98% over 24 hours",
-          "Fear & Greed Index steady at 16 (Extreme Fear)",
-          "Fed officials highlight AI-driven inflation risks and higher rate paths"
+          "Bitcoin trades flat at $49,208 with narrow daily range",
+          "Fear & Greed Index remains deeply depressed at 16/100",
+          "Global tightening and AI inflation fears pressure risk sentiment"
         ],
-        "outlook": "Macro headwinds and persistent inflation concerns restrict immediate upside momentum for digital assets. Continued vigilance is required around key technical support levels and broader macroeconomic policy updates."
+        "outlook": "Continued macroeconomic headwinds and tight monetary policies suggest a range-bound market structure in the near term. Strict risk management around key levels is advised."
       },
       "ja": {
-        "title": "ビットコイン4万9千ドル近辺で推移、極度の恐怖感とマクロ要因を警戒",
-        "summary": "ビットコインは4万9,922ドル近辺で小幅に推移し、恐怖強欲指数は16の「極度の恐怖」を継続しています。イン플레이ション加速と各国中央銀行の金融引き締め姿勢が市場全体の重荷となっています。",
+        "title": "ビットコイン4万9千ドル近辺で推移、世界的利上げとマクロ警戒感が継続",
+        "summary": "ビットコインは極端な恐怖感の中で49,208ドル近辺で推移しています。世界的な中央銀行の利上げやAI主導のインフレ懸念がリスク資産を圧迫しています。",
         "analysis": {
-          "keyEvents": "過去24時間のビットコインは4万8,967ドルから5万228ドルのレンジで推移し、0.98%高の4万9,922ドルを記録しました。市場では「サンタクロース・ラリー」の神話に関する検証や、2026年の政府による暗号資産採用コストなどが話題となっています。",
-          "macroLink": "米国のコアインフレ率が3年ぶり高水準に加速し、ニューヨーク連銀のウィリアムズ総裁やシカ고連銀のグールズビー総裁がAI主導のインフレによる高金利長期化の必要性に言及しました。一方、日本が31年ぶりの高水準へ利上げを行い、中国の債券利回りが過去最低を記録するなど、マクロ環境の不確実性が高まっています。",
-          "watchPoints": "今後6〜24時間は、4万8,900ドル付近のサポートライン維持を確認することが重要です。極端な市場心理の下、テクニカルな主要水準でのボラティリティ拡大とマクロ指標の動向に厳重な警戒が求められます。"
+          "keyEvents": "過去24時間、ビットコインは49,081ドルから50,419ドルの範囲で推移し、現在は49,208ドルを記録しています。恐怖貪欲指数は16の「極端な恐怖」を維持し、サンタラリーの期待は薄れています。",
+          "macroLink": "ECBや日本銀行の利上げなど、世界的な金融引き締め基調が強化されています。FRB高官らが指摘するAI駆動型のインフレ圧力が、高金利長期化の懸念を高めています。",
+          "watchPoints": "今後6〜24時間は49,081ドルの支持線維持と50,419ドルの抵抗線突破の可能性に注目が必要です。インフレ指標や中央銀行の動向によるボラティリティに警戒が求められます。"
         },
         "highlights": [
-          "BTCスポット価格4万9,922ドル（24時間比+0.98%）",
-          "恐怖強欲指数は16（極度の恐怖）を維持",
-          "米FRB高官によるAIインフレと高金利維持の警告"
+          "ビットコインは49,208ドルで推移、値動きは限定的",
+          "恐怖貪欲指数は16で極度の冷え込みを示す",
+          "グローバルな引き締めとAIインフレ懸念が重荷に"
         ],
-        "outlook": "根強いインフレ圧力とマクロの逆風が上値を抑える展開となっています。主要サポートの防衛状況と世界的な金融政策の動向を引き続き注視する必要があります。"
+        "outlook": "マクロ経済の不確実性と引き締め政策により、短期的にはレンジ相場が継続する可能性が高いです。主要水準での推移を慎重に見極める必要があります。"
       },
       "zh": {
-        "title": "比特币交投于4.9万美元附近 极度恐慌情绪与宏观压力并存",
-        "summary": "比特币在49,922美元附近窄幅震荡，恐惧与贪婪指数维持在16的极度恐慌水平。核心通胀的加速以及央行对高利率环境的警告继续主导市场情绪。",
+        "title": "比特币于4.9万美元附近震荡，全球紧缩与宏观警惕情绪持续",
+        "summary": "比特币在极度恐慌情绪下于49,208美元附近窄幅盘整。全球央行的加息基调以及人工智能驱动的通货膨胀担忧继续压制风险资产。",
         "analysis": {
-          "keyEvents": "过去24小时内，比特币在48,967美元至50,228.美元区间波动，录得0.98%的涨幅至49,922美元。市场正重新审视“圣诞老人反弹”的历史规律，并关注2026年政府采用加密货币的实际成本及监管动态。",
-          "macroLink": "美国核心通胀率加速至三年高位，纽约联储主席威廉姆斯和芝加哥联储主席古尔斯比均警告称，人工智能驱动的通货膨胀可能需要更高、更持久的利率。与此同时，日本将利率上调至31年新高，中国创纪录的低债券收益率也加剧了市场对停滞风险的担忧。",
-          "watchPoints": "在未来6至24小时内，重点关注48,900美元附近支撑位的有效性。在极端恐慌情绪下，宏观消息面的任何扰动都可能引发衍生品市场的剧烈波动，需防范下行风险。"
+          "keyEvents": "在过去24小时内，比特币在49,081美元至50,419美元之间波动，现报49,208美元。恐慌与贪婪指数维持在16的“极度恐慌”水平，市场对圣诞反弹的预期减弱。",
+          "macroLink": "全球货币紧缩持续，欧洲央行和日本央行纷纷加息，日本利率更创下31年来新高。美联储官员警告称人工智能引发的通胀威胁可能需要更高利率，加剧了长期高利率的担忧。",
+          "watchPoints": "未来6至24小时需密切关注49,081美元支撑位的防守情况以及50,419美元阻力位的突破可能。交易者应警惕宏观通胀数据及政策动态带来的波动风险。"
         },
         "highlights": [
-          "BTC现货报49,922美元，24小时上涨0.98%",
-          "恐惧与贪婪指数录得16（极度恐慌）",
-          "美联储官员频频发出AI驱动通胀及高利率警告"
+          "比特币报49,208美元，24小时波动区间窄幅受限",
+          "恐慌与贪婪指数维持16极度恐慌状态",
+          "全球加息与AI通胀担忧持续施压风险偏好"
         ],
-        "outlook": "宏观通胀压力与紧缩预期限制了加密资产的上行空间。短期内市场将继续测试关键技术支撑，投资者需密切监控宏观政策与市场情绪的微妙变化。"
+        "outlook": "由于宏观经济逆风和紧缩政策的不确定性，市场短期内或将维持区间震荡格局。建议密切关注关键技术支撑与阻力位的得失。"
       }
     }
   }
