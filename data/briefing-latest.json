@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-27T05:28:38.856Z",
-  "totalCount": 35,
+  "updatedAt": "2026-12-27T11:22:08.605Z",
+  "totalCount": 36,
   "briefing": {
-    "id": "2026-12-27-1428",
-    "slug": "2026-12-27-1428",
-    "permalink": "/briefings/2026-12-27-1428/",
-    "publishedAt": "2026-12-27T05:28:38.856Z",
+    "id": "2026-12-27-2022",
+    "slug": "2026-12-27-2022",
+    "permalink": "/briefings/2026-12-27-2022/",
+    "publishedAt": "2026-12-27T11:22:08.605Z",
     "date": "2026-12-27",
-    "timeKst": "14:28 KST",
+    "timeKst": "20:22 KST",
     "session": {
-      "en": "Europe Open Briefing",
-      "ko": "유럽장 개장 브리핑",
-      "ja": "欧州市場オープン速報",
-      "zh": "欧盘开盘简报"
+      "en": "US Pre-Market Briefing",
+      "ko": "미국장 개장 전 브리핑",
+      "ja": "米国市場プレ速報",
+      "zh": "美股盘前简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 49244,
-      "change24h": 0.55,
-      "low24h": 48688,
-      "high24h": 49734,
+      "priceUsd": 49755,
+      "change24h": 0.9,
+      "low24h": 48967,
+      "high24h": 49945,
       "fngVal": 16,
       "fngClass": "Extreme Fear"
     },
     "keyLevels": {
-      "resistance2": 49734,
-      "resistance1": 49244,
-      "support1": 48688,
+      "resistance2": 49945,
+      "resistance1": 49755,
+      "support1": 48967,
       "support2": 48000
     },
     "sources": [
@@ -69,64 +69,64 @@
     ],
     "content": {
       "ko": {
-        "title": "비트코인 4만9천달러 선 공방…극단적 공포 속 매크로 점검",
-        "summary": "비트코인이 4만9,244달러선에서 좁은 등락을 보이는 가운데, 탐욕과 공포 지수는 16으로 극단적 공포 상태를 지속하고 있습니다. 코어 인플레이션 가속화와 연은 총재들의 AI 기반 인플레이션 경고가 거시경제적 부담으로 작용하고 있습니다.",
+        "title": "비트코인 4만9천달러선 경계감…극심한 공포 속 매수세 둔화",
+        "summary": "비트코인이 49,755달러 선에서 소폭 상승 반등을 시도하고 있으나 암호화폐 공포·탐욕 지수가 16(극심한 공포)을 기록하며 위축된 투심을 반영하고 있습니다. 미국 핵심 인플레이션 가속화와 Fed 위원들의 AI발 물가 상승 경고가 거시적 상방을 제약하고 있습니다.",
         "analysis": {
-          "keyEvents": "비트코인은 지난 24시간 동안 4만8,688달러와 4만9,734달러 사이를 오가며 0.55% 소폭 상승한 4만9,244달러를 기록했습니다. 시장 내 '산타 랠리' 기대를 뒷받침할 역사적 신뢰도가 낮다는 분석과 함께 암호화폐 전반의 관망세가 짙어졌습니다.",
-          "macroLink": "미국 연준의 선호 물가 지표인 코어 인플레이션이 3년 최고치로 가속화되고 뉴욕 연은 총재 윌리엄스와 시카고 연은 총재 굴스비 등이 AI 구동형 인플레이션 압력에 따른 고금리 장기화 가능성을 경고했습니다. 한편 일본은 31년 만에 최고 수준으로 금리를 인상하고 중국은 역대 최저 채권금리를 기록하는 등 글로벌 통화 정책의 다변화가 위험자산 심리에 복합적인 영향을 미치고 있습니다.",
-          "watchPoints": "향후 6~24시간 동안 4만8,688달러의 지지선 방어 여부와 4만9,734달러 돌파 시도를 면밀히 모니터링해야 합니다. 극단적 공포(16/100) 심리 속에서 글로벌 거시 지표 발표 및 인플레이션 압력에 따른 변동성 확대에 유의해야 합니다."
+          "keyEvents": "비트코인은 지난 24시간 동안 $48,967에서 $49,945 사이에서 거래되며 $49,755(+0.9%)를 기록 중입니다. 역사적 11년 데이터 분석상 '산타 랠리' 기대를 뒷받침할 통계적 근거가 부족한 가운데 market sentiment는 16pt의 극심한 공포 단계에 머물러 있습니다.",
+          "macroLink": "미국 연준(Fed) 선호 물가지표인 근원 인플레이션이 3년 만에 최고치로 가속화되었으며, 뉴욕 연준 윌리엄스 총재와 시카고 연준 굴스비 총재가 AI 생산성 확대에 따른 물가 상방 압력을 경고했습니다. 여기에 일본은행(BOJ)의 31년 만의 최고 수준 금리 인상과 중국의 경기 침체 우려가 글로벌 리스크 자산 전반에 압박을 가하고 있습니다.",
+          "watchPoints": "단기 1차 저항선인 24시간 고점 $49,945 돌파 여부와 $50,000 안착 가능성을 주시해야 합니다. 하방으로는 24시간 저점인 $48,967 이탈 시 추가 기술적 매도세가 출회될 수 있어 거시 금리 이슈와 함께 리스크 관리가 필요합니다."
         },
         "highlights": [
-          "비트코인 4만9,244달러 기록, 24시간 변동률 +0.55%",
-          "공포·탐욕 지수 16으로 극단적 공포 국면 지속",
-          "연준 인사들의 AI 유발 인플레이션 및 고금리 유지 경고"
+          "비트코인 24시간 범위 $48,967 ~ $49,945 및 공포지수 16(극심한 공포)",
+          "미국 근원 인플레이션 3년래 최고치 달성 및 연준 위원들의 긴축적 발언",
+          "일본은행의 금리 인상 및 중국 채권 수익률 하락 등 글로벌 거시 악재 연계"
         ],
-        "outlook": "거시경제적 인플레이션 압력과 고금리 우려가 상존하는 가운데, 비트코인은 단기 박스권 내에서 엄격한 리스크 관리와 지지선 테스트를 이어갈 것으로 전망됩니다."
+        "outlook": "거시경제적 인플레이션 압력과 연준의 긴축 기조 재확인이 위험 자산의 강한 반등을 억제하고 있습니다. 향후 6~24시간 동안 $50,000 회복 여부가 단기 방향성을 결정짓는 분수령이 될 것입니다."
       },
       "en": {
-        "title": "Bitcoin Defends $49K Amid Extreme Fear and Macro Pressures",
-        "summary": "Bitcoin traded near $49,244 with the Fear & Greed Index lingering at 16 in Extreme Fear. Persistent core inflation acceleration and Federal Reserve warnings regarding AI-driven price pressures continue to shape the macro landscape.",
+        "title": "Bitcoin Struggles Near $49.7K Amid Extreme Fear and Macro Headwinds",
+        "summary": "Bitcoin trades at $49,755 amid severe market anxiety, highlighted by a Fear & Greed Index reading of 16. Accelerating US core inflation and hawkish Fed signaling on AI-driven price pressures continue to weigh on crypto sentiment.",
         "analysis": {
-          "keyEvents": "Bitcoin posted a modest 0.55% gain over the last 24 hours, moving within a tight range between $48,688 and $49,734. Market participants weighed historical findings dismissing the reliability of a traditional 'Santa rally' alongside broader crypto sector developments.",
-          "macroLink": "US core inflation accelerated to a three-year high, while New York Fed President Williams and Chicago Fed's Goolsbee warned that AI-driven inflation will likely require higher interest rates. Globally, Japan hiked rates to a 31-year high amidst surging core inflation, and China's record-low bond yields added to broader stagnation concerns.",
-          "watchPoints": "Monitor whether the $48,688 support level holds during potential intraday pullbacks and watch for tests toward the $49,734 resistance. Traders should remain cautious of volatility driven by persistent inflation anxieties and extreme market sentiment."
+          "keyEvents": "Bitcoin is trading at $49,755 (+0.9% over 24h) within a daily range of $48,967 to $49,945. An 11-year historical review debunking the traditional 'Santa rally' narrative coincides with extreme market fear lingering at 16/100.",
+          "macroLink": "US core inflation accelerated to a 3-year high, while NY Fed President Williams and Chicago Fed President Goolsbee warned that AI expansion presents upside inflation risks requiring higher rates. Concurrently, Japan raised interest rates to a 31-year high while China's bond yields signal structural economic stagnation.",
+          "watchPoints": "Monitor whether BTC can clear immediate resistance at $49,945 to retest $50,000. On the downside, a breach below the 24-hour low of $48,967 could trigger intensified technical selling."
         },
         "highlights": [
-          "BTC spot trading at $49,244 with a 24h range of $48,688-$49,734",
-          "Fear & Greed Index remains deeply entrenched at 16 (Extreme Fear)",
-          "Fed officials signal higher rates amid AI-driven inflation risks"
+          "BTC rangebound between $48,967 and $49,945 with Extreme Fear (16/100)",
+          "US core inflation hits 3-year high alongside hawkish Fed comments on AI inflation",
+          "BOJ rate hike to 31-year high and Chinese economic stagnation fears add macro friction"
         ],
-        "outlook": "With macroeconomic headwinds and sticky inflation concerns dominating, Bitcoin is expected to consolidate within its immediate range while market participants evaluate risk appetite."
+        "outlook": "Macroeconomic headwinds stemming from persistent inflation metrics and international policy tightening limit upside momentum. Technical levels around $48,967 and $50,000 remain vital over the next 6 to 24 hours."
       },
       "ja": {
-        "title": "ビットコイン4万9千ドル近辺で推移、極端な恐怖感とマクロ要因を警戒",
-        "summary": "ビットコインは4万9,244ドル付近で小幅に推移し、恐怖貪欲指数は16の「極端な恐怖」を記録しています。コアインフレの加速や米連銀関係者によるAI主導型インフレへの警告が、マクロ経済の重荷となっています。",
+        "title": "ビットコイン49,700ドル台で推移、極度の恐怖感とインフレ懸念が重荷",
+        "summary": "ビットコインは49,755ドル付近で小幅に推移していますが、 Fear & Greed 指数は16（極度の恐怖）を示しています。米国のコアインフレ加速とFRB高官による警戒発言が上値を抑える展開です。",
         "analysis": {
-          "keyEvents": "過去24時間のビットコインは4万8,688ドルから4万9,734ドルのレンジ内で推移し、0.55%高の4万9,244ドルを記録しました。市場では「サンタクロース・ラリー」の神話に対する懐疑論が示される中、慎重なムードが広がっています。",
-          "macroLink": "米国のコアインフレ率が3年ぶりの高水準に加速し、ニューヨーク連銀のウィリアムズ総裁やシカゴ連銀のグールズビー総裁がAI主導のインフレによる高金利継続の必要性を警告しました。一方、日本が31年ぶりの高水準へ利上げを実施するなど、グローバルな金融政策の動向がリスク資産に影響を与えています。",
-          "watchPoints": "今後6〜24時間は、4万8,688ドルのサポートライン維持と4万9,734ドルのレジスタンス突破の動きに注目が必要です。極端な恐怖心理が続く中でのボラティリティ拡大に警戒が求められます。"
+          "keyEvents": "ビットコインは過去24時間で48,967ドルから49,945ドルのレンジで取引され、現在は49,755ドル（+0.9%）となっています。過去11年の検証でサンタラリーの再現性が疑問視される中、市場の心理指標は16と極度の恐怖水準にとどまっています。",
+          "macroLink": "FRBが重視する米コアインフレ率が3年ぶりの高水準に加速し、ニューヨーク連銀のウィリアムズ総裁やシカゴ連銀のグールズビー総裁がAI普及に伴うインフレリスクを警告しました。さらに日銀が31年ぶりの高水準へ利上げを実施し、中国の国債利回り低下が停滞懸念を強めています。",
+          "watchPoints": "直近高値の49,945ドルを上抜けて50,000ドル台を回復できるかが焦点です。一方、直近安値の48,967ドルを割り込んだ場合、下押し圧力が強まる可能性に注意が必要です。"
         },
         "highlights": [
-          "BTC現物価格は4万9,244ドル、24時間変動率は+0.55%",
-          "恐怖貪欲指数は16（極端な恐怖）で低迷",
-          "FRB高官がAI起因のインフレと高金利長期化を警告"
+          "BTCは48,967〜49,945ドルのレンジ推移、極度の恐怖（16）が継続",
+          "米コアインフレ率が3年ぶり高水準、FRB高官がAIによるインフレ拡大を懸念",
+          "日銀の追加利上げや中国経済の停滞懸念などマクロ環境が不透明感を増幅"
         ],
-        "outlook": "マクロ経済のインフレ圧力と金利懸念が意識される中、ビットコインは当面狭いレンジ内での値動きと慎重な地合いが続くと予想されます。"
+        "outlook": "インフレ再燃リスクとグローバルな金融引き締め懸念がリスク資産の反発力を削いでいます。今後6〜24時間は49,945ドル周辺の攻防と主要マクロ指標の動向が鍵となります。"
       },
       "zh": {
-        "title": "比特币于4.9万美元附近窄幅震荡，极度恐慌情绪与宏观压力并存",
-        "summary": "比特币现报49,244美元，恐慌与贪婪指数维持在16的极度恐慌水平。核心通胀加速以及美联储官员对AI驱动型通胀的警告，持续对宏观市场构成压力。",
+        "title": "比特币徘徊于4.97万美元 极度恐慌与宏观通胀压力笼罩市场",
+        "summary": "比特币报49,755美元，在极度恐慌（指数16）的情绪中维持窄幅震荡。美国核心通胀创三年新高以及美联储官员对AI驱动通胀的警告，持续压制加密资产的上行空间。",
         "analysis": {
-          "keyEvents": "在过去24小时内，比特币在48,688美元至49,734美元的区间内波动，录得0.55%的微幅涨幅至49,244美元。市场对所谓的“圣诞老人行情”持审慎态度，整体交投情绪偏向观望。",
-          "macroLink": "美国核心通货膨胀率加速至三年新高，纽约联储主席威廉姆斯和芝加哥联储主席古尔斯比均警告称，人工智能驱动的通胀可能需要更高的利率来抑制。与此同时，日本加息至31年来的最高水平，中国创纪录的低债券收益率也加剧了市场对全球经济走向的担忧。",
-          "watchPoints": "在未来6至24小时内，需重点关注48,688美元支撑位的有效性以及能否再次试探49,734美元阻力位。在极端恐慌情绪下，应警惕宏观消息面引发的盘面波动。"
+          "keyEvents": "比特币过去24小时在48,967美元至49,945美元之间波动，现报49,755美元（微涨0.9%）。历史11年数据显示“圣诞拉升”并非必然规律，市场情绪仍处于16的极度恐慌区间。",
+          "macroLink": "美联储偏爱的指标显示美国核心通胀率加速升至三年高位，纽约联储主席威廉姆斯及芝加哥联储主席古尔斯比警告AI拓展可能带来持久通胀压力。同时，日本央行加息至31年新高，中国国债收益率创新低引发停滞担忧，宏观流动性环境承压。",
+          "watchPoints": "上方需关注24小时高点49,945美元及50,000美元大关的阻力力度；下方若跌破24小时低点48,967美元，可能引发进一步的技术性抛盘。"
         },
         "highlights": [
-          "比特币现货价格报49,244美元，24小时涨幅0.55%",
-          "恐慌与贪婪指数录得16，维持极度恐慌状态",
-          "美联储官员发出AI引发通胀及维持高利率的警告"
+          "BTC维持在48,967-49,945美元区间，恐慌与贪婪指数达16（极度恐慌）",
+          "美国核心通胀创三年新高，美联储官员指AI加剧通胀风险",
+          "日本央行加息至31年新高，中国经济停滞担忧加剧全球宏观阻力"
         ],
-        "outlook": "在宏观通胀压力与高利率担忧的主导下，预计比特币短期内将在现有区间内蓄势震荡，市场风险偏好仍受压制。"
+        "outlook": "通胀反弹风险与全球政策收紧前景压制了资本市场的风险偏好。预计在接下来的6至24小时内，比特币将继续围绕48,967至49,945美元的关键位进行多空博弈。"
       }
     }
   }
