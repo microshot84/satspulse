@@ -1,6 +1,135 @@
 {
-  "updatedAt": "2026-12-28T11:30:41.932Z",
+  "updatedAt": "2026-12-28T17:29:40.494Z",
   "briefings": [
+    {
+      "id": "2026-12-29-0229",
+      "slug": "2026-12-29-0229",
+      "permalink": "/briefings/2026-12-29-0229/",
+      "publishedAt": "2026-12-28T17:29:40.494Z",
+      "date": "2026-12-29",
+      "timeKst": "02:29 KST",
+      "session": {
+        "en": "US Close Briefing",
+        "ko": "미국장 마감 브리핑",
+        "ja": "米国市場クローズ速報",
+        "zh": "美股收盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 48635,
+        "change24h": -2.53,
+        "low24h": 47676,
+        "high24h": 50419,
+        "fngVal": 13,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 50419,
+        "resistance1": 49500,
+        "support1": 47676,
+        "support2": 46500
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
+          "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
+          "category": "btc"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
+          "url": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "category": "btc"
+        },
+        {
+          "source": "Decrypt",
+          "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+          "url": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash",
+          "category": "btc"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Finance",
+          "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+          "category": "macro"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "U.S. launches military strike on Cuba. Bitcoin and gold drop",
+          "url": "https://www.coindesk.com/markets/2026/12/28/u-s-attacks-cuba-bitcoin-and-gold-drop",
+          "category": "btc"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 48.6K$ 대치: 마운트곡스 물량 이동과 지자기적 불확실성",
+          "summary": "마운트곡스의 약 16.6억 달러 규모 비트코인 이동과 미국의 쿠바 군사 공격 등 지정학적 리스크가 겹치며 비트코인이 48,635달러선까지 하락했습니다. 공포·탐욕 지수가 13(극단적 공포)을 기록한 가운데, 마이크로스트래티지의 매수 중단과 미 근원 인플레이션 가속화가 시장 압박을 가중시키고 있습니다.",
+          "analysis": {
+            "keyEvents": "파산한 암호화폐 거래소 마운트곡스(Mt. Gox)가 6개월간의 침묵을 깨고 지갑 내 남아있던 16.6억 달러 상당의 비트코인 묶음을 전격 이동시키며 시장 공급 과잉 우려를 자극했습니다. 동시에 비트코인 최대 보유 기업인 마이크로스트래티지가 3억 달러의 자금을 조달했음에도 비트코인 추가 매수를 중단하고 2억 4,300만 달러 규모의 자사주(STRC) 매입을 집행하면서 매수세 공백이 발생했습니다.",
+            "macroLink": "미국의 쿠바 군사 공격으로 지정학적 긴장이 고조되며 금과 함께 비트코인 등 위험 자산 전반에서 자금이 유출되었습니다. 미 연준이 주시하는 핵심 인플레이션 지표가 3년 만에 최고치를 기록하고, 트럼프 대통령의 연준 비판과 금리 인하 요구에도 불구하고 매파적 통화정책 장기화 우려가 증시와 코인 시장을 압박하고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 24시간 저점인 47,676달러 지지 여부가 핵심 기술적 관전 포인트입니다. 47.6K달러 하향 이탈 시 46,500달러선까지 추가 투매가 발생할 수 있으며, 49,500달러선을 신속히 회복해야 단기 기술적 반등의 발판을 마련할 수 있습니다."
+          },
+          "highlights": [
+            "마운트곡스, 6개월 만에 16.6억 달러 상당 비트코인 지갑 이동",
+            "미국의 쿠바 군사 공격 및 인플레이션 가속화로 거시 불안감 고조",
+            "공포·탐욕 지수 13 기록, 마이크로스트래티지 추가 BTC 매수 일시 중단"
+          ],
+          "outlook": "마운트곡스의 잔여 물량 출하 우려와 지정학적 불확실성이 지속되는 한 단기 변동성 확대는 불가피합니다. 시장 참가자들은 핵심 인플레이션 추이와 미 연준의 금리 신호 변화를 주시하며 신중한 대응을 이어갈 것으로 보입니다."
+        },
+        "en": {
+          "title": "Bitcoin Tests $48.6K Amid $1.66B Mt. Gox Transfer and Macro Geopolitical Stress",
+          "summary": "Bitcoin traded down to $48,635 following a massive $1.66 billion Bitcoin transfer from Mt. Gox wallets and heightened geopolitical tension from U.S. strikes on Cuba. With the Fear & Greed Index plunging to 13 (Extreme Fear), market sentiment remains under severe pressure alongside MicroStrategy's pause in BTC acquisitions.",
+          "analysis": {
+            "keyEvents": "Defunct exchange Mt. Gox ended six months of inactivity by transferring $1.66 billion worth of Bitcoin, nearly emptying its wallet balance and sparking fears of immediate market saturation. Adding to sell-side dominance, Strategy paused its Bitcoin buying spree despite raising $300 million, redirecting $243 million toward buying back its own STRC shares instead.",
+            "macroLink": "Geopolitical escalation following U.S. military strikes on Cuba triggered liquidations across equities and digital assets. Simultaneously, U.S. core inflation accelerated to a three-year high, compounding hawkish Federal Reserve expectations despite public calls from Donald Trump demanding rate cuts and labeling the central bank a key obstacle.",
+            "watchPoints": "Traders must monitor immediate support at the 24-hour low of $47,676 over the next 6 to 24 hours. A breakdown below this level opens risk toward $46,500, while a recovery above $49,500 is required to neutralize short-term downside momentum."
+          },
+          "highlights": [
+            "Mt. Gox transfers $1.66B in BTC, ending 6-month wallet inactivity",
+            "US military strike on Cuba and 3-year high core inflation weigh on risk assets",
+            "Crypto Fear & Greed Index drops to 13 (Extreme Fear) as Strategy pauses BTC buys"
+          ],
+          "outlook": "The confluence of supply overhang from Mt. Gox and broader macroeconomic friction suggests sustained downside risk in the immediate term. Institutional flows are expected to remain defensive until geopolitical clarification and Fed policy path visibility improve."
+        },
+        "ja": {
+          "title": "ビットコイン48.6Kドル台に下落：Mt. Goxの16.6億ドル移動と地政学リスク",
+          "summary": "Mt. Goxによる16.6億ドル相当のビットコイン移動と米国のキューバ攻撃という地政学リスクが重なり、BTCは48,635ドルまで下落しました。 Fear & Greed指数が13（極度の恐怖）を示す中、マイクロストラテジーの購入停止やコアインフレの加速が上値を抑えています。",
+          "analysis": {
+            "keyEvents": "破綻した暗号資産取引所Mt. Goxが6ヶ月間の沈黙を破り、保有する16.6億ドル相当のビットコインを移動させたことで、売却圧力への懸念が急増しました。さらに、MicroStrategyが3億ドルを調達したにもかかわらずビットコインの追加購入を見送り、2億4300万ドルの自社株買い（STRC）を優先したことが市場の心理的重荷となっています。",
+            "macroLink": "米国のキューバに対する軍事打撃により地政学的緊張が高まり、金や株式市場とともにリスク資産全般から資金が流出しました。また、FRBが重視する米コアインフレ指標が3年ぶりの高水準に加速したことで、利下げ観測が後退しマクロ環境の悪化が続いています。",
+            "watchPoints": "今後6〜24時間の注目点は24時間安値である47,676ドルのサポートラインです。ここを割り込んだ場合は46,500ドル付近までの下落が警戒される一方、短期的な強気転換には49,500ドル台の奪還が必要です。"
+          },
+          "highlights": [
+            "Mt. Goxが16.6億ドル相当のBTCを移動、保有資産の大部分を動かす",
+            "米国のキューバ軍事打撃とコアインフレ加速がリスク資産に打撃",
+            "Fear & Greed指数は「極度の恐怖(13)」へ下落、Strategyは購入一時停止"
+          ],
+          "outlook": "Mt. Goxの潜在的な売り圧力とマクロ経済の緊張が続く中、短期的にはボラティリティの高い推移が予想されます。FRBの金利政策や地政学的動向の沈静化を見極める展開が続く見込みです。"
+        },
+        "zh": {
+          "title": "门头沟16.6亿美元大额转移与地缘危机重创 比特币下探48.6K美元",
+          "summary": "受Mt. Gox转移16.6亿美元比特币以及美国对古巴军事打击引发的避险情绪影响，比特币下探至48,635美元。恐慌与贪婪指数跌至13（极度恐慌），配合MicroStrategy暂停增持BTC及美国核心通胀加速，加密市场短期承压显著。",
+          "analysis": {
+            "keyEvents": "已破产交易所Mt. Gox打破长达六个月的沉寂，将其钱包中价值约16.6亿美元的比特币大额转移，引发市场对清算抛压的强烈担忧。与此同时，MicroStrategy在筹集3亿美元后选择暂停购买比特币，转而斥资2.43亿美元回购其STRC股票，使得市场失去了关键的多头支撑。",
+            "macroLink": "美国对古巴发动军事打击加剧了地缘政治局势，导致包括比特币和美股在内的风险资产同步回落。此外，美联储青睐的美国核心通胀率创下三年新高，尽管特朗普呼吁降息并指责美联储，但长期高利率预期继续压制宏观流动性。",
+            "watchPoints": "未来6至24小时内，需重点关注24小时低点47,676美元的支撑力度。若跌破该位置，恐下探至46,500美元区间；多头需迅速收复49,500美元阻力位方能缓解短期下行趋势。"
+          },
+          "highlights": [
+            "Mt. Gox转移16.6亿美元BTC，几乎清空其残余钱包",
+            "美军对古巴发动空袭且核心通胀率创三年新高，加剧宏观避险情绪",
+            "恐慌与贪婪指数降至13（极度恐慌），MicroStrategy暂停买入BTC"
+          ],
+          "outlook": "Mt. Gox潜在抛售压力与地缘宏观不确定性交织，短期内市场将维持高波动性与弱势震荡格局。投资者正在密切关注美联储后续政策信号及地缘局势的发展。"
+        }
+      }
+    },
     {
       "id": "2026-12-28-2030",
       "slug": "2026-12-28-2030",
