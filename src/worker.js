@@ -222,6 +222,244 @@ async function handleFxHistory(request, ctx) {
   return res;
 }
 
+const KIMP_HISTORY_TTL = 7200;
+const KIMP_HISTORY_CACHE_CONTROL = `public, max-age=600, s-maxage=${KIMP_HISTORY_TTL}`;
+const KIMP_UPBIT_BATCH_DELAY_MS = 300;
+const KIMP_UPBIT_RETRY_DELAY_MS = 400;
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const round2 = (v) => Math.round(v * 100) / 100;
+
+function parseKimpHistoryDays(searchParams) {
+  const raw = searchParams.get('days');
+  if (raw === null || raw === '') return { days: 90 };
+  if (raw === '90') return { days: 90 };
+  if (raw === '365') return { days: 365 };
+  return { error: 'invalid_days' };
+}
+
+async function fetchUpbitCandleBatch(url) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetch(url, {
+        signal: AbortSignal.timeout(5000),
+        headers: { accept: 'application/json', 'User-Agent': UA },
+      });
+      if (r.status === 429 && attempt === 0) {
+        await sleep(KIMP_UPBIT_RETRY_DELAY_MS);
+        continue;
+      }
+      if (!r.ok) return null;
+      const data = await r.json();
+      return Array.isArray(data) ? data : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  return null;
+}
+
+function addUpbitCandlesToMap(map, candles) {
+  for (const c of candles) {
+    const day = String((c && c.candle_date_time_utc) || '').slice(0, 10);
+    const krw = num(c && c.trade_price);
+    if (ISO_DATE_RE.test(day) && krw > 0 && !map.has(day)) {
+      map.set(day, krw);
+    }
+  }
+}
+
+async function fetchUpbitKrwHistory(days) {
+  const map = new Map();
+  if (days === 90) {
+    const batch = await fetchUpbitCandleBatch('https://api.upbit.com/v1/candles/days?market=KRW-BTC&count=95');
+    if (!batch || !batch.length) return null;
+    addUpbitCandlesToMap(map, batch);
+    return map.size >= 80 ? { source: 'upbit', map } : null;
+  }
+
+  const batch1 = await fetchUpbitCandleBatch('https://api.upbit.com/v1/candles/days?market=KRW-BTC&count=200');
+  if (!batch1 || !batch1.length) return null;
+  addUpbitCandlesToMap(map, batch1);
+
+  const oldest = batch1[batch1.length - 1];
+  const rawTo = oldest && oldest.candle_date_time_utc ? String(oldest.candle_date_time_utc) : '';
+  if (!rawTo) return null;
+  const to = rawTo.endsWith('Z') ? rawTo : `${rawTo}Z`;
+
+  await sleep(KIMP_UPBIT_BATCH_DELAY_MS);
+  const batch2 = await fetchUpbitCandleBatch(
+    `https://api.upbit.com/v1/candles/days?market=KRW-BTC&count=175&to=${encodeURIComponent(to)}`
+  );
+  if (batch2 && batch2.length) {
+    addUpbitCandlesToMap(map, batch2);
+  }
+  return map.size >= 350 ? { source: 'upbit', map } : null;
+}
+
+async function fetchBithumbKrwHistory() {
+  try {
+    const j = await getJson('https://api.bithumb.com/public/candlestick/BTC_KRW/24h', 6000, { 'User-Agent': UA });
+    if (!j || !Array.isArray(j.data)) return null;
+    const map = new Map();
+    for (const row of j.data) {
+      if (!Array.isArray(row) || row.length < 3) continue;
+      const ms = Number(row[0]);
+      const close = num(row[2]);
+      if (Number.isFinite(ms) && ms > 0 && close > 0) {
+        map.set(formatIsoDateUtc(ms), close);
+      }
+    }
+    return map.size >= 20 ? { source: 'bithumb', map } : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function fetchKrwHistory(days) {
+  const upbit = await fetchUpbitKrwHistory(days);
+  if (upbit) return upbit;
+  const bithumb = await fetchBithumbKrwHistory();
+  if (bithumb && bithumb.map.size >= (days === 365 ? 350 : 20)) return bithumb;
+  return null;
+}
+
+async function fetchBinanceUsdHistory(days) {
+  const limit = days === 365 ? 375 : 100;
+  const minCount = days === 365 ? 350 : 20;
+  const sources = [
+    { name: 'binance', url: `https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=${limit}` },
+    { name: 'binance.vision', url: `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=${limit}` },
+    { name: 'binance.us', url: `https://api.binance.us/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=${limit}` },
+  ];
+  for (const src of sources) {
+    try {
+      const arr = await getJson(src.url, 5000, { 'User-Agent': UA });
+      if (!Array.isArray(arr)) continue;
+      const map = new Map();
+      for (const k of arr) {
+        if (!Array.isArray(k) || k.length < 5) continue;
+        const ms = Number(k[0]);
+        const close = num(k[4]);
+        if (Number.isFinite(ms) && ms > 0 && close > 0) {
+          map.set(formatIsoDateUtc(ms), close);
+        }
+      }
+      if (map.size >= minCount) return { source: src.name, map };
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function handleKimpHistory(request, ctx) {
+  const url = new URL(request.url);
+  const parsed = parseKimpHistoryDays(url.searchParams);
+  if (parsed.error) {
+    return fxHistoryJsonResponse({ ok: false, error: parsed.error, series: [] }, 400, 'no-store');
+  }
+
+  const { days } = parsed;
+  const cache = caches.default;
+  const key = new Request(`${url.origin}/api/kimp-history?days=${days}`, { method: 'GET' });
+  const hit = await cache.match(key);
+  if (hit) return hit;
+
+  const now = new Date();
+  const todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const to = formatIsoDateUtc(todayMs);
+  const from = formatIsoDateUtc(todayMs - (days + 14) * DAY_MS);
+
+  const [krwRes, usdRes, fxUpstream] = await Promise.all([
+    fetchKrwHistory(days),
+    fetchBinanceUsdHistory(days),
+    fetchFxHistoryUpstream(from, to),
+  ]);
+
+  if (!krwRes || !usdRes || !fxUpstream) {
+    return fxHistoryJsonResponse(
+      { ok: false, error: 'upstream_unavailable', days, series: [] },
+      200,
+      'no-store'
+    );
+  }
+
+  const fxRates = fxUpstream.rates;
+  const fxDates = Object.keys(fxRates).sort();
+  if (!fxDates.length) {
+    return fxHistoryJsonResponse(
+      { ok: false, error: 'upstream_unavailable', days, series: [] },
+      200,
+      'no-store'
+    );
+  }
+
+  const getNearestFx = (day) => {
+    if (fxRates[day] && fxRates[day].KRW) return fxRates[day].KRW;
+    for (let i = fxDates.length - 1; i >= 0; i--) {
+      if (fxDates[i] <= day && fxRates[fxDates[i]] && fxRates[fxDates[i]].KRW) {
+        return fxRates[fxDates[i]].KRW;
+      }
+    }
+    return fxRates[fxDates[0]].KRW;
+  };
+
+  const sortedDates = Array.from(krwRes.map.keys()).sort();
+  const points = [];
+  for (const date of sortedDates) {
+    const krw = krwRes.map.get(date);
+    const usd = usdRes.map.get(date);
+    const fx = getNearestFx(date);
+    if (krw > 0 && usd > 0 && fx > 0) {
+      const prem = (krw / (usd * fx) - 1) * 100;
+      if (Number.isFinite(prem) && prem > -15 && prem < 40) {
+        points.push({
+          date,
+          prem: round2(prem),
+          krw: Math.round(krw),
+          usd: round2(usd),
+          fx: round2(fx),
+        });
+      }
+    }
+  }
+
+  const series = points.slice(-days);
+  if (series.length < 20) {
+    return fxHistoryJsonResponse(
+      { ok: false, error: 'upstream_unavailable', days, series: [] },
+      200,
+      'no-store'
+    );
+  }
+
+  let sum = 0;
+  let min = Infinity;
+  let max = -Infinity;
+  for (const item of series) {
+    sum += item.prem;
+    if (item.prem < min) min = item.prem;
+    if (item.prem > max) max = item.prem;
+  }
+
+  const res = fxHistoryJsonResponse(
+    {
+      ok: true,
+      days,
+      source: `${krwRes.source}+${usdRes.source}+${fxUpstream.source}`,
+      series,
+      stats: {
+        avg: round2(sum / series.length),
+        min: round2(min),
+        max: round2(max),
+      },
+    },
+    200,
+    KIMP_HISTORY_CACHE_CONTROL
+  );
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -229,7 +467,7 @@ export default {
       if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
       return handleMarketLive(request, ctx);
     }
-    if (url.pathname === '/api/fx-history') {
+    if (url.pathname === '/api/fx-history' || url.pathname === '/api/kimp-history') {
       if (request.method === 'OPTIONS') {
         return new Response(null, {
           status: 204,
@@ -249,7 +487,9 @@ export default {
           },
         });
       }
-      return handleFxHistory(request, ctx);
+      return url.pathname === '/api/fx-history'
+        ? handleFxHistory(request, ctx)
+        : handleKimpHistory(request, ctx);
     }
     return env.ASSETS.fetch(request);
   },
