@@ -12,8 +12,7 @@
   <script>(function(){try{var t=localStorage.getItem('sp_theme')==='dark'?'dark':'light',d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='dark'?'dark':'light only';var mc=document.getElementById('meta-color-scheme'),mt=document.getElementById('meta-theme-color');if(mc)mc.setAttribute('content',t==='dark'?'dark':'light only');if(mt)mt.setAttribute('content',t==='dark'?'#0B0E14':'#FFFFFF');}catch(e){}})();</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695"
      crossorigin="anonymous"></script>
-<style>.ad-slot, .ad-placeholder { display: none !important; }    :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
-  </style>
+  <style>:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }</style>
   <title>SatsPulse — 실시간 비트코인 대시보드 · 김치프리미엄 · 시장 브리핑</title>
   <meta name="naver-site-verification" content="e79098995f21bea1d3910b74cd85fd2cdf889e6c" />
   <!-- SEO & Canonical (satspulse.net) -->
@@ -696,34 +695,6 @@
     }
     .chart-tooltip .tt-time { font-size: 10px; color: #9CA3AF; font-family: var(--font-mono); }
     .chart-tooltip .tt-price { font-size: 13px; font-weight: 700; font-family: var(--font-mono); }
-
-    /* ==================== ADSENSE SLOT ==================== */
-    .ad-slot {
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      padding: 16px;
-      text-align: center;
-      color: var(--text-soft);
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-    .ad-slot.rect { min-height: 220px; }
-    .ad-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
 
     /* ==================== MARKET CAP SECTION ==================== */
     .duel-grid {
@@ -2832,13 +2803,6 @@
         </div>
       </section>
 
-      <!-- ADSENSE SLOT 1: LEADERBOARD -->
-      <!-- Google AdSense: Replace inner content with your <ins class="adsbygoogle"> unit after approval -->
-      <div class="ad-slot" aria-label="Advertisement">
-        <span class="ad-tag" data-i18n="adLabel">Advertisement</span>
-        <span data-i18n="adSlot1Desc">Responsive Horizontal Banner Slot (728×90)</span>
-      </div>
-
       <!-- SECTION 2: LIVE GLOBAL ASSET MARKET CAP RANKING -->
       <section id="marketcap" class="card card-pad" style="scroll-margin-top: 80px;">
         <div class="section-head">
@@ -3264,12 +3228,6 @@
               <div class="kv-row sep"><span data-i18n="schedLastLabel">최근 발행</span><strong class="tabular" id="sched-last">--</strong></div>
             </div>
           </div>
-
-          <!-- ADSENSE SLOT 3: SIDEBAR RECTANGLE -->
-          <div class="ad-slot rect" aria-label="Advertisement">
-            <span class="ad-tag" data-i18n="adLabel">Advertisement</span>
-            <span data-i18n="adSlot3Desc">Sidebar Rectangle Slot (300×250)</span>
-          </div>
         </aside>
       </section>
 
@@ -3286,7 +3244,7 @@
         <div class="weekly-spotlight-body" id="weekly-spotlight-body">
           <div>
             <h3 id="weekly-latest-title" data-i18n="weeklyEmptyTitle">주간 비트코인 · 거시경제 심층 리캡 준비 중</h3>
-            <p id="weekly-latest-summary" data-i18n="weeklyEmptyDesc">매주 일요일 밤, 지난 7일간 누적된 6시간 브리핑 데이터를 종합 분석해 4개 국어 장문 결산 리포트와 개별 검색 페이지를 자동 발행합니다.</p>
+            <p id="weekly-latest-summary" data-i18n="weeklyEmptyDesc">매주 일요일 밤, 지난 7일간 누적된 6시간 시장 브리핑 데이터를 종합 분석해 4개 국어 장문 결산 리포트와 개별 검색 페이지를 발행합니다.</p>
             <div class="weekly-stats-pills hidden" id="weekly-stats-pills"></div>
           </div>
           <div class="weekly-actions">
@@ -4051,7 +4009,6 @@
         kpiFng: 'Fear & Greed', kpiDom: 'BTC Dominance', kpiMacroEn: 'GLOBAL MACRO · DXY', kpiJaAth: 'JPY ATH Position', kpiZhAsia: 'Asia Session & Liquidity',
         chartTitle: 'Price Trend', chartSubtitle: 'Interactive spot price history (USD)',
         chartLoading: 'Loading real-time chart...',
-        adLabel: 'Advertisement', adSlot1Desc: 'Responsive Horizontal Banner Slot (728×90)', adSlot2Desc: 'In-Article Native Ad Slot', adSlot3Desc: 'Sidebar Rectangle Slot (300×250)',
         mcapTitle: 'Global Asset Market Cap Ranking',
         mcapSubtitle: 'Live Bitcoin market cap ranked against Gold, Silver, Copper, Nasdaq giants, and Elon Musk.',
         mcapStanding: 'Bitcoin Live Standing',
@@ -4161,7 +4118,6 @@
         kpiFng: '공포 · 탐욕 지수', kpiDom: 'BTC 도미넌스', kpiMacroEn: 'GLOBAL MACRO · DXY', kpiJaAth: '円建て ATH 比較', kpiZhAsia: '亚洲盘 · 流动性',
         chartTitle: '가격 추세 차트', chartSubtitle: '기간별 비트코인 현물 가격 흐름 (USD)',
         chartLoading: '실시간 차트 데이터 불러오는 중...',
-        adLabel: '광고', adSlot1Desc: '반응형 가로 배너 슬롯 (728×90)', adSlot2Desc: '본문 내 네이티브 광고 슬롯', adSlot3Desc: '사이드바 사각형 슬롯 (300×250)',
         mcapTitle: '글로벌 자산 시가총액 순위',
         mcapSubtitle: '금·은·구리, 주요 나스닥 주식 및 일론 머스크 순자산과 비트코인 실시간 시총을 비교합니다.',
         mcapStanding: '비트코인 실시간 위치',
@@ -4271,7 +4227,6 @@
         kpiFng: '恐怖・強欲指数', kpiDom: 'BTCドミナンス', kpiMacroEn: 'GLOBAL MACRO · DXY', kpiJaAth: '円建て ATH 比較', kpiZhAsia: '亚洲盘 · 流动性',
         chartTitle: '価格トレンド', chartSubtitle: '期間別ビットコイン現物価格推移 (USD)',
         chartLoading: 'チャートデータを読み込み中...',
-        adLabel: '広告', adSlot1Desc: 'レスポンシブ横型バナー枠 (728×90)', adSlot2Desc: '記事内ネイティブ広告枠', adSlot3Desc: 'サイドバー広告枠 (300×250)',
         mcapTitle: '世界資産 時価総額ランキング',
         mcapSubtitle: '金・銀・銅、主要ナスダック株、イーロン・マスク純資産とBTC時価総額をリアルタイム比較。',
         mcapStanding: 'ビットコイン現在位置',
@@ -4381,7 +4336,6 @@
         kpiFng: '恐惧与贪婪', kpiDom: 'BTC 市占率', kpiMacroEn: 'GLOBAL MACRO · DXY', kpiJaAth: '円建て ATH 比較', kpiZhAsia: '亚洲盘 · 流动性',
         chartTitle: '价格趋势图', chartSubtitle: '比特币现货历史价格走势 (USD)',
         chartLoading: '正在加载实时图表...',
-        adLabel: '广告', adSlot1Desc: '自适应横幅广告位 (728×90)', adSlot2Desc: '文章内嵌原生广告位', adSlot3Desc: '侧边栏矩形广告位 (300×250)',
         mcapTitle: '全球资产市值实时排行',
         mcapSubtitle: '将比特币实时市值与黄金、白银、铜、纳斯达克巨头及马斯克净资产进行对比。',
         mcapStanding: '比特币实时排名',
@@ -6723,10 +6677,6 @@
         ${snapshotHtml}
         ${analysisHtml}
         ${highlightsHtml}
-        <div class="ad-slot" style="margin: 16px 0;" aria-label="Advertisement">
-          <span class="ad-tag">${esc(t.adLabel)}</span>
-          <span>${esc(t.adSlot2Desc)}</span>
-        </div>
         ${outlookHtml}
         ${sourcesHtml}
         ${relatedGuidesHtml}
