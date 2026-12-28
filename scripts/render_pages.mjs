@@ -87,8 +87,17 @@ const SHARED_CSS = `
   .nav-links a { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.15s ease; }
   .nav-links a:hover, .nav-links a.is-current { color: var(--btc-deep); }
   .nav-links a.is-current { font-weight: 800; }
-  .nav-dash-btn { padding: 4px 11px; border-radius: 999px; background: var(--btc-tint); border: 1px solid var(--btc-border); color: var(--btc-deep) !important; font-weight: 700 !important; }
-  .nav-dash-btn:hover { background: var(--btc); color: #FFFFFF !important; border-color: var(--btc); }
+  .brand-icon { display: block; flex-shrink: 0; border-radius: 22.65%; object-fit: cover; }
+  .brand-mini-icon { display: block; width: 17px; height: 17px; flex-shrink: 0; border-radius: 5px; object-fit: cover; align-self: center; }
+  .nav-about-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px !important; font-weight: 800 !important; color: var(--btc-deep) !important; background: var(--btc-tint); border: 1px solid var(--btc-border); transition: all 0.18s ease; }
+  .nav-about-pill:hover { background: var(--btc); border-color: var(--btc); color: #FFFFFF !important; }
+  footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 26px 0; margin-top: auto; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .footer-links a:hover { color: var(--btc-deep); }
+  .footer-disclaimer { margin: 14px 0 0; font-size: 11.5px; color: var(--text-soft); line-height: 1.6; }
+  @media (max-width: 1040px) { .nav-links { gap: 12px; } .nav-links a { font-size: 12.5px; } }
   .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
   .lang-btn { padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
@@ -214,6 +223,8 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
   const isBriefings = String(canonicalPath || '').startsWith('/briefings/');
   const isWeekly = String(canonicalPath || '').startsWith('/weekly/');
   const isKimchi = String(canonicalPath || '').startsWith('/kimchi-premium/');
+  const isDash = false;
+  const isAbout = false;
   const jsonLdTags = (jsonLdList || [])
     .map((obj) => `<script type="application/ld+json">${safeJsonForScript(obj)}</script>`)
     .join('\n  ');
@@ -268,13 +279,13 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
         <span>Sats<span class="brand-accent">Pulse</span></span>
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="/" class="nav-dash-btn" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/"${isDash ? ' class="is-current"' : ''}${isDash ? ' aria-current="page"' : ''} data-shell-i18n="dashNav">대시보드</a>
+        <a href="/kimchi-premium/"${isKimchi ? ' class="is-current"' : ''}${isKimchi ? ' aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
         <a href="/#tools" data-shell-i18n="tools">계산기</a>
-        <a href="/kimchi-premium/"${isKimchi ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
-        <a href="/briefings/"${isBriefings ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
-        <a href="/weekly/"${isWeekly ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
-        <a href="/about/" data-shell-i18n="about">SatsPulse란?</a>
+        <a href="/briefings/"${isBriefings ? ' class="is-current"' : ''}${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/"${isWeekly ? ' class="is-current"' : ''}${isWeekly ? ' aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/about/" class="nav-about-pill"${isAbout ? ' aria-current="page"' : ''}><img class="brand-mini-icon brand-icon-light" src="/brand-icon-light.png" width="17" height="17" alt="" decoding="async" /><img class="brand-mini-icon brand-icon-dark" src="/brand-icon-dark.png" width="17" height="17" alt="" decoding="async" /><span data-shell-i18n="about">SatsPulse란?</span></a>
       </nav>
       <div class="controls">
         <div class="lang-group" role="group" aria-label="Language">
@@ -291,14 +302,13 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
     </div>
     <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
       <div class="mobile-quick-track">
-        <a href="/" class="mobile-quick-chip" data-shell-i18n="dash">← 실시간 대시보드</a>
+        <a href="/" class="mobile-quick-chip${isDash ? ' active' : ''}"${isDash ? ' aria-current="page"' : ''} data-shell-i18n="dashNav">대시보드</a>
+        <a href="/kimchi-premium/" class="mobile-quick-chip${isKimchi ? ' active' : ''}"${isKimchi ? ' aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
         <a href="/#tools" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
-        <a href="/kimchi-premium/" class="mobile-quick-chip${isKimchi ? ' active' : ''}"${isKimchi ? ' aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/briefings/" class="mobile-quick-chip${isBriefings ? ' active' : ''}"${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
         <a href="/weekly/" class="mobile-quick-chip${isWeekly ? ' active' : ''}"${isWeekly ? ' aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
-        <a href="/#events" class="mobile-quick-chip" data-shell-i18n="events">일정 · 가이드</a>
-        <a href="/about/" class="mobile-quick-chip" data-shell-i18n="about">SatsPulse란?</a>
+        <a href="/about/" class="mobile-quick-chip${isAbout ? ' active' : ''}"${isAbout ? ' aria-current="page"' : ''} data-shell-i18n="about">SatsPulse란?</a>
       </div>
     </nav>
   </header>
@@ -308,9 +318,23 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
     </div>
   </main>
   <footer>
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <span>© 2026 SatsPulse · Bitcoin &amp; Macro Market Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          ${renderBrandIcon(24)}
+          <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
+          <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
+        </div>
+        <div class="footer-links">
+          <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>
+          <a href="/briefings/" data-shell-i18n="fBp">브리핑 아카이브</a>
+          <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a>
+          <a href="/#guide" data-shell-i18n="guide">지표 가이드</a>
+          <a href="/about/" data-shell-i18n="fAbout">서비스 소개 · 데이터 기준</a>
+          <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer" data-shell-i18n="disclaimer">SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.</p>
     </div>
   </footer>
   <script>
@@ -322,10 +346,10 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
     const SHELL_NAV_I18N = {
-      ko: { kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브' },
-      en: { kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points' },
-      ja: { kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング' },
-      zh: { kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档' }
+      ko: { dashNav: '대시보드', fBp: '브리핑 아카이브', fAbout: '서비스 소개 · 데이터 기준', guide: '지표 가이드', disclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.', kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브' },
+      en: { dashNav: 'Dashboard', fBp: 'Briefings Archive', fAbout: 'About & Data Standards', guide: 'Indicator Guides', disclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.', kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points' },
+      ja: { dashNav: 'ダッシュボード', fBp: 'ブリーフィング一覧', fAbout: 'サービス紹介・データ基準', guide: '指標ガイド', disclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。', kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング' },
+      zh: { dashNav: '总览', fBp: '简报归档', fAbout: '服务介绍 · 数据标准', guide: '指标指南', disclaimer: 'SatsPulse 综合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与财经媒体报道，仅为信息参考提供看板与市场简报，不构成任何投资建议。', kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档' }
     };
 
     const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };

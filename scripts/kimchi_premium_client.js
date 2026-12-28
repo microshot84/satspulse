@@ -6,6 +6,8 @@ const st = { krw: 0, usd: 0, fx: 0, src: 'upbit', liveOk: false, usedCache: fals
 function T(k) { const d = KPD[curLang] || KPD.ko; return d[k] != null ? d[k] : (KPD.ko[k] || ''); }
 function fInt(n) { return Math.round(n).toLocaleString('en-US'); }
 function fPct(n, d) { return (n >= 0 ? '+' : '') + n.toFixed(d == null ? 2 : d) + '%'; }
+function fFx(n) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function normIn() { return { krw: Math.round(st.krw), usd: Math.round(st.usd * 100) / 100, fx: Math.round(st.fx * 100) / 100 }; }
 function fKrwSigned(n) { return (n >= 0 ? '+' : '-') + '₩' + fInt(Math.abs(n)); }
 function calcKimp(krw, usd, fx) { return (krw / (usd * fx) - 1) * 100; }
 function zoneOf(k) { return k < 0 ? 0 : (k < 3 ? 1 : (k < 6 ? 2 : 3)); }
@@ -83,26 +85,28 @@ function renderKpi() {
   const status = $('kp-status');
   if (status) status.textContent = ok ? (st.usedCache ? T('cached') : T('live')) : '--';
   if (!ok) return;
-  const global = st.usd * st.fx, k = calcKimp(st.krw, st.usd, st.fx), z = zoneOf(k);
+  const nv = normIn();
+  const global = nv.usd * nv.fx, k = calcKimp(nv.krw, nv.usd, nv.fx), z = zoneOf(k);
   $('kp-prem').textContent = fPct(k);
   $('kp-prem').style.color = ZONE_COLOR[z];
   const badge = $('kp-badge');
   badge.textContent = T('b' + z);
   badge.className = 'pill ' + ZONE_PILL[z];
-  $('kp-krw').textContent = '₩' + fInt(st.krw);
+  $('kp-krw').textContent = '₩' + fInt(nv.krw);
   $('kp-krw-src').textContent = st.src === 'bithumb' ? T('kSrcBithumb') : T('kSrcUpbit');
   $('kp-global').textContent = '₩' + fInt(global);
-  $('kp-gap').textContent = fKrwSigned(st.krw - global);
-  $('kp-fx').textContent = '₩' + st.fx.toFixed(2);
-  $('kp-btc').textContent = '$' + fInt(st.usd);
+  $('kp-gap').textContent = fKrwSigned(nv.krw - global);
+  $('kp-fx').textContent = '₩' + fFx(nv.fx);
+  $('kp-btc').textContent = '$' + fInt(nv.usd);
 }
 
 /* ---------- Simulator ---------- */
 function fillSim() {
   if (!(st.usd > 0 && st.krw > 0 && st.fx > 0)) return;
-  $('sim-krw').value = Math.round(st.krw);
-  $('sim-usd').value = st.usd.toFixed(2);
-  $('sim-fx').value = st.fx.toFixed(2);
+  const nv = normIn();
+  $('sim-krw').value = nv.krw;
+  $('sim-usd').value = nv.usd.toFixed(2);
+  $('sim-fx').value = nv.fx.toFixed(2);
 }
 function renderSim() {
   const krw = parseFloat($('sim-krw').value), usd = parseFloat($('sim-usd').value), fx = parseFloat($('sim-fx').value);
@@ -163,11 +167,12 @@ function percentile(sorted, v) {
   for (let i = 0; i < sorted.length; i++) if (sorted[i] <= v) c++;
   return (c / sorted.length) * 100;
 }
-const SVG_W = 720, SVG_H = 300, PL = 46, PR = 12, PT = 14, PB = 26;
+let SVG_W = 720; const SVG_H = 300, PL = 48, PR = 12, PT = 14, PB = 26;
 let hoverIdx = -1;
 function renderChart() {
   const slot = $('kp-chart');
   const msg = $('kp-chart-msg');
+  SVG_W = Math.max(300, Math.round(slot.clientWidth || 720));
   const h = st.hist[st.period];
   document.querySelectorAll('.kp-tab').forEach((b) => {
     const on = Number(b.getAttribute('data-days')) === st.period;
@@ -182,7 +187,8 @@ function renderChart() {
   const avg = data.avg;
   const sd = Math.sqrt(vals.reduce((a, v) => a + (v - avg) * (v - avg), 0) / n);
   const hi = avg + sd, lo = avg - sd;
-  const curK = st.usd > 0 ? calcKimp(st.krw, st.usd, st.fx) : vals[n - 1];
+  const nvc = normIn();
+  const curK = st.usd > 0 ? calcKimp(nvc.krw, nvc.usd, nvc.fx) : vals[n - 1];
   let yMax = Math.max(data.max, hi, 0) + 0.5, yMin = Math.min(data.min, lo, 0) - 0.5;
   if (yMax - yMin < 2) { yMax += 1; yMin -= 1; }
   const x = (i) => PL + (n === 1 ? 0 : (i / (n - 1)) * (SVG_W - PL - PR));
@@ -191,10 +197,10 @@ function renderChart() {
   let grid = '';
   for (let t = Math.ceil(yMin / step) * step; t <= yMax; t += step) {
     grid += '<line x1="' + PL + '" x2="' + (SVG_W - PR) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '" stroke="var(--border)" stroke-width="1"/>' +
-      '<text x="' + (PL - 6) + '" y="' + (y(t) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="var(--text-soft)">' + t + '%</text>';
+      '<text x="' + (PL - 6) + '" y="' + (y(t) + 3.5).toFixed(1) + '" text-anchor="end" font-size="12" fill="var(--text-muted)">' + t + '%</text>';
   }
   const pts = days.map((d, i) => x(i).toFixed(1) + ',' + y(d.k).toFixed(1)).join(' ');
-  const xl = [0, Math.floor((n - 1) / 2), n - 1].map((i, j) => '<text x="' + x(i).toFixed(1) + '" y="' + (SVG_H - 8) + '" text-anchor="' + (j === 0 ? 'start' : (j === 2 ? 'end' : 'middle')) + '" font-size="10" fill="var(--text-soft)">' + days[i].d + '</text>').join('');
+  const xl = [0, Math.floor((n - 1) / 2), n - 1].map((i, j) => '<text x="' + x(i).toFixed(1) + '" y="' + (SVG_H - 8) + '" text-anchor="' + (j === 0 ? 'start' : (j === 2 ? 'end' : 'middle')) + '" font-size="12" fill="var(--text-muted)">' + days[i].d + '</text>').join('');
   slot.innerHTML = '<svg viewBox="0 0 ' + SVG_W + ' ' + SVG_H + '" width="100%" role="img" aria-label="' + T('chartH') + '" style="display:block;touch-action:pan-y;">' +
     grid +
     '<rect x="' + PL + '" y="' + y(hi).toFixed(1) + '" width="' + (SVG_W - PL - PR) + '" height="' + (y(lo) - y(hi)).toFixed(1) + '" fill="var(--btc-tint)"/>' +
@@ -219,7 +225,7 @@ function renderChart() {
     $('kp-hover').style.display = '';
     $('kp-hv-line').setAttribute('x1', x(i)); $('kp-hv-line').setAttribute('x2', x(i));
     $('kp-hv-dot').setAttribute('cx', x(i)); $('kp-hv-dot').setAttribute('cy', y(d.k));
-    tip.innerHTML = '<b>' + T('tipDate') + '</b> ' + d.d + '<br><b>' + T('tipKimp') + '</b> ' + fPct(d.k) + '<br><b>' + T('tipFx') + '</b> ₩' + d.fx.toFixed(2);
+    tip.innerHTML = '<b>' + T('tipDate') + '</b> ' + d.d + '<br><b>' + T('tipKimp') + '</b> ' + fPct(d.k) + '<br><b>' + T('tipFx') + '</b> ₩' + fFx(d.fx);
     tip.style.display = 'block';
     const sx = wrap.getBoundingClientRect(), px = (x(i) / SVG_W) * sx.width;
     tip.style.left = Math.min(Math.max(px + 10, 4), sx.width - tip.offsetWidth - 4) + 'px';
@@ -259,6 +265,8 @@ document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click'
 document.querySelectorAll('.kp-tab').forEach((b) => b.addEventListener('click', () => selectPeriod(Number(b.getAttribute('data-days')))));
 ['sim-krw', 'sim-usd', 'sim-fx'].forEach((id) => $(id).addEventListener('input', () => { st.simDirty = true; renderSim(); }));
 $('sim-reset').addEventListener('click', () => { st.simDirty = false; fillSim(); renderSim(); });
+let rzT = 0;
+window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(renderChart, 150); });
 applyKpLang(curLang);
 loadLive().then(() => selectPeriod(90));
 setInterval(() => { if (!document.hidden) loadLive(); }, 15000);
