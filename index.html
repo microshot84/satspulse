@@ -4005,7 +4005,7 @@
 
     const I18N = {
       en: {
-        navOverview: 'Overview', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefing', navEvents: 'Events & Guide', navArchive: 'Archive', navAbout: 'Why SatsPulse',
+        navOverview: 'Dashboard', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefings', navEvents: 'Events & Guide', navArchive: 'Archive', navAbout: 'Why SatsPulse',
         navKimchi: 'Kimchi Premium', navWeekly: 'Weekly Reports', footerKimchi: 'Kimchi Premium',
         pageTitle: 'SatsPulse — Live Bitcoin Dashboard, Global Market Cap & 6-Hour Briefings',
         heroTitle: 'SatsPulse Bitcoin Market Pulse',
@@ -4227,8 +4227,8 @@
         }
       },
       ja: {
-        navOverview: '概要', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navEvents: '予定・ガイド', navArchive: 'アーカイブ', navAbout: 'SatsPulseとは',
-        navKimchi: 'キムチプレミアム', navWeekly: '週間レポート', footerKimchi: 'キムチプレミアム',
+        navOverview: 'ダッシュボード', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navEvents: '予定・ガイド', navArchive: 'アーカイブ', navAbout: 'SatsPulseとは',
+        navKimchi: 'キムプレ', navWeekly: '週間レポート', footerKimchi: 'キムチプレミアム',
         pageTitle: 'SatsPulse — リアルタイム ビットコイン市場・円建てATH・6時間市場ブリーフィング',
         heroTitle: 'SatsPulse ビットコイン・マーケットパルス',
         kimpHubLink: 'キムチプレミアム専用ページ：90日・1年バンド・シミュレーター →',
@@ -5116,8 +5116,19 @@
           }
         }
 
-        const macroLine = latestBriefing?.content?.en?.analysis?.macroLink
+        const rawMacroLine = latestBriefing?.content?.en?.analysis?.macroLink
           || 'Bitcoin maintains high sensitivity to US 10Y Treasury yields, Fed rate-path expectations, and Nasdaq tech risk sentiment.';
+        const macroLine = (() => {
+          const s = String(rawMacroLine || '').replace(/\s+/g, ' ').trim();
+          if (!s) return '';
+          const m = s.match(/^[\s\S]*?(?<!\b(?:U\.S|U\.K|vs|e\.g|i\.e))[.!?](?=\s|$)/);
+          let out = m ? m[0].trim() : s;
+          if (out.length > 190) {
+            const cut = out.slice(0, 190).replace(/\s+\S*$/, '').replace(/[,;:\-—]+$/, '').trim();
+            out = (cut || out.slice(0, 190).trim()) + '…';
+          }
+          return out;
+        })();
         const etfSourcesCount = latestBriefing && Array.isArray(latestBriefing.sources)
           ? latestBriefing.sources.filter((s) => classifyNews(s.title) === 'etf').length
           : 0;
@@ -5164,6 +5175,17 @@
               <span class="pill ${sentCls} tabular">${esc((I18N.en.sentimentMap[sentKey] || sentKey).toUpperCase())}</span>
             </div>
             <div class="regional-tile-val tabular">${mom30 != null ? `30D ${mom30 >= 0 ? '+' : ''}${mom30.toFixed(1)}%` : (d.change24h != null ? `24H ${d.change24h >= 0 ? '+' : ''}${d.change24h.toFixed(2)}%` : '--')}</div>
+            ${(() => {
+              const fp = d.fngVal != null ? Math.max(3, Math.min(97, d.fngVal)) : 50;
+              return `
+            <div class="kimp-band-wrap">
+              <div class="kimp-band-head tabular"><strong>Fear & Greed 0 ~ 100</strong><span>${d.fngVal != null ? `FnG ${d.fngVal}/100` : '--'}</span></div>
+              <div class="kimp-band-track" aria-label="Fear & Greed Gauge" style="background:linear-gradient(90deg,var(--red) 0%,var(--red) 25%,var(--btc) 25%,var(--btc) 55%,var(--green) 55%,var(--green) 100%);">
+                <div class="kimp-band-marker" style="left:${fp.toFixed(1)}%;"></div>
+              </div>
+              <div class="kimp-band-stats tabular"><span>Fear 0</span><span>Neutral 50</span><span>Greed 100</span></div>
+            </div>`;
+            })()}
             <div class="regional-tile-meta tabular">
               <span>24H Amp ${amp24h != null ? amp24h.toFixed(2) + '%' : '--'}</span>
               <span>FnG ${d.fngVal != null ? d.fngVal + '/100' : '--'}</span>
