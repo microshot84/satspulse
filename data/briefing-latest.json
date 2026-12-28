@@ -1,24 +1,24 @@
 {
-  "updatedAt": "2026-12-28T05:42:15.726Z",
-  "totalCount": 39,
+  "updatedAt": "2026-12-28T11:30:41.932Z",
+  "totalCount": 40,
   "briefing": {
-    "id": "2026-12-28-1442",
-    "slug": "2026-12-28-1442",
-    "permalink": "/briefings/2026-12-28-1442/",
-    "publishedAt": "2026-12-28T05:42:15.726Z",
+    "id": "2026-12-28-2030",
+    "slug": "2026-12-28-2030",
+    "permalink": "/briefings/2026-12-28-2030/",
+    "publishedAt": "2026-12-28T11:30:41.932Z",
     "date": "2026-12-28",
-    "timeKst": "14:42 KST",
+    "timeKst": "20:30 KST",
     "session": {
-      "en": "Europe Open Briefing",
-      "ko": "유럽장 개장 브리핑",
-      "ja": "欧州市場オープン速報",
-      "zh": "欧盘开盘简报"
+      "en": "US Pre-Market Briefing",
+      "ko": "미국장 개장 전 브리핑",
+      "ja": "米国市場プレ速報",
+      "zh": "美股盘前简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 48306,
-      "change24h": -2.01,
-      "low24h": 48234,
+      "priceUsd": 48356,
+      "change24h": -2.84,
+      "low24h": 47676,
       "high24h": 50419,
       "fngVal": 13,
       "fngClass": "Extreme Fear"
@@ -26,14 +26,20 @@
     "keyLevels": {
       "resistance2": 50419,
       "resistance1": 48500,
-      "support1": 48234,
-      "support2": 48306
+      "support1": 47676,
+      "support2": 45000
     },
     "sources": [
       {
         "source": "CoinDesk",
-        "title": "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch",
-        "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
+        "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
+        "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
+        "category": "btc"
+      },
+      {
+        "source": "Cointelegraph",
+        "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
+        "url": "https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "category": "btc"
       },
       {
@@ -50,14 +56,8 @@
       },
       {
         "source": "CoinDesk",
-        "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
-        "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
-        "category": "btc"
-      },
-      {
-        "source": "Cointelegraph",
-        "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
-        "url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "title": "U.S. launches military strike on Cuba. Bitcoin and gold drop",
+        "url": "https://www.coindesk.com/markets/2026/12/28/u-s-attacks-cuba-bitcoin-and-gold-drop",
         "category": "btc"
       },
       {
@@ -69,64 +69,64 @@
     ],
     "content": {
       "ko": {
-        "title": "비트코인 4만 8천 달러 선 하회… 거시경제 압박과 극단적 공포 속 시장 브리핑",
-        "summary": "비트코인이 크리스마스 랠리 실종과 미·중 갈등 우려 속에서 4만 8,306달러까지 하락하며 극단적 공포 국면에 진입했습니다. 인플레이션 압박과 각국 통화정책 변화가 거시경제 전반에 부담을 주고 있습니다.",
+        "title": "비트코인 4만 8천 달러 하회, 지정학적 리스크와 매크로 악재 겹쳐",
+        "summary": "비트코인은 미국 군사 타격과 마운트곡스 자금 이동 등 대형 악재가 겹치며 4만 8,356달러로 하락했습니다. 공포탐욕지수는 13으로 극단적 공포 상태를 기록하며 투자 심리가 크게 위축되었습니다.",
         "analysis": {
-          "keyEvents": "비트코인은 크리스마스 랠리 기대감이 소멸하고 트럼프의 대중국 반도체 규제 승인 여파로 4만 8,500달러를 하회하며 4만 8,306달러까지 밀려났습니다. 이와 동시에 비트코인 채굴 난이도는 2009년 출시 이후 첫 연간 감소세를 기록할 전망입니다.",
-          "macroLink": "미국 코어 인플레이션이 3년 최고치로 가속화되고 뉴욕 연은 총재 윌리엄스가 AI 주도 인플레이션에 따른 고금리 장기화 가능성을 시사했습니다. 또한 중국의 역대 최저 국채 금리와 일본의 31년 만에 금리 인상 등이 글로벌 유동성 환경을 위축시키고 있습니다.",
-          "watchPoints": "단기적으로 48,234달러 지지선 방어 여부와 48,500달러 회복 여부가 핵심입니다. 극단적 공포(13/100) 속에서 추가적인 거시 지표 발표와 지정학적 리스크에 따른 변동성 확대에 유의해야 합니다."
+          "keyEvents": "비트코인은 쿠바 공습 등 지정학적 리스크와 함께 6개월 만에 16억 달러 규모의 비트코인을 이동시킨 마운트곡스 이슈가 겹치며 4만 8,500달러 선을 밑돌았습니다. 여기에 미·중 반도체 규제 우려까지 더해지면서 24시간 동안 2.84% 하락하여 4만 7,676달러와 5만 419달러 사이에서 변동성을 보이고 있습니다.",
+          "macroLink": "핵심 인플레이션이 3년 내 최고치를 기록하고 뉴욕 연은 총재가 AI 주도 인플레이션으로 인한 고금리 유지 가능성을 시사하면서 거시경제 압박이 가중되었습니다. 중국의 사상 최저 국채 금리와 일본의 31년 만에 최고 금리 인상 등 글로벌 통화정책의 불확실성이 자산 시장 전반의 위험 회피 심리를 자극했습니다.",
+          "watchPoints": "향후 24시간 동안 4만 7,676달러의 24시간 저점 방어 여부가 단기 추세의 분수령이 될 것입니다. 추가적인 지정학적 긴장 고조와 마운트곡스 관련 잔여 물량 이동 여부를 면밀히 모니터링해야 합니다."
         },
         "highlights": [
-          "비트코인 4만 8,306달러 기록, 24시간 동안 2.01% 하락",
-          "공포탐욕지수 13으로 극단적 공포 상태 지속",
-          "채굴 난이도 2009년 이후 첫 연간 감소세 진입"
+          "비트코인 4만 8,356달러 기록하며 2.84% 하락, 극단적 공포(13) 진입",
+          "마운트곡스 16억 달러 규모 비트코인 이동 및 쿠바 공습 등 악재 겹쳐",
+          "미국 코어 인플레이션 고착화 우려 및 글로벌 금리 인상 기조 확산"
         ],
-        "outlook": "거시경제적 인플레이션 압박과 글로벌 금리 인상 기조가 암호화폐 상방을 제한하고 있습니다. 단기적으로는 주요 지지선 테스트와 매도 압력 완화 여부를 면밀히 관찰해야 합니다."
+        "outlook": "단기적으로 매크로 지표의 불안정과 지정학적 긴장이 지속됨에 따라 하방 압력이 우세할 것으로 전망됩니다. 주요 지지선 이탈 여부에 따른 변동성 확대에 유의해야 합니다."
       },
       "en": {
-        "title": "Bitcoin Slips Below $48,300 Amid Macro Pressures and Extreme Fear",
-        "summary": "Bitcoin dropped to $48,306 as the Christmas rally faded and US-China tensions weighed on sentiment, pushing the Fear & Greed Index down to extreme fear. Persisting inflation and shifting global interest rate expectations continue to drive market caution.",
+        "title": "Bitcoin Slips Under $48,500 Amid Geopolitical Shocks and Macro Pressures",
+        "summary": "Bitcoin dropped to $48,356, pressured by a U.S. military strike on Cuba, Mt. Gox wallet activity, and persistent inflation fears. The Fear & Greed Index plummeted to 13, signaling extreme fear in the market.",
         "analysis": {
-          "keyEvents": "Bitcoin slipped under $48,500 to $48,306 as the holiday rally lost momentum and Trump cleared the way for new China chip curbs. Meanwhile, Bitcoin mining difficulty is heading for its first annual decline since its 2009 launch.",
-          "macroLink": "Core inflation accelerated to a three-year high, while New York Fed President Williams noted that AI-driven inflation may require higher interest rates. Globally, Japan raised rates to a 31-year high and China's record-low bond yields added to stagnation fears.",
-          "watchPoints": "Monitor the $48,234 immediate support level and the psychological $48,500 resistance. Heightened volatility is expected as the market digests extreme fear (13/100) and broader macroeconomic tightening signals."
+          "keyEvents": "Bitcoin slipped below $48,500, losing 2.84% over 24 hours with a daily range between $47,676 and $50,419, as defunct exchange Mt. Gox moved $1.6 billion in bitcoin after six months of inactivity. Compounding the pressure, a U.S. military strike on Cuba and tightened U.S. China chip curbs weighed heavily on risk assets.",
+          "macroLink": "Core inflation reached a three-year high, and New York Fed President Williams warned that AI-driven inflation may require higher interest rates. Globally, Japan hiked rates to a 31-year high while China faced record-low bond yields, fueling a broader risk-off environment across global markets.",
+          "watchPoints": "Over the next 6 to 24 hours, market participants must monitor the $47,676 support level to prevent a deeper correction toward the $45,000 psychological zone. Continued tracking of Mt. Gox fund distributions and geopolitical developments is essential."
         },
         "highlights": [
-          "BTC spot trading at $48,306, down 2.01% over 24 hours",
-          "Fear & Greed Index prints 13 out of 100 (Extreme Fear)",
-          "Mining difficulty tracking toward historic first annual drop"
+          "BTC spots trade at $48,356 (-2.84%), with Fear & Greed Index at 13 (Extreme Fear)",
+          "Mt. Gox transfers $1.6B in BTC alongside U.S. military strikes on Cuba",
+          "Core inflation hits three-year highs, spurring higher-for-longer rate concerns"
         ],
-        "outlook": "Persistent macro headwinds and tightening monetary outlooks constrain immediate upside potential. Traders should focus on key technical support boundaries over the next 24 hours."
+        "outlook": "The market remains vulnerable to downside risks given the convergence of supply-side catalysts and tightening global monetary conditions. Defense of immediate support levels is critical for a short-term stabilization."
       },
       "ja": {
-        "title": "ビットコイン4万8千ドル台へ下落、マクロ経済の重圧と極度の恐怖感の中で",
-        "summary": "クリスマスラリーの失速や米中対立の懸念から、ビットコインは4万8,306ドルまで下落し、市場は極度の恐怖状態に陥っています。インフレ圧力と各国の金融引き締め方針が市場全体に負担となっています。",
+        "title": "ビットコイン4万8000ドル割れ、地政学リスクとマクロ経済の重し",
+        "summary": "キューバへの軍事攻撃やマウン트・ゴックスの大型移動などを受け、ビットコインは4万8,356ドルまで下落しました。市場心理は極端な恐怖(13)を示しています。",
         "analysis": {
-          "keyEvents": "トランプ氏の中国製半導体規制容認などの地政学的要因やクリスマスラリーの消滅により、ビットコインは4万8,500ドルを下回り4万8,306ドルまで値を下げました。また、ビットコインのマイニング難易度は2009年の創設以来初の年間減少に向かっています。",
-          "macroLink": "米国のコアインフレ率が3年ぶり高水準に加速し、ニューヨーク連銀のウィリアムズ総裁がAI主導のインフレによる高金利維持の必要言及を行いました。さらに、日本の31年ぶり利上げや中国の記録的低利回りなど、グローバルのマクロ環境が冷え込んでいます。",
-          "watchPoints": "直近の安値である48,234ドルのサポート維持と、48,500ドルの回復が当面の焦点となります。恐怖指数13の極端な心理状態下における急変動リスクに警戒が必要です。"
+          "keyEvents": "ビットコインは、閉鎖されたマ운트・ゴックスが6ヶ月ぶりに16億ドル相当のビットコインを移動させたことや、米国によるキューバ軍事攻撃の発生を受けて4万8,500ドルを下抜けしました。24時間レンジは4万7,676ドルから5万419ドルの間で推移し、下落率は2.84%に達しています。",
+          "macroLink": "コアインフレ率が3年ぶり高水準を記録し、NY連銀のウィリアムズ総裁がAI主導のインフレによる高金利継続の必要性を言及したことでマクロ環境が冷え込みました。さらに、日本が31年ぶりの高水準へ利上げを行い、中国の国債利回りが過去最低を記録するなど、世界的な金融引き締めの動きが重なっています。",
+          "watchPoints": "今後6〜24時間は、24時間安値である4万7,676ドルのサポートラインが維持されるかが最大の焦点となります。地政学的なニュースフローおよびマ운트・ゴックス関連のウォレットの動きに警戒が必要です。"
         },
         "highlights": [
-          "BTC現物価格は48,306ドル（24時間比-2.01%）",
-          "恐怖貪欲指数は13で「極度の恐怖」を維持",
-          "マイニング難易度が史上初の年間マイナス成長へ"
+          "BTCスポットは4万8,356ドル（-2.84%）、恐怖貪欲指数は13の極端な恐怖",
+          "マ운트・ゴックスの16億ドル移動とキューバ軍事攻撃が市場に直撃",
+          "コアインフレ加速と世界的な利上げ局面がリスク回避を誘発"
         ],
-        "outlook": "マクロ経済の引き締め圧力とインフレ懸念が上値を抑える展開が続いています。今後数時間は主要なテクニカルサポートラインの防衛戦に注目が集まります。"
+        "outlook": "マクロ的逆風と供給懸念が重なっているため、短期的には上値が重い展開が予想されます。主要サポートレベルでの値動きを慎重に見極める必要があります。"
       },
       "zh": {
-        "title": "比特币跌破48,300美元：宏观压力加剧与极度恐慌下的市场简报",
-        "summary": "随着圣诞反弹动能消退及美中芯片限制担忧升温，比特币跌至48,306美元，市场恐惧指数跌至极度恐慌水平。通胀压力与全球货币政策转向持续压制风险资产表现。",
+        "title": "比特币跌破4.85万美元 门头沟异动与地政风险引发市场震荡",
+        "summary": "受美国对古巴军事打击、门头沟交易所转移巨额比特币及宏观通胀压力影响，比特币回落至48,356美元。市场恐慌与贪婪指数跌至13的极度恐慌区间。",
         "analysis": {
-          "keyEvents": "由于圣诞反弹落空以及特朗普扫清对华芯片限制障碍，比特币失守48,500美元关口并触及48,306美元。与此同时，比特币挖矿难度正迎来其2009年推出以来的首次年度下降。",
-          "macroLink": "美国核心通胀率加速至三年新高，纽约联储主席威廉姆斯暗示AI驱动的通胀可能需要更高利率。此外，日本加息至31年高位及中国创纪录的低国债收益率，均加剧了全球市场的紧缩忧虑。",
-          "watchPoints": "未来6至24小时需密切关注48,234美元的支撑有效性以及48,500美元阻力位的夺回情况。在13极度恐慌的指数背景下，需防范宏观数据引发的潜在波动风险。"
+          "keyEvents": "比特币跌破48,500美元关键位，24小时跌幅达2.84%，交投区间为47,676至50,419美元。已破产的门头沟交易所在沉寂六个月后转移了16亿美元的比特币，加之美国对古巴实施军事打击以及美中芯片限制措施升级，显著打压了加密资产的风险偏好。",
+          "macroLink": "美国核心通胀率触及三年新高，纽约联储主席威廉姆斯暗示AI驱动的通胀可能需要更高利率。与此同时，日本加息至31年来最高水平，中国国债收益率创历史新低，全球宏观紧缩与避险情绪持续升温。",
+          "watchPoints": "在未来6至24小时内，需重点关注47,676美元的24小时低点支撑有效性。若跌破该位置，恐将测试更深的回撤空间，同时应持续跟踪地缘政治局势及链上大额转账动态。"
         },
         "highlights": [
-          "BTC现货报48,306美元，24小时下跌2.01%",
-          "恐惧与贪婪指数录得13（极度恐慌）",
-          "挖矿难度面临2009年问世以来的首次年度萎缩"
+          "比特币现货报48,356美元（-2.84%），恐慌指数降至13极度恐慌",
+          "门头沟转移16亿美元BTC叠加古巴军事打击冲击风险资产",
+          "核心通胀加速与全球央行紧缩预期加剧宏观抛压"
         ],
-        "outlook": "宏观通胀压力与全球央行紧缩预期限制了反弹空间。短期内市场情绪偏向谨慎，重点观察关键技术位的得失情况。"
+        "outlook": "短期内市场受制于地缘风险和供应端压力，预计走势偏弱。投资者需密切关注关键支撑位的防守情况及宏观消息面的进一步变化。"
       }
     }
   }
