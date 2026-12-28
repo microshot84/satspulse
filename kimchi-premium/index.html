@@ -709,55 +709,29 @@ function readHistCache(days) {
   } catch (e) {}
   return null;
 }
-async function fetchUpbitDays(count) {
-  const out = [];
-  let to = '';
-  for (let i = 0; i < 4 && out.length < count; i++) {
-    const need = Math.min(200, count - out.length);
-    const arr = await getJson('https://api.upbit.com/v1/candles/days?market=KRW-BTC&count=' + need + (to ? '&to=' + encodeURIComponent(to) : ''));
-    if (!Array.isArray(arr) || !arr.length) break;
-    arr.forEach((c) => out.push(c));
-    to = arr[arr.length - 1].candle_date_time_utc + 'Z';
-  }
-  return out;
-}
 async function loadHistory(days) {
   const cached = readHistCache(days);
-  if (cached && cached.ts && Date.now() - cached.ts < 21600000 && !cached.approx) return { data: cached, fromCache: false };
-  const [up, bn, fxr] = await Promise.all([
-    fetchUpbitDays(days),
-    getJson('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=' + (days + 5)).then((r) => r || getJson('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=' + (days + 5))),
-    getJson('/api/fx-history?days=' + days)
-  ]);
-  if (!Array.isArray(bn) || up.length < 20 || bn.length < 20) return cached ? { data: cached, fromCache: true } : null;
-  const bmap = {};
-  bn.forEach((k) => { if (Array.isArray(k) && parseFloat(k[4]) > 0) bmap[new Date(Number(k[0])).toISOString().slice(0, 10)] = parseFloat(k[4]); });
-  const rates = (fxr && fxr.ok !== false && fxr.rates && typeof fxr.rates === 'object') ? fxr.rates : {};
-  const fxDates = Object.keys(rates).sort();
-  let approx = false;
-  if (!fxDates.length) {
-    if (cached) return { data: cached, fromCache: true };
-    if (!(st.fx > 0)) return null;
-    approx = true;
+  const minFresh = days === 365 ? 300 : 20;
+  if (cached && cached.ts && Date.now() - cached.ts < 7200000 && !cached.approx && cached.days.length >= minFresh) {
+    return { data: cached, fromCache: false };
   }
-  const nearest = (day) => {
-    if (rates[day] && rates[day].KRW) return rates[day].KRW;
-    for (let i = fxDates.length - 1; i >= 0; i--) if (fxDates[i] <= day && rates[fxDates[i]].KRW) return rates[fxDates[i]].KRW;
-    return fxDates.length ? rates[fxDates[0]].KRW : st.fx;
-  };
+  const res = await getJson('/api/kimp-history?days=' + days);
+  if (!res || res.ok !== true || !Array.isArray(res.series) || res.series.length < 20) {
+    return cached ? { data: cached, fromCache: true } : null;
+  }
   const list = [];
-  up.forEach((c) => {
-    const d = String(c.candle_date_time_utc || '').slice(0, 10);
-    const krw = Number(c.trade_price), usd = bmap[d], fx = approx ? st.fx : nearest(d);
-    if (krw > 0 && usd > 0 && fx > 0) {
-      const k = calcKimp(krw, usd, fx);
-      if (Number.isFinite(k) && k > -15 && k < 40) list.push({ d, k, fx });
+  res.series.forEach((p) => {
+    const d = p && typeof p.date === 'string' ? p.date.slice(0, 10) : '';
+    const k = Number(p && p.prem);
+    const fx = Number(p && p.fx);
+    if (d && Number.isFinite(k) && k > -15 && k < 40 && fx > 0) {
+      list.push({ d, k, fx });
     }
   });
-  list.sort((a, b) => (a.d < b.d ? -1 : 1));
+  list.sort((a, b) => (a.d < b.d ? -1 : (a.d > b.d ? 1 : 0)));
   if (list.length < 20) return cached ? { data: cached, fromCache: true } : null;
-  const data = Object.assign({ ts: Date.now(), approx, days: list }, summarize(list));
-  if (!approx) safeSet(cacheKey(days), JSON.stringify(data));
+  const data = Object.assign({ ts: Date.now(), approx: false, days: list }, summarize(list));
+  safeSet(cacheKey(days), JSON.stringify(data));
   return { data, fromCache: false };
 }
 function percentile(sorted, v) {

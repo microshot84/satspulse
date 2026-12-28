@@ -4727,6 +4727,33 @@
       } catch (e) {}
 
       try {
+        const kr = await fetch('/api/kimp-history?days=90');
+        if (kr.ok) {
+          const kj = await kr.json();
+          if (kj && kj.ok === true && Array.isArray(kj.series) && kj.series.length >= 20) {
+            const vals = kj.series
+              .map((p) => Number(p && p.prem))
+              .filter((v) => Number.isFinite(v) && v > -15 && v < 40);
+            if (vals.length >= 20) {
+              const sorted = vals.slice().sort((a, b) => a - b);
+              const min = sorted[0];
+              const max = sorted[sorted.length - 1];
+              const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+              const p25 = sorted[Math.floor(sorted.length * 0.25)];
+              const p75 = sorted[Math.floor(sorted.length * 0.75)];
+              const days = kj.series
+                .filter((p) => p && typeof p.date === 'string' && Number.isFinite(Number(p.prem)) && Number(p.fx) > 0)
+                .map((p) => ({ d: p.date, k: Number(p.prem), fx: Number(p.fx) }));
+              state.kimpHistory = { loaded: true, isLive: true, samples: vals.length, min, max, avg, p25, p75, series: sorted };
+              safeSet('sp_kimp90_v1', JSON.stringify({ ts: Date.now(), min, max, avg, p25, p75, series: sorted, days }));
+              renderMetrics();
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+
+      try {
         const endDt = new Date();
         const startDt = new Date(Date.now() - 100 * 86400000);
         const ymd = (dt) => dt.toISOString().slice(0, 10);
