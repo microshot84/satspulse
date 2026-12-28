@@ -91,12 +91,165 @@ async function handleMarketLive(request, ctx) {
   return res;
 }
 
+const FX_HISTORY_TTL = 21600;
+const FX_HISTORY_CACHE_CONTROL = `public, max-age=3600, s-maxage=${FX_HISTORY_TTL}`;
+const FX_HISTORY_DEFAULT_DAYS = 90;
+const FX_HISTORY_MAX_DAYS = 400;
+const DAY_MS = 86400000;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseIsoDateUtc(str) {
+  if (typeof str !== 'string' || !ISO_DATE_RE.test(str)) return null;
+  const [y, m, d] = str.split('-').map(Number);
+  const ms = Date.UTC(y, m - 1, d);
+  const dt = new Date(ms);
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return ms;
+}
+
+function formatIsoDateUtc(ms) {
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+function parseFxHistoryRange(searchParams) {
+  const now = new Date();
+  const todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const fromParam = searchParams.get('from');
+  const toParam = searchParams.get('to');
+  const daysParam = searchParams.get('days');
+
+  let days = FX_HISTORY_DEFAULT_DAYS;
+  if (daysParam !== null && daysParam !== '') {
+    if (!/^\d+$/.test(daysParam)) return { error: 'invalid_days' };
+    days = Number(daysParam);
+    if (!Number.isInteger(days) || days < 1 || days > FX_HISTORY_MAX_DAYS) return { error: 'invalid_days' };
+  }
+
+  let toMs = todayMs;
+  if (toParam !== null && toParam !== '') {
+    toMs = parseIsoDateUtc(toParam);
+    if (toMs === null) return { error: 'invalid_date' };
+  }
+
+  let fromMs;
+  if (fromParam !== null && fromParam !== '') {
+    fromMs = parseIsoDateUtc(fromParam);
+    if (fromMs === null) return { error: 'invalid_date' };
+  } else {
+    fromMs = toMs - days * DAY_MS;
+  }
+
+  if (fromMs > toMs) return { error: 'invalid_range' };
+  if (Math.round((toMs - fromMs) / DAY_MS) > FX_HISTORY_MAX_DAYS) return { error: 'range_too_large' };
+
+  return { from: formatIsoDateUtc(fromMs), to: formatIsoDateUtc(toMs) };
+}
+
+function normalizeFxRates(rawRates) {
+  if (!rawRates || typeof rawRates !== 'object') return {};
+  const out = {};
+  for (const [day, entry] of Object.entries(rawRates)) {
+    if (!ISO_DATE_RE.test(day) || !entry || typeof entry !== 'object') continue;
+    const krw = num(entry.KRW);
+    if (krw > 0) out[day] = { KRW: krw };
+  }
+  return out;
+}
+
+async function fetchFxHistoryUpstream(from, to) {
+  const sources = [
+    {
+      name: 'frankfurter.dev',
+      url: `https://api.frankfurter.dev/v1/${from}..${to}?base=USD&symbols=KRW`,
+    },
+    {
+      name: 'frankfurter.app',
+      url: `https://api.frankfurter.app/${from}..${to}?from=USD&to=KRW`,
+    },
+  ];
+  for (const src of sources) {
+    try {
+      const j = await getJson(src.url, 5000, { 'User-Agent': UA });
+      const rates = normalizeFxRates(j && j.rates);
+      if (Object.keys(rates).length > 0) {
+        return { source: src.name, rates };
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+function fxHistoryJsonResponse(body, status, cacheControl) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': cacheControl,
+      'Access-Control-Allow-Origin': '*',
+      'X-Robots-Tag': 'noindex',
+    },
+  });
+}
+
+async function handleFxHistory(request, ctx) {
+  const url = new URL(request.url);
+  const range = parseFxHistoryRange(url.searchParams);
+  if (range.error) {
+    return fxHistoryJsonResponse({ ok: false, error: range.error, rates: {} }, 400, 'no-store');
+  }
+
+  const { from, to } = range;
+  const cache = caches.default;
+  const key = new Request(`${url.origin}/api/fx-history?from=${from}&to=${to}`, { method: 'GET' });
+  const hit = await cache.match(key);
+  if (hit) return hit;
+
+  const upstream = await fetchFxHistoryUpstream(from, to);
+  if (!upstream) {
+    return fxHistoryJsonResponse(
+      { ok: false, error: 'upstream_unavailable', from, to, rates: {} },
+      200,
+      'no-store'
+    );
+  }
+
+  const res = fxHistoryJsonResponse(
+    { ok: true, source: upstream.source, from, to, rates: upstream.rates },
+    200,
+    FX_HISTORY_CACHE_CONTROL
+  );
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/market-live') {
       if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
       return handleMarketLive(request, ctx);
+    }
+    if (url.pathname === '/api/fx-history') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+            'X-Robots-Tag': 'noindex',
+          },
+        });
+      }
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response('Method Not Allowed', {
+          status: 405,
+          headers: {
+            'Access-Control-Allow-Origin': '*',
+            'X-Robots-Tag': 'noindex',
+          },
+        });
+      }
+      return handleFxHistory(request, ctx);
     }
     return env.ASSETS.fetch(request);
   },

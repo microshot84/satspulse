@@ -4698,14 +4698,24 @@
     }
 
     async function fetchKimpHistory90d() {
+      let staleCache = null;
+      const applyCachedKimp = (c) => {
+        if (!c || !Array.isArray(c.series) || c.series.length < 20) return false;
+        state.kimpHistory = { loaded: true, isLive: true, samples: c.series.length, min: c.min, max: c.max, avg: c.avg, p25: c.p25, p75: c.p75, series: c.series };
+        renderMetrics();
+        return true;
+      };
+
       try {
         const cachedRaw = safeGet('sp_kimp90_v1', '');
         if (cachedRaw) {
           const c = JSON.parse(cachedRaw);
-          if (c && c.ts && Date.now() - c.ts < 21600000 && Array.isArray(c.series) && c.series.length >= 20) {
-            state.kimpHistory = { loaded: true, isLive: true, samples: c.series.length, min: c.min, max: c.max, avg: c.avg, p25: c.p25, p75: c.p75, series: c.series };
-            renderMetrics();
-            return;
+          if (c && Array.isArray(c.series) && c.series.length >= 20) {
+            if (c.ts && Date.now() - c.ts < 21600000) {
+              applyCachedKimp(c);
+              return;
+            }
+            staleCache = c;
           }
         }
       } catch (e) {}
@@ -4718,10 +4728,13 @@
         const [upRes, bnRes, fxRes] = await Promise.all([
           fetch('https://api.upbit.com/v1/candles/days?market=KRW-BTC&count=90').then((r) => (r.ok ? r.json() : null)).catch(() => null),
           fetch('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=95').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch(`https://api.frankfurter.app/${ymd(startDt)}..${ymd(endDt)}?from=USD&to=KRW`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+          fetch(`/api/fx-history?from=${ymd(startDt)}&to=${ymd(endDt)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
         ]);
 
-        if (!Array.isArray(upRes) || !Array.isArray(bnRes) || upRes.length < 20 || bnRes.length < 20) return;
+        if (!Array.isArray(upRes) || !Array.isArray(bnRes) || upRes.length < 20 || bnRes.length < 20) {
+          applyCachedKimp(staleCache);
+          return;
+        }
 
         const bnMap = new Map();
         bnRes.forEach((k) => {
@@ -4730,9 +4743,9 @@
           }
         });
 
-        const fxRates = (fxRes && fxRes.rates) ? fxRes.rates : {};
+        const fxRates = (fxRes && fxRes.ok !== false && fxRes.rates && typeof fxRes.rates === 'object') ? fxRes.rates : {};
         const fxDates = Object.keys(fxRates).sort();
-        // 과거 환율 실패 시 하드코딩 기본값(1410)으로 계산하면 김프가 ~5%p 어긋나므로, 실시간 환율을 직접 확보하고 못 구하면 계산을 중단
+        // 과거 환율 실패 시 하드코딩 기본값(1410)으로 계산하면 김프가 ~5%p 어긋나므로, 실시간 환율을 직접 확보하고 못 구하면 캐시 폴백 후 중단
         let fallbackKrw = 0;
         if (!fxDates.length) {
           try {
@@ -4744,7 +4757,10 @@
               if (er.ok) { const ej = await er.json(); if (ej && ej.rates && ej.rates.KRW > 0) fallbackKrw = ej.rates.KRW; }
             }
           } catch (e) {}
-          if (!(fallbackKrw > 0)) return;
+          if (!(fallbackKrw > 0)) {
+            applyCachedKimp(staleCache);
+            return;
+          }
           state.fx.KRW = fallbackKrw;
         }
         const getNearestFx = (day) => {
@@ -4779,8 +4795,12 @@
           state.kimpHistory = { loaded: true, isLive: true, samples: vals.length, min, max, avg, p25, p75, series: sorted };
           safeSet('sp_kimp90_v1', JSON.stringify({ ts: Date.now(), min, max, avg, p25, p75, series: sorted }));
           renderMetrics();
+        } else {
+          applyCachedKimp(staleCache);
         }
-      } catch (e) {}
+      } catch (e) {
+        try { applyCachedKimp(staleCache); } catch (_) {}
+      }
     }
 
     function getFxRate(cur) {
