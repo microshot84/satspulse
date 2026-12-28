@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderKimchiPremiumPage } from './kimchi_premium_page.mjs';
 
 const SITE_URL = 'https://satspulse.net';
 const ROOT_DIR = process.cwd();
@@ -208,10 +209,11 @@ function renderBrandIcon(size) {
   return `<img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="${size}" height="${size}" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="${size}" height="${size}" alt="" decoding="async" />`;
 }
 
-function renderShell({ title, description, canonicalPath, robots = 'index, follow', jsonLdList, bodyHtml, clientScript }) {
+function renderShell({ title, description, canonicalPath, robots = 'index, follow', jsonLdList, bodyHtml, clientScript, extraCss = '' }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
   const isBriefings = String(canonicalPath || '').startsWith('/briefings/');
   const isWeekly = String(canonicalPath || '').startsWith('/weekly/');
+  const isKimchi = String(canonicalPath || '').startsWith('/kimchi-premium/');
   const jsonLdTags = (jsonLdList || [])
     .map((obj) => `<script type="application/ld+json">${safeJsonForScript(obj)}</script>`)
     .join('\n  ');
@@ -256,7 +258,7 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <style>${SHARED_CSS}</style>
+  <style>${SHARED_CSS}${extraCss}</style>
 </head>
 <body>
   <header>
@@ -269,6 +271,7 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
         <a href="/" class="nav-dash-btn" data-shell-i18n="dash">← 실시간 대시보드</a>
         <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
         <a href="/#tools" data-shell-i18n="tools">계산기</a>
+        <a href="/kimchi-premium/"${isKimchi ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/briefings/"${isBriefings ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
         <a href="/weekly/"${isWeekly ? ' class="is-current" aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
         <a href="/about/" data-shell-i18n="about">SatsPulse란?</a>
@@ -291,6 +294,7 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
         <a href="/" class="mobile-quick-chip" data-shell-i18n="dash">← 실시간 대시보드</a>
         <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
         <a href="/#tools" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
+        <a href="/kimchi-premium/" class="mobile-quick-chip${isKimchi ? ' active' : ''}"${isKimchi ? ' aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/briefings/" class="mobile-quick-chip${isBriefings ? ' active' : ''}"${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
         <a href="/weekly/" class="mobile-quick-chip${isWeekly ? ' active' : ''}"${isWeekly ? ' aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
         <a href="/#events" class="mobile-quick-chip" data-shell-i18n="events">일정 · 가이드</a>
@@ -306,7 +310,7 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <span>© 2026 SatsPulse · Bitcoin &amp; Macro Market Intelligence</span>
-      <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
+      <span><a href="/" style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="dashPlain">실시간 대시보드</a> · <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a> · <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a> · <a href="/briefings/" data-shell-i18n="briefings">브리핑</a> · <a href="/about/" data-shell-i18n="about">SatsPulse란?</a> · <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a></span>
     </div>
   </footer>
   <script>
@@ -318,10 +322,10 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
     const SHELL_NAV_I18N = {
-      ko: { dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브' },
-      en: { dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points' },
-      ja: { dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング' },
-      zh: { dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档' }
+      ko: { kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브' },
+      en: { kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Digest', events: 'Events & Guide', about: 'About', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points' },
+      ja: { kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング' },
+      zh: { kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档' }
     };
 
     const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
@@ -945,6 +949,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, 
       }
     }
   }
+  // 1b. Indexed Kimchi Premium evergreen hub (/kimchi-premium/)
+  renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, SITE_URL, ROOT_DIR });
   // 2. Indexed weekly deep-dive reports (/weekly/ & /weekly/<slug>/) — never capped
   if (fs.existsSync(wkFile)) {
     const wkData = JSON.parse(fs.readFileSync(wkFile, 'utf8'));

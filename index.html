@@ -622,6 +622,8 @@
       flex-wrap: wrap;
       gap: 6px;
     }
+    .kimp-hub-link { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--btc-deep); }
+    .kimp-hub-link:hover { text-decoration: underline; }
     .regional-tile-desc {
       margin: 0;
       font-size: 11.8px;
@@ -4002,6 +4004,7 @@
         navOverview: 'Overview', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefing', navEvents: 'Events & Guide', navArchive: 'Archive', navAbout: 'Why SatsPulse',
         pageTitle: 'SatsPulse — Live Bitcoin Dashboard, Global Market Cap & 6-Hour Briefings',
         heroTitle: 'SatsPulse Bitcoin Market Pulse',
+        kimpHubLink: 'Kimchi Premium Hub: 90D / 1Y band, simulator & guide →',
         heroSubtitle: 'Real-time Bitcoin metrics, global asset market cap rankings, DCA backtest, and 6-hour market briefings.',
         liveLabel: 'LIVE', cachedLabel: 'LOADING',
         tickJustNow: 'Updated just now', tickAgo: (s) => `Updated ${s}s ago`,
@@ -4111,6 +4114,7 @@
         navOverview: '대시보드', navMarketCap: '시총 순위', navTools: '계산기', navBriefing: '브리핑', navEvents: '일정 · 가이드', navArchive: '뉴스 아카이브', navAbout: 'SatsPulse란?',
         pageTitle: 'SatsPulse — 실시간 비트코인 대시보드 · 김치프리미엄 · 시장 브리핑',
         heroTitle: 'SatsPulse 비트코인 마켓 펄스',
+        kimpHubLink: '김치프리미엄 허브: 90일·1년 밴드·시뮬레이터·해설 →',
         heroSubtitle: '실시간 비트코인 시세, 90일 김치프리미엄 구간 분석, 글로벌 자산 시총 순위 및 6시간 시장 브리핑.',
         liveLabel: 'LIVE', cachedLabel: '연결 중',
         tickJustNow: '방금 업데이트', tickAgo: (s) => `${s}초 전 업데이트`,
@@ -4220,6 +4224,7 @@
         navOverview: '概要', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navEvents: '予定・ガイド', navArchive: 'アーカイブ', navAbout: 'SatsPulseとは',
         pageTitle: 'SatsPulse — リアルタイム ビットコイン市場・円建てATH・6時間市場ブリーフィング',
         heroTitle: 'SatsPulse ビットコイン・マーケットパルス',
+        kimpHubLink: 'キムチプレミアム専用ページ：90日・1年バンド・シミュレーター →',
         heroSubtitle: 'リアルタイム価格指標、円建てATH比較、世界資産時価総額ランキング、6時間市場ブリーフィング。',
         liveLabel: 'LIVE', cachedLabel: '読込中',
         tickJustNow: 'たった今更新', tickAgo: (s) => `${s}秒前に更新`,
@@ -4329,6 +4334,7 @@
         navOverview: '总览', navMarketCap: '市值排行', navTools: '工具', navBriefing: '市场简报', navEvents: '日程·指南', navArchive: '新闻归档', navAbout: '了解 SatsPulse',
         pageTitle: 'SatsPulse — 比特币实时看板 · 全球资产市值排行 · 6小时市场简报',
         heroTitle: 'SatsPulse 比特币市场脉搏',
+        kimpHubLink: '泡菜溢价专题页：90日/1年区间·模拟器·解读 →',
         heroSubtitle: '实时核心价格指标、亚洲盘流动性监控、全球资产市值排行与6小时市场简报。',
         liveLabel: 'LIVE', cachedLabel: '加载中',
         tickJustNow: '刚刚更新', tickAgo: (s) => `${s}秒前更新`,
@@ -4981,6 +4987,7 @@
               <span>환율 ₩${Math.round(state.fx.KRW).toLocaleString('en-US')}</span>
             </div>
             <p class="regional-tile-desc">${esc(kCtx ? kCtx.zoneSummary + ' ' + kimpDesc : kimpDesc)}</p>
+            <a class="kimp-hub-link" href="/kimchi-premium/">${esc((I18N[lang] && I18N[lang].kimpHubLink) || I18N.ko.kimpHubLink)}</a>
           </div>
 
           <div class="regional-tile">
