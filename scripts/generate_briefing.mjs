@@ -7,7 +7,8 @@ const ROOT_DIR = process.cwd();
 const DATA_FILE = path.join(ROOT_DIR, 'data', 'briefings.json');
 const LATEST_DATA_FILE = path.join(ROOT_DIR, 'data', 'briefing-latest.json');
 const MAX_BRIEFINGS = 120; // ~30 days of 6-hour briefings
-const MAX_STATIC_PAGES = 40; // Latest 40 briefings get dedicated SEO permalink pages
+// Non-indexed 6h briefing archive retention cap (noindex, follow; excluded from sitemap.xml — never caps indexed pages)
+const MAX_STATIC_PAGES = 40;
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 if (!GEMINI_API_KEY) {
@@ -477,7 +478,7 @@ Return STRICT JSON matching this exact schema:
   fs.writeFileSync(LATEST_DATA_FILE, JSON.stringify(latestData, null, 2) + '\n', 'utf8');
   console.log(`[generate_briefing] Saved data/briefings.json (${deduped.length} total) & data/briefing-latest.json.`);
 
-  // Generate individual SEO static permalink pages for briefings that have slugs
+  // Generate individual non-indexed (noindex, follow) static archive pages for the latest 40 briefings
   const withSlugs = deduped.filter((b) => b.slug).slice(0, MAX_STATIC_PAGES);
   for (let i = 0; i < withSlugs.length; i++) {
     renderBriefingPage(withSlugs[i], withSlugs[i + 1] || null, withSlugs[i - 1] || null);
