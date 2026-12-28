@@ -845,7 +845,7 @@ export function renderBriefingsHub(briefings) {
         <p class="subtitle" style="margin:0;" data-shell-i18n="hubBpSub">공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/weekly/">Weekly Digest</a>
+        <a class="btn" href="/weekly/" data-shell-i18n="weekly">주간 리포트</a>
         <a class="btn btn-primary" href="/" data-shell-i18n="dash">← 실시간 대시보드</a>
       </div>
     </div>
