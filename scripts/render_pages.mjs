@@ -6,6 +6,12 @@ const ROOT_DIR = process.cwd();
 const ADSENSE_CLIENT = 'ca-pub-8996860436632695';
 const NAVER_VERIFICATION = 'e79098995f21bea1d3910b74cd85fd2cdf889e6c';
 
+// Render limit policy (strictly separated from indexed pages):
+// - Indexed pages (/weekly/, /weekly/<slug>/, /guides/*, /tools/*, /kimchi-premium/) are NEVER capped.
+// - Individual 6-hour briefings (/briefings/<slug>/) are `noindex, follow` and excluded from sitemap.xml;
+//   only the /briefings/ hub list is bounded below to keep the hub page lightweight.
+const MAX_BRIEFING_HUB_ITEMS = 60;
+
 const KO_SENT = { bullish: '강세', neutral: '중립', bearish: '약세' };
 
 function esc(s) {
@@ -813,7 +819,7 @@ export function renderBriefingsHub(briefings) {
   const list = (Array.isArray(briefings) ? briefings : []).filter((b) => b.slug);
 
   const cardsHtml = list.length
-    ? list.slice(0, 60).map((b) => {
+    ? list.slice(0, MAX_BRIEFING_HUB_ITEMS).map((b) => {
         const ko = b.content?.ko || b.content?.en || {};
         const sk = b.sentiment || 'neutral';
         const sc = sk === 'bullish' ? 'pill-green' : (sk === 'bearish' ? 'pill-red' : 'pill-gray');
@@ -852,7 +858,7 @@ export function renderBriefingsHub(briefings) {
     <div class="hub-grid" id="bp-hub-grid">${cardsHtml}</div>
   `;
 
-  const compactBriefings = list.slice(0, 60).map((b) => ({
+  const compactBriefings = list.slice(0, MAX_BRIEFING_HUB_ITEMS).map((b) => ({
     slug: b.slug,
     date: `${b.date || ''} ${b.timeKst || ''}`.trim(),
     sentiment: b.sentiment || 'neutral',
@@ -908,6 +914,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, 
   let orphanCount = 0;
   let wkCount = 0;
   const renderedSlugs = new Set();
+  // 1. Non-indexed 6-hour briefings (/briefings/<slug>/ -> noindex, follow; excluded from sitemap.xml)
   if (fs.existsSync(bpFile)) {
     const bpData = JSON.parse(fs.readFileSync(bpFile, 'utf8'));
     const withSlugs = (Array.isArray(bpData.briefings) ? bpData.briefings : []).filter((b) => b.slug);
@@ -918,6 +925,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, 
     renderBriefingsHub(withSlugs);
     bpCount = withSlugs.length;
   }
+  // Enforce noindex, follow on any legacy/orphan briefing directories outside briefings.json
   const briefingsRoot = path.join(ROOT_DIR, 'briefings');
   if (fs.existsSync(briefingsRoot)) {
     for (const entry of fs.readdirSync(briefingsRoot, { withFileTypes: true })) {
@@ -937,6 +945,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, 
       }
     }
   }
+  // 2. Indexed weekly deep-dive reports (/weekly/ & /weekly/<slug>/) — never capped
   if (fs.existsSync(wkFile)) {
     const wkData = JSON.parse(fs.readFileSync(wkFile, 'utf8'));
     const reports = (Array.isArray(wkData.reports) ? wkData.reports : []).filter((r) => r.slug || r.weekId);

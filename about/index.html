@@ -41,13 +41,21 @@
     "@type": "AboutPage",
     "name": "SatsPulse 소개 · 데이터 출처 및 산출 방식",
     "url": "https://satspulse.net/about/",
-    "description": "실시간 비트코인 마켓 인텔리전스 대시보드 SatsPulse의 서비스 철학, 핵심 기능, 공개 API 출처, 지표 계산 공식 및 편집 원칙 안내 페이지.",
+    "description": "실시간 비트코인 마켓 인텔리전스 대시보드 SatsPulse의 서비스 철학, 핵심 기능, 공개 API 출처, 지표 계산 공식, 편집 원칙 및 투자 면책 고지 안내 페이지.",
     "inLanguage": ["ko", "en", "ja", "zh"],
+    "dateModified": "2026-12-28",
     "mainEntity": {
       "@type": "Organization",
       "name": "SatsPulse",
       "url": "https://satspulse.net/",
-      "email": "microshot84@gmail.com"
+      "logo": "https://satspulse.net/icon-512.png",
+      "email": "microshot84@gmail.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "microshot84@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": ["Korean", "English", "Japanese", "Chinese"]
+      }
     }
   }
   </script>
@@ -432,8 +440,10 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
+    .formula-card.is-wide { grid-column: 1 / -1; }
     .pillar-card:hover, .feature-card:hover, .formula-card:hover {
       border-color: var(--btc-border);
       transform: translateY(-2px);
@@ -470,13 +480,15 @@
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--btc-deep);
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       line-height: 1.5;
     }
 
     /* API TABLE */
-    .table-wrap { overflow-x: auto; margin-bottom: 20px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 20px; }
+    table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 13px; }
     th {
       text-align: left;
       padding: 11px 10px;
@@ -506,6 +518,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
     }
     .roadmap-item h4 { margin: 0; font-size: 14px; font-weight: 800; }
     .roadmap-item ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
@@ -524,6 +537,15 @@
     }
     .contact-strip strong { font-size: 14px; display: block; }
     .contact-strip p { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
+    .contact-email-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--btc-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-all;
+    }
+    .contact-email-link:hover { opacity: 0.85; }
 
     /* FOOTER */
     footer {
@@ -910,30 +932,36 @@
               <tr><td><strong>CoinGecko API</strong></td><td>글로벌 BTC 도미넌스(BTC.D), 엔화(JPY) 역대 최고가(ATH), 클라이언트 시세 백업</td><td>6시간 로컬 캐시(sp_jpy_ath_v1) 및 안전 폴백</td><td class="mono">10분 / 6시간</td></tr>
               <tr><td><strong>Alternative.me API</strong></td><td>크립토 공포 · 탐욕 지수 (Fear &amp; Greed Index, 0–100)</td><td>최근 정상 수신값 로컬 캐시 유지</td><td class="mono">10분</td></tr>
               <tr><td><strong>mempool.space API</strong></td><td>비트코인 실시간 블록 높이(Tip Height), 누적 발행량(유통량) 및 5차 반감기 잔여 블록</td><td>반감기 에폭별 누적 발행량 동적 산출 및 블록 높이 캐시(sp_btc_height_v1)</td><td class="mono">페이지 로드</td></tr>
+              <tr><td><strong>Federal Reserve (FOMC) &amp; U.S. BLS (CPI)</strong></td><td>미국 FOMC 기준금리 회의 일정, 소비자물가지수(CPI) 공식 발표 일정 (<code>/data/events.json</code>)</td><td>공식 발표 캘린더 기준 정기 검증 및 정적 JSON 배포</td><td class="mono">공식 일정 변경 시</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="grid-2" id="formula-grid">
           <article class="formula-card">
-            <h3>1. 김치프리미엄 &amp; 90일 백분위</h3>
-            <div class="formula-code">Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100</div>
-            <p>최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB 실측 일별 원/달러 환율(지연 시 실시간 검증 환율 연동, 임의 고정 환율 미사용)을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율의 백분위 위치를 계산합니다.</p>
+            <h3>1. 김치프리미엄(%) &amp; 90일 백분위</h3>
+            <div class="formula-code">김치프리미엄 (%) = (국내 KRW 시세 − 글로벌 USD 시세 × USD/KRW 환율) ÷ (글로벌 USD 시세 × USD/KRW 환율) × 100</div>
+            <p>최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB(Frankfurter) 실측 일별 원/달러 환율(지연 시 실시간 검증 환율 연동, 임의 고정 환율 미사용)을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율의 백분위 위치를 계산합니다.</p>
           </article>
           <article class="formula-card">
-            <h3>2. ICE 달러 인덱스 (DXY Proxy)</h3>
+            <h3>2. 사토시(Sats) 변환 기준</h3>
+            <div class="formula-code">1 BTC = 100,000,000 Sats &nbsp;|&nbsp; Sats = (법정화폐 금액 ÷ BTC 현재가) × 100,000,000</div>
+            <p>비트코인 프로토콜의 최소 분할 단위인 사토시(1 BTC = 1억 Sats)를 기준으로 KRW·USD·JPY·CNY·EUR 법정화폐, BTC, Sats 간 3방향 실시간 환산과 100만 Sats(0.01 BTC) 마일스톤 진행률을 계산합니다.</p>
+          </article>
+          <article class="formula-card">
+            <h3>3. 적립식 매수(DCA) 백테스트 &amp; 거치식 비교</h3>
+            <div class="formula-code">평균 매수 단가 = 총 투자금 ÷ Σ(회차별 매수금 ÷ 회차별 종가) &nbsp;|&nbsp; 단순 수익률 (%) = (평가액 − 총 투자금) ÷ 총 투자금 × 100</div>
+            <p>지정 기간(6개월~5년)·주기(매일·매주·격주·매월)·금액 기준으로 실제 과거 종가에서 분할 매수한 BTC(Sats)를 합산해 평균 단가, 단순 수익률, 연환산 수익률(CAGR), 첫날 일시불(Lump Sum) 대비 성과를 비교합니다. 본 시뮬레이션은 참고용 단순 계산이며 거래 수수료·세금·슬리피지는 반영되지 않습니다.</p>
+          </article>
+          <article class="formula-card">
+            <h3>4. 글로벌 자산 시가총액 목표가 시뮬레이터</h3>
+            <div class="formula-code">1 BTC 예상 가격 = (비교 자산 시가총액 × 목표 도달률) ÷ Circulating_Supply(blockHeight)</div>
+            <p>비교 자산 시가총액 ÷ 비트코인 유통량 단순 환산 원리를 적용하며, 고정 유통량이 아닌 mempool.space 실시간 블록 높이 기반 반감기 에폭별(210,000블록마다 보상 절반) 동적 누적 발행량으로 1 BTC 이론 목표가와 보유량 가치를 산출합니다.</p>
+          </article>
+          <article class="formula-card is-wide">
+            <h3>5. ICE 달러 인덱스 (DXY Proxy)</h3>
             <div class="formula-code">DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036</div>
-            <p>미국 ICE 공식 6개국 통화 기하평균 가중치를 실시간 USD 환율에 그대로 적용해 글로벌 달러 강세·약세 흐름을 추적합니다.</p>
-          </article>
-          <article class="formula-card">
-            <h3>3. 비트코인 시가총액 &amp; 이론 목표가</h3>
-            <div class="formula-code">Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)</div>
-            <p>고정 수치가 아닌 mempool.space 실시간 블록 높이 기반 반감기 에폭별(210,000블록마다 보상 절반) 누적 발행량을 동적 계산해 글로벌 대표 자산 대비 1 BTC 이론 목표가와 보유량 가치를 산출합니다.</p>
-          </article>
-          <article class="formula-card">
-            <h3>4. 적립식 매수 (DCA) 백테스트 &amp; 거치식 비교</h3>
-            <div class="formula-code">Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)</div>
-            <p>실제 과거 종가 기준으로 매회 확보된 BTC(Sats)를 누적 합산해 현재가 평가액, 연환산 수익률(CAGR), 동일 원금 첫날 일시불(Lump Sum) 대비 우위를 비교합니다.</p>
+            <p>미국 ICE 공식 6개국 통화 기하평균 가중치를 open.er-api.com 실시간 USD 환율에 그대로 적용해 글로벌 달러 강세·약세 흐름을 추적합니다.</p>
           </article>
         </div>
       </section>
@@ -942,20 +970,31 @@
       <section id="standards" class="card card-pad" style="scroll-margin-top: 80px;">
         <div class="section-head">
           <span class="pill pill-purple">EDITORIAL STANDARDS · ROADMAP</span>
-          <h2 data-i18n="stdTitle">편집 원칙 · 면책 고지 및 향후 로드맵</h2>
-          <p data-i18n="stdSub">SatsPulse는 투명한 정보 제공을 최우선 가치로 삼으며, 지속적인 기능 고도화를 이어가고 있습니다.</p>
+          <h2 data-i18n="stdTitle">편집 원칙 · 업데이트 주기 · 면책 고지 및 로드맵</h2>
+          <p data-i18n="stdSub">SatsPulse는 사실 기반 데이터 집계, 명확한 갱신 주기, 투명한 면책 고지를 최우선 운영 원칙으로 삼습니다.</p>
         </div>
 
         <div class="grid-2" id="std-grid">
           <article class="pillar-card">
-            <span class="pill pill-orange" style="width:fit-content;">시장 브리핑 운영 기준</span>
-            <h3>정기 발행 스케줄 및 3단계 구조화 원칙</h3>
-            <p>6시간 시장 브리핑(매일 KST 02시 · 08시 · 14시 · 20시대)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트' 3단계 구조로 종합·정리해 독립 아카이브 URL로 발행합니다.</p>
+            <span class="pill pill-orange" style="width:fit-content;">편집 원칙 · 업데이트 주기</span>
+            <h3>사실 기반 데이터 집계 및 정기 갱신 기준</h3>
+            <p>실시간 시세·환율은 15초(<code>s-maxage=15</code>), 공포·탐욕 지수·도미넌스 등 보조 지표는 10분, 시장 브리핑은 1일 4회 6시간 간격(KST 02·08·14·20시대), 주간 리포트는 주 1회(일요일 22:00 KST) 갱신합니다. 모든 브리핑과 리포트는 검증 가능한 공개 시장 지표와 주요 글로벌 경제 매체 보도를 근거로 '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트' 구조로 사실 위주로 정리하며, 확인되지 않은 루머나 자극적인 가격 선동을 배제합니다.</p>
           </article>
           <article class="pillar-card">
-            <span class="pill pill-blue" style="width:fit-content;">투자 면책 · 개인정보 원칙</span>
-            <h3>정보 제공 목적 및 무상태·무로그인 운영</h3>
-            <p>SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 시세 중계 엣지 프록시(<code>/api/market-live</code>) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다. 본 사이트의 모든 시세·시뮬레이션·시장 브리핑은 정보 제공 목적이며 재무적 조언이 아닙니다.</p>
+            <span class="pill pill-blue" style="width:fit-content;">투자 유의 · 면책 고지</span>
+            <h3>정보 제공·교육 목적 및 이용자 책임 원칙</h3>
+            <p>SatsPulse가 제공하는 모든 시세, 김치프리미엄, DCA 백테스트, 시가총액 시뮬레이션, 시장 브리핑 및 주간 리포트는 오직 정보 제공 및 교육 목적입니다. 특정 자산의 매수·매도를 권유하거나 투자 자문을 제공하지 않으며, 과거 시뮬레이션 결과는 미래 수익을 보장하지 않고 거래 수수료·세금·슬리피지를 포함하지 않습니다. 모든 투자 판단과 그에 따른 손익의 책임은 전적으로 이용자 본인에게 있습니다.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pill pill-green" style="width:fit-content;">개인정보 · 무상태 구조</span>
+            <h3>무로그인 운영 및 개인정보처리방침 안내</h3>
+            <p>SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 시세 중계 엣지 프록시(<code>/api/market-live</code>) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다. Google AdSense 광고 쿠키, 웹 분석(GA4·Cloudflare), 브라우저 로컬 스토리지 사용 범위 등 자세한 내용은 개인정보처리방침에서 투명하게 확인하실 수 있습니다.</p>
+            <a href="../privacy/" class="feature-link">개인정보처리방침 전문 보기 →</a>
+          </article>
+          <article class="pillar-card">
+            <span class="pill pill-purple" style="width:fit-content;">운영 주체 · 책임성</span>
+            <h3>SatsPulse 운영 팀 및 오류 정정 정책</h3>
+            <p>SatsPulse(<code>satspulse.net</code>)는 비트코인과 거시경제 데이터를 검증 가능한 형태로 정리하는 독립 웹 서비스 운영 팀이 직접 기획·개발·운영합니다. 데이터 표기 오류, 출처 누락, 저작권 관련 확인 요청 또는 광고·제휴 문의가 접수되면 영업일 기준 2일 이내에 검토·회신하고 필요한 정정 사항을 즉시 반영합니다.</p>
           </article>
         </div>
 
@@ -991,12 +1030,13 @@
 
         <div class="contact-strip">
           <div>
-            <strong data-i18n="contactTitle">운영자 문의 및 데이터 오류 제보</strong>
-            <p data-i18n="contactDesc">서비스 피드백, 지표 개선 아이디어 또는 제휴 문의는 아래 이메일로 편하게 연락해 주세요. (영업일 기준 2일 이내 회신)</p>
+            <strong data-i18n="contactTitle">SatsPulse 운영 주체 및 공식 문의처</strong>
+            <p data-i18n="contactDesc">데이터 오류 제보, 저작권 확인, 광고·제휴 및 서비스 개선 문의는 공식 이메일로 연락해 주세요. (영업일 기준 2일 이내 회신)</p>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <strong class="mono" style="font-size:14px;">microshot84@gmail.com</strong>
+            <a href="mailto:microshot84@gmail.com" class="mono contact-email-link">microshot84@gmail.com</a>
             <button type="button" class="btn-primary" id="copy-about-email" style="padding:8px 14px;font-size:12.5px;" data-i18n="copyEmail">이메일 복사</button>
+            <a href="../privacy/" class="btn-outline" style="padding:8px 14px;font-size:12.5px;" data-i18n="contactPrivacyBtn">개인정보처리방침 →</a>
           </div>
         </div>
       </section>
@@ -1081,26 +1121,30 @@
           ['open.er-api.com & ECB (Frankfurter)', '글로벌 실시간 환율(8개 통화), 90일 실측 원/달러 환율 시계열', '실시간 환율 교차 검증 및 브라우저 로컬 캐시(sp_live_cache_v1 / sp_kimp90_v1) 보존', '15초~10분 / 6시간'],
           ['CoinGecko API', '글로벌 BTC 도미넌스(BTC.D), 엔화(JPY) 역대 최고가(ATH), 클라이언트 시세 백업', '6시간 로컬 캐시(sp_jpy_ath_v1) 및 안전 폴백', '10분 / 6시간'],
           ['Alternative.me API', '크립토 공포 · 탐욕 지수 (Fear & Greed Index, 0–100)', '최근 정상 수신값 로컬 캐시 유지', '10분'],
-          ['mempool.space API', '비트코인 실시간 블록 높이(Tip Height), 누적 발행량(유통량) 및 5차 반감기 잔여 블록', '반감기 에폭별 누적 발행량 동적 산출 및 블록 높이 캐시(sp_btc_height_v1)', '페이지 로드']
+          ['mempool.space API', '비트코인 실시간 블록 높이(Tip Height), 누적 발행량(유통량) 및 5차 반감기 잔여 블록', '반감기 에폭별 누적 발행량 동적 산출 및 블록 높이 캐시(sp_btc_height_v1)', '페이지 로드'],
+          ['Federal Reserve (FOMC) & U.S. BLS (CPI)', '미국 FOMC 기준금리 회의 일정, 소비자물가지수(CPI) 공식 발표 일정 (/data/events.json)', '공식 발표 캘린더 기준 정기 검증 및 정적 JSON 배포', '공식 일정 변경 시']
         ],
         formulas: [
-          ['1. 김치프리미엄 & 90일 백분위', 'Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB 실측 일별 원/달러 환율(지연 시 실시간 검증 환율 연동, 임의 고정 환율 미사용)을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율의 백분위 위치를 계산합니다.'],
-          ['2. ICE 달러 인덱스 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', '미국 ICE 공식 6개국 통화 기하평균 가중치를 실시간 USD 환율에 그대로 적용해 글로벌 달러 강세·약세 흐름을 추적합니다.'],
-          ['3. 비트코인 시가총액 & 이론 목표가', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', '고정 수치가 아닌 mempool.space 실시간 블록 높이 기반 반감기 에폭별(210,000블록마다 보상 절반) 누적 발행량을 동적 계산해 목표 시총 도달 비율별 1 BTC 이론 가격을 산출합니다.'],
-          ['4. 적립식 매수 (DCA) 백테스트', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '실제 과거 종가 기준으로 매회 확보된 BTC(Sats)를 누적 합산해 현재가 평가액, 연환산 수익률(CAGR), 동일 원금 첫날 일시불(Lump Sum) 대비 우위를 비교합니다.']
+          ['1. 김치프리미엄(%) & 90일 백분위', '김치프리미엄 (%) = (국내 KRW 시세 − 글로벌 USD 시세 × USD/KRW 환율) ÷ (글로벌 USD 시세 × USD/KRW 환율) × 100', '최근 90일 업비트 일봉 종가, 바이낸스 일봉 종가, ECB(Frankfurter) 실측 일별 원/달러 환율(지연 시 실시간 검증 환율 연동, 임의 고정 환율 미사용)을 매칭해 90일 분포(최저·평균·최고)에서 현재 괴리율의 백분위 위치를 계산합니다.'],
+          ['2. 사토시(Sats) 변환 기준', '1 BTC = 100,000,000 Sats  |  Sats = (법정화폐 금액 ÷ BTC 현재가) × 100,000,000', '비트코인 프로토콜의 최소 분할 단위인 사토시(1 BTC = 1억 Sats)를 기준으로 KRW·USD·JPY·CNY·EUR 법정화폐, BTC, Sats 간 3방향 실시간 환산과 100만 Sats(0.01 BTC) 마일스톤 진행률을 계산합니다.'],
+          ['3. 적립식 매수(DCA) 백테스트 & 거치식 비교', '평균 매수 단가 = 총 투자금 ÷ Σ(회차별 매수금 ÷ 회차별 종가)  |  단순 수익률 (%) = (평가액 − 총 투자금) ÷ 총 투자금 × 100', '지정 기간(6개월~5년)·주기(매일·매주·격주·매월)·금액 기준으로 실제 과거 종가에서 분할 매수한 BTC(Sats)를 합산해 평균 단가, 단순 수익률, 연환산 수익률(CAGR), 첫날 일시불(Lump Sum) 대비 성과를 비교합니다. 본 시뮬레이션은 참고용 단순 계산이며 거래 수수료·세금·슬리피지는 반영되지 않습니다.'],
+          ['4. 글로벌 자산 시가총액 목표가 시뮬레이터', '1 BTC 예상 가격 = (비교 자산 시가총액 × 목표 도달률) ÷ Circulating_Supply(blockHeight)', '비교 자산 시가총액 ÷ 비트코인 유통량 단순 환산 원리를 적용하며, 고정 유통량이 아닌 mempool.space 실시간 블록 높이 기반 반감기 에폭별(210,000블록마다 보상 절반) 동적 누적 발행량으로 1 BTC 이론 목표가와 보유량 가치를 산출합니다.'],
+          ['5. ICE 달러 인덱스 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', '미국 ICE 공식 6개국 통화 기하평균 가중치를 open.er-api.com 실시간 USD 환율에 그대로 적용해 글로벌 달러 강세·약세 흐름을 추적합니다.', true]
         ],
-        stdTitle: '편집 원칙 · 면책 고지 및 향후 로드맵', stdSub: 'SatsPulse는 투명한 정보 제공을 최우선 가치로 삼으며, 지속적인 기능 고도화를 이어가고 있습니다.',
+        stdTitle: '편집 원칙 · 업데이트 주기 · 면책 고지 및 로드맵', stdSub: 'SatsPulse는 사실 기반 데이터 집계, 명확한 갱신 주기, 투명한 면책 고지를 최우선 운영 원칙으로 삼습니다.',
         standards: [
-          ['시장 브리핑 운영 기준', 'pill-orange', '정기 발행 스케줄 및 3단계 구조화 원칙', '6시간 시장 브리핑(매일 KST 02시 · 08시 · 14시 · 20시대)과 주간 심층 결산 리포트(매주 일요일 22:00 KST)는 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리해 독립 아카이브 URL로 발행합니다.'],
-          ['투자 면책 · 개인정보 원칙', 'pill-blue', '정보 제공 목적 및 무상태·무로그인 운영', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 시세 중계 엣지 프록시(/api/market-live) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다. 본 사이트의 모든 시세·시뮬레이션·시장 브리핑은 정보 제공 목적이며 재무적 조언이 아닙니다.']
+          ['편집 원칙 · 업데이트 주기', 'pill-orange', '사실 기반 데이터 집계 및 정기 갱신 기준', '실시간 시세·환율은 15초(s-maxage=15), 공포·탐욕 지수·도미넌스 등 보조 지표는 10분, 시장 브리핑은 1일 4회 6시간 간격(KST 02·08·14·20시대), 주간 리포트는 주 1회(일요일 22:00 KST) 갱신합니다. 모든 브리핑과 리포트는 검증 가능한 공개 시장 지표와 주요 글로벌 경제 매체 보도를 근거로 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 구조로 사실 위주로 정리하며, 확인되지 않은 루머나 자극적인 가격 선동을 배제합니다.'],
+          ['투자 유의 · 면책 고지', 'pill-blue', '정보 제공·교육 목적 및 이용자 책임 원칙', 'SatsPulse가 제공하는 모든 시세, 김치프리미엄, DCA 백테스트, 시가총액 시뮬레이션, 시장 브리핑 및 주간 리포트는 오직 정보 제공 및 교육 목적입니다. 특정 자산의 매수·매도를 권유하거나 투자 자문을 제공하지 않으며, 과거 시뮬레이션 결과는 미래 수익을 보장하지 않고 거래 수수료·세금·슬리피지를 포함하지 않습니다. 모든 투자 판단과 그에 따른 손익의 책임은 전적으로 이용자 본인에게 있습니다.'],
+          ['개인정보 · 무상태 구조', 'pill-green', '무로그인 운영 및 개인정보처리방침 안내', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 시세 중계 엣지 프록시(/api/market-live) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다. Google AdSense 광고 쿠키, 웹 분석(GA4·Cloudflare), 브라우저 로컬 스토리지 사용 범위 등 자세한 내용은 개인정보처리방침에서 투명하게 확인하실 수 있습니다.', '../privacy/', '개인정보처리방침 전문 보기 →'],
+          ['운영 주체 · 책임성', 'pill-purple', 'SatsPulse 운영 팀 및 오류 정정 정책', 'SatsPulse(satspulse.net)는 비트코인과 거시경제 데이터를 검증 가능한 형태로 정리하는 독립 웹 서비스 운영 팀이 직접 기획·개발·운영합니다. 데이터 표기 오류, 출처 누락, 저작권 관련 확인 요청 또는 광고·제휴 문의가 접수되면 영업일 기준 2일 이내에 검토·회신하고 필요한 정정 사항을 즉시 반영합니다.']
         ],
         roadmap: [
           ['Phase 1 · 완료', 'pill-green', '핵심 대시보드 & 시장 브리핑 구축', ['4개 국어(한·EN·日·中) 및 다크/라이트 테마', '실시간 시세·차트(24H~1Y) 및 글로벌 시총 순위', '6시간 3단계 시장 브리핑 & 주간 심층 리캡']],
           ['Phase 2 · 최신 반영', 'pill-orange', '검증 도구 · 엣지 프록시 & 모바일 웹 앱', ['Cloudflare 15초 엣지 캐시 프록시 & 다중 거래소 폴백', '90일 김치프리미엄 밴드 · Sats 변환기 · 5년 DCA 백테스트', '홈 화면 웹 앱(Standalone) 모드 및 당겨서 새로고침 지원']],
           ['Phase 3 · 예정', 'pill-blue', '심층 리서치 & 공유 경험 확장', ['DCA·시총 시뮬레이션 결과 이미지/URL 공유 카드', '주제별 독립 비트코인 리서치 아티클 허브 확장', '비트코인 사이클 ATH 낙폭 · 온체인 보조 지표 추가']]
         ],
-        contactTitle: '운영자 문의 및 데이터 오류 제보', contactDesc: '서비스 피드백, 지표 개선 아이디어 또는 제휴 문의는 아래 이메일로 편하게 연락해 주세요. (영업일 기준 2일 이내 회신)',
-        copyEmail: '이메일 복사', copied: '복사됨!',
+        contactTitle: 'SatsPulse 운영 주체 및 공식 문의처', contactDesc: '데이터 오류 제보, 저작권 확인, 광고·제휴 및 서비스 개선 문의는 공식 이메일로 연락해 주세요. (영업일 기준 2일 이내 회신)',
+        copyEmail: '이메일 복사', copied: '복사됨!', contactPrivacyBtn: '개인정보처리방침 →',
         footerDash: '실시간 대시보드', footerBriefings: '브리핑 아카이브', footerWeekly: '주간 리포트', footerGuide: '지표 가이드', footerPrivacy: '개인정보처리방침',
         footerDisclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.',
         privacyTitle: '개인정보처리방침', privacyDate: '최종 수정일: 2026년 12월',
@@ -1143,26 +1187,30 @@
           ['open.er-api.com & ECB (Frankfurter)', 'Live USD FX rates (8 currencies) & 90-day actual USD/KRW reference series', 'Live FX cross-verification + browser local cache (sp_live_cache_v1 / sp_kimp90_v1)', '15s–10m / 6h'],
           ['CoinGecko API', 'Global BTC Dominance (BTC.D), JPY All-Time High (ATH), client price backup', '6h local cache (sp_jpy_ath_v1) + fallback', '10m / 6h'],
           ['Alternative.me API', 'Crypto Fear & Greed Index (0–100)', 'Retains last verified value in local cache', '10m'],
-          ['mempool.space API', 'Live Bitcoin block tip height, circulating supply & 5th Halving countdown', 'Dynamic halving-epoch supply calculation & block height cache (sp_btc_height_v1)', 'On load']
+          ['mempool.space API', 'Live Bitcoin block tip height, circulating supply & 5th Halving countdown', 'Dynamic halving-epoch supply calculation & block height cache (sp_btc_height_v1)', 'On load'],
+          ['Federal Reserve (FOMC) & U.S. BLS (CPI)', 'Official US FOMC rate meeting dates & US CPI release calendar (/data/events.json)', 'Regularly verified against official calendars and served as static JSON', 'On schedule updates']
         ],
         formulas: [
-          ['1. Kimchi Premium & 90-Day Percentile', 'Kimchi Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', 'Cross-matches 90 daily closes from Upbit and Binance against actual ECB daily USD/KRW reference rates (with live verified USD/KRW fallback rather than fixed constants) to rank the live spread across its 90-day distribution.'],
-          ['2. ICE US Dollar Index (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', 'Applies the official ICE 6-currency geometric weighting formula to live USD exchange rates.'],
-          ['3. Bitcoin Market Cap & Target Price', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'Dynamically computes circulating BTC across 210,000-block halving epochs from live mempool.space block height (never a stale fixed supply) to derive implied 1 BTC target prices.'],
-          ['4. DCA Backtest & Lump-Sum Comparison', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', 'Accumulates real BTC/Sats bought at each historical close to compute ROI, annualized CAGR, and outperformance vs. Day-1 lump-sum investing.']
+          ['1. Kimchi Premium (%) & 90-Day Percentile', 'Kimchi Premium (%) = (KRW_Spot − USD_Spot × USD_KRW) ÷ (USD_Spot × USD_KRW) × 100', 'Cross-matches 90 daily closes from Upbit and Binance against actual ECB (Frankfurter) daily USD/KRW reference rates (with live verified USD/KRW fallback rather than fixed constants) to rank the live spread across its 90-day distribution.'],
+          ['2. Satoshi (Sats) Conversion Standard', '1 BTC = 100,000,000 Sats  |  Sats = (Fiat_Amount ÷ BTC_Price) × 100,000,000', 'Based on Bitcoin’s smallest protocol unit (1 BTC = 100,000,000 Sats), enabling instant 3-way conversion across KRW, USD, JPY, CNY, EUR, BTC, and Sats plus 1M Sats (0.01 BTC) milestone tracking.'],
+          ['3. DCA Backtest & Lump-Sum Comparison', 'Avg_Cost = Total_Invested ÷ Σ(Buy_Amount ÷ Close_Price_i)  |  ROI (%) = (Current_Value − Total_Invested) ÷ Total_Invested × 100', 'Accumulates real BTC/Sats bought across a selected horizon (6M–5Y), cadence (daily/weekly/biweekly/monthly), and amount using actual historical closes to compare average cost, simple ROI, CAGR, and Day-1 lump-sum performance. For reference only — trading fees, taxes, and slippage are excluded.'],
+          ['4. Global Asset Market Cap Target Simulator', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', 'Applies the direct Benchmark Market Cap ÷ Circulating BTC Supply ratio, dynamically computing supply across 210,000-block halving epochs from live mempool.space block height (never a stale fixed supply).'],
+          ['5. ICE US Dollar Index (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', 'Applies the official ICE 6-currency geometric weighting formula to live open.er-api.com USD exchange rates.', true]
         ],
-        stdTitle: 'Editorial Standards, Disclaimer & Roadmap', stdSub: 'Built for clarity, transparency, and continuous iteration.',
+        stdTitle: 'Editorial Principles, Update Cadence, Disclaimer & Roadmap', stdSub: 'Built on verifiable data aggregation, transparent refresh schedules, and clear disclaimers.',
         standards: [
-          ['Market Briefing Standards', 'pill-orange', '3-Step Synthesis & Schedule', 'Every 6-Hour Market Briefing (02:00 · 08:00 · 14:00 · 20:00 KST window) and Sunday Weekly Deep-Dive (22:00 KST) synthesizes public market metrics and global financial media coverage into Key Events → Macro Linkage → Watch Points on standalone archive URLs.'],
-          ['Disclaimer & Privacy', 'pill-blue', 'Informational Only · Stateless Zero-Login', 'SatsPulse requires no account, and our stateless /api/market-live edge proxy stores no personal data, IP addresses, or cookies. All metrics, backtests, and market briefings are strictly informational — never financial advice.']
+          ['Editorial & Cadence', 'pill-orange', 'Fact-Based Aggregation & Refresh Schedule', 'Live quotes & FX refresh every 15 seconds (s-maxage=15), secondary indicators (Fear & Greed, BTC Dominance) every 10 minutes, market briefings 4 times daily at 6-hour intervals (02:00 · 08:00 · 14:00 · 20:00 KST), and weekly reports once per week (Sunday 22:00 KST). Every briefing and report follows a factual Key Events → Macro Linkage → Watch Points structure grounded in public market feeds and reputable financial media, excluding unverified rumors or price hype.'],
+          ['Investment Disclaimer', 'pill-blue', 'Informational & Educational Use Only', 'All prices, Kimchi Premium readings, DCA backtests, market cap simulations, market briefings, and weekly reports on SatsPulse are strictly for informational and educational purposes. Nothing on this site constitutes financial advice or an offer to buy or sell any asset. Past backtests do not guarantee future returns and exclude fees, taxes, and slippage. Users bear sole responsibility for all investment decisions.'],
+          ['Privacy & Stateless Design', 'pill-green', 'Zero-Login Architecture & Privacy Policy', 'SatsPulse requires no registration or login, and our stateless /api/market-live edge proxy stores no personal data, IP addresses, or cookies. Full details on Google AdSense cookies, web analytics (GA4 & cookie-free Cloudflare), and browser local storage are transparently documented in our Privacy Policy.', '../privacy/', 'Read Full Privacy Policy →'],
+          ['Operator & Accountability', 'pill-purple', 'Independent SatsPulse Team & Corrections', 'SatsPulse (satspulse.net) is designed, built, and operated by an independent editorial and engineering team dedicated to verifiable Bitcoin & macro data. Data error reports, source attribution inquiries, copyright notices, and advertising/partnership requests are reviewed within 2 business days with prompt corrections applied.']
         ],
         roadmap: [
           ['Phase 1 · Live', 'pill-green', 'Core Dashboard & Market Briefings', ['4-language (KO/EN/JA/ZH) & Light/Dark sync', 'Live spot, 24H–1Y chart & Global Market Cap table', '6-hour 3-step market briefings & Weekly Deep-Dives']],
           ['Phase 2 · Shipped', 'pill-orange', 'Edge Proxy, Tools & Mobile Web App', ['Cloudflare 15s edge cache proxy & multi-exchange failover', '90-day Kimchi Premium band, Sats converter & 5Y DCA backtest', 'Home Screen Web App (Standalone) mode with pull-to-refresh']],
           ['Phase 3 · Planned', 'pill-blue', 'Research Hub & Shareable Insights', ['Shareable DCA & Market Cap simulation cards', 'Expanded standalone Bitcoin research articles', 'ATH drawdown & on-chain cycle indicators']]
         ],
-        contactTitle: 'Contact & Data Feedback', contactDesc: 'Questions, bug reports, or partnership inquiries? Reach out anytime — we respond within 2 business days.',
-        copyEmail: 'Copy Email', copied: 'Copied!',
+        contactTitle: 'Operator Information & Official Contact', contactDesc: 'For data error reports, copyright notices, advertising/partnership inquiries, or product feedback, email us directly — we respond within 2 business days.',
+        copyEmail: 'Copy Email', copied: 'Copied!', contactPrivacyBtn: 'Privacy Policy →',
         footerDash: 'Live Dashboard', footerBriefings: 'Briefings Archive', footerWeekly: 'Weekly Reports', footerGuide: 'Indicator Guides', footerPrivacy: 'Privacy Policy',
         footerDisclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.',
         privacyTitle: 'Privacy Policy', privacyDate: 'Last Updated: December 2026',
@@ -1205,26 +1253,30 @@
           ['open.er-api.com & ECB (Frankfurter)', '主要8通貨リアルタイム為替・90日実測為替時系列', '実測為替の相互検証＆ブラウザローカルキャッシュ保護', '15秒〜10分 / 6時間'],
           ['CoinGecko API', 'BTCドミナンス、円建てATH、クライアント相場バックアップ', '6時間キャッシュ(sp_jpy_ath_v1)＋フォールバック', '10分 / 6時間'],
           ['Alternative.me API', '恐怖・強欲指数 (0–100)', '直近正常値をローカル保持', '10分'],
-          ['mempool.space API', '最新ブロック高・動的BTC流通量・第5回半減期残ブロック', '半減期エポック累積発行量の動的算出＆キャッシュ(sp_btc_height_v1)', '読込時']
+          ['mempool.space API', '最新ブロック高・動的BTC流通量・第5回半減期残ブロック', '半減期エポック累積発行量の動的算出＆キャッシュ(sp_btc_height_v1)', '読込時'],
+          ['Federal Reserve (FOMC) & U.S. BLS (CPI)', '米FOMC政策金利会合・消費者物価指数(CPI)公式発表予定 (/data/events.json)', '公式カレンダーに基づく定期検証および静的JSON配信', '公式予定変更時']
         ],
         formulas: [
-          ['1. キムチプレミアム・90日順位', 'Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '90日間のUpbit・Binance日足終値とECB実測日次為替レート（遅延時はリアルタイム検証為替を参照、固定値不使用）を照合して過熱度順位を算出します。'],
-          ['2. ICE ドル指数 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', 'ICE公式6通貨幾何加重平均を最新為替レートに適用しています。'],
-          ['3. 時価総額・理論目標価格', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', '固定値ではなくmempool.spaceの最新ブロック高から21万ブロック半減期区間ごとの累積発行量を動的に算出し、1 BTC理論価格を計算します。'],
-          ['4. DCA積立バックテスト', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '実際の過去終値で購入数量を合算し、平均取得単価と一括投資比を比較します。']
+          ['1. キムチプレミアム(%)・90日順位', 'キムチプレミアム (%) = (韓国KRW現物 − グローバルUSD現物 × USD/KRW為替) ÷ (グローバルUSD現物 × USD/KRW為替) × 100', '90日間のUpbit・Binance日足終値とECB(Frankfurter)実測日次為替レート（遅延時はリアルタイム検証為替を参照、固定値不使用）を照合して過熱度順位を算出します。'],
+          ['2. サトシ (Sats) 換算基準', '1 BTC = 100,000,000 Sats  |  Sats = (法定通貨金額 ÷ BTC現在価格) × 100,000,000', 'ビットコインの最小単位サトシ（1 BTC = 1億 Sats）を基準に、KRW・USD・JPY・CNY・EUR・BTC・Satsの双方向リアルタイム換算および100万Sats目標進捗を算出します。'],
+          ['3. 積立投資 (DCA) バックテスト＆一括比較', '平均取得単価 = 総投資額 ÷ Σ(各回積立額 ÷ 各回終値)  |  単純利回り (%) = (評価額 − 総投資額) ÷ 総投資額 × 100', '指定期間（6ヶ月〜5年）・頻度（毎日/毎週/隔週/毎月）・金額に基づき実相場終値で購入数量を合算し、平均取得単価・単純利回り・年率CAGR・初日一括投資比を比較します。※取引手数料・税金・スリッページは含まれません。'],
+          ['4. 世界資産時価総額・理論目標価格', '1 BTC 理論価格 = (比較資産の時価総額 × 到達目標割合) ÷ Circulating_Supply(blockHeight)', '比較資産の時価総額 ÷ ビットコイン流通量の単純換算を基準とし、固定値ではなくmempool.spaceの最新ブロック高から21万ブロック半減期区間ごとの累積発行量を動的に算出して理論価格を計算します。'],
+          ['5. ICE ドル指数 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', 'ICE公式6通貨幾何加重平均をopen.er-api.comの最新為替レートに適用しています。', true]
         ],
-        stdTitle: '編集基準・免責事項とロードマップ', stdSub: '中立的かつ透明なデータ提供を最優先に継続アップデートしています。',
+        stdTitle: '編集方針・更新頻度・免責事項とロードマップ', stdSub: '事実に基づくデータ集計、明確な更新頻度、透明な免責方針を最優先に運営しています。',
         standards: [
-          ['市場ブリーフィング基準', 'pill-orange', '定期配信と3段階構造化', '6時間市場ブリーフィング（毎日02時・08時・14時・20時台 KST/JST）および日曜夜22:00の週間レポートは、公開市場データ・指標と世界の主要経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で整理し独立ページとして公開します。'],
-          ['免責・プライバシー', 'pill-blue', '情報提供専用・ステートレス運用', '会員登録不要で、相場中継プロキシ（/api/market-live）も利用者の個人情報・IP・Cookieを保存しません。当サイトのすべての情報は参考情報であり投資助言ではありません。']
+          ['編集方針・更新頻度', 'pill-orange', '事実ベースのデータ集計と定期更新基準', 'リアルタイム相場・為替は15秒（s-maxage=15）、恐怖・強欲指数やドミナンス等の補助指標は10分、市場ブリーフィングは1日4回・6時間間隔（KST/JST 02・08・14・20時台）、週間レポートは週1回（日曜22:00）更新します。すべての記事は公開市場指標と主要経済メディア報道に基づき「主要イベント → マクロ連動 → 注目ポイント」の3段階構成で整理し、未確認の噂や煽りを排します。'],
+          ['投資に関する免責事項', 'pill-blue', '情報提供・教育目的および自己責任の原則', 'SatsPulseが提供する相場・キムチプレミアム・DCAバックテスト・時価総額試算・市場ブリーフィング・週間レポートは情報提供および教育目的であり、投資勧誘や助言ではありません。過去の試算は将来の成果を保証せず、手数料・税金・スリッページは未反映です。すべての投資判断と責任は利用者ご本人に帰属します。'],
+          ['プライバシー・ステートレス運用', 'pill-green', '登録不要設計とプライバシーポリシー', '会員登録やログインは不要であり、相場中継プロキシ（/api/market-live）も個人情報・IP・Cookieを保存しません。Google AdSense広告Cookie、アクセス解析（GA4・Cloudflare）、ブラウザのローカルストレージ利用範囲はプライバシーポリシーにて公開しています。', '../privacy/', 'プライバシーポリシー全文を見る →'],
+          ['運営主体・透明性', 'pill-purple', 'SatsPulse 運営チームと訂正ポリシー', 'SatsPulse（satspulse.net）はビットコインとマクロ経済データを検証可能な形で整理する独立系Web運営チームが企画・開発・運営しています。データ誤記の報告、著作権確認、広告・提携のご相談は通常2営業日以内に確認・返信し、必要な訂正を速やかに反映します。']
         ],
         roadmap: [
           ['Phase 1 · 完了', 'pill-green', '基盤ダッシュボード＆市場ブリーフィング', ['4言語＆ダーク/ライト対応', '24H〜1Yチャート＆世界時価総額表', '6時間3段階市場ブリーフィング＆週間総括']],
           ['Phase 2 · 公開済', 'pill-orange', 'エッジ中継・検証ツール＆モバイルWebアプリ', ['Cloudflare 15秒エッジキャッシュ＆複数取引所切替', '円建てATH・90日乖離バンド・Sats換算・5年DCA検証', 'ホーム画面追加（Webアプリ表示＆引っ張って更新）対応']],
           ['Phase 3 · 予定', 'pill-blue', 'リサーチ＆共有機能拡張', ['DCA・目標価格シェアカード生成', 'トピック別独立ガイド記事拡充', 'ATH下落率・オンチェーン補助指標']]
         ],
-        contactTitle: 'お問い合わせ・データのご指摘', contactDesc: 'ご意見や提携のご相談は下記メールまでご連絡ください。（通常2営業日以内に返信）',
-        copyEmail: 'メールをコピー', copied: 'コピー完了!',
+        contactTitle: '運営主体および公式お問い合わせ窓口', contactDesc: 'データ誤記のご指摘、著作権確認、広告・提携やサービス改善のご相談は公式メールまでご連絡ください。（通常2営業日以内に返信）',
+        copyEmail: 'メールをコピー', copied: 'コピー完了!', contactPrivacyBtn: 'プライバシーポリシー →',
         footerDash: 'リアルタイム市場', footerBriefings: 'ブリーフィング一覧', footerWeekly: '週間レポート', footerGuide: '指標ガイド', footerPrivacy: 'プライバシーポリシー',
         footerDisclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。',
         privacyTitle: 'プライバシーポリシー', privacyDate: '最終改定日: 2026年12月',
@@ -1267,26 +1319,30 @@
           ['open.er-api.com & ECB (Frankfurter)', '8 种主要货币实时汇率与 90 日实测历史汇率', '实时汇率交叉校验与本地缓存兜底 (sp_live_cache_v1 / sp_kimp90_v1)', '15秒–10分钟 / 6小时'],
           ['CoinGecko API', 'BTC 市占率 (BTC.D)、日元历史最高价与客户端备用行情', '6小时本地缓存 (sp_jpy_ath_v1) + 自动切换', '10分钟 / 6小时'],
           ['Alternative.me API', '加密恐惧与贪婪指数 (0–100)', '本地缓存保留最近有效值', '10分钟'],
-          ['mempool.space API', '比特币实时区块高度、动态流通量与减半剩余区块', '按减半周期动态累计流通量并缓存区块高度 (sp_btc_height_v1)', '加载时']
+          ['mempool.space API', '比特币实时区块高度、动态流通量与减半剩余区块', '按减半周期动态累计流通量并缓存区块高度 (sp_btc_height_v1)', '加载时'],
+          ['Federal Reserve (FOMC) & U.S. BLS (CPI)', '美联储 FOMC 议息日程与美国 CPI 官方发布日程 (/data/events.json)', '依据官方日历定期校对并以静态 JSON 分发', '官方日程更新时']
         ],
         formulas: [
-          ['1. 区域溢价与 90 日分位', 'Premium (%) = ((KRW_Spot ÷ (USD_Spot × USD_KRW)) − 1) × 100', '结合 90 日 Upbit、Binance 真实日线与欧洲央行实测历史汇率（延迟时衔接实时校验汇率，绝不使用固定汇率常数），计算当前溢价在近 90 日分布中的分位热度。'],
-          ['2. ICE 美元指数 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', '严格遵循 ICE 官方六大货币几何加权公式，基于实时汇率动态测算。'],
-          ['3. 比特币市值与理论目标价', 'Implied BTC Price = (Benchmark_Cap × Target_Ratio) ÷ Circulating_Supply(blockHeight)', '摒弃固定流通量常数，结合 mempool.space 实时区块高度按每 21 万区块减半周期动态累计流通量，反推目标市值比例对应的单枚 BTC 理论价格。'],
-          ['4. 定投 (DCA) 回测均价', 'Avg_Cost = Total_Invested_USD ÷ Σ(Buy_USD ÷ Close_Price_i)', '按历史真实收盘价累加各期买入数量，计算累计收益、年化 CAGR 与一次性买入差额。']
+          ['1. 泡菜溢价(%)与 90 日分位', '泡菜溢价 (%) = (韩国 KRW 现货 − 全球 USD 现货 × USD/KRW 汇率) ÷ (全球 USD 现货 × USD/KRW 汇率) × 100', '结合 90 日 Upbit、Binance 真实日线与欧洲央行 (Frankfurter) 实测历史汇率（延迟时衔接实时校验汇率，绝不使用固定汇率常数），计算当前溢价在近 90 日分布中的分位热度。'],
+          ['2. 聪 (Sats) 换算标准', '1 BTC = 100,000,000 Sats  |  Sats = (法币金额 ÷ BTC 现价) × 100,000,000', '以比特币最小单位“聪”（1 BTC = 1 亿 Sats）为基准，支持 KRW、USD、JPY、CNY、EUR、BTC 与 Sats 三向实时换算及 100 万 Sats 囤聪进度测算。'],
+          ['3. 定投 (DCA) 回测与一次性买入对比', '持仓均价 = 总投入 ÷ Σ(单期定投金额 ÷ 当期收盘价)  |  简单收益率 (%) = (当前估值 − 总投入) ÷ 总投入 × 100', '按指定周期（6个月–5年）、频率（每日/每周/隔周/每月）与金额，基于真实历史收盘价累加买入数量，测算持仓均价、简单收益率、年化 CAGR 及与首日一次性买入对比。本测算仅供参考，不含交易手续费、税费与滑点。'],
+          ['4. 全球资产市值目标价模拟器', '单枚 BTC 理论价格 = (对标资产市值 × 目标比例) ÷ Circulating_Supply(blockHeight)', '遵循“对标资产市值 ÷ 比特币流通量”的直接换算原理，摒弃固定流通量常数，结合 mempool.space 实时区块高度按每 21 万区块减半周期动态累计流通量反推目标价格。'],
+          ['5. ICE 美元指数 (DXY Proxy)', 'DXY = 50.14348112 × EUR^0.576 × JPY^0.136 × GBP^0.119 × CAD^0.091 × SEK^0.042 × CHF^0.036', '严格遵循 ICE 官方六大货币几何加权公式，基于 open.er-api.com 实时汇率动态测算。', true]
         ],
-        stdTitle: '内容标准、免责声明与产品路线图', stdSub: '坚持数据透明与持续打磨，提供长期可靠的比特币分析工具。',
+        stdTitle: '编辑原则、更新频率、免责声明与路线图', stdSub: '坚持基于事实的数据聚合、透明的更新频率与清晰的免责说明。',
         standards: [
-          ['市场简报整理标准', 'pill-orange', '定时发布与三阶段结构化', '6 小时市场简报（每天 02时 · 08时 · 14时 · 20时段 KST）与周日晚 22:00 深度周报均将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理，生成独立归档页面。'],
-          ['免责与隐私承诺', 'pill-blue', '仅供信息参考 · 无状态免登录', '本站无需注册或登录，无状态行情代理（/api/market-live）也不保存用户个人信息、IP 或 Cookie。所有数据、模拟与市场简报均不构成任何投资或财务建议。']
+          ['编辑原则与更新频率', 'pill-orange', '基于事实的数据汇总与定期刷新标准', '实时行情与汇率每 15 秒刷新（s-maxage=15），恐惧与贪婪指数及市占率等辅助指标每 10 分钟刷新，市场简报每日 4 次按 6 小时周期发布（KST 02·08·14·20 时段），深度周报每周 1 次（周日 22:00 KST）。所有内容均以可验证的公开市场数据与权威财经报道为依据，按“核心事件 → 宏观联动 → 关注要点”整理，杜绝未经核实的传闻与情绪喊单。'],
+          ['投资风险与免责声明', 'pill-blue', '仅供信息参考与教育用途 · 风险自担', 'SatsPulse 提供的全部行情、溢价、DCA 回测、市值模拟、市场简报与周报均仅供信息参考与研究教育使用，不构成任何投资建议或买卖邀约。历史回测不代表未来收益，且不含手续费、税费与滑点。所有投资决策及后果均由用户自行承担。'],
+          ['隐私保护与无状态架构', 'pill-green', '免登录运行与隐私政策说明', '本站无需注册或登录，无状态行情边缘代理（/api/market-live）也不保存用户个人信息、IP 或 Cookie。关于 Google AdSense 广告 Cookie、网站统计（GA4 与无 Cookie 的 Cloudflare）及浏览器本地存储范围，请参阅完整隐私政策。', '../privacy/', '查看完整隐私政策 →'],
+          ['运营主体与纠错机制', 'pill-purple', 'SatsPulse 运营团队与透明承诺', 'SatsPulse（satspulse.net）由专注比特币与宏观数据工具的独立运营团队策划、开发与维护。如您发现数据误差、来源疏漏，或有版权核验与广告合作需求，我们通常在 2 个工作日内审阅回复并及时更正。']
         ],
         roadmap: [
           ['Phase 1 · 已完成', 'pill-green', '核心看板与市场简报体系', ['四语切换与明暗主题同步', '24H–1Y 实时图表与全球市值排行', '6小时三阶段市场简报与每周深度复盘']],
           ['Phase 2 · 最新上线', 'pill-orange', '边缘代理、验证工具与移动 Web 应用', ['Cloudflare 15秒边缘缓存代理与多交易所容灾', '90日溢价带、Sats 换算器与 5年 DCA 真实回测', '主屏幕 Web 应用 (Standalone) 模式与下拉刷新支持']],
           ['Phase 3 · 规划中', 'pill-blue', '深度研究与分享体验', ['DCA 与市值模拟结果分享卡片', '主题化独立比特币研究文章库', '历史回撤与链上周期辅助指标']]
         ],
-        contactTitle: '联系我们与数据反馈', contactDesc: '欢迎发送功能建议、数据纠错或合作咨询，我们通常在 2 个工作日内回复。',
-        copyEmail: '复制邮箱', copied: '已复制!',
+        contactTitle: '运营主体与官方联系方式', contactDesc: '数据纠错反馈、版权核验、广告合作及产品建议，请通过官方邮箱联系我们（通常 2 个工作日内回复）。',
+        copyEmail: '复制邮箱', copied: '已复制!', contactPrivacyBtn: '隐私政策 →',
         footerDash: '实时看板', footerBriefings: '简报归档', footerWeekly: '每周深评', footerGuide: '指标指南', footerPrivacy: '隐私政策',
         footerDisclaimer: 'SatsPulse 整合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与全球财经报道，仅供信息参考与数据分析使用，不构成任何投资或财务建议。',
         privacyTitle: '隐私政策', privacyDate: '最后更新：2026年12月',
@@ -1374,18 +1430,19 @@
       $('api-tbody').innerHTML = d.apis.map(([src, role, fb, ref]) => `
         <tr><td><strong>${esc(src)}</strong></td><td>${esc(role)}</td><td>${esc(fb)}</td><td class="mono">${esc(ref)}</td></tr>`).join('');
 
-      $('formula-grid').innerHTML = d.formulas.map(([h, code, p]) => `
-        <article class="formula-card">
+      $('formula-grid').innerHTML = d.formulas.map(([h, code, p, isWide]) => `
+        <article class="formula-card${isWide ? ' is-wide' : ''}">
           <h3>${esc(h)}</h3>
           <div class="formula-code">${esc(formatSupplyCode(code))}</div>
           <p>${esc(p)}</p>
         </article>`).join('');
 
-      $('std-grid').innerHTML = d.standards.map(([tag, cls, h, p]) => `
+      $('std-grid').innerHTML = d.standards.map(([tag, cls, h, p, href, cta]) => `
         <article class="pillar-card">
           <span class="pill ${esc(cls)}" style="width:fit-content;">${esc(tag)}</span>
           <h3>${esc(h)}</h3>
           <p>${esc(p)}</p>
+          ${href && cta ? `<a href="${esc(href)}" class="feature-link">${esc(cta)}</a>` : ''}
         </article>`).join('');
 
       $('roadmap-list').innerHTML = d.roadmap.map(([tag, cls, h, items]) => `
