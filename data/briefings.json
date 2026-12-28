@@ -1,6 +1,135 @@
 {
-  "updatedAt": "2026-12-27T23:14:40.289Z",
+  "updatedAt": "2026-12-28T05:42:15.726Z",
   "briefings": [
+    {
+      "id": "2026-12-28-1442",
+      "slug": "2026-12-28-1442",
+      "permalink": "/briefings/2026-12-28-1442/",
+      "publishedAt": "2026-12-28T05:42:15.726Z",
+      "date": "2026-12-28",
+      "timeKst": "14:42 KST",
+      "session": {
+        "en": "Europe Open Briefing",
+        "ko": "유럽장 개장 브리핑",
+        "ja": "欧州市場オープン速報",
+        "zh": "欧盘开盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 48306,
+        "change24h": -2.01,
+        "low24h": 48234,
+        "high24h": 50419,
+        "fngVal": 13,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 50419,
+        "resistance1": 48500,
+        "support1": 48234,
+        "support2": 48306
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch",
+          "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
+          "category": "btc"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Finance",
+          "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+          "category": "macro"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
+          "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
+          "category": "btc"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
+          "url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "category": "btc"
+        },
+        {
+          "source": "Decrypt",
+          "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
+          "url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
+          "category": "macro"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 8천 달러 선 하회… 거시경제 압박과 극단적 공포 속 시장 브리핑",
+          "summary": "비트코인이 크리스마스 랠리 실종과 미·중 갈등 우려 속에서 4만 8,306달러까지 하락하며 극단적 공포 국면에 진입했습니다. 인플레이션 압박과 각국 통화정책 변화가 거시경제 전반에 부담을 주고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 크리스마스 랠리 기대감이 소멸하고 트럼프의 대중국 반도체 규제 승인 여파로 4만 8,500달러를 하회하며 4만 8,306달러까지 밀려났습니다. 이와 동시에 비트코인 채굴 난이도는 2009년 출시 이후 첫 연간 감소세를 기록할 전망입니다.",
+            "macroLink": "미국 코어 인플레이션이 3년 최고치로 가속화되고 뉴욕 연은 총재 윌리엄스가 AI 주도 인플레이션에 따른 고금리 장기화 가능성을 시사했습니다. 또한 중국의 역대 최저 국채 금리와 일본의 31년 만에 금리 인상 등이 글로벌 유동성 환경을 위축시키고 있습니다.",
+            "watchPoints": "단기적으로 48,234달러 지지선 방어 여부와 48,500달러 회복 여부가 핵심입니다. 극단적 공포(13/100) 속에서 추가적인 거시 지표 발표와 지정학적 리스크에 따른 변동성 확대에 유의해야 합니다."
+          },
+          "highlights": [
+            "비트코인 4만 8,306달러 기록, 24시간 동안 2.01% 하락",
+            "공포탐욕지수 13으로 극단적 공포 상태 지속",
+            "채굴 난이도 2009년 이후 첫 연간 감소세 진입"
+          ],
+          "outlook": "거시경제적 인플레이션 압박과 글로벌 금리 인상 기조가 암호화폐 상방을 제한하고 있습니다. 단기적으로는 주요 지지선 테스트와 매도 압력 완화 여부를 면밀히 관찰해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Slips Below $48,300 Amid Macro Pressures and Extreme Fear",
+          "summary": "Bitcoin dropped to $48,306 as the Christmas rally faded and US-China tensions weighed on sentiment, pushing the Fear & Greed Index down to extreme fear. Persisting inflation and shifting global interest rate expectations continue to drive market caution.",
+          "analysis": {
+            "keyEvents": "Bitcoin slipped under $48,500 to $48,306 as the holiday rally lost momentum and Trump cleared the way for new China chip curbs. Meanwhile, Bitcoin mining difficulty is heading for its first annual decline since its 2009 launch.",
+            "macroLink": "Core inflation accelerated to a three-year high, while New York Fed President Williams noted that AI-driven inflation may require higher interest rates. Globally, Japan raised rates to a 31-year high and China's record-low bond yields added to stagnation fears.",
+            "watchPoints": "Monitor the $48,234 immediate support level and the psychological $48,500 resistance. Heightened volatility is expected as the market digests extreme fear (13/100) and broader macroeconomic tightening signals."
+          },
+          "highlights": [
+            "BTC spot trading at $48,306, down 2.01% over 24 hours",
+            "Fear & Greed Index prints 13 out of 100 (Extreme Fear)",
+            "Mining difficulty tracking toward historic first annual drop"
+          ],
+          "outlook": "Persistent macro headwinds and tightening monetary outlooks constrain immediate upside potential. Traders should focus on key technical support boundaries over the next 24 hours."
+        },
+        "ja": {
+          "title": "ビットコイン4万8千ドル台へ下落、マクロ経済の重圧と極度の恐怖感の中で",
+          "summary": "クリスマスラリーの失速や米中対立の懸念から、ビットコインは4万8,306ドルまで下落し、市場は極度の恐怖状態に陥っています。インフレ圧力と各国の金融引き締め方針が市場全体に負担となっています。",
+          "analysis": {
+            "keyEvents": "トランプ氏の中国製半導体規制容認などの地政学的要因やクリスマスラリーの消滅により、ビットコインは4万8,500ドルを下回り4万8,306ドルまで値を下げました。また、ビットコインのマイニング難易度は2009年の創設以来初の年間減少に向かっています。",
+            "macroLink": "米国のコアインフレ率が3年ぶり高水準に加速し、ニューヨーク連銀のウィリアムズ総裁がAI主導のインフレによる高金利維持の必要言及を行いました。さらに、日本の31年ぶり利上げや中国の記録的低利回りなど、グローバルのマクロ環境が冷え込んでいます。",
+            "watchPoints": "直近の安値である48,234ドルのサポート維持と、48,500ドルの回復が当面の焦点となります。恐怖指数13の極端な心理状態下における急変動リスクに警戒が必要です。"
+          },
+          "highlights": [
+            "BTC現物価格は48,306ドル（24時間比-2.01%）",
+            "恐怖貪欲指数は13で「極度の恐怖」を維持",
+            "マイニング難易度が史上初の年間マイナス成長へ"
+          ],
+          "outlook": "マクロ経済の引き締め圧力とインフレ懸念が上値を抑える展開が続いています。今後数時間は主要なテクニカルサポートラインの防衛戦に注目が集まります。"
+        },
+        "zh": {
+          "title": "比特币跌破48,300美元：宏观压力加剧与极度恐慌下的市场简报",
+          "summary": "随着圣诞反弹动能消退及美中芯片限制担忧升温，比特币跌至48,306美元，市场恐惧指数跌至极度恐慌水平。通胀压力与全球货币政策转向持续压制风险资产表现。",
+          "analysis": {
+            "keyEvents": "由于圣诞反弹落空以及特朗普扫清对华芯片限制障碍，比特币失守48,500美元关口并触及48,306美元。与此同时，比特币挖矿难度正迎来其2009年推出以来的首次年度下降。",
+            "macroLink": "美国核心通胀率加速至三年新高，纽约联储主席威廉姆斯暗示AI驱动的通胀可能需要更高利率。此外，日本加息至31年高位及中国创纪录的低国债收益率，均加剧了全球市场的紧缩忧虑。",
+            "watchPoints": "未来6至24小时需密切关注48,234美元的支撑有效性以及48,500美元阻力位的夺回情况。在13极度恐慌的指数背景下，需防范宏观数据引发的潜在波动风险。"
+          },
+          "highlights": [
+            "BTC现货报48,306美元，24小时下跌2.01%",
+            "恐惧与贪婪指数录得13（极度恐慌）",
+            "挖矿难度面临2009年问世以来的首次年度萎缩"
+          ],
+          "outlook": "宏观通胀压力与全球央行紧缩预期限制了反弹空间。短期内市场情绪偏向谨慎，重点观察关键技术位的得失情况。"
+        }
+      }
+    },
     {
       "id": "2026-12-28-0814",
       "slug": "2026-12-28-0814",
