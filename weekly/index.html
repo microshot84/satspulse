@@ -262,7 +262,7 @@
           </div>
           <div class="hub-foot">
             <span class="tabular" style="color:var(--text-soft);">2026-12-21 ~ 2026-12-27</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read Report →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a><a class="hub-card" href="/weekly/2026-w51/">
           <div>
@@ -275,7 +275,7 @@
           </div>
           <div class="hub-foot">
             <span class="tabular" style="color:var(--text-soft);">2026-12-14 ~ 2026-12-20</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read Report →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a></div>
   
@@ -425,6 +425,7 @@
         const desc = (w.descs && (w.descs[lang] || w.descs.ko || w.descs.en)) || '';
         return '<a class="hub-card" href="/weekly/' + escClient(w.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-orange mono">' + escClient(w.weekId) + '</span><span class="pill ' + sc + '">' + escClient(shellSent(w.sentiment)) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span class="tabular" style="color:var(--text-soft);">' + escClient(w.dateRange) + '</span><span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span></div></a>';
       }).join('');
+      syncShellNav(lang);
     }
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
     applyLang(curLang);

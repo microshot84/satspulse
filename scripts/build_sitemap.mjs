@@ -35,6 +35,27 @@ function escXml(s) {
     .replace(/'/g, '&apos;');
 }
 
+const STATIC_CORE_URLS = [
+  { path: '/', changefreq: 'hourly', priority: '1.0' },
+  { path: '/about/', changefreq: 'monthly', priority: '0.5' },
+  { path: '/privacy/', changefreq: 'yearly', priority: '0.3' },
+];
+
+const EVERGREEN_SECTIONS = [
+  { dir: 'guides', hubChangefreq: 'weekly', hubPriority: '0.85', itemChangefreq: 'monthly', itemPriority: '0.8' },
+  { dir: 'kimchi-premium', hubChangefreq: 'daily', hubPriority: '0.85', itemChangefreq: 'weekly', itemPriority: '0.8' },
+  { dir: 'tools', hubChangefreq: 'weekly', hubPriority: '0.85', itemChangefreq: 'monthly', itemPriority: '0.8' },
+];
+
+function getFileMtimeDate(relPath, fallback) {
+  try {
+    const stat = fs.statSync(path.join(ROOT_DIR, relPath));
+    return stat.mtime.toISOString().slice(0, 10);
+  } catch {
+    return fallback;
+  }
+}
+
 export function buildSitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [];
@@ -47,8 +68,10 @@ export function buildSitemap() {
     urls.push({ loc, lastmod: toIsoDate(lastmod || today), changefreq, priority });
   }
 
-  // 1. Root homepage
-  addUrl('/', today, 'hourly', '1.0');
+  // 1. Core static pages (root, about, privacy)
+  for (const page of STATIC_CORE_URLS) {
+    addUrl(page.path, today, page.changefreq, page.priority);
+  }
 
   // 2. Weekly hub & individual weekly permalink pages
   const weeklyData = readJsonSafe('data/weekly.json', { reports: [] });
@@ -65,18 +88,30 @@ export function buildSitemap() {
     }
   }
 
-  // 3. Briefings hub & individual briefing permalink pages
+  // 3. Briefings hub only (individual /briefings/<slug>/ pages are noindex and excluded)
   const briefingsData = readJsonSafe('data/briefings.json', { briefings: [] });
   const briefings = Array.isArray(briefingsData.briefings) ? briefingsData.briefings : [];
   if (fileExists('briefings/index.html')) {
     const latestBriefingDate = briefings[0]?.date || briefingsData.updatedAt || today;
     addUrl('/briefings/', latestBriefingDate, 'daily', '0.8');
   }
-  for (const b of briefings) {
-    const slug = (b.slug || '').trim();
-    if (!slug) continue;
-    if (fileExists(`briefings/${slug}/index.html`)) {
-      addUrl(`/briefings/${slug}/`, b.date || b.publishedAt || today, 'monthly', '0.7');
+
+  // 4. Evergreen sections (/guides/, /kimchi-premium/, /tools/ and their subpages when present)
+  for (const sec of EVERGREEN_SECTIONS) {
+    const hubRel = `${sec.dir}/index.html`;
+    if (fileExists(hubRel)) {
+      addUrl(`/${sec.dir}/`, getFileMtimeDate(hubRel, today), sec.hubChangefreq, sec.hubPriority);
+    }
+    const secAbs = path.join(ROOT_DIR, sec.dir);
+    if (!fs.existsSync(secAbs) || !fs.statSync(secAbs).isDirectory()) continue;
+    const entries = fs.readdirSync(secAbs, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .sort((a, b) => a.name.localeCompare(b.name));
+    for (const entry of entries) {
+      const itemRel = `${sec.dir}/${entry.name}/index.html`;
+      if (fileExists(itemRel)) {
+        addUrl(`/${sec.dir}/${entry.name}/`, getFileMtimeDate(itemRel, today), sec.itemChangefreq, sec.itemPriority);
+      }
     }
   }
 

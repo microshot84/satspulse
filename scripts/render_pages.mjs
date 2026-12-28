@@ -202,7 +202,7 @@ function renderBrandIcon(size) {
   return `<img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="${size}" height="${size}" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="${size}" height="${size}" alt="" decoding="async" />`;
 }
 
-function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, clientScript }) {
+function renderShell({ title, description, canonicalPath, robots = 'index, follow', jsonLdList, bodyHtml, clientScript }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
   const isBriefings = String(canonicalPath || '').startsWith('/briefings/');
   const isWeekly = String(canonicalPath || '').startsWith('/weekly/');
@@ -227,7 +227,7 @@ function renderShell({ title, description, canonicalPath, jsonLdList, bodyHtml, 
   <meta name="naver-site-verification" content="${NAVER_VERIFICATION}" />
   <link rel="canonical" href="${esc(canonicalUrl)}" />
   <meta name="description" content="${esc(description)}" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="${esc(robots)}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="SatsPulse" />
   <meta property="og:title" content="${esc(title)}" />
@@ -612,7 +612,7 @@ export function renderWeeklyHub(reports) {
           </div>
           <div class="hub-foot">
             <span class="tabular" style="color:var(--text-soft);">${esc(w.dateRange || '')}</span>
-            <span style="color:var(--btc-deep);font-weight:700;">Read Report →</span>
+            <span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span>
           </div>
         </a>`;
       }).join('')
@@ -657,6 +657,7 @@ export function renderWeeklyHub(reports) {
         const desc = (w.descs && (w.descs[lang] || w.descs.ko || w.descs.en)) || '';
         return '<a class="hub-card" href="/weekly/' + escClient(w.slug) + '/"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span class="pill pill-orange mono">' + escClient(w.weekId) + '</span><span class="pill ' + sc + '">' + escClient(shellSent(w.sentiment)) + '</span></div><h2>' + escClient(title) + '</h2><p>' + escClient(desc) + '</p></div><div class="hub-foot"><span class="tabular" style="color:var(--text-soft);">' + escClient(w.dateRange) + '</span><span style="color:var(--btc-deep);font-weight:700;" data-shell-i18n="read">자세히 보기 →</span></div></a>';
       }).join('');
+      syncShellNav(lang);
     }
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
     applyLang(curLang);
@@ -785,6 +786,7 @@ export function renderBriefingPage(briefing, prevBriefing, nextBriefing) {
     title,
     description,
     canonicalPath,
+    robots: 'noindex, follow',
     jsonLdList: [{
       '@context': 'https://schema.org',
       '@type': 'NewsArticle',
@@ -903,15 +905,37 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, 
   const bpFile = path.join(ROOT_DIR, 'data', 'briefings.json');
   const wkFile = path.join(ROOT_DIR, 'data', 'weekly.json');
   let bpCount = 0;
+  let orphanCount = 0;
   let wkCount = 0;
+  const renderedSlugs = new Set();
   if (fs.existsSync(bpFile)) {
     const bpData = JSON.parse(fs.readFileSync(bpFile, 'utf8'));
-    const withSlugs = (Array.isArray(bpData.briefings) ? bpData.briefings : []).filter((b) => b.slug).slice(0, 40);
+    const withSlugs = (Array.isArray(bpData.briefings) ? bpData.briefings : []).filter((b) => b.slug);
     for (let i = 0; i < withSlugs.length; i++) {
       renderBriefingPage(withSlugs[i], withSlugs[i + 1] || null, withSlugs[i - 1] || null);
+      renderedSlugs.add(withSlugs[i].slug);
     }
     renderBriefingsHub(withSlugs);
     bpCount = withSlugs.length;
+  }
+  const briefingsRoot = path.join(ROOT_DIR, 'briefings');
+  if (fs.existsSync(briefingsRoot)) {
+    for (const entry of fs.readdirSync(briefingsRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory() || renderedSlugs.has(entry.name)) continue;
+      const orphanHtmlPath = path.join(briefingsRoot, entry.name, 'index.html');
+      if (!fs.existsSync(orphanHtmlPath)) continue;
+      const raw = fs.readFileSync(orphanHtmlPath, 'utf8');
+      let updated = raw;
+      if (/<meta\s+name=["']robots["'][^>]*>/i.test(raw)) {
+        updated = raw.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="noindex, follow" />');
+      } else if (/<\/head>/i.test(raw)) {
+        updated = raw.replace(/<\/head>/i, '  <meta name="robots" content="noindex, follow" />\n</head>');
+      }
+      if (updated !== raw) {
+        fs.writeFileSync(orphanHtmlPath, updated, 'utf8');
+        orphanCount++;
+      }
+    }
   }
   if (fs.existsSync(wkFile)) {
     const wkData = JSON.parse(fs.readFileSync(wkFile, 'utf8'));
@@ -924,6 +948,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, 
   }
   import('./build_sitemap.mjs').then(({ buildSitemap }) => {
     buildSitemap();
-    console.log(`[render_pages] Re-rendered ${bpCount} briefing pages (+hub), ${wkCount} weekly pages (+hub), and sitemap.xml.`);
+    console.log(`[render_pages] Re-rendered ${bpCount} briefing pages (+hub, ${orphanCount} orphan updated), ${wkCount} weekly pages (+hub), and sitemap.xml.`);
   });
 }
