@@ -224,6 +224,13 @@
       transition: color 0.15s ease;
     }
     .nav-links a:hover { color: var(--btc-deep); }
+.nav-links a.is-current { color: var(--btc-deep); font-weight: 800; }
+    .nav-about-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px !important; font-weight: 800 !important; color: var(--btc-deep) !important; background: var(--btc-tint); border: 1px solid var(--btc-border); transition: all 0.18s ease; }
+    .nav-about-pill:hover { background: var(--btc); border-color: var(--btc); color: #FFFFFF !important; }
+    .nav-about-pill.is-current { background: var(--btc-tint); }
+    .brand-mini-icon { display: block; width: 17px; height: 17px; flex-shrink: 0; border-radius: 5px; object-fit: cover; align-self: center; }
+    @media (max-width: 1040px) { .nav-links { gap: 12px !important; } .nav-links a { font-size: 12.5px !important; } }
+    .header-inner.container { max-width: 1120px; }
     .nav-dash-btn {
       padding: 5px 12px;
       border-radius: 999px;
@@ -699,11 +706,13 @@
       </div>
 
       <nav class="nav-links" aria-label="About Navigation">
-        <a href="#philosophy" data-i18n="navPhil">서비스 철학</a>
-        <a href="#features" data-i18n="navFeat">핵심 기능</a>
-        <a href="#methodology" data-i18n="navMeth">데이터 · 공식</a>
-        <a href="#standards" data-i18n="navStd">편집 · 로드맵</a>
-        <a href="../" class="nav-dash-btn" data-i18n="navBackDash">← 실시간 대시보드</a>
+        <a href="../" data-i18n="gDash">대시보드</a>
+        <a href="../kimchi-premium/" data-i18n="gKimchi">김치프리미엄</a>
+        <a href="../#marketcap" data-i18n="gMcap">시총 순위</a>
+        <a href="../#tools" data-i18n="gTools">계산기</a>
+        <a href="../briefings/" data-i18n="gBp">브리핑</a>
+        <a href="../weekly/" data-i18n="gWk">주간 리포트</a>
+        <a href="../about/" class="nav-about-pill is-current" aria-current="page"><img class="brand-mini-icon brand-icon-light" src="/brand-icon-light.png" width="17" height="17" alt="" decoding="async" /><img class="brand-mini-icon brand-icon-dark" src="/brand-icon-dark.png" width="17" height="17" alt="" decoding="async" /><span data-i18n="gAbout">SatsPulse란?</span></a>
       </nav>
 
       <div class="header-controls">
@@ -726,13 +735,13 @@
     </div>
     <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
       <div class="mobile-quick-track">
-        <a href="../" class="mobile-quick-chip active" data-i18n="navBackDash">← 실시간 대시보드</a>
-        <a href="#philosophy" class="mobile-quick-chip" data-i18n="navPhil">서비스 철학</a>
-        <a href="#features" class="mobile-quick-chip" data-i18n="navFeat">핵심 기능</a>
-        <a href="#methodology" class="mobile-quick-chip" data-i18n="navMeth">데이터 · 공식</a>
-        <a href="#standards" class="mobile-quick-chip" data-i18n="navStd">편집 · 로드맵</a>
-        <a href="../briefings/" class="mobile-quick-chip" data-i18n="footerBriefings">브리핑 아카이브</a>
-        <a href="../weekly/" class="mobile-quick-chip" data-i18n="footerWeekly">주간 리포트</a>
+        <a href="../" class="mobile-quick-chip" data-i18n="gDash">대시보드</a>
+        <a href="../kimchi-premium/" class="mobile-quick-chip" data-i18n="gKimchi">김치프리미엄</a>
+        <a href="../#marketcap" class="mobile-quick-chip" data-i18n="gMcap">시총 순위</a>
+        <a href="../#tools" class="mobile-quick-chip" data-i18n="gTools">계산기</a>
+        <a href="../briefings/" class="mobile-quick-chip" data-i18n="gBp">브리핑</a>
+        <a href="../weekly/" class="mobile-quick-chip" data-i18n="gWk">주간 리포트</a>
+        <a href="../about/" class="mobile-quick-chip active" aria-current="page" data-i18n="gAbout">SatsPulse란?</a>
       </div>
     </nav>
   </header>
@@ -1055,11 +1064,12 @@
           <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
         </div>
         <div class="footer-links">
-          <a href="../" data-i18n="footerDash">실시간 대시보드</a>
-          <a href="../briefings/" data-i18n="footerBriefings">브리핑 아카이브</a>
-          <a href="../weekly/" data-i18n="footerWeekly">주간 리포트</a>
-          <a href="../#guide" data-i18n="footerGuide">지표 가이드</a>
-          <a href="../privacy/" data-i18n="footerPrivacy">개인정보처리방침</a>
+          <a href="../kimchi-premium/" data-i18n="gKimchi">김치프리미엄</a>
+          <a href="../briefings/" data-i18n="gFBp">브리핑 아카이브</a>
+          <a href="../weekly/" data-i18n="gWk">주간 리포트</a>
+          <a href="../#guide" data-i18n="gFGuide">지표 가이드</a>
+          <a href="../about/" data-i18n="gFAbout">서비스 소개 · 데이터 기준</a>
+          <a href="../privacy/" data-i18n="gFPrivacy">개인정보처리방침</a>
         </div>
       </div>
       <p class="footer-disclaimer" data-i18n="footerDisclaimer">
@@ -1092,6 +1102,7 @@
       ko: {
         pageTitle: 'SatsPulse 서비스 소개 · 데이터 기준 — 비트코인 대시보드',
         navPhil: '서비스 철학', navFeat: '핵심 기능', navMeth: '데이터 · 공식', navStd: '편집 · 로드맵', navBackDash: '← 실시간 대시보드',
+        gDash: '대시보드', gKimchi: '김치프리미엄', gMcap: '시총 순위', gTools: '계산기', gBp: '브리핑', gWk: '주간 리포트', gAbout: 'SatsPulse란?', gFBp: '브리핑 아카이브', gFGuide: '지표 가이드', gFAbout: '서비스 소개 · 데이터 기준', gFPrivacy: '개인정보처리방침',
         heroBadge: 'ABOUT SATSPULSE', heroTrustBadge: 'Transparency · Open Public APIs',
         heroTitle: '노이즈는 덜어내고, 비트코인의 진짜 맥박만 읽습니다.',
         heroLead: 'SatsPulse는 자극적인 단타 리딩과 알트코인 소음에서 벗어나, 비트코인(BTC)의 실시간 현물 흐름·글로벌 거시경제(금리·달러·CPI)·한국 김치프리미엄·글로벌 자산 시가총액 위치·적립식 투자(DCA) 성과를 한 화면에서 직관적으로 검증할 수 있도록 설계된 글로벌 4개 국어 마켓 인텔리전스 대시보드입니다.',
@@ -1158,6 +1169,7 @@
       en: {
         pageTitle: 'About SatsPulse — Bitcoin Intelligence, Data Sources & Methodology',
         navPhil: 'Philosophy', navFeat: 'Features', navMeth: 'Data & Formulas', navStd: 'Roadmap', navBackDash: '← Live Dashboard',
+        gDash: 'Dashboard', gKimchi: 'Kimchi Premium', gMcap: 'Market Cap', gTools: 'Tools', gBp: 'Briefings', gWk: 'Weekly Reports', gAbout: 'Why SatsPulse', gFBp: 'Briefings Archive', gFGuide: 'Indicator Guides', gFAbout: 'About & Data Standards', gFPrivacy: 'Privacy Policy',
         heroBadge: 'ABOUT SATSPULSE', heroTrustBadge: 'Transparency · Open Public APIs',
         heroTitle: 'Cut the noise. Read the real pulse of Bitcoin.',
         heroLead: 'Built to replace noisy altcoin tickers and hype feeds, SatsPulse is a 4-language Bitcoin market intelligence dashboard uniting live spot liquidity, US macro catalysts (CPI · FOMC · ICE DXY), global asset market cap rankings, Sats reality conversion, and actual historical DCA backtesting.',
@@ -1224,6 +1236,7 @@
       ja: {
         pageTitle: 'SatsPulse について — ビットコイン指標・データ出典と算出基準',
         navPhil: '設計思想', navFeat: '主な機能', navMeth: 'データ・計算式', navStd: 'ロードマップ', navBackDash: '← ダッシュボード',
+        gDash: 'ダッシュボード', gKimchi: 'キムチプレミアム', gMcap: '時価総額', gTools: '計算ツール', gBp: 'ブリーフィング', gWk: '週間レポート', gAbout: 'SatsPulseとは', gFBp: 'ブリーフィング一覧', gFGuide: '指標ガイド', gFAbout: 'サービス紹介・データ基準', gFPrivacy: 'プライバシーポリシー',
         heroBadge: 'ABOUT SATSPULSE', heroTrustBadge: 'Transparency · Open Public APIs',
         heroTitle: 'ノイズを削ぎ落とし、ビットコインの本物の鼓動だけを読む。',
         heroLead: 'SatsPulseはアルトコインの雑音を排し、ビットコイン現物動向・米CPI/FOMC・ドル円＆円建てATH・世界資産時価総額比較・実データDCA積立検証を一画面で把握できる4言語マーケットインテリジェンスです。',
@@ -1290,6 +1303,7 @@
       zh: {
         pageTitle: '关于 SatsPulse — 比特币实时看板 · 数据来源与测算标准',
         navPhil: '产品理念', navFeat: '核心功能', navMeth: '数据与公式', navStd: '路线图', navBackDash: '← 返回实时看板',
+        gDash: '总览', gKimchi: '泡菜溢价', gMcap: '市值排行', gTools: '工具', gBp: '市场简报', gWk: '每周深评', gAbout: '了解 SatsPulse', gFBp: '简报归档', gFGuide: '指标指南', gFAbout: '服务介绍 · 数据标准', gFPrivacy: '隐私政策',
         heroBadge: 'ABOUT SATSPULSE', heroTrustBadge: 'Transparency · Open Public APIs',
         heroTitle: '剔除市场噪音，只读比特币的真实脉搏。',
         heroLead: 'SatsPulse 摒弃喧嚣的山寨币喊单，是一款专注比特币(BTC)与全球宏观流动性的四语行情与分析看板，将实时现货、美国 CPI/FOMC 日程、全球资产市值对标、Sats 换算与真实历史 DCA 定投回测融于一体。',

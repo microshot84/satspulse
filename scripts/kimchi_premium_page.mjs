@@ -6,45 +6,69 @@ import { KP, KP_TITLE, KP_DESC, KP_TITLES } from './kimchi_premium_content.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 const KP_CSS = `
+  :root, :root[data-theme="light"] { --kp-th: #475569; }
+  :root[data-theme="dark"] { --kp-th: #9aa4b2; }
+  h1 { font-size:26px; font-weight:800; color:var(--text); }
   .kp-hero { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:6px; }
   .kp-section { margin-top:22px; }
-  .kp-section > h2 { margin:0 0 12px; font-size:19px; font-weight:800; letter-spacing:-0.02em; }
-  .kp-section p { margin:0 0 12px; font-size:15px; color:var(--text); }
-  .kp-kpi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
-  .kp-kpi { background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 16px; min-width:0; }
-  .kp-kpi small { display:flex; justify-content:space-between; gap:6px; font-size:11.5px; color:var(--text-soft); font-weight:600; }
-  .kp-kpi strong { display:block; margin-top:4px; font-size:21px; font-family:var(--font-mono); overflow-wrap:anywhere; }
-  .kp-kpi.is-main { border-left:3px solid var(--btc); grid-column:span 3; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .kp-section > h2, .kp-section .kp-h2 { margin:0 0 12px; font-size:18px; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
+  .kp-section p, .kp-desc, .kp-faq-a, .kp-table td, .kp-card-desc { margin:0 0 12px; font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-table td { margin:0; }
+  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section h3, .kp-card-title { margin:0 0 6px; font-size:15px; font-weight:700; color:var(--text); }
+  .kp-kpi-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:16px; }
+  .kp-kpi { grid-column:span 2; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 16px; min-width:0; }
+  .kp-kpi-grid.is-top .kp-kpi:nth-child(2), .kp-kpi-grid.is-top .kp-kpi:nth-child(3) { grid-column:span 3; }
+  .kp-kpi small { display:flex; justify-content:space-between; align-items:center; gap:6px; min-height:22px; font-size:12px; color:var(--text-muted); font-weight:600; }
+  .kp-kpi strong, .stat-box strong { display:block; margin-top:4px; font-size:19px; font-weight:700; font-family:var(--font-mono); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; color:var(--text); }
+  .kp-kpi.is-main { border-left:3px solid var(--btc); grid-column:span 6; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
   .kp-kpi.is-main strong { font-size:34px; margin:0; }
-  .kp-live { font-size:11.5px; color:var(--text-soft); margin-top:10px; }
+  .kp-section .stat-box small, .stat-box small { font-size:12px; color:var(--text-muted); font-weight:600; }
+  .kp-kpi .pill, .kp-section .pill { font-size:12px; }
+  .kp-live { font-size:12px; color:var(--text-muted); margin-top:10px; }
   .kp-tabs { display:inline-flex; gap:4px; padding:3px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; }
   .kp-tab { padding:5px 14px; border-radius:8px; font-size:12.5px; font-weight:800; color:var(--text-muted); }
   .kp-tab.active { background:var(--btc); color:#FFFFFF; }
   .kp-chart-wrap { position:relative; margin-top:12px; }
-  .kp-tip { display:none; position:absolute; z-index:5; pointer-events:none; padding:8px 10px; font-size:12px; line-height:1.5; background:var(--bg-card); border:1px solid var(--btc-border); border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,0.15); white-space:nowrap; }
-  .kp-msg { min-height:18px; margin:8px 0 0; font-size:12.5px; color:var(--text-muted); }
+  .kp-tip { display:none; position:absolute; z-index:5; pointer-events:none; padding:8px 10px; font-size:12px; line-height:1.5; color:var(--text); background:var(--bg-card); border:1px solid var(--btc-border); border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,0.15); white-space:nowrap; }
+  .kp-section p.kp-msg { min-height:18px; margin:8px 0 0; font-size:12px; color:var(--text-muted); }
   .kp-legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; font-size:12px; color:var(--text-muted); }
   .kp-legend i { display:inline-block; width:14px; height:3px; margin-right:6px; vertical-align:middle; border-radius:2px; }
+  .kp-note { margin:8px 0 0 !important; font-size:12px !important; color:var(--text-muted) !important; line-height:1.6 !important; }
   .kp-sim-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
   .kp-field label { display:block; margin-bottom:4px; font-size:12px; font-weight:700; color:var(--text-muted); }
   .kp-field input { width:100%; padding:10px 12px; font-size:15px; font-family:var(--font-mono); color:var(--text); background:var(--bg-card); border:1px solid var(--border); border-radius:10px; }
   .kp-field input:focus { outline:2px solid var(--accent); outline-offset:1px; }
   .kp-formula { padding:16px 18px; margin:14px 0; border-radius:var(--radius-md); background:var(--btc-tint); border-left:3px solid var(--btc); }
-  .kp-formula small { display:block; font-size:11.5px; font-weight:800; color:var(--btc-deep); text-transform:uppercase; letter-spacing:0.04em; }
-  .kp-formula code { display:block; margin-top:6px; font-family:var(--font-mono); font-size:14px; font-weight:700; overflow-wrap:anywhere; }
+  .kp-formula small { display:block; font-size:12px; font-weight:800; color:var(--btc-deep); text-transform:uppercase; letter-spacing:0.04em; }
+  .kp-formula code { display:block; margin-top:6px; font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--text); overflow-wrap:anywhere; }
   .kp-table-wrap { overflow-x:auto; }
-  .kp-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .kp-table { width:100%; border-collapse:collapse; font-size:14px; }
   .kp-table th, .kp-table td { padding:11px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); }
-  .kp-table th { font-size:11.5px; color:var(--text-soft); text-transform:uppercase; letter-spacing:0.04em; }
+  .kp-table th { font-size:12.5px; font-weight:700; color:var(--kp-th); text-transform:uppercase; letter-spacing:0.03em; }
   .kp-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-  .kp-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
-  .kp-disc { margin-top:22px; padding:14px 16px; font-size:12.5px; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); }
+  .kp-faq-item { padding:14px 0; border-bottom:1px solid var(--border); }
+  .kp-faq-item:last-child { border-bottom:0; }
+  .kp-faq-q { display:flex; align-items:baseline; gap:8px; margin:0 0 8px; font-size:15px; font-weight:700; line-height:1.5; color:var(--text); }
+  .kp-qb { flex-shrink:0; font-weight:800; color:#F7931A; }
+  .kp-faq-a { margin:0; padding-left:26px; }
+  .kp-links { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:6px; }
+  .kp-link { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--bg-subtle); transition:border-color 0.15s ease, background 0.15s ease; }
+  .kp-link:hover { border-color:var(--btc-border); background:var(--btc-tint); }
+  .kp-link-t { display:block; font-size:15px; font-weight:700; color:var(--text); }
+  .kp-link-d { display:block; margin-top:2px; font-size:12.5px; line-height:1.5; color:var(--text-muted); }
+  .kp-link-arrow { flex-shrink:0; font-size:16px; font-weight:700; color:var(--btc-deep); }
+  .kp-disc-box { margin-top:16px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); }
+  .kp-disc-box p { margin:0; font-size:13.5px; line-height:1.65; color:var(--text-muted); }
   @media (max-width:720px) {
+    h1 { font-size:22px; }
     .kp-kpi-grid { grid-template-columns:repeat(2,1fr); }
+    .kp-kpi, .kp-kpi-grid.is-top .kp-kpi:nth-child(2), .kp-kpi-grid.is-top .kp-kpi:nth-child(3) { grid-column:span 1; }
     .kp-kpi.is-main { grid-column:span 2; }
+    .kp-kpi-grid.is-top .kp-kpi:last-child { grid-column:span 2; }
+    .kp-kpi-grid.is-sim .kp-kpi { grid-column:span 2; }
     .kp-kpi.is-main strong { font-size:28px; }
-    .kp-kpi strong { font-size:17px; }
-    .kp-sim-grid, .kp-cards { grid-template-columns:1fr; }
+    .kp-sim-grid, .kp-cards, .kp-links { grid-template-columns:1fr; }
     .kp-table th:nth-child(4), .kp-table td:nth-child(4) { display:none; }
   }
 `;
@@ -69,13 +93,13 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
         </tr>`).join('');
 
   const cards = [1, 2, 3, 4].map((i) => `<div class="step-card ${['is-events', 'is-macro', 'is-watch', 'is-events'][i - 1]}">
-        ${tx('h3', `s4t${i}`)}
-        ${tx('p', `s4c${i}`)}
+        ${tx('h3', `s4t${i}`, 'class="kp-card-title"')}
+        ${tx('p', `s4c${i}`, 'class="kp-card-desc"')}
       </div>`).join('');
 
-  const faqs = [1, 2, 3, 4].map((i) => `<div class="faq-item">
-        ${tx('strong', `f${i}q`)}
-        ${tx('p', `f${i}a`)}
+  const faqs = [1, 2, 3, 4].map((i) => `<div class="kp-faq-item">
+        <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span>${tx('span', `f${i}q`)}</div>
+        ${tx('p', `f${i}a`, 'class="kp-faq-a"')}
       </div>`).join('');
 
   const kpi = (id, label, extra = '') => `<div class="kp-kpi"><small><span data-i18n="${label}">${T(label)}</span>${extra}</small><strong class="tabular" id="${id}">--</strong></div>`;
@@ -89,7 +113,7 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
           ${tx('p', 'sub', 'class="subtitle" style="margin:0;"')}
         </div>
       </div>
-      <div class="kp-kpi-grid" aria-live="off">
+      <div class="kp-kpi-grid is-top" aria-live="off">
         <div class="kp-kpi is-main">
           <div><small><span data-i18n="kPrem">${T('kPrem')}</span></small><strong class="tabular" id="kp-prem">--</strong></div>
           <span class="pill pill-gray" id="kp-badge">--</span>
@@ -105,13 +129,13 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
 
     <section class="card kp-section" id="band">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        ${tx('h2', 'chartH', 'style="margin:0;font-size:19px;font-weight:800;"')}
+        ${tx('h2', 'chartH', 'class="kp-h2" style="margin:0;"')}
         <div class="kp-tabs" role="group" aria-label="Period">
           <button type="button" class="kp-tab active" data-days="90" aria-pressed="true" data-i18n="tab90">${T('tab90')}</button>
           <button type="button" class="kp-tab" data-days="365" aria-pressed="false" data-i18n="tab1y">${T('tab1y')}</button>
         </div>
       </div>
-      ${tx('p', 'chartSub', 'style="margin:8px 0 0;font-size:13px;color:var(--text-muted);"')}
+      ${tx('p', 'chartSub', 'class="kp-desc" style="margin:8px 0 0;"')}
       <div class="stats-grid" style="margin:14px 0 0;">
         <div class="stat-box"><small data-i18n="stAvg">${T('stAvg')}</small><strong id="kp-s-avg">--</strong></div>
         <div class="stat-box"><small data-i18n="stMax">${T('stMax')}</small><strong id="kp-s-max">--</strong></div>
@@ -126,19 +150,19 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
         <span><i style="background:var(--btc-border)"></i><span data-i18n="lgBand">${T('lgBand')}</span></span>
         <span><i style="background:var(--text-muted)"></i><span data-i18n="lgZero">${T('lgZero')}</span></span>
       </div>
-      ${tx('p', 'pctNote', 'style="margin:8px 0 0;font-size:12px;color:var(--text-soft);"')}
+      ${tx('p', 'pctNote', 'class="kp-note"')}
     </section>
 
     <section class="card kp-section" id="simulator">
       ${tx('h2', 'simH', 'style="margin:0 0 6px;"')}
-      ${tx('p', 'simSub', 'style="margin:0;font-size:13.5px;color:var(--text-muted);"')}
+      ${tx('p', 'simSub', 'class="kp-desc" style="margin:0;"')}
       <div class="kp-sim-grid">
         <div class="kp-field"><label for="sim-krw" data-i18n="simKrw">${T('simKrw')}</label><input id="sim-krw" type="number" inputmode="decimal" min="0" step="1000" /></div>
         <div class="kp-field"><label for="sim-usd" data-i18n="simUsd">${T('simUsd')}</label><input id="sim-usd" type="number" inputmode="decimal" min="0" step="10" /></div>
         <div class="kp-field"><label for="sim-fx" data-i18n="simFx">${T('simFx')}</label><input id="sim-fx" type="number" inputmode="decimal" min="0" step="0.5" /></div>
       </div>
-      <div class="kp-kpi-grid">
-        <div class="kp-kpi"><small data-i18n="simResPrem">${T('simResPrem')}</small><strong class="tabular" id="sim-prem">--</strong><span class="pill pill-gray" id="sim-badge" style="margin-top:6px;">--</span></div>
+      <div class="kp-kpi-grid is-sim">
+        ${kpi('sim-prem', 'simResPrem', '<span class="pill pill-gray" id="sim-badge">--</span>')}
         ${kpi('sim-global', 'simResGlobal')}
         ${kpi('sim-gap', 'simResGap')}
       </div>
@@ -183,13 +207,16 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
     <section class="card kp-section" id="related">
       ${tx('h2', 'relH')}
       <div class="kp-links">
-        <a class="btn btn-primary" href="/" data-i18n="relDash">${T('relDash')}</a>
-        <a class="btn" href="/about/" data-i18n="relAbout">${T('relAbout')}</a>
-        <a class="btn" href="/privacy/" data-i18n="relPrivacy">${T('relPrivacy')}</a>
-        <a class="btn" href="/weekly/" data-i18n="relWeekly">${T('relWeekly')}</a>
+        <a class="kp-link" href="/"><span><span class="kp-link-t" data-i18n="relDash">${T('relDash')}</span><span class="kp-link-d" data-i18n="relDashD">${T('relDashD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/about/"><span><span class="kp-link-t" data-i18n="relAbout">${T('relAbout')}</span><span class="kp-link-d" data-i18n="relAboutD">${T('relAboutD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/privacy/"><span><span class="kp-link-t" data-i18n="relPrivacy">${T('relPrivacy')}</span><span class="kp-link-d" data-i18n="relPrivacyD">${T('relPrivacyD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/weekly/"><span><span class="kp-link-t" data-i18n="relWeekly">${T('relWeekly')}</span><span class="kp-link-d" data-i18n="relWeeklyD">${T('relWeeklyD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
       </div>
-      ${tx('p', 'disc', 'class="kp-disc"')}
     </section>
+
+    <div class="kp-disc-box" role="note">
+      ${tx('p', 'disc')}
+    </div>
   `;
 
   const jsonLdList = [
