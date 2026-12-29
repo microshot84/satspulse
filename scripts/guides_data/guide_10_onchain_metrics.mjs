@@ -143,7 +143,7 @@ export const guide10OnchainMetrics = {
         { tag: '실시간 도구', title: 'DCA 적립식 백테스트 계산기', desc: '실제 역사적 시세 기반 적립식 매수 수익률과 평균 매입 단가 검증', href: '/tools/dca/' },
         { tag: '단위·전략', title: 'DCA 적립식 vs 거치식 백테스트', desc: '조화평균 원리와 변동성 장세에서의 평균 단가 절감 전략', href: '/guides/dca-backtest-strategy/' },
         { tag: '밸류에이션', title: '미국 비트코인 현물 ETF 자금 흐름', desc: 'ETF 수탁 지갑 이동과 기관 수급 흡수 배수 해석법', href: '/guides/us-spot-bitcoin-etf-flows/' },
-        { tag: '지표·심리', title: '공포·탐욕 지수 해석과 역발상 전략', desc: '온체인 MVRV·NUPL과 함께 교차 검증하는 6대 시장 심리 지표', href: '/guides/fear-greed-index-guide/' },
+        { tag: '보안·실전', title: '비트코인 셀프 커스터디 보안 원칙', desc: '거래소 수탁 리스크 해소와 하드웨어 월렛·금속 시드 백업 실전 가이드', href: '/guides/bitcoin-self-custody-guide/' },
       ],
     },
     en: {
@@ -273,7 +273,7 @@ export const guide10OnchainMetrics = {
         { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Verify historical dollar-cost averaging returns and average cost', href: '/tools/dca/' },
         { tag: 'Strategy', title: 'DCA vs. Lump-Sum Backtest', desc: 'Harmonic mean math and volatility-friendly accumulation rules', href: '/guides/dca-backtest-strategy/' },
         { tag: 'Valuation', title: 'US Spot Bitcoin ETF Flows Guide', desc: 'How ETF custodian flows interact with exchange reserves', href: '/guides/us-spot-bitcoin-etf-flows/' },
-        { tag: 'Indicators', title: 'Fear & Greed Index Strategy', desc: 'Cross-check MVRV/NUPL with 6 daily sentiment indicators', href: '/guides/fear-greed-index-guide/' },
+        { tag: 'Security & Practice', title: 'Bitcoin Self-Custody Security', desc: 'Hardware wallets, steel seed backups, and four-tier custody security', href: '/guides/bitcoin-self-custody-guide/' },
       ],
     },
     ja: {
@@ -402,7 +402,7 @@ export const guide10OnchainMetrics = {
         { tag: 'ライブツール', title: 'DCA積立バックテスト計算機', desc: '過去価格ベースの積立リターンと平均取得単価をシミュレーション', href: '/tools/dca/' },
         { tag: '単位・戦略', title: 'DCA積立 vs 一括バックテスト', desc: '調和平均の原理と変動相場での単価低減戦略', href: '/guides/dca-backtest-strategy/' },
         { tag: 'バリュエーション', title: '米国ビットコイン現物ETF資金フロー', desc: 'ETFカストディ移動と機関吸収倍率の解説', href: '/guides/us-spot-bitcoin-etf-flows/' },
-        { tag: '指標・心理', title: '恐怖・強欲指数の解釈と逆張り戦略', desc: 'MVRV・NUPLと併用する6大センチメント指標', href: '/guides/fear-greed-index-guide/' },
+        { tag: 'セキュリティ・実践', title: 'ビットコイン自己保管の保安原則', desc: '取引所リスク回避とハードウェアウォレット・金属シード保管の原則', href: '/guides/bitcoin-self-custody-guide/' },
       ],
     },
     zh: {
@@ -532,7 +532,7 @@ export const guide10OnchainMetrics = {
         { tag: '实时工具', title: 'DCA 定投回测计算器', desc: '基于历史行情测算定期定额收益与调和平均成本', href: '/tools/dca/' },
         { tag: '单位与策略', title: 'DCA 定投 vs 一次性买入回测', desc: '调和平均数学原理与波动行情降本策略', href: '/guides/dca-backtest-strategy/' },
         { tag: '估值分析', title: '美国比特币现货 ETF 资金流向', desc: '解析 ETF 托管迁移与机构吸筹倍数逻辑', href: '/guides/us-spot-bitcoin-etf-flows/' },
-        { tag: '指标与情绪', title: '恐惧贪婪指数解读与逆向策略', desc: '与 MVRV·NUPL 交叉验证的六大情绪维度', href: '/guides/fear-greed-index-guide/' },
+        { tag: '安全与实务', title: '比特币自托管安全原则', desc: '告别交易所托管风险，掌握硬件冷钱包与金属助记词四级安全架构', href: '/guides/bitcoin-self-custody-guide/' },
       ],
     },
   },

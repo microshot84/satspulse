@@ -94,11 +94,13 @@ export const GUIDES_SHARED_CSS = `
   .gd-table-wrap { margin-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-md); border: 1px solid var(--border); }
   .gd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .gd-table th, .gd-table td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .gd-table td { white-space: pre-line; }
   .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table th {
     font-size: 12.5px; font-weight: 700; color: var(--kp-th);
     background: var(--bg-subtle); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;
   }
+  .gd-table-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 
   /* Inline diagram / chart container (.gd-diagram-box) */
   .gd-diagram-box {

@@ -131,7 +131,7 @@ export const guide03Dca = {
         { tag: '실시간 도구', title: 'DCA 적립식 백테스트', desc: '실제 역사적 시세 기반 적립식 수익률·평균매수가 시뮬레이션', href: '/tools/dca/' },
         { tag: '단위·전략', title: '사토시(Sats) 단위와 소액 적립', desc: '단위 편향 극복과 10만~1,000만 Sats 마일스톤 설계', href: '/guides/satoshi-unit-guide/' },
         { tag: '지표·심리', title: '공포·탐욕 지수 해석과 역발상 전략', desc: '극단적 공포 구간 분할 가중치와 과열 경계 기준', href: '/guides/fear-greed-index-guide/' },
-        { tag: '지표·심리', title: '김치프리미엄(김프) 해석과 대응', desc: '정기 매수일 고김프 회피 필터와 환율 연동 체크', href: '/guides/kimchi-premium-guide/' },
+        { tag: '단위·전략', title: '비트코인 MDD와 리밸런싱 전략', desc: '역대 사이클 최대 낙폭 완화 추이와 정기·밴드형 리밸런싱 방어법', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
       ],
     },
     en: {
@@ -252,7 +252,7 @@ export const guide03Dca = {
         { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Historical dollar-cost averaging return and harmonic average cost', href: '/tools/dca/' },
         { tag: 'Units & Strategy', title: 'Satoshi Units & Stacking Sats', desc: 'Overcoming unit bias with 100k–10M Sat accumulation milestones', href: '/guides/satoshi-unit-guide/' },
         { tag: 'Indicators & Sentiment', title: 'Fear & Greed Index Strategy', desc: 'Using extreme fear zones to weight long-term accumulation', href: '/guides/fear-greed-index-guide/' },
-        { tag: 'Indicators & Sentiment', title: 'Kimchi Premium Guide & Strategy', desc: 'Avoiding local overheating premiums on scheduled KRW buy days', href: '/guides/kimchi-premium-guide/' },
+        { tag: 'Units & Strategy', title: 'Bitcoin MDD & Rebalancing', desc: 'Navigate -30% to -75% drawdowns with disciplined portfolio rebalancing', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
       ],
     },
     ja: {
@@ -371,7 +371,7 @@ export const guide03Dca = {
         { tag: 'ライブツール', title: 'DCA積立バックテスト', desc: '過去の実勢価格に基づく積立リターン・平均取得単価シミュレーション', href: '/tools/dca/' },
         { tag: '単位・戦略', title: 'サトシ（Sats）単位と少額積立', desc: '単位バイアス克服と10万〜1,000万Satsの段階目標設計', href: '/guides/satoshi-unit-guide/' },
         { tag: '指標・心理', title: '恐怖・強欲指数と逆張り戦略', desc: '極端な恐怖圏での積立加重と過熱警戒ラインの活用', href: '/guides/fear-greed-index-guide/' },
-        { tag: '指標・心理', title: 'キムチプレミアム解説と対応', desc: '買付日の過熱プレミアム回避と為替リスク点検', href: '/guides/kimchi-premium-guide/' },
+        { tag: '単位・戦略', title: 'ビットコインMDDとリバランス戦略', desc: '歴代最大ドローダウン推移と定期・バンド型リバランス防御法', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
       ],
     },
     zh: {
@@ -490,7 +490,7 @@ export const guide03Dca = {
         { tag: '实时工具', title: 'DCA 定投回测', desc: '基于历史行情测算定期定额收益与调和平均成本', href: '/tools/dca/' },
         { tag: '单位与策略', title: '聪（Sats）单位与小额囤币', desc: '克服单位偏见与 10万~1,000万 Sats 阶段目标', href: '/guides/satoshi-unit-guide/' },
         { tag: '指标与情绪', title: '恐惧与贪婪指数逆向策略', desc: '结合极端恐惧区间优化长期定投权重', href: '/guides/fear-greed-index-guide/' },
-        { tag: '指标与情绪', title: '泡菜溢价解析与策略', desc: '定投日过滤高溢价与美元/韩元汇率风险', href: '/guides/kimchi-premium-guide/' },
+        { tag: '单位与策略', title: '比特币 MDD 与再平衡策略', desc: '掌握历代周期最大回撤规律与定期/带宽再平衡风控纪律', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
       ],
     },
   },

@@ -91,13 +91,37 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://satspulse.net/guides/bitcoin-mdd-risk-rebalancing/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://satspulse.net/guides/bitcoin-mempool-utxo-fees/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://satspulse.net/guides/bitcoin-onchain-metrics-intro/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://satspulse.net/guides/bitcoin-self-custody-guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://satspulse.net/guides/btc-dominance-rotation/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://satspulse.net/guides/crypto-trading-sessions-cme-gap/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -116,6 +140,12 @@
   </url>
   <url>
     <loc>https://satspulse.net/guides/kimchi-premium-guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://satspulse.net/guides/macro-liquidity-m2-dxy-bitcoin/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>

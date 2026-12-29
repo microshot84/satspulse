@@ -144,7 +144,7 @@ export const guide07UpbitVsBinance = {
         { tag: '실시간 도구', title: '실시간 김치프리미엄 계산기', desc: '업비트·바이낸스 괴리율과 환율·수수료 차감 순차익 실시간 계산', href: '/kimchi-premium/' },
         { tag: '지표·심리', title: '김치프리미엄(김프) 해석과 대응', desc: '90일 밴드 5단계 구간별 전략과 차익거래 4대 장벽 분석', href: '/guides/kimchi-premium-guide/' },
         { tag: '지표·심리', title: '비트코인 도미넌스와 자금 순환', desc: 'BTC.D 4분면 매트릭스와 알트코인 로테이션 판독법', href: '/guides/btc-dominance-rotation/' },
-        { tag: '단위·전략', title: 'DCA 적립식 vs 거치식 백테스트', desc: '고김프 구간을 회피하는 분할 적립 매수 체크리스트', href: '/guides/dca-backtest-strategy/' },
+        { tag: '보안·실전', title: '글로벌 크립토 세션과 CME 갭', desc: '아시아·유럽·미국 24시간 거래량 분포와 주말 CME 선물 갭 실전 해석', href: '/guides/crypto-trading-sessions-cme-gap/' },
       ],
     },
     en: {
@@ -277,7 +277,7 @@ export const guide07UpbitVsBinance = {
         { tag: 'Live Tool', title: 'Kimchi Premium Calculator', desc: 'Live Upbit vs. Binance spread and FX-adjusted breakdown', href: '/kimchi-premium/' },
         { tag: 'Indicators', title: 'Kimchi Premium Guide & Strategy', desc: '5 spread regimes, 90-day bands, and 4 arbitrage barriers', href: '/guides/kimchi-premium-guide/' },
         { tag: 'Indicators', title: 'BTC Dominance & Altcoin Rotation', desc: '4-quadrant BTC.D matrix and capital rotation phases', href: '/guides/btc-dominance-rotation/' },
-        { tag: 'Strategy', title: 'DCA vs. Lump-Sum Backtest', desc: 'Practical rules for avoiding high-premium entries', href: '/guides/dca-backtest-strategy/' },
+        { tag: 'Security & Practice', title: 'Global Sessions & CME Gaps', desc: '24/7 Asia-Europe-US liquidity relay and CME futures weekend gap reality', href: '/guides/crypto-trading-sessions-cme-gap/' },
       ],
     },
     ja: {
@@ -409,7 +409,7 @@ export const guide07UpbitVsBinance = {
         { tag: 'ライブツール', title: 'キムチプレミアム計算機', desc: 'Upbit・Binance乖離率と為替・手数料反映のリアルタイム算出', href: '/kimchi-premium/' },
         { tag: '指標・心理', title: 'キムチプレミアム解釈と対応戦略', desc: '90日バンド5段階区間と裁定取引の4大障壁', href: '/guides/kimchi-premium-guide/' },
         { tag: '指標・心理', title: 'BTCドミナンスとアルト循環', desc: '4象限マトリクスで読む資金ローテーション', href: '/guides/btc-dominance-rotation/' },
-        { tag: '単位・戦略', title: 'DCA積立 vs 一括バックテスト', desc: '高プレミアム区間を回避する積立チェックリスト', href: '/guides/dca-backtest-strategy/' },
+        { tag: 'セキュリティ・実践', title: 'グローバルセッションとCMEギャップ', desc: 'アジア・欧米24時間流動性リレーと週末CME先物ギャップの実践解釈', href: '/guides/crypto-trading-sessions-cme-gap/' },
       ],
     },
     zh: {
@@ -541,7 +541,7 @@ export const guide07UpbitVsBinance = {
         { tag: '实时工具', title: '泡菜溢价计算器', desc: '实时追踪 Upbit 与 Binance 价差及汇率折算净差', href: '/kimchi-premium/' },
         { tag: '指标与情绪', title: '泡菜溢价深度解读与应对', desc: '90 日区间五阶段策略与套利四大结构壁垒', href: '/guides/kimchi-premium-guide/' },
         { tag: '指标与情绪', title: 'BTC 市占率与山寨资金轮动', desc: 'BTC.D 四象限矩阵与资金轮动阶段判读', href: '/guides/btc-dominance-rotation/' },
-        { tag: '单位与策略', title: 'DCA 定投 vs 一次性买入回测', desc: '规避高溢价区间的定投执行清单', href: '/guides/dca-backtest-strategy/' },
+        { tag: '安全与实务', title: '全球交易时段与 CME 缺口', desc: '亚欧美 24 小时流动性接力与 CME 比特币期货周末缺口实战解读', href: '/guides/crypto-trading-sessions-cme-gap/' },
       ],
     },
   },

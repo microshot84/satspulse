@@ -127,7 +127,7 @@ export const guide02Satoshi = {
         { tag: '실시간 도구', title: '사토시(Sats) 변환기', desc: 'KRW·USD·JPY 법정화폐와 Sats·BTC 실시간 양방향 환산', href: '/tools/sats/' },
         { tag: '단위·전략', title: 'DCA 적립식 vs 거치식 백테스트', desc: '조화평균 매입 단가 원리와 변동성 장세 적립 전략', href: '/guides/dca-backtest-strategy/' },
         { tag: '지표·심리', title: '김치프리미엄(김프) 해석과 대응', desc: '업비트·바이낸스 괴리율 공식과 90일 밴드 대응 기준', href: '/guides/kimchi-premium-guide/' },
-        { tag: '밸류에이션', title: '비트코인 시가총액 vs 금·빅테크', desc: '유통량 기반 목표가 산출과 글로벌 자산군 비교', href: '/guides/bitcoin-marketcap-valuation/' },
+        { tag: '보안·실전', title: '온체인 수수료·멤풀·UTXO 관리', desc: 'sat/vB 수수료 공식과 소액 더스트 UTXO 예방·통합 전략', href: '/guides/bitcoin-mempool-utxo-fees/' },
       ],
     },
     en: {
@@ -245,7 +245,7 @@ export const guide02Satoshi = {
         { tag: 'Live Tool', title: 'Sats Converter', desc: 'Instant two-way KRW, USD, JPY, Sats, and BTC conversion', href: '/tools/sats/' },
         { tag: 'Units & Strategy', title: 'Bitcoin DCA vs. Lump-Sum', desc: 'Harmonic mean cost basis and volatility backtesting framework', href: '/guides/dca-backtest-strategy/' },
         { tag: 'Indicators & Sentiment', title: 'Kimchi Premium Guide & Strategy', desc: 'Upbit vs. Binance spread formula and 90-day band signals', href: '/guides/kimchi-premium-guide/' },
-        { tag: 'Valuation', title: 'Bitcoin Market Cap vs. Gold & Tech', desc: 'Circulating-supply price targets and global asset comparisons', href: '/guides/bitcoin-marketcap-valuation/' },
+        { tag: 'Security & Practice', title: 'Mempool, UTXO & On-Chain Fees', desc: 'Master sat/vB fee math, dust prevention, and low-fee consolidation', href: '/guides/bitcoin-mempool-utxo-fees/' },
       ],
     },
     ja: {
@@ -361,7 +361,7 @@ export const guide02Satoshi = {
         { tag: 'ライブツール', title: 'Sats換算ツール', desc: 'KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算', href: '/tools/sats/' },
         { tag: '単位・戦略', title: 'DCA積立 vs 一括投資バックテスト', desc: '調和平均の取得単価原理と変動相場での積立戦略', href: '/guides/dca-backtest-strategy/' },
         { tag: '指標・心理', title: 'キムチプレミアム解説と対応', desc: 'Upbit・Binance乖離率の算出式と90日バンド活用法', href: '/guides/kimchi-premium-guide/' },
-        { tag: 'バリュエーション', title: 'ビットコイン時価総額 vs 金・ビッグテック', desc: '流通量ベースの目標価格算出と主要資産比較', href: '/guides/bitcoin-marketcap-valuation/' },
+        { tag: 'セキュリティ・実践', title: 'オンチェーン手数料・メンプール・UTXO管理', desc: 'sat/vB手数料計算式とダストUTXO防止・低混雑統合の実践', href: '/guides/bitcoin-mempool-utxo-fees/' },
       ],
     },
     zh: {
@@ -477,7 +477,7 @@ export const guide02Satoshi = {
         { tag: '实时工具', title: 'Sats 单位换算器', desc: 'KRW、USD、JPY 法币与 Sats、BTC 实时双向换算', href: '/tools/sats/' },
         { tag: '单位与策略', title: '比特币定投 DCA vs 单笔回测', desc: '调和平均成本原理与高波动行情下的定投策略', href: '/guides/dca-backtest-strategy/' },
         { tag: '指标与情绪', title: '泡菜溢价解析与策略', desc: 'Upbit 与 Binance 价差公式与 90 日区间应对', href: '/guides/kimchi-premium-guide/' },
-        { tag: '估值分析', title: '比特币市值 vs 黄金与科技巨头', desc: '流通量目标单价计算与全球资产规模对比', href: '/guides/bitcoin-marketcap-valuation/' },
+        { tag: '安全与实务', title: '链上手续费、内存池与 UTXO 管理', desc: '掌握 sat/vB 费率公式、防粉尘 UTXO 与周末合并策略', href: '/guides/bitcoin-mempool-utxo-fees/' },
       ],
     },
   },

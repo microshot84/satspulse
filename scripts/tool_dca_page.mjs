@@ -216,9 +216,11 @@ export function renderToolDcaPage({ renderShell, esc, safeJsonForScript, SITE_UR
       ${tx('h2', 'relH')}
       <div class="kp-links">
         <a class="kp-link" href="/guides/dca-backtest-strategy/"><span><span class="kp-link-t" data-i18n="relGuide">${T('relGuide')}</span><span class="kp-link-d" data-i18n="relGuideD">${T('relGuideD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/guides/bitcoin-mdd-risk-rebalancing/"><span><span class="kp-link-t" data-i18n="relMddGuide">${T('relMddGuide')}</span><span class="kp-link-d" data-i18n="relMddGuideD">${T('relMddGuideD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/tools/sats/"><span><span class="kp-link-t" data-i18n="relSats">${T('relSats')}</span><span class="kp-link-d" data-i18n="relSatsD">${T('relSatsD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/tools/marketcap/"><span><span class="kp-link-t" data-i18n="relMcap">${T('relMcap')}</span><span class="kp-link-d" data-i18n="relMcapD">${T('relMcapD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/kimchi-premium/"><span><span class="kp-link-t" data-i18n="relKimp">${T('relKimp')}</span><span class="kp-link-d" data-i18n="relKimpD">${T('relKimpD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/weekly/"><span><span class="kp-link-t" data-i18n="relWeekly">${T('relWeekly')}</span><span class="kp-link-d" data-i18n="relWeeklyD">${T('relWeeklyD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 

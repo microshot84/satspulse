@@ -137,7 +137,7 @@ export const guide05MarketCap = {
         { tag: '실시간 도구', title: '시총 비교 시뮬레이터', desc: '금·은·빅테크 대비 비트코인 목표 시가총액 및 단가 시뮬레이션', href: '/tools/marketcap/' },
         { tag: '단위·전략', title: '사토시(Sats) 단위와 소액 적립', desc: '단가 착시(단위 편향) 극복과 1 Sat = 1센트 시나리오 이해', href: '/guides/satoshi-unit-guide/' },
         { tag: '단위·전략', title: 'DCA 적립식 vs 거치식 백테스트', desc: '장기 밸류에이션 관점에서 변동성을 이기는 정기 적립 전략', href: '/guides/dca-backtest-strategy/' },
-        { tag: '지표·심리', title: '공포·탐욕 지수 해석과 역발상 전략', desc: '장기 가치 기준과 단기 시장 심리를 결합한 포지션 관리', href: '/guides/fear-greed-index-guide/' },
+        { tag: '거시경제', title: '거시 유동성(M2)·금리·DXY와 BTC', desc: '실질 금리와 글로벌 M2 유동성이 약 8~12주 시차로 비트코인에 미치는 영향', href: '/guides/macro-liquidity-m2-dxy-bitcoin/' },
       ],
     },
     en: {
@@ -264,7 +264,7 @@ export const guide05MarketCap = {
         { tag: 'Live Tool', title: 'Market Cap Simulator', desc: 'Simulate BTC price against Gold, Silver, and major global assets', href: '/tools/marketcap/' },
         { tag: 'Units & Strategy', title: 'Satoshi Units & Stacking Sats', desc: 'Beating unit bias and understanding 1 Sat = $0.01 parity math', href: '/guides/satoshi-unit-guide/' },
         { tag: 'Units & Strategy', title: 'Bitcoin DCA vs. Lump-Sum', desc: 'Accumulating systematically across multi-year valuation cycles', href: '/guides/dca-backtest-strategy/' },
-        { tag: 'Indicators & Sentiment', title: 'Fear & Greed Index Strategy', desc: 'Pairing long-term valuation anchors with short-term crowd sentiment', href: '/guides/fear-greed-index-guide/' },
+        { tag: 'Macroeconomics', title: 'Global Liquidity (M2), Rates & BTC', desc: 'How Fed real yields, DXY, and Global M2 drive Bitcoin valuation cycles', href: '/guides/macro-liquidity-m2-dxy-bitcoin/' },
       ],
     },
     ja: {
@@ -389,7 +389,7 @@ export const guide05MarketCap = {
         { tag: 'ライブツール', title: '時価総額シミュレーター', desc: '金・銀・ビッグテックと比較したビットコイン目標単価計算', href: '/tools/marketcap/' },
         { tag: '単位・戦略', title: 'サトシ（Sats）単位と少額積立', desc: '単位バイアス克服と1 Sat＝1セント水準の理解', href: '/guides/satoshi-unit-guide/' },
         { tag: '単位・戦略', title: 'DCA積立 vs 一括投資バックテスト', desc: '長期バリュエーション軸に基づく定期積立戦略', href: '/guides/dca-backtest-strategy/' },
-        { tag: '指標・心理', title: '恐怖・強欲指数と逆張り戦略', desc: '長期価値基準と短期センチメントを組み合わせた運用', href: '/guides/fear-greed-index-guide/' },
+        { tag: 'マクロ経済', title: 'マクロ流動性(M2)・金利・DXYとBTC', desc: '実質金利とグローバルM2が約8〜12週遅れでBTCへ波及する構造', href: '/guides/macro-liquidity-m2-dxy-bitcoin/' },
       ],
     },
     zh: {
@@ -515,7 +515,7 @@ export const guide05MarketCap = {
         { tag: '实时工具', title: '市值对比模拟器', desc: '对标黄金、白银与全球核心资产模拟比特币目标单价', href: '/tools/marketcap/' },
         { tag: '单位与策略', title: '聪（Sats）单位与小额囤币', desc: '消除单位偏见，理解 1 Sat = 1 美分背后的市值逻辑', href: '/guides/satoshi-unit-guide/' },
         { tag: '单位与策略', title: '比特币定投 DCA vs 单笔回测', desc: '以长期估值坐标为锚点执行跨周期定期定额', href: '/guides/dca-backtest-strategy/' },
-        { tag: '指标与情绪', title: '恐惧与贪婪指数逆向策略', desc: '结合长期市值估值与短期情绪波动优化仓位', href: '/guides/fear-greed-index-guide/' },
+        { tag: '宏观经济', title: '宏观流动性(M2)、利率与 BTC', desc: '解析美联储实际利率、DXY 与全球 M2 对比特币估值周期的传导', href: '/guides/macro-liquidity-m2-dxy-bitcoin/' },
       ],
     },
   },
