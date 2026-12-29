@@ -9,7 +9,7 @@ export const guide07UpbitVsBinance = {
   updatedAt: '2026-12-29',
   readMinutes: 7,
   heroImage: '/assets/guides/guide-07-upbit-vs-binance.webp',
-  heroImageLight: '/assets/guides/guide-07-upbit-vs-binance-light.webp',
+  simulator: { id: 'sim-exchange-cost', afterSectionIndex: 2 },
   relatedTool: { href: '/kimchi-premium/' },
   i18n: {
     ko: {

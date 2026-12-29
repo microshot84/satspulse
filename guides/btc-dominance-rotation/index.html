@@ -226,6 +226,107 @@
   .gd-table td { margin: 0; }
   .gd-section .pill, .card .pill, .gd-hub-card .pill { font-size: 12px; }
 
+  /* Article 2-column desktop layout + sticky TOC aside (Ticket 4E-1) */
+  .gd-layout { display: block; min-width: 0; }
+  .gd-main { min-width: 0; }
+  .gd-aside { display: none; }
+  .gd-toc-inline { display: block; }
+
+  @media (min-width: 1080px) {
+    main > .container:has(.gd-layout) { max-width: 1120px; }
+    .gd-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 236px;
+      gap: 28px;
+      align-items: start;
+    }
+    .gd-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 84px;
+      min-width: 0;
+    }
+    .gd-toc-inline { display: none; }
+  }
+
+  .gd-aside-box {
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .gd-aside-title {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .gd-aside-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .gd-aside-link {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-muted);
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .gd-aside-link:hover {
+    color: var(--btc-deep);
+    background: var(--bg-subtle);
+  }
+  .gd-aside-link.active {
+    color: var(--btc-deep);
+    background: var(--btc-tint);
+    border-left-color: var(--btc);
+    font-weight: 700;
+  }
+  .gd-aside-cta {
+    padding: 15px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--btc-tint);
+    border: 1px solid var(--btc-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gd-aside-cta-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .gd-aside-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: var(--btc);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-align: center;
+    transition: opacity 0.15s ease;
+  }
+  .gd-aside-cta-btn:hover { opacity: 0.92; color: #FFFFFF; }
+
   /* Article hero header & metadata */
   .gd-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .gd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
@@ -243,7 +344,7 @@
     margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-muted);
   }
 
-  /* Summary callout & TOC */
+  /* Summary callout & inline TOC */
   .gd-summary {
     margin-top: 18px; padding: 16px 18px; border-radius: var(--radius-md);
     background: var(--btc-tint); border: 1px solid var(--btc-border); border-left: 3px solid var(--btc);
@@ -298,17 +399,168 @@
   .gd-callout-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--text); }
   .gd-callout p { margin: 0; font-size: 14px; line-height: 1.68; color: var(--text-muted); }
 
-  /* Safe scrollable comparison table (.gd-table-wrap) */
-  .gd-table-wrap { margin-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-md); border: 1px solid var(--border); }
-  .gd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .gd-table th, .gd-table td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-  .gd-table td { white-space: pre-line; }
+  /* Comparison table: zero horizontal clipping on desktop >= 1024px, safe touch-scroll on mobile */
+  .gd-table-wrap {
+    margin-top: 14px;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+  @media (min-width: 1024px) {
+    .gd-table-wrap { overflow-x: visible; }
+  }
+  .gd-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: auto;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .gd-table th, .gd-table td {
+    padding: 11px 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .gd-table td.is-preline { white-space: pre-line; }
   .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table th {
-    font-size: 12.5px; font-weight: 700; color: var(--kp-th);
-    background: var(--bg-subtle); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--kp-th);
+    background: var(--bg-subtle);
+    letter-spacing: 0.02em;
   }
   .gd-table-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
+
+  /* Official Interactive Simulator Card (.gd-sim-card) */
+  .gd-sim-card {
+    border: 1px solid var(--btc-border);
+    background: var(--bg-card);
+  }
+  .gd-sim-head { margin-bottom: 16px; }
+  .gd-sim-title { margin: 8px 0 4px; font-size: 18px; font-weight: 800; line-height: 1.38; color: var(--text); }
+  .gd-sim-sub { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted); }
+  .gd-sim-controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+  .gd-sim-controls.is-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .gd-sim-field {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+  .gd-sim-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .gd-sim-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
+  .gd-sim-range {
+    width: 100%;
+    height: 28px;
+    accent-color: var(--btc);
+    cursor: pointer;
+    margin: 0;
+  }
+  .gd-sim-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .gd-sim-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .gd-sim-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .gd-sim-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .gd-sim-chip.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .gd-sim-output { display: flex; flex-direction: column; gap: 14px; }
+  .gd-sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .gd-sim-kpis.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gd-sim-kpi {
+    padding: 12px 13px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+  .gd-sim-kpi small {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  .gd-sim-kpi strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .gd-sim-kpi strong.is-accent { color: var(--btc-deep); }
+  .gd-sim-subbox {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+  .gd-sim-subbox-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .gd-sim-note {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--btc-tint);
+    border: 1px solid var(--btc-border);
+    border-left: 3px solid var(--btc);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .gd-sim-disc { margin: 0; font-size: 12px; color: var(--text-muted); }
 
   /* Inline diagram / chart container (.gd-diagram-box) */
   .gd-diagram-box {
@@ -354,7 +606,7 @@
   /* Diagram 3: gauge-zones (title strictly outside SVG) */
   .gd-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
   .gd-gauge-svg { width: 100%; max-width: 300px; height: auto; display: block; overflow: visible; }
-  .gd-gauge-readout { display: flex; align-items: baseline; gap: 8px; }
+  .gd-gauge-readout { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .gd-gauge-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--text); }
   .gd-gauge-label { font-size: 13px; font-weight: 700; color: var(--btc-deep); }
   .gd-gauge-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -474,7 +726,8 @@
 
   @media (max-width: 720px) {
     h1 { font-size: 22px; }
-    .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2 {
+    .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2,
+    .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4 {
       grid-template-columns: 1fr;
     }
     .gd-cta { flex-direction: column; align-items: flex-start; }
@@ -531,45 +784,46 @@
       <span id="gd-crumb-current">비트코인 도미넌스와 자금 순환</span>
     </nav>
 
-    <article class="card">
-      <div class="gd-eyebrow">
-        <span class="pill pill-orange" id="gd-cat-pill">지표·심리</span>
-        <span class="pill pill-gray" id="gd-eyebrow">SatsPulse 심층 가이드 #08</span>
-      </div>
-      <h1 id="gd-h1" style="margin:0 0 8px;">비트코인 도미넌스(BTC.D)와 알트코인 자금 순환(로테이션) 해석법</h1>
-      <p class="subtitle" id="gd-sub" style="margin:0;">BTC.D = (BTC 시총 ÷ 전체 크립토 시총) × 100 공식부터 도미넌스 4단계 구간, 자금 순환 4국면, BTC 가격 × BTC.D 4분면 시나리오 매트릭스, 스테이블코인 시총 왜곡 함정과 포트폴리오 리밸런싱 원칙까지 정리합니다.</p>
-      <div class="gd-meta">
-        <span><span data-gd-ui="pubLabel">발행</span> <time datetime="2026-12-29">2026-12-29</time></span>
-        <span class="gd-meta-dot" aria-hidden="true">·</span>
-        <span><span data-gd-ui="updLabel">업데이트</span> <time datetime="2026-12-29">2026-12-29</time></span>
-        <span class="gd-meta-dot" aria-hidden="true">·</span>
-        <span id="gd-read-time">약 7분 읽기</span>
-      </div>
+    <div class="gd-layout">
+      <div class="gd-main">
+        <article class="card">
+          <div class="gd-eyebrow">
+            <span class="pill pill-orange" id="gd-cat-pill">지표·심리</span>
+            <span class="pill pill-gray" id="gd-eyebrow">SatsPulse 심층 가이드 #08</span>
+          </div>
+          <h1 id="gd-h1" style="margin:0 0 8px;">비트코인 도미넌스(BTC.D)와 알트코인 자금 순환(로테이션) 해석법</h1>
+          <p class="subtitle" id="gd-sub" style="margin:0;">BTC.D = (BTC 시총 ÷ 전체 크립토 시총) × 100 공식부터 도미넌스 4단계 구간, 자금 순환 4국면, BTC 가격 × BTC.D 4분면 시나리오 매트릭스, 스테이블코인 시총 왜곡 함정과 포트폴리오 리밸런싱 원칙까지 정리합니다.</p>
+          <div class="gd-meta">
+            <span><span data-gd-ui="pubLabel">발행</span> <time datetime="2026-12-29">2026-12-29</time></span>
+            <span class="gd-meta-dot" aria-hidden="true">·</span>
+            <span><span data-gd-ui="updLabel">업데이트</span> <time datetime="2026-12-29">2026-12-29</time></span>
+            <span class="gd-meta-dot" aria-hidden="true">·</span>
+            <span id="gd-read-time">약 7분 읽기</span>
+          </div>
 
-      <figure class="gd-hero-fig">
-        <div class="gd-hero-frame">
-          <img id="gd-hero-img" class="gd-theme-img" src="/assets/guides/guide-08-btc-dominance.webp" data-src-dark="/assets/guides/guide-08-btc-dominance.webp" data-src-light="/assets/guides/guide-08-btc-dominance-light.webp" alt="비트코인 도미넌스(BTC.D) 게이지와 비트코인에서 대형·중소형 알트코인으로 이어지는 자금 순환 경로를 시각화한 SatsPulse 대표 일러스트" width="1600" height="900" fetchpriority="high" decoding="async" />
-        </div>
-        <figcaption id="gd-hero-cap">비트코인 도미넌스는 크립토 시장의 위험 선호도를 보여주는 나침반이며, 반드시 비트코인 가격 방향과 함께 4분면으로 판독해야 합니다.</figcaption>
-      </figure>
-      <script>(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t==='light'||(!t&&localStorage.getItem('sp_theme')==='light')){var el=document.getElementById('gd-hero-img');var s=el&&el.getAttribute('data-src-light');if(s)el.setAttribute('src',s);}}catch(e){}})();</script>
+          <figure class="gd-hero-fig">
+            <div class="gd-hero-frame">
+              <img id="gd-hero-img" src="/assets/guides/guide-08-btc-dominance.webp" alt="비트코인 도미넌스(BTC.D) 게이지와 비트코인에서 대형·중소형 알트코인으로 이어지는 자금 순환 경로를 시각화한 SatsPulse 대표 일러스트" width="1600" height="900" fetchpriority="high" decoding="async" />
+            </div>
+            <figcaption id="gd-hero-cap">비트코인 도미넌스는 크립토 시장의 위험 선호도를 보여주는 나침반이며, 반드시 비트코인 가격 방향과 함께 4분면으로 판독해야 합니다.</figcaption>
+          </figure>
 
-      <div class="gd-summary">
+          <div class="gd-summary">
         <div class="gd-summary-title" data-gd-ui="summaryTitle">핵심 요약</div>
         <ul id="gd-summary-list"><li>비트코인 도미넌스(BTC.D)는 전체 암호화폐 시가총액에서 비트코인이 차지하는 백분율 비중이며, 시장 자금의 리스크 온·오프 흐름을 포착합니다.</li><li>BTC.D 단독 방향만으로는 상승장인지 하락장인지 알 수 없으며, [BTC 가격 방향 × BTC.D 방향]의 4분면 매트릭스로 해석해야 정확합니다.</li><li>전형적 자금 순환은 1단계 BTC 독주 → 2단계 대형 알트 확산 → 3단계 중소형 알트 과열 → 4단계 리스크오프 BTC·현금 회귀 순서로 전개됩니다.</li><li>USDT·USDC 같은 스테이블코인 시가총액이 급증하면 분모가 커져 알트장이 아닌데도 BTC.D가 낮아 보이는 착시가 생기므로 함께 점검해야 합니다.</li></ul>
       </div>
-      <nav class="gd-toc" aria-label="Table of Contents">
+          <nav class="gd-toc gd-toc-inline" aria-label="Table of Contents">
         <div class="gd-toc-title" data-gd-ui="tocTitle">목차</div>
         <ol class="gd-toc-list" id="gd-toc-list"><li><a class="gd-toc-link" href="#what-is-btc-dominance">1. 비트코인 도미넌스(BTC.D)의 개념과 4단계 구간 해석</a></li><li><a class="gd-toc-link" href="#capital-rotation-four-phases">2. 크립토 자금 순환(로테이션) 4국면 메커니즘</a></li><li><a class="gd-toc-link" href="#four-quadrant-matrix">3. BTC 가격 × BTC.D 4분면 시나리오 매트릭스</a></li><li><a class="gd-toc-link" href="#stablecoin-trap-and-rebalancing">4. 스테이블코인 시총 확대 함정과 리밸런싱 원칙</a></li></ol>
       </nav>
-      <div class="gd-formula">
+          <div class="gd-formula">
         <span class="gd-formula-label" id="gd-formula-label">비트코인 도미넌스(BTC.D) 산출 공식</span>
         <code class="gd-formula-expr" id="gd-formula-expr">BTC.D (%) = (비트코인 시가총액 ÷ 전체 암호화폐 시가총액) × 100</code>
         <span class="gd-formula-note" id="gd-formula-note">예시: BTC 시총 $1.90T ÷ 전체 크립토 시총 $3.25T × 100 = 58.46% (스테이블코인 포함 여부 기준 확인 필수)</span>
       </div>
-    </article>
+        </article>
 
-    <div id="gd-sections"><section class="card gd-section" id="what-is-btc-dominance" style="scroll-margin-top:84px;">
+        <div id="gd-sections"><section class="card gd-section" id="what-is-btc-dominance" style="scroll-margin-top:84px;">
       <h2>1. 비트코인 도미넌스(BTC.D)의 개념과 4단계 구간 해석</h2>
       <p>비트코인 도미넌스(Bitcoin Dominance, 약칭 BTC.D)는 전 세계 암호화폐 전체 시가총액 가운데 비트코인이 차지하는 점유율(%)을 의미합니다. 주식시장에서 대형 우량주 지수와 중소형 성장주 지수의 상대 강도를 비교해 위험 선호도를 읽는 것과 유사하게, 크립토 시장에서는 BTC.D가 자금의 안전 선호(Flight to Quality)와 고위험 투기 선호(Risk-On)를 가르는 핵심 온도계 역할을 합니다.</p><p>시장에 거시 불확실성이 커지거나 하락장이 시작되면, 유동성이 얇은 알트코인에서 빠져나온 자금이 가장 유동성이 두텁고 기관 수요가 확실한 비트코인(또는 스테이블코인)으로 대피하면서 BTC.D가 상승하는 경향이 강합니다. 반대로 강세장 중후반에 비트코인이 전고점을 돌파하고 횡보·안정기에 접어들면, 수익을 낸 자금이 더 높은 베타(변동성)를 찾아 대형·중소형 알트코인으로 이동하며 BTC.D가 하락합니다.</p><p>실전에서는 BTC.D 절대 수치를 40% 이하, 40~50%, 50~60%, 60% 이상의 4단계 구간으로 나누어 포트폴리오 내 비트코인 코어 비중과 알트코인 노출 한도를 조절합니다.</p><div class="gd-diagram-box">
     <div class="gd-diagram-head">
@@ -634,6 +888,12 @@
           <div class="gd-callout-title">실전 판독 팁: ETH/BTC 및 TOTAL3 차트 병행</div>
           <p>BTC.D 변화가 진짜 알트코인 강세인지 확인하려면 이더리움 대비 비트코인 비율(ETH/BTC)과 비트코인·이더리움을 제외한 시총 지수(TOTAL3)가 함께 상승 추세로 돌아섰는지 교차 확인하세요.</p>
         </div>
+    </section><section class="card gd-section gd-sim-card" id="gd-simulator" data-sim-id="sim-btc-dominance" style="scroll-margin-top:84px;">
+      <div class="gd-sim-head">
+        <span class="pill pill-orange">공식 시뮬레이터</span>
+        <h2 class="gd-sim-title">BTC.D 자금 순환 국면 시뮬레이터</h2>
+        <p class="gd-sim-sub">BTC 가격 추세·도미넌스·스테이블코인(8.5%) 보정 여부에 따른 크립토 자금 로테이션 국면을 진단합니다.</p>
+      </div>
     </section><section class="card gd-section" id="stablecoin-trap-and-rebalancing" style="scroll-margin-top:84px;">
       <h2>4. 스테이블코인 시총 확대 함정과 리밸런싱 원칙</h2>
       <p>BTC.D를 해석할 때 반드시 경계해야 할 구조적 함정이 하나 있습니다. 바로 USDT(테더)·USDC 등 스테이블코인 시가총액이 전체 크립토 시총(분모)에 포함된다는 점입니다. 만약 시장에 대기 매수 자금이 몰려 USDT·USDC가 수백억 달러 신규 발행되면, 알트코인 가격이 전혀 오르지 않았는데도 분모가 커지면서 BTC.D가 인위적으로 하락하게 됩니다.</p><p>반대로 침체기에 투자자들이 비트코인을 팔아 스테이블코인으로 대피해도 분모 속 스테이블 비중이 유지되면서 BTC.D 상승폭이 둔화될 수 있습니다. 따라서 정밀한 로테이션 분석 시에는 스테이블코인 도미넌스(USDT.D + USDC.D)를 분리해서 함께 확인해야 오독을 피할 수 있습니다.</p><p>장기 투자자 관점에서 BTC.D의 가장 실용적인 활용법은 감정적 갈아타기를 막는 리밸런싱 기준선으로 삼는 것입니다. 예컨대 비트코인 중심 포트폴리오(코어 70~90%)를 원칙으로 두고, BTC.D가 과열 알트 구간(45% 이하)으로 내려갈 때 오히려 알트 수익을 비트코인이나 현금으로 환원하는 역발상 규칙이 장기 복리 방어에 훨씬 유리합니다.</p><div class="gd-callout is-warn">
@@ -641,14 +901,14 @@
           <p>매년 수많은 신규 토큰이 상장되고 스테이블코인 공급이 늘어나면서 전체 크립토 시총(분모)이 구조적으로 커집니다. 따라서 10년 전 BTC.D 80%와 오늘날의 58%를 단순 수치 비교하지 말고 최근 1~2년 추세 범위 안에서 해석해야 합니다.</p>
         </div>
     </section></div>
-    <aside class="gd-cta">
+        <aside class="gd-cta">
         <div class="gd-cta-text">
           <h2 class="gd-cta-title" id="gd-cta-title">실시간 비트코인 도미넌스와 시장 심리를 대시보드에서 확인하세요</h2>
           <p class="gd-cta-desc" id="gd-cta-desc">SatsPulse 메인 대시보드에서 BTC 가격, 도미넌스(BTC.D), 공포·탐욕 지수, 김치프리미엄을 한눈에 교차 모니터링할 수 있습니다.</p>
         </div>
         <a class="gd-cta-btn" id="gd-cta-btn" href="/">실시간 대시보드 열기 →</a>
       </aside>
-    <section class="card gd-section" id="faq" style="scroll-margin-top:84px;">
+        <section class="card gd-section" id="faq" style="scroll-margin-top:84px;">
         <h2 data-gd-ui="faqH">자주 묻는 질문 (FAQ)</h2>
         <div id="gd-faq-list">
           <div class="kp-faq-item">
@@ -668,7 +928,7 @@
             <p class="kp-faq-a">SatsPulse 메인 대시보드 상단 핵심 지표 영역에서 실시간 비트코인 시가총액, 도미넌스(BTC.D), 공포·탐욕 지수, 김치프리미엄을 한 화면에서 통합 모니터링할 수 있습니다.</p>
           </div></div>
       </section>
-    <section class="card gd-section" id="related">
+        <section class="card gd-section" id="related">
         <h2 data-gd-ui="relH">관련 가이드 및 도구</h2>
         <div class="kp-links" id="gd-related-links">
           <a class="kp-link" href="/">
@@ -705,8 +965,24 @@
           </a></div>
       </section>
 
-    <div class="kp-disc-box" role="note">
-      <p data-gd-ui="disc">본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다.</p>
+        <div class="kp-disc-box" role="note">
+          <p data-gd-ui="disc">본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다.</p>
+        </div>
+      </div>
+
+      <aside class="gd-aside" aria-label="On this page">
+        <nav class="gd-aside-box" aria-label="Table of Contents">
+        <div class="gd-aside-title" data-gd-ui="tocTitle">목차</div>
+        <ol class="gd-aside-list" id="gd-aside-toc-list">
+          <li><a class="gd-aside-link active" href="#what-is-btc-dominance" data-toc-id="what-is-btc-dominance">1. 비트코인 도미넌스(BTC.D)의 개념과 4단계 구간 해석</a></li><li><a class="gd-aside-link" href="#capital-rotation-four-phases" data-toc-id="capital-rotation-four-phases">2. 크립토 자금 순환(로테이션) 4국면 메커니즘</a></li><li><a class="gd-aside-link" href="#four-quadrant-matrix" data-toc-id="four-quadrant-matrix">3. BTC 가격 × BTC.D 4분면 시나리오 매트릭스</a></li><li><a class="gd-aside-link" href="#stablecoin-trap-and-rebalancing" data-toc-id="stablecoin-trap-and-rebalancing">4. 스테이블코인 시총 확대 함정과 리밸런싱 원칙</a></li>
+          <li><a class="gd-aside-link" href="#faq" data-toc-id="faq" data-gd-ui="faqH">자주 묻는 질문 (FAQ)</a></li>
+        </ol>
+      </nav>
+        <div class="gd-aside-cta">
+        <div class="gd-aside-cta-title" id="gd-aside-cta-title">실시간 비트코인 도미넌스와 시장 심리를 대시보드에서 확인하세요</div>
+        <a class="gd-aside-cta-btn" id="gd-aside-cta-btn" href="/">실시간 대시보드 열기 →</a>
+      </div>
+      </aside>
     </div>
   
     </div>
@@ -855,7 +1131,1087 @@
       window.addEventListener('touchcancel', resetPtr, { passive: true });
     })();
 
-        const GD_PAYLOAD = {"mode":"article","slug":"btc-dominance-rotation","readMinutes":7,"ui":{"ko":{"hubCrumb":"가이드","pageTitle":"비트코인 심층 가이드 아카이브 | SatsPulse","pageDesc":"김치프리미엄, 사토시 단위, 시가총액 밸류에이션, DCA 적립식 전략, 거시경제와 보안까지 데이터와 도식으로 정리한 SatsPulse 비트코인 심층 가이드 아카이브.","hubH1":"비트코인 심층 가이드 아카이브","hubSub":"지표 해석, 단위·전략, 밸류에이션·거시, 실전 보안까지 SatsPulse 실시간 도구와 바로 연결되는 심층 가이드 모음입니다.","readMinTpl":"약 {m}분 읽기","readCta":"읽기 →","emptyFilter":"선택한 카테고리에 등록된 가이드가 아직 없습니다.","toolsSecH":"실시간 비트코인 분석 도구 바로가기","toolsSecSub":"가이드에서 다룬 핵심 지표와 공식을 SatsPulse 실시간 계산기로 직접 검증해 보세요.","tool1Tag":"김프·환율","tool1T":"김치프리미엄 계산기","tool1D":"업비트·바이낸스 실시간 괴리율과 환율 반영 순차익 계산","tool2Tag":"단위 변환","tool2T":"사토시(Sats) 변환기","tool2D":"KRW·USD·JPY 법정화폐와 Sats·BTC 실시간 양방향 환산","tool3Tag":"밸류에이션","tool3T":"시총 비교 시뮬레이터","tool3D":"금·은·빅테크 대비 비트코인 목표 시가총액 및 단가 시뮬레이션","tool4Tag":"적립식 전략","tool4T":"DCA 적립식 백테스트","tool4D":"실제 역사적 시세 기반 적립식 매수 수익률·평균매수가 시뮬레이션","summaryTitle":"핵심 요약","tocTitle":"목차","pubLabel":"발행","updLabel":"업데이트","faqH":"자주 묻는 질문 (FAQ)","relH":"관련 가이드 및 도구","disc":"본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다."},"en":{"hubCrumb":"Guides","pageTitle":"Bitcoin Deep-Dive Guides Archive | SatsPulse","pageDesc":"Data-driven Bitcoin guides covering Kimchi Premium, Satoshi units, market cap valuation, DCA strategy, macroeconomics, and self-custody security.","hubH1":"Bitcoin Deep-Dive Guides","hubSub":"Structured guides on market indicators, units \u0026 strategy, valuation \u0026 macro, and practical security — linked directly to SatsPulse live tools.","readMinTpl":"{m} min read","readCta":"Read →","emptyFilter":"No guides are published in this category yet.","toolsSecH":"Open SatsPulse Live Tools","toolsSecSub":"Test the formulas and indicators covered in these guides with live market calculators.","tool1Tag":"Spread \u0026 FX","tool1T":"Kimchi Premium Calculator","tool1D":"Live Upbit vs. Binance spread and FX-adjusted arbitrage breakdown","tool2Tag":"Unit Conversion","tool2T":"Sats Converter","tool2D":"Instant two-way KRW, USD, JPY, Sats, and BTC conversion","tool3Tag":"Valuation","tool3T":"Market Cap Simulator","tool3D":"Simulate BTC price against Gold, Silver, and major global assets","tool4Tag":"DCA Strategy","tool4T":"DCA Backtest Simulator","tool4D":"Historical dollar-cost averaging return and harmonic average cost","summaryTitle":"Key Takeaways","tocTitle":"Table of Contents","pubLabel":"Published","updLabel":"Updated","faqH":"Frequently Asked Questions","relH":"Related Guides \u0026 Tools","disc":"This guide is provided for educational and informational purposes only based on public market data and economic principles. Nothing here constitutes financial or investment advice; all investment decisions remain solely your responsibility."},"ja":{"hubCrumb":"ガイド","pageTitle":"ビットコイン深掘りガイド一覧 | SatsPulse","pageDesc":"キムチプレミアム、サトシ単位、時価総額バリュエーション、DCA積立戦略、マクロ経済、セキュリティを図解とデータで解説するSatsPulseガイドアーカイブ。","hubH1":"ビットコイン深掘りガイド一覧","hubSub":"指標解釈・単位と戦略・バリュエーションとマクロ・実践セキュリティまで、SatsPulseのリアルタイム計算ツールと連動して学べます。","readMinTpl":"約{m}分","readCta":"読む →","emptyFilter":"このカテゴリにはまだガイドが登録されていません。","toolsSecH":"リアルタイム分析ツールを開く","toolsSecSub":"ガイドで解説した指標や計算式をSatsPulseのライブツールで直接検証できます。","tool1Tag":"乖離・為替","tool1T":"キムチプレミアム計算機","tool1D":"UpbitとBinanceのリアルタイム乖離率と為替反映差額を算出","tool2Tag":"単位換算","tool2T":"Sats換算ツール","tool2D":"KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算","tool3Tag":"時価総額","tool3T":"時価総額シミュレーター","tool3D":"金・銀・主要企業と比較したビットコイン目標価格シミュレーション","tool4Tag":"積立戦略","tool4T":"DCA積立バックテスト","tool4D":"過去の価格データに基づく積立投資リターン・平均取得単価検証","summaryTitle":"重要ポイント","tocTitle":"目次","pubLabel":"公開","updLabel":"更新","faqH":"よくある質問 (FAQ)","relH":"関連ガイド・ツール","disc":"本ガイドは公開市場データと経済原理に基づく情報提供・教育目的のコンテンツです。特定資産の売買推奨や投資助言ではなく、最終的な投資判断はご自身の責任で行ってください。"},"zh":{"hubCrumb":"指南","pageTitle":"比特币深度指南归档 | SatsPulse","pageDesc":"涵盖泡菜溢价、聪(Sats)单位、市值估值、定投(DCA)策略、宏观经济与安全实践的 SatsPulse 比特币深度图解指南归档。","hubH1":"比特币深度指南归档","hubSub":"从市场指标、单位策略、估值宏观到实务安全，每篇指南均与 SatsPulse 实时分析工具直接联动。","readMinTpl":"约 {m} 分钟","readCta":"阅读 →","emptyFilter":"该分类下暂无已发布的指南。","toolsSecH":"直达 SatsPulse 实时分析工具","toolsSecSub":"在实时计算器中亲手验证指南中介绍的核心公式与市场指标。","tool1Tag":"溢价与汇率","tool1T":"泡菜溢价计算器","tool1D":"实时追踪 Upbit 与 Binance 价差及汇率折算净差","tool2Tag":"单位换算","tool2T":"Sats 单位换算器","tool2D":"KRW、USD、JPY 法币与 Sats、BTC 实时双向换算","tool3Tag":"市值估值","tool3T":"市值对比模拟器","tool3D":"对标黄金、白银与全球核心资产模拟比特币目标单价","tool4Tag":"定投策略","tool4T":"DCA 定投回测","tool4D":"基于历史行情测算定期定额收益与调和平均成本","summaryTitle":"核心摘要","tocTitle":"目录","pubLabel":"发布","updLabel":"更新","faqH":"常见问题 (FAQ)","relH":"相关指南与工具","disc":"本指南基于公开市场数据与经济学原理编写，仅供信息参考与学习交流，不构成任何投资建议或收益承诺。投资决策及相应风险由用户自行承担。"}},"i18n":{"ko":{"title":"비트코인 도미넌스(BTC.D)와 알트코인 자금 순환(로테이션) 해석법","shortTitle":"비트코인 도미넌스와 자금 순환","description":"BTC.D = (BTC 시총 ÷ 전체 크립토 시총) × 100 공식부터 도미넌스 4단계 구간, 자금 순환 4국면, BTC 가격 × BTC.D 4분면 시나리오 매트릭스, 스테이블코인 시총 왜곡 함정과 포트폴리오 리밸런싱 원칙까지 정리합니다.","categoryLabel":"지표·심리","eyebrow":"SatsPulse 심층 가이드 #08","heroAlt":"비트코인 도미넌스(BTC.D) 게이지와 비트코인에서 대형·중소형 알트코인으로 이어지는 자금 순환 경로를 시각화한 SatsPulse 대표 일러스트","heroCaption":"비트코인 도미넌스는 크립토 시장의 위험 선호도를 보여주는 나침반이며, 반드시 비트코인 가격 방향과 함께 4분면으로 판독해야 합니다.","summaryBullets":["비트코인 도미넌스(BTC.D)는 전체 암호화폐 시가총액에서 비트코인이 차지하는 백분율 비중이며, 시장 자금의 리스크 온·오프 흐름을 포착합니다.","BTC.D 단독 방향만으로는 상승장인지 하락장인지 알 수 없으며, [BTC 가격 방향 × BTC.D 방향]의 4분면 매트릭스로 해석해야 정확합니다.","전형적 자금 순환은 1단계 BTC 독주 → 2단계 대형 알트 확산 → 3단계 중소형 알트 과열 → 4단계 리스크오프 BTC·현금 회귀 순서로 전개됩니다.","USDT·USDC 같은 스테이블코인 시가총액이 급증하면 분모가 커져 알트장이 아닌데도 BTC.D가 낮아 보이는 착시가 생기므로 함께 점검해야 합니다."],"formula":{"label":"비트코인 도미넌스(BTC.D) 산출 공식","expr":"BTC.D (%) = (비트코인 시가총액 ÷ 전체 암호화폐 시가총액) × 100","note":"예시: BTC 시총 $1.90T ÷ 전체 크립토 시총 $3.25T × 100 = 58.46% (스테이블코인 포함 여부 기준 확인 필수)"},"sections":[{"id":"what-is-btc-dominance","heading":"1. 비트코인 도미넌스(BTC.D)의 개념과 4단계 구간 해석","paragraphs":["비트코인 도미넌스(Bitcoin Dominance, 약칭 BTC.D)는 전 세계 암호화폐 전체 시가총액 가운데 비트코인이 차지하는 점유율(%)을 의미합니다. 주식시장에서 대형 우량주 지수와 중소형 성장주 지수의 상대 강도를 비교해 위험 선호도를 읽는 것과 유사하게, 크립토 시장에서는 BTC.D가 자금의 안전 선호(Flight to Quality)와 고위험 투기 선호(Risk-On)를 가르는 핵심 온도계 역할을 합니다.","시장에 거시 불확실성이 커지거나 하락장이 시작되면, 유동성이 얇은 알트코인에서 빠져나온 자금이 가장 유동성이 두텁고 기관 수요가 확실한 비트코인(또는 스테이블코인)으로 대피하면서 BTC.D가 상승하는 경향이 강합니다. 반대로 강세장 중후반에 비트코인이 전고점을 돌파하고 횡보·안정기에 접어들면, 수익을 낸 자금이 더 높은 베타(변동성)를 찾아 대형·중소형 알트코인으로 이동하며 BTC.D가 하락합니다.","실전에서는 BTC.D 절대 수치를 40% 이하, 40~50%, 50~60%, 60% 이상의 4단계 구간으로 나누어 포트폴리오 내 비트코인 코어 비중과 알트코인 노출 한도를 조절합니다."],"diagram":{"type":"gauge-zones","title":"비트코인 도미넌스(BTC.D) 4단계 구간별 시장 성격 게이지","subtitle":"40% 이하 알트 과열 구간부터 60%+ BTC 집중 구간까지의 위험 선호도 스펙트럼","value":58,"valueLabel":"BTC 우위·기관 주도 예시 (58%)","zones":[{"range":"40% 이하","title":"극단적 알트 시즌 · 과열 경계","desc":"투기 자금이 중소형 알트·밈코인까지 확산된 구간. 역사적으로 사이클 정점과 급락 위험이 컸습니다.","tone":"red"},{"range":"40% ~ 50%","title":"알트코인 확산 구간","desc":"이더리움·솔라나 등 대형 알트코인과 테마 섹터로 유동성이 활발히 순환하는 구간입니다.","tone":"orange"},{"range":"50% ~ 60%","title":"BTC 우위 · 균형 구간","desc":"현물 ETF 등 기관 자금이 BTC에 우선 유입되며 시장 중심을 잡는 건강한 주도장 구간입니다.","tone":"blue"},{"range":"60% 이상","title":"BTC 독주 · 리스크오프 방어","desc":"하락장 방어기 또는 강세장 극초입. 알트코인 대비 비트코인 상대 강도가 압도적인 구간입니다.","tone":"green"}],"caption":"※ 현물 ETF 시대에는 기관 자금이 BTC에 구조적으로 머무르므로 과거 사이클보다 BTC.D 하단이 높아질 수 있습니다."}},{"id":"capital-rotation-four-phases","heading":"2. 크립토 자금 순환(로테이션) 4국면 메커니즘","paragraphs":["암호화폐 시장의 자금은 무작위로 움직이기보다 유동성이 가장 크고 신뢰도가 높은 자산에서 출발해 점차 시가총액이 작은 자산으로 흘러내리는 폭포수(Waterfall) 구조를 자주 보입니다. 이 흐름을 이해하면 \"왜 비트코인이 먼저 오르고 알트코인이 뒤늦게 반응하는가\"를 명확히 파악할 수 있습니다.","다만 모든 사이클에서 4국면이 기계적으로 똑같이 반복되는 것은 아닙니다. 특히 미국 비트코인 현물 ETF가 자리 잡은 이후에는 전통 금융 계좌(401k·연기금·RIA)를 통해 유입된 자금이 온체인 알트코인으로 자유롭게 넘어가지 못하는 \"ETF 자금 고립 효과\"가 생겨나면서, 과거보다 1국면(BTC 독주)의 지속 기간이 길어지는 특징이 나타납니다."],"diagram":{"type":"step-cards","title":"크립토 시장 자금 순환(로테이션) 4국면","subtitle":"유동성 유입에서 과열과 리스크오프 회귀까지의 전형적 경로","cols":4,"steps":[{"badge":"1국면 · BTC 독주","title":"비트코인 선도 상승","value":"BTC ↑ · BTC.D ↑","desc":"신규 법정화폐·ETF 자금이 BTC에 집중 유입됩니다. 알트코인은 소외되거나 BTC 대비 약세를 보입니다."},{"badge":"2국면 · 대형 알트","title":"메이저 레이어1 확산","value":"BTC 횡보 · ETH/대형 ↑","desc":"BTC가 고점에서 숨을 고르는 동안 수익 자금이 이더리움 등 시총 상위 메이저 알트로 이동합니다."},{"badge":"3국면 · 중소형 과열","title":"알트 시즌 · 고베타 랠리","value":"BTC.D 급락 · 변동성 폭발","desc":"개인 FOMO가 극대화되며 중소형 알트·테마 코인이 단기 급등합니다. 리스크 관리가 가장 시급한 구간입니다."},{"badge":"4국면 · 리스크오프","title":"BTC·현금 회귀","value":"시장 급락 · BTC.D 반등","desc":"거시 충격이나 레버리지 청산이 발생하면 알트코인이 급락하고 자금이 BTC와 달러/스테이블로 대피합니다."}],"caption":"현물 ETF 시대의 기관 자금은 온체인 알트로 직접 이동하지 않으므로, 1국면이 과거보다 장기화될 수 있음을 염두에 두어야 합니다."}},{"id":"four-quadrant-matrix","heading":"3. BTC 가격 × BTC.D 4분면 시나리오 매트릭스","paragraphs":["초보 투자자가 가장 자주 범하는 실수는 \"BTC.D가 오르면 무조건 좋다\" 혹은 \"BTC.D가 떨어지면 무조건 알트장이다\"라고 단정 짓는 것입니다. 도미넌스는 비율 지표이므로 분자(BTC)와 분모(알트코인)가 동시에 오를 때와 동시에 떨어질 때의 의미가 정반대입니다.","예를 들어 BTC 가격이 급락하는데 BTC.D가 급등한다면 이는 강세 신호가 아니라 \"BTC도 떨어지지만 알트코인이 두 배로 폭락하고 있는 패닉 리스크오프\"를 뜻합니다. 반드시 아래 4분면 매트릭스처럼 BTC 가격 추세와 교차해 판독해야 합니다."],"table":{"headers":["시나리오 분면","BTC 가격 방향","BTC.D 방향","시장 내부 수급 해석","포트폴리오 대응 원칙"],"rows":[["1분면 · BTC 주도 강세장","상승 (↑)","상승 (↑)","신규 자금·기관 ETF가 BTC에 집중 유입, 알트는 상대 약세","BTC 코어 비중 유지·확대, 성급한 알트 추격 자제"],["2분면 · 본격 알트 로테이션","상승 또는 횡보 (↑/→)","하락 (↓)","BTC 안정 위에서 위험 선호 확산, 메이저·알트 초과 수익","선별적 대형 알트 비중 허용, 단계별 익절 기준 설정"],["3분면 · 패닉 리스크오프","하락 (↓)","상승 (↑)","시장 전반 급락 속 알트코인 투매 가속, BTC로 방어 집중","알트 손실 확대 경계, 현금·BTC 중심 방어 태세 전환"],["4분면 · 디커플링·약세장 말기","하락 (↓)","하락 (↓)","BTC 조정 중 일부 알트 버팀 또는 스테이블 시총 급증 착시","지속성 낮아 추세 확인 전 관망, 스테이블 비중 변화 점검"]]},"callout":{"tone":"info","title":"실전 판독 팁: ETH/BTC 및 TOTAL3 차트 병행","body":"BTC.D 변화가 진짜 알트코인 강세인지 확인하려면 이더리움 대비 비트코인 비율(ETH/BTC)과 비트코인·이더리움을 제외한 시총 지수(TOTAL3)가 함께 상승 추세로 돌아섰는지 교차 확인하세요."}},{"id":"stablecoin-trap-and-rebalancing","heading":"4. 스테이블코인 시총 확대 함정과 리밸런싱 원칙","paragraphs":["BTC.D를 해석할 때 반드시 경계해야 할 구조적 함정이 하나 있습니다. 바로 USDT(테더)·USDC 등 스테이블코인 시가총액이 전체 크립토 시총(분모)에 포함된다는 점입니다. 만약 시장에 대기 매수 자금이 몰려 USDT·USDC가 수백억 달러 신규 발행되면, 알트코인 가격이 전혀 오르지 않았는데도 분모가 커지면서 BTC.D가 인위적으로 하락하게 됩니다.","반대로 침체기에 투자자들이 비트코인을 팔아 스테이블코인으로 대피해도 분모 속 스테이블 비중이 유지되면서 BTC.D 상승폭이 둔화될 수 있습니다. 따라서 정밀한 로테이션 분석 시에는 스테이블코인 도미넌스(USDT.D + USDC.D)를 분리해서 함께 확인해야 오독을 피할 수 있습니다.","장기 투자자 관점에서 BTC.D의 가장 실용적인 활용법은 감정적 갈아타기를 막는 리밸런싱 기준선으로 삼는 것입니다. 예컨대 비트코인 중심 포트폴리오(코어 70~90%)를 원칙으로 두고, BTC.D가 과열 알트 구간(45% 이하)으로 내려갈 때 오히려 알트 수익을 비트코인이나 현금으로 환원하는 역발상 규칙이 장기 복리 방어에 훨씬 유리합니다."],"callout":{"tone":"warn","title":"스테이블코인 분모 착시와 신규 알트 발행(희석) 주의","body":"매년 수많은 신규 토큰이 상장되고 스테이블코인 공급이 늘어나면서 전체 크립토 시총(분모)이 구조적으로 커집니다. 따라서 10년 전 BTC.D 80%와 오늘날의 58%를 단순 수치 비교하지 말고 최근 1~2년 추세 범위 안에서 해석해야 합니다."}}],"faqs":[{"q":"BTC.D가 60%를 넘어가면 곧바로 알트 시즌이 시작되나요?","a":"반드시 그렇지는 않습니다. BTC.D가 60%를 넘어서는 구간은 거시 불안으로 알트코인이 투매되는 하락장일 수도 있고, 현물 ETF 자금이 BTC에만 집중되는 강세장 초입일 수도 있습니다. 알트 로테이션은 BTC 가격이 먼저 안정화되고 BTC.D가 고점에서 꺾이며 하락 추세를 형성할 때 확인하는 것이 안전합니다."},{"q":"현물 ETF 때문에 앞으로는 예전 같은 대규모 알트 시즌이 오지 않을 수도 있나요?","a":"미국 비트코인 현물 ETF 자금은 전통 증권 계좌에 머무르므로 과거처럼 거래소 내부에서 BTC를 팔아 즉시 중소형 알트로 옮기는 순환 강도가 약해질 수 있습니다. 그 결과 전면적인 동반 폭등보다 유동성과 펀더멘털이 검증된 소수 대형 자산 위주의 선별적 순환이 강화되는 추세입니다."},{"q":"BTC.D와 공포·탐욕 지수는 어떻게 함께 보면 좋은가요?","a":"공포·탐욕 지수가 극단적 공포(25 이하)이면서 BTC.D가 상승하는 구간은 시장이 리스크오프 바닥을 다지는 전형적 패턴입니다. 반대로 공포·탐욕 지수가 극단적 탐욕(75 이상)이면서 BTC.D가 급락하면 알트코인 투기 과열 정점이 가까웠다는 경고 신호로 활용할 수 있습니다."},{"q":"SatsPulse에서 비트코인 도미넌스를 어디서 확인할 수 있나요?","a":"SatsPulse 메인 대시보드 상단 핵심 지표 영역에서 실시간 비트코인 시가총액, 도미넌스(BTC.D), 공포·탐욕 지수, 김치프리미엄을 한 화면에서 통합 모니터링할 수 있습니다."}],"cta":{"title":"실시간 비트코인 도미넌스와 시장 심리를 대시보드에서 확인하세요","desc":"SatsPulse 메인 대시보드에서 BTC 가격, 도미넌스(BTC.D), 공포·탐욕 지수, 김치프리미엄을 한눈에 교차 모니터링할 수 있습니다.","btnLabel":"실시간 대시보드 열기 →"},"relatedCards":[{"tag":"실시간 대시보드","title":"SatsPulse 실시간 비트코인 대시보드","desc":"BTC 시세·도미넌스·공포탐욕·글로벌 시총을 한 화면에서 확인","href":"/"},{"tag":"지표·심리","title":"공포·탐욕 지수 해석과 역발상 전략","desc":"BTC.D와 함께 보는 6대 시장 심리 지표와 구간별 대응","href":"/guides/fear-greed-index-guide/"},{"tag":"밸류에이션","title":"미국 비트코인 현물 ETF 자금 흐름","desc":"기관 자금이 BTC 도미넌스 하단을 높이는 구조적 배경","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"지표·심리","title":"업비트 vs 바이낸스 가격·유동성 구조","desc":"국내 알트 수급과 글로벌 가격 발견 구조의 차이 분석","href":"/guides/upbit-vs-binance-liquidity/"}]},"en":{"title":"Bitcoin Dominance (BTC.D) \u0026 Altcoin Capital Rotation Explained","shortTitle":"BTC Dominance \u0026 Altcoin Rotation","description":"Master the BTC.D formula, 4 dominance zones, the 4-phase capital rotation cycle, the BTC price × BTC.D 4-quadrant matrix, stablecoin denominator traps, and disciplined portfolio rebalancing.","categoryLabel":"Indicators \u0026 Sentiment","eyebrow":"SatsPulse Deep-Dive #08","heroAlt":"SatsPulse illustration of Bitcoin Dominance gauge and capital rotation flow from BTC into large and small altcoins","heroCaption":"Bitcoin Dominance is a risk-appetite compass that must always be read alongside Bitcoin’s price direction in a four-quadrant matrix.","summaryBullets":["Bitcoin Dominance (BTC.D) measures Bitcoin’s percentage share of total crypto market capitalization, tracking risk-on vs. risk-off capital flows.","BTC.D alone cannot tell you whether the market is bullish or bearish—always combine it with BTC price direction in a 4-quadrant matrix.","Classic rotation flows through 4 phases: BTC leadership → large-cap alts → mid/small-cap alt froth → risk-off retreat back to BTC and cash.","Expanding stablecoin supply (USDT/USDC) inflates the denominator and can artificially depress BTC.D even without an altcoin rally."],"formula":{"label":"Bitcoin Dominance Formula","expr":"BTC.D (%) = (Bitcoin Market Cap ÷ Total Crypto Market Cap) × 100","note":"Example: $1.90T BTC ÷ $3.25T Total Crypto × 100 = 58.46% (check whether stablecoins are included in the denominator)"},"sections":[{"id":"what-is-btc-dominance","heading":"1. Understanding BTC.D and Its Four Market Zones","paragraphs":["Bitcoin Dominance (BTC.D) tracks Bitcoin’s share of total cryptocurrency market cap. Like comparing mega-cap blue chips to small-cap growth stocks, BTC.D reveals whether capital prefers liquidity and resilience (BTC) or higher-beta speculation (altcoins).","During macro stress or early bull recoveries, capital concentrates in Bitcoin, lifting BTC.D. Later in expansions, profits often rotate down the risk curve into major and smaller altcoins, pulling BTC.D lower."],"diagram":{"type":"gauge-zones","title":"Bitcoin Dominance (BTC.D) Four-Zone Risk Spectrum","subtitle":"From speculative altcoin froth (\u003c40%) to defensive BTC leadership (\u003e60%)","value":58,"valueLabel":"BTC-Led Institutional Regime Example (58%)","zones":[{"range":"≤ 40%","title":"Extreme Alt Froth","desc":"Speculative capital floods small caps and memes—historically near cycle tops.","tone":"red"},{"range":"40% – 50%","title":"Altcoin Expansion","desc":"Broad liquidity rotation into major Layer-1s and thematic sectors.","tone":"orange"},{"range":"50% – 60%","title":"BTC-Led Balance","desc":"Healthy BTC leadership backed by spot ETF and institutional inflows.","tone":"blue"},{"range":"60%+","title":"BTC Dominance / Risk-Off","desc":"Early bull accumulation or bear-market flight to quality in Bitcoin.","tone":"green"}],"caption":"Structural ETF inflows that stay locked in brokerage accounts may keep BTC.D higher than in pre-ETF cycles."}},{"id":"capital-rotation-four-phases","heading":"2. The Four-Phase Crypto Capital Rotation Cycle","paragraphs":["Liquidity typically enters through the deepest, most trusted asset—Bitcoin—before cascading into higher-beta assets. However, in the US Spot ETF era, institutional brokerage capital cannot seamlessly rotate into on-chain altcoins, often extending Phase 1 longer than historical norms."],"diagram":{"type":"step-cards","title":"Four Phases of Crypto Capital Rotation","subtitle":"Typical progression from BTC leadership to altcoin froth and risk-off reset","cols":4,"steps":[{"badge":"Phase 1 · BTC Solo","title":"Bitcoin Leads Rally","value":"BTC ↑ · BTC.D ↑","desc":"Fresh fiat and ETF inflows concentrate in BTC while altcoins lag in BTC pairs."},{"badge":"Phase 2 · Majors","title":"Large-Cap Rotation","value":"BTC Flat · Majors ↑","desc":"As BTC consolidates near highs, risk appetite spills into top-tier Layer-1 assets."},{"badge":"Phase 3 · Alt Froth","title":"Mid/Small-Cap Surge","value":"BTC.D ↓ · High Volatility","desc":"Retail FOMO peaks across smaller tokens—highest risk of sharp mean reversion."},{"badge":"Phase 4 · Risk-Off","title":"Flight Back to BTC","value":"Market ↓ · BTC.D ↑","desc":"Macro shocks or leverage flushes hit altcoins hardest as capital retreats to BTC/cash."}],"caption":"Spot ETF capital stays inside traditional accounts, making selective rotation more likely than indiscriminate alt surges."}},{"id":"four-quadrant-matrix","heading":"3. The BTC Price × BTC.D Four-Quadrant Scenario Matrix","paragraphs":["Because BTC.D is a ratio, rising dominance can mean either a healthy BTC-led bull market or a painful altcoin capitulation. Always map BTC price direction against BTC.D direction."],"table":{"headers":["Quadrant","BTC Price","BTC.D","Market Interpretation","Portfolio Action"],"rows":[["Q1 · BTC Bull Leadership","Up (↑)","Up (↑)","Fresh institutional/spot bids focused on BTC; alts lag","Maintain core BTC overweight; avoid premature alt chasing"],["Q2 · Altcoin Rotation","Up / Flat (↑/→)","Down (↓)","Risk appetite expanding on a stable BTC base","Selective major-alt exposure with strict profit-taking rules"],["Q3 · Panic Risk-Off","Down (↓)","Up (↑)","Broad sell-off where altcoins drop far faster than BTC","Reduce high-beta risk; prioritize BTC and cash defense"],["Q4 · Decoupling / Late Bear","Down (↓)","Down (↓)","Local alt bounce or stablecoin denominator expansion","Wait for trend confirmation; check USDT.D/USDC.D"]]},"callout":{"tone":"info","title":"Cross-Check with ETH/BTC and TOTAL3","body":"Confirm genuine altcoin rotation by verifying whether ETH/BTC and TOTAL3 (crypto market cap excluding BTC and ETH) are simultaneously breaking higher."}},{"id":"stablecoin-trap-and-rebalancing","heading":"4. The Stablecoin Denominator Trap \u0026 Rebalancing Discipline","paragraphs":["Because USDT and USDC market caps sit inside total crypto market cap, heavy stablecoin minting expands the denominator and lowers BTC.D even when altcoins are stagnant. Always monitor stablecoin dominance alongside BTC.D.","For long-term investors, keeping a 70%–90% BTC core and systematically trimming altcoin windfalls back into BTC or cash whenever BTC.D approaches frothy lows protects compounding over full cycles."],"callout":{"tone":"warn","title":"Denominator Drift Over Time","body":"Continuous new token launches and growing stablecoin supply permanently expand total market cap—compare BTC.D against its 1–2 year range rather than 2017 levels."}}],"faqs":[{"q":"Does BTC.D crossing 60% automatically guarantee an upcoming altcoin season?","a":"No. Rising dominance above 60% can reflect either early bull BTC leadership or bear-market flight to quality. Wait for BTC price stability and a clear downward turn in BTC.D before assuming altcoin rotation."},{"q":"Have US Spot Bitcoin ETFs permanently changed altcoin rotation?","a":"ETF inflows reside in traditional brokerage accounts that cannot directly buy on-chain altcoins, which tends to lengthen BTC leadership and favor selective liquidity over broad altcoin rallies."},{"q":"How do BTC.D and the Fear \u0026 Greed Index complement each other?","a":"Extreme Fear (\u003c25) paired with rising BTC.D often signals defensive bottoming, while Extreme Greed (\u003e75) paired with plunging BTC.D warns of late-cycle speculative froth."},{"q":"Where can I track live BTC Dominance on SatsPulse?","a":"SatsPulse displays live Bitcoin price, BTC Dominance, Fear \u0026 Greed Index, and Kimchi Premium together on the main dashboard."}],"cta":{"title":"Monitor Live BTC Dominance \u0026 Market Sentiment Together","desc":"Track real-time Bitcoin price, BTC.D, Fear \u0026 Greed Index, and Kimchi Premium in one dashboard on SatsPulse.","btnLabel":"Open Live Dashboard →"},"relatedCards":[{"tag":"Live Dashboard","title":"SatsPulse Live Bitcoin Dashboard","desc":"Track live BTC price, dominance, Fear \u0026 Greed, and global market cap","href":"/"},{"tag":"Indicators","title":"Fear \u0026 Greed Index Strategy","desc":"Combine BTC.D with 6 sentiment components for contrarian sizing","href":"/guides/fear-greed-index-guide/"},{"tag":"Valuation","title":"US Spot Bitcoin ETF Flows Guide","desc":"Why institutional ETF inflows structurally elevate BTC dominance","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"Indicators","title":"Upbit vs. Binance Price \u0026 Liquidity","desc":"Compare domestic altcoin retail flow with global USD price discovery","href":"/guides/upbit-vs-binance-liquidity/"}]},"ja":{"title":"ビットコインドミナンス(BTC.D)とアルトコイン資金循環の読み方","shortTitle":"BTCドミナンスとアルト資金循環","description":"BTC.D計算式から4段階の市場レンジ、資金ローテーション4局面、BTC価格×BTC.Dの4象限マトリクス、ステーブルコイン時価総額による錯覚とリバランス原則まで体系的に解説します。","categoryLabel":"指標・心理","eyebrow":"SatsPulse 深掘りガイド #08","heroAlt":"ビットコインドミナンスのゲージとBTCから大型・中小型アルトコインへの資金循環を描いたSatsPulse代表イラスト","heroCaption":"BTCドミナンスは暗号資産市場のリスク選好度を測る羅針盤であり、必ずBTC価格の方向と組み合わせて4象限で読み解きます。","summaryBullets":["BTC.Dは暗号資産全体の時価総額に占めるビットコインの比率であり、リスクオン・リスクオフの資金移動を捉えます。","BTC.D単独では強気・弱気を判断できず、「BTC価格方向 × BTC.D方向」の4象限マトリクスで判定することが不可欠です。","典型的な資金循環は、BTC独走 → 大型アルト → 中小型アルト過熱 → リスクオフ回帰の4局面をたどります。","USDT・USDCなどステーブルコイン時価総額の急増は分母を膨らませ、アルト高騰なしにBTC.Dを押し下げる錯覚を生みます。"],"formula":{"label":"ビットコインドミナンス(BTC.D)計算式","expr":"BTC.D (%) = (ビットコイン時価総額 ÷ 暗号資産全体の時価総額) × 100","note":"例: BTC時価総額 $1.90T ÷ 全体 $3.25T × 100 = 58.46%（ステーブルコイン含有有無の確認が重要）"},"sections":[{"id":"what-is-btc-dominance","heading":"1. BTC.Dの基本概念と4段階レンジの読み方","paragraphs":["ビットコインドミナンス（BTC.D）は暗号資産市場全体に占めるBTCのシェアを示します。マクロ不安や下落局面では流動性の高いBTCへ資金が退避して上昇し、強気相場の後半ではより高いベータを求める資金がアルトコインへ流れて低下する傾向があります。"],"diagram":{"type":"gauge-zones","title":"ビットコインドミナンス(BTC.D) 4段階レンジゲージ","subtitle":"40%以下のアルト過熱圏から60%以上のBTC集中圏までのリスク選好スペクトル","value":58,"valueLabel":"BTC主導・機関相場の例 (58%)","zones":[{"range":"40% 以下","title":"アルト過熱・天井警戒","desc":"中小型アルトやミームまで投機資金が拡散。急落リスクが最も高い領域です。","tone":"red"},{"range":"40% ~ 50%","title":"アルトコイン拡散圏","desc":"主要レイヤー1やテーマ銘柄へ活発に資金が循環する局面です。","tone":"orange"},{"range":"50% ~ 60%","title":"BTC優位・均衡圏","desc":"現物ETFなど機関資金がBTCを中心に市場を牽引する健全な領域です。","tone":"blue"},{"range":"60% 以上","title":"BTC独走・防御圏","desc":"強気初動または下落局面の逃避先としてBTCが圧倒的優位を示す領域です。","tone":"green"}],"caption":"※現物ETF時代は機関資金が証券口座内のBTCに滞留しやすく、過去より下限が切り上がる傾向があります。"}},{"id":"capital-rotation-four-phases","heading":"2. 資金循環（ローテーション）の4局面","paragraphs":["市場資金は最も流動性が厚いBTCから入り、段階的に大型・中小型アルトへ波及します。ただし現物ETF経由の資金はオンチェーンアルトへ直接流れにくいため、第1局面（BTC独走）が過去より長期化しやすい点に留意が必要です。"],"diagram":{"type":"step-cards","title":"暗号資産市場の資金循環4局面","subtitle":"BTC主導からアルト過熱、リスクオフ回帰までの典型フロー","cols":4,"steps":[{"badge":"第1局面 · BTC独走","title":"BTC先行上昇","value":"BTC ↑ · BTC.D ↑","desc":"新規法定通貨とETF資金がBTCに集中し、アルトは対BTCで弱含みます。"},{"badge":"第2局面 · 大型アルト","title":"メジャー銘柄へ波及","value":"BTC横ばい · 大型 ↑","desc":"BTC高値圏での保ち合い中、利益確定資金が主要大型アルトへ移動します。"},{"badge":"第3局面 · 中小型過熱","title":"アルトシーズン","value":"BTC.D急落 · 高変動","desc":"個人FOMOが最高潮に達し中小型銘柄が急騰。最もリスク管理が重要です。"},{"badge":"第4局面 · リスクオフ","title":"BTC・現金へ回帰","value":"相場下落 · BTC.D反発","desc":"レバレッジ清算やマクロ悪化でアルトが急落し、資金がBTC・現金へ戻ります。"}],"caption":"現物ETF時代の資金構造により、全面高よりも選別的な循環が強まりやすい傾向があります。"}},{"id":"four-quadrant-matrix","heading":"3. BTC価格 × BTC.D 4象限シナリオマトリクス","paragraphs":["BTC.Dは比率指標であるため、必ずBTC価格のトレンドと組み合わせて判断します。BTC下落＋BTC.D上昇は強気ではなく、アルトコインの急落を伴うパニック的なリスクオフを意味します。"],"table":{"headers":["シナリオ象限","BTC価格","BTC.D","市場需給の解釈","ポートフォリオ対応"],"rows":[["第1象限 · BTC主導強気","上昇 (↑)","上昇 (↑)","機関・ETF資金がBTCに集中、アルト出遅れ","BTCコア比率を維持、拙速なアルト追随を回避"],["第2象限 · アルト循環","上昇/横ばい","下落 (↓)","BTC安定を土台にリスク選好が大型アルトへ波及","選別的な大型アルト配分と段階的利確ルール"],["第3象限 · パニック回避","下落 (↓)","上昇 (↑)","全面安の中でアルト売りが加速しBTCへ退避","アルト比率縮小、BTC・現金中心の防御へ切替"],["第4象限 · 弱気終盤/錯覚","下落 (↓)","下落 (↓)","一部アルトの逆行高またはステーブル増加錯覚","持続性が低くトレンド確認まで様子見"]]},"callout":{"tone":"info","title":"ETH/BTCとTOTAL3の併用確認","body":"本物のアルト循環かどうかは、ETH/BTCおよびBTC・ETH除外時価総額（TOTAL3）が同時に上昇転換しているかで裏付けられます。"}},{"id":"stablecoin-trap-and-rebalancing","heading":"4. ステーブルコイン分母の罠とリバランス原則","paragraphs":["USDT・USDCの時価総額が拡大すると分母が大きくなり、アルトコインが上がっていなくてもBTC.Dが下がって見えます。ステーブルコイン比率と併せて確認し、過熱局面ではアルト利益をBTCコアへ戻す規律が長期資産を守ります。"],"callout":{"tone":"warn","title":"新規トークン発行による分母拡大に注意","body":"新規銘柄の上場とステーブルコイン増加で全体時価総額は構造的に拡大するため、10年前の水準ではなく直近1〜2年のレンジで比較してください。"}}],"faqs":[{"q":"BTC.Dが60%を超えたら必ずアルトシーズンが来ますか？","a":"いいえ。弱気相場のリスクオフでも60%を超えます。BTC価格が安定し、BTC.Dが高値から明確に下降転換するまでは先走り禁物です。"},{"q":"現物ETFの影響でアルト循環のパターンは変わりましたか？","a":"はい。伝統証券口座に滞留するETF資金はオンチェーンアルトへ直接流れないため、BTC主導期が長くなり選別的な循環が強まっています。"},{"q":"恐怖・強欲指数とはどう組み合わせるのが効果的ですか？","a":"極度の恐怖（25以下）×BTC.D上昇は底値圏の防御パターン、極度の強欲（75以上）×BTC.D急落は過熱天井の警戒シグナルとして機能します。"},{"q":"SatsPulseでBTC.Dはどこで確認できますか？","a":"SatsPulseのメインダッシュボード上部でBTC価格・ドミナンス・恐怖強欲指数・キムチプレミアムを一覧表示しています。"}],"cta":{"title":"リアルタイムのBTCドミナンスと市場心理を一覧確認","desc":"SatsPulseメインダッシュボードでBTC価格・BTC.D・恐怖強欲指数・キムチプレミアムを同時にチェックできます。","btnLabel":"ライブダッシュボードを開く →"},"relatedCards":[{"tag":"ライブダッシュボード","title":"SatsPulse リアルタイムダッシュボード","desc":"BTC価格・ドミナンス・恐怖強欲・世界時価総額を一画面で確認","href":"/"},{"tag":"指標・心理","title":"恐怖・強欲指数の解釈と逆張り戦略","desc":"BTC.Dと併用する6大心理指標の活用法","href":"/guides/fear-greed-index-guide/"},{"tag":"バリュエーション","title":"米国ビットコイン現物ETF資金フロー","desc":"機関資金がBTCドミナンス下限を押し上げる構造","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"指標・心理","title":"Upbit vs Binance 価格・流動性構造","desc":"ローカル需給とグローバル価格発見の違いを比較","href":"/guides/upbit-vs-binance-liquidity/"}]},"zh":{"title":"比特币市占率(BTC.D)与山寨币资金轮动(Rotation)解读指南","shortTitle":"BTC 市占率与山寨资金轮动","description":"从 BTC.D 计算公式出发，系统拆解 4 阶段市占率区间、资金轮动 4 阶段、BTC 价格×BTC.D 四象限矩阵、稳定币市值分母陷阱及投资组合再平衡纪律。","categoryLabel":"指标与情绪","eyebrow":"SatsPulse 深度指南 #08","heroAlt":"展示比特币市占率(BTC.D)仪表盘及资金从 BTC 向大盘与中小盘山寨币轮动路径的 SatsPulse 插画","heroCaption":"比特币市占率是加密市场风险偏好的指南针，必须与比特币价格方向结合成四象限共同判读。","summaryBullets":["比特币市占率（BTC.D）衡量 BTC 占整个加密市场总市值的百分比，直观反映风险偏好与避险资金流向。","单看 BTC.D 涨跌无法区分牛熊，必须结合 [BTC 价格方向 × BTC.D 方向] 的四象限矩阵进行解读。","经典资金轮动遵循：BTC 独涨 → 大盘山寨扩散 → 中小山寨过热 → 避险回流 BTC 与现金四个阶段。","USDT、USDC 等稳定币增发会扩大总市值分母，可能在并无山寨牛市时人为拉低 BTC.D。"],"formula":{"label":"比特币市占率(BTC.D)核心公式","expr":"BTC.D (%) = (比特币总市值 ÷ 加密市场总市值) × 100","note":"示例：$1.90T BTC ÷ $3.25T 加密总市值 × 100 = 58.46%（需确认分母是否包含稳定币）"},"sections":[{"id":"what-is-btc-dominance","heading":"1. BTC.D 核心逻辑与四阶段区间判读","paragraphs":["BTC.D 反映市场资金更偏好高流动性核心资产（BTC）还是高弹性投机标的（山寨币）。宏观承压或熊市初期，资金回流 BTC 推升 BTC.D；牛市中后期比特币企稳后，获利盘往往外溢至主流及中小山寨币，带动 BTC.D 回落。"],"diagram":{"type":"gauge-zones","title":"比特币市占率(BTC.D) 四阶段风险偏好仪表盘","subtitle":"从 ≤40% 山寨过热区到 60%+ BTC 防御主导区的完整光谱","value":58,"valueLabel":"BTC 机构主导示例 (58%)","zones":[{"range":"40% 以下","title":"极端山寨过热","desc":"投机情绪扩散至中小盘与 Meme 币，历史上常临近周期见顶与大幅回撤。","tone":"red"},{"range":"40% – 50%","title":"山寨扩散区间","desc":"流动性向以太坊等主流公链与核心赛道活跃轮动。","tone":"orange"},{"range":"50% – 60%","title":"BTC 主导均衡区","desc":"现货 ETF 等机构资金率先夯实 BTC 底座的健康主导阶段。","tone":"blue"},{"range":"60% 以上","title":"BTC 独秀 / 避险区","desc":"牛市极初期或熊市避险期，BTC 相对山寨币保持压倒性强势。","tone":"green"}],"caption":"※ 现货 ETF 时代机构资金沉淀在传统券商账户中，BTC.D 中枢可能高于历史周期。"}},{"id":"capital-rotation-four-phases","heading":"2. 加密市场资金轮动四阶段机制","paragraphs":["增量资金通常从流动性最深的比特币进入，再逐级向下传导。但现货 ETF 资金停留在传统金融体系内无法直接切换至链上山寨币，因此第 1 阶段（BTC 独涨）往往比以往更持久。"],"diagram":{"type":"step-cards","title":"加密资金轮动（Rotation）四阶段路径","subtitle":"从 BTC 领涨到山寨过热再到避险回流的典型演进","cols":4,"steps":[{"badge":"第1阶段 · BTC独涨","title":"比特币率先领涨","value":"BTC ↑ · BTC.D ↑","desc":"新增法币与 ETF 买盘集中流入 BTC，山寨币相对汇率走弱。"},{"badge":"第2阶段 · 主流大盘","title":"大盘公链承接轮动","value":"BTC横盘 · 主流 ↑","desc":"BTC 高位盘整期间，风险偏好外溢至以太坊等头部资产。"},{"badge":"第3阶段 · 中小过热","title":"全面山寨季与高波动","value":"BTC.D 急跌 · FOMO","desc":"散户情绪沸腾，中小盘短期暴涨，最需严守止盈与风控。"},{"badge":"第4阶段 · 避险回流","title":"资金退守 BTC 与现金","value":"大盘下跌 · BTC.D 反弹","desc":"宏观冲击或杠杆清算触发山寨急跌，资金迅速撤回 BTC。"}],"caption":"在 ETF 结构下，全面普涨的概率下降，具备流动性与基本面的头部标的更易获得轮动青睐。"}},{"id":"four-quadrant-matrix","heading":"3. BTC 价格 × BTC.D 四象限情景矩阵","paragraphs":["由于 BTC.D 是比值指标，上升既可能代表健康的 BTC 主升浪，也可能代表山寨币暴跌引发的避险恐慌。务必按下表四象限交叉判定。"],"table":{"headers":["情景象限","BTC 价格","BTC.D 方向","市场供需解读","仓位应对原则"],"rows":[["第一象限 · BTC 主导牛市","上涨 (↑)","上涨 (↑)","增量与 ETF 资金集中买入 BTC，山寨跑输","坚守 BTC 核心仓位，切忌过早追高弱势山寨"],["第二象限 · 山寨轮动季","上涨/横盘","下跌 (↓)","BTC 企稳托底，风险偏好向主流山寨扩散","精选大盘标的参与，预设分批止盈线"],["第三象限 · 恐慌避险期","下跌 (↓)","上涨 (↑)","全市场普跌且山寨跌幅远大于 BTC","果断降低高弹性仓位，退守 BTC 与现金"],["第四象限 · 分化/熊末错觉","下跌 (↓)","下跌 (↓)","局部山寨抗跌或稳定币增发稀释分母","持续性弱，先核查稳定币占比再做决策"]]},"callout":{"tone":"info","title":"结合 ETH/BTC 与 TOTAL3 交叉验证","body":"判断轮动真伪时，建议同步观察 ETH/BTC 汇率以及剔除 BTC/ETH 后的总市值（TOTAL3）是否同步突破上行。"}},{"id":"stablecoin-trap-and-rebalancing","heading":"4. 稳定币分母陷阱与组合再平衡纪律","paragraphs":["USDT 与 USDC 市值被计入加密总市值分母，当稳定币大规模增发时，即便山寨币毫无起色也会使 BTC.D 下降。长期投资者宜维持 70%–90% BTC 核心底仓，并在 BTC.D 跌入过热低位时将山寨超额收益分批转回 BTC 或现金。"],"callout":{"tone":"warn","title":"警惕分母长期扩容带来的历史不可比性","body":"新币持续发行与稳定币扩容会系统性做大分母，应以近 1–2 年区间而非 2017 年极值作为 BTC.D 参照。"}}],"faqs":[{"q":"BTC.D 突破 60% 就意味着山寨季马上到来吗？","a":"不一定。熊市避险或 ETF 单边吸筹同样会推高 BTC.D 超过 60%。需待 BTC 企稳且 BTC.D 明确高位拐头下行后，再确认轮动信号。"},{"q":"美国现货 ETF 是否改变了传统的山寨轮动节奏？","a":"是的。传统券商账户中的 ETF 资金难以直接流向链上小盘山寨币，导致 BTC 主导周期拉长、山寨行情更趋分化。"},{"q":"BTC.D 如何与恐惧贪婪指数配合使用？","a":"极度恐惧（\u003c25）叠加 BTC.D 走高常对应防御筑底；极度贪婪（\u003e75）叠加 BTC.D 急跌则往往预警阶段性过热见顶。"},{"q":"在 SatsPulse 哪里可以查看实时 BTC 市占率？","a":"在 SatsPulse 首页实时仪表盘顶部即可同屏查看 BTC 价格、市占率（BTC.D）、恐惧贪婪指数与泡菜溢价。"}],"cta":{"title":"在 SatsPulse 仪表盘实时追踪 BTC 市占率与市场情绪","desc":"同屏监测比特币价格、BTC.D、恐惧贪婪指数与实时泡菜溢价，把握资金轮动节奏。","btnLabel":"打开实时仪表盘 →"},"relatedCards":[{"tag":"实时仪表盘","title":"SatsPulse 比特币实时仪表盘","desc":"同屏查看 BTC 价格、市占率、恐惧贪婪与全球市值","href":"/"},{"tag":"指标与情绪","title":"恐惧贪婪指数解读与逆向策略","desc":"结合 BTC.D 运用六大情绪维度进行仓位管理","href":"/guides/fear-greed-index-guide/"},{"tag":"估值分析","title":"美国比特币现货 ETF 资金流向","desc":"解析机构资金抬升 BTC 市占率中枢的结构动因","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"指标与情绪","title":"Upbit vs Binance 价格与流动性","desc":"对比韩国本土散户与全球美元定价结构差异","href":"/guides/upbit-vs-binance-liquidity/"}]}}};
+        /* SatsPulse Official Guide Interactive Simulator Engine (Ticket 4E-1: 6 Simulators, 4 Languages) */
+    (function () {
+      const SIM_STATE = {};
+      let activeLang = 'ko';
+
+      function simEsc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function simClamp(n, min, max) {
+        const v = Number(n);
+        if (!Number.isFinite(v)) return min;
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function fmtNum(n, dec) {
+        if (!Number.isFinite(n)) return '0';
+        return n.toLocaleString('en-US', {
+          minimumFractionDigits: dec || 0,
+          maximumFractionDigits: dec || 0,
+        });
+      }
+
+      function fmtSigned(n, dec, suffix) {
+        const sign = n > 0 ? '+' : '';
+        return sign + fmtNum(n, dec) + (suffix || '');
+      }
+
+      function renderGaugeSvg(pct, gradId, ariaLabel, accentHex) {
+        const val = simClamp(pct, 0, 100);
+        const theta = Math.PI * (1 - val / 100);
+        const dotX = (120 + 88 * Math.cos(theta)).toFixed(1);
+        const dotY = (112 - 88 * Math.sin(theta)).toFixed(1);
+        const tipX = (120 + 66 * Math.cos(theta)).toFixed(1);
+        const tipY = (112 - 66 * Math.sin(theta)).toFixed(1);
+        const dotFill = accentHex || '#F7931A';
+        return '<svg class="gd-gauge-svg gd-sim-gauge-svg" viewBox="0 0 240 130" role="img" aria-label="' + simEsc(ariaLabel) + '">'
+          + '<defs><linearGradient id="' + simEsc(gradId) + '" x1="0%" y1="0%" x2="100%" y2="0%">'
+          + '<stop offset="0%" stop-color="#E11D48"/>'
+          + '<stop offset="35%" stop-color="#F7931A"/>'
+          + '<stop offset="68%" stop-color="#0284C7"/>'
+          + '<stop offset="100%" stop-color="#059669"/>'
+          + '</linearGradient></defs>'
+          + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>'
+          + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="url(#' + simEsc(gradId) + ')" stroke-width="14" stroke-linecap="round" opacity="0.92"/>'
+          + '<line x1="120" y1="112" x2="' + tipX + '" y2="' + tipY + '" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>'
+          + '<circle cx="120" cy="112" r="6" fill="var(--text)"/>'
+          + '<circle cx="' + dotX + '" cy="' + dotY + '" r="7" fill="' + simEsc(dotFill) + '" stroke="var(--bg-card)" stroke-width="2.5"/>'
+          + '</svg>';
+      }
+
+      const SIM_I18N = {
+        'sim-fear-greed': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '공포·탐욕 역발상 분할 진단기',
+            sub: '지수 구간에 따른 역발상 분할 적립 배수와 조정 적립액을 즉시 시뮬레이션합니다.',
+            lblIndex: '공포·탐욕 지수 (0~100)',
+            lblAmount: '월 기준 적립액 (원)',
+            curPrefix: '₩',
+            curSuffix: '',
+            presets: [
+              { val: 15, label: '극단적 공포 15' },
+              { val: 35, label: '공포 35' },
+              { val: 50, label: '중립 50' },
+              { val: 70, label: '탐욕 70' },
+              { val: 88, label: '극단적 탐욕 88' },
+            ],
+            kpiZone: '심리 구간',
+            kpiMult: '역발상 분할 배수',
+            kpiAdj: '조정 월 적립액',
+            zones: [
+              { max: 24, name: '극단적 공포', tone: 'pill-red', mult: 1.5, action: '1.5x 분할 확대', note: '투매·비관론 극대화 구간입니다. 단발 몰빵 대신 3~5회 분할로 기준 적립액의 1.5배를 점진 배분하는 역발상 전략을 검토할 수 있습니다.' },
+              { max: 44, name: '공포', tone: 'pill-orange', mult: 1.25, action: '1.25x 분할 우대', note: '보수적 관망세가 우세한 구간입니다. 정기 DCA에 25% 여유분을 더해 평균매수단가를 완만히 낮추는 전략이 유효합니다.' },
+              { max: 55, name: '중립', tone: 'pill-blue', mult: 1.0, action: '1.0x 정액 유지', note: '시장 심리가 균형 상태입니다. 감정 개입 없이 사전에 정한 기준 적립액(1.0x)을 기계적으로 유지하는 구간입니다.' },
+              { max: 74, name: '탐욕', tone: 'pill-green', mult: 0.75, action: '0.75x 속도 조절', note: '낙관론과 추격 매수가 늘어나는 구간입니다. 적립 비중을 0.75배로 낮추고 잔여 현금은 조정 대기 자금으로 유보하세요.' },
+              { max: 100, name: '극단적 탐욕', tone: 'pill-red', mult: 0.5, action: '0.5x · 분할 리밸런싱 점검', note: '단기 과열 및 FOMO 경계 구간입니다. 신규 적립을 0.5배로 축소하고 목표 비중 초과분의 분할 리밸런싱을 점검하세요.' },
+            ],
+            disc: '※ 교육용 시뮬레이션이며 특정 매매 지시가 아닙니다.',
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'Fear & Greed Contrarian DCA Planner',
+            sub: 'Simulate contrarian DCA multipliers and adjusted monthly allocations across sentiment regimes.',
+            lblIndex: 'Fear & Greed Index (0–100)',
+            lblAmount: 'Base Monthly Allocation ($)',
+            curPrefix: '$',
+            curSuffix: '',
+            presets: [
+              { val: 15, label: 'Extreme Fear 15' },
+              { val: 35, label: 'Fear 35' },
+              { val: 50, label: 'Neutral 50' },
+              { val: 70, label: 'Greed 70' },
+              { val: 88, label: 'Extreme Greed 88' },
+            ],
+            kpiZone: 'Sentiment Zone',
+            kpiMult: 'Contrarian Multiplier',
+            kpiAdj: 'Adjusted Monthly DCA',
+            zones: [
+              { max: 24, name: 'Extreme Fear', tone: 'pill-red', mult: 1.5, action: '1.5x Staged Scale-Up', note: 'Peak pessimism regime. Instead of lump-sum catching, splitting 1.5x of base allocation across 3–5 tranches helps manage falling-knife risk.' },
+              { max: 44, name: 'Fear', tone: 'pill-orange', mult: 1.25, action: '1.25x Moderate Tilt', note: 'Cautious sentiment prevails. Adding +25% to scheduled DCA gradually improves long-term average cost.' },
+              { max: 55, name: 'Neutral', tone: 'pill-blue', mult: 1.0, action: '1.0x Baseline DCA', note: 'Balanced sentiment regime. Maintain your systematic 1.0x baseline schedule without discretionary tilt.' },
+              { max: 74, name: 'Greed', tone: 'pill-green', mult: 0.75, action: '0.75x Pace Control', note: 'Momentum chasing rises. Dialing DCA back to 0.75x preserves dry powder for inevitable volatility pullbacks.' },
+              { max: 100, name: 'Extreme Greed', tone: 'pill-red', mult: 0.5, action: '0.5x · Rebalance Check', note: 'Overheated FOMO zone. Trim new buys to 0.5x and review target-weight rebalancing if BTC exceeds your cap.' },
+            ],
+            disc: 'Educational simulation only; not investment advice.',
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: '恐怖・強欲 逆張り積立診断機',
+            sub: 'センチメント指数に応じた逆張り積立倍率と調整後の月次積立額を即座に試算します。',
+            lblIndex: '恐怖・強欲指数 (0〜100)',
+            lblAmount: '基準の月次積立額 (円)',
+            curPrefix: '¥',
+            curSuffix: '',
+            presets: [
+              { val: 15, label: '極度の恐怖 15' },
+              { val: 35, label: '恐怖 35' },
+              { val: 50, label: '中立 50' },
+              { val: 70, label: '強欲 70' },
+              { val: 88, label: '極度の強欲 88' },
+            ],
+            kpiZone: '心理ゾーン',
+            kpiMult: '逆張り積立倍率',
+            kpiAdj: '調整後 月次積立額',
+            zones: [
+              { max: 24, name: '極度の恐怖', tone: 'pill-red', mult: 1.5, action: '1.5x 分割拡大', note: '悲観が極まる局面です。一括購入を避け、基準額の1.5倍を3〜5回に分けて段階的に配分する逆張り設計が有効です。' },
+              { max: 44, name: '恐怖', tone: 'pill-orange', mult: 1.25, action: '1.25x 緩やか増額', note: '慎重姿勢が優勢な局面です。定期積立に25%上乗せすることで平均取得単価を抑えやすくなります。' },
+              { max: 55, name: '中立', tone: 'pill-blue', mult: 1.0, action: '1.0x 基準維持', note: '市場心理が均衡しています。感情を排し、事前の基準額（1.0x）を淡々と継続する局面です。' },
+              { max: 74, name: '強欲', tone: 'pill-green', mult: 0.75, action: '0.75x ペース抑制', note: '楽観と追随買いが増える局面です。積立を0.75倍に抑え、余剰資金を押し目待機枠として温存します。' },
+              { max: 100, name: '極度の強欲', tone: 'pill-red', mult: 0.5, action: '0.5x・リバランス点検', note: '過熱とFOMO警戒ゾーンです。新規積立を0.5倍に縮小し、目標比率を超えた分の分割リバランスを点検しましょう。' },
+            ],
+            disc: '※教育目的の試算であり、売買推奨ではありません。',
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '恐惧与贪婪逆向定投诊断器',
+            sub: '根据市场情绪指数实时测算逆向分批定投倍数与调整后的月度定投金额。',
+            lblIndex: '恐惧与贪婪指数 (0–100)',
+            lblAmount: '基准月定投额 (CN¥)',
+            curPrefix: 'CN¥',
+            curSuffix: '',
+            presets: [
+              { val: 15, label: '极度恐惧 15' },
+              { val: 35, label: '恐惧 35' },
+              { val: 50, label: '中性 50' },
+              { val: 70, label: '贪婪 70' },
+              { val: 88, label: '极度贪婪 88' },
+            ],
+            kpiZone: '情绪区间',
+            kpiMult: '逆向定投倍数',
+            kpiAdj: '调整后月定投额',
+            zones: [
+              { max: 24, name: '极度恐惧', tone: 'pill-red', mult: 1.5, action: '1.5x 分批放大', note: '市场处于极度悲观区。避免单笔抄底，可将基准额的 1.5 倍拆分为 3–5 笔逐步分摊。' },
+              { max: 44, name: '恐惧', tone: 'pill-orange', mult: 1.25, action: '1.25x 适度加码', note: '谨慎观望占主导。在常规定投基础上增加 25%，有助于平滑长期持仓成本。' },
+              { max: 55, name: '中性', tone: 'pill-blue', mult: 1.0, action: '1.0x 基准执行', note: '多空情绪均衡。按既定纪律保持 1.0 倍基准定投，无需额外情绪干预。' },
+              { max: 74, name: '贪婪', tone: 'pill-green', mult: 0.75, action: '0.75x 控速蓄水', note: '追涨情绪升温。将定投降至 0.75 倍，把剩余预算留作回调缓冲现金。' },
+              { max: 100, name: '极度贪婪', tone: 'pill-red', mult: 0.5, action: '0.5x · 核查再平衡', note: '短期过热与 FOMO 警戒区。将新增定投压缩至 0.5 倍，并核查超配仓位的分批再平衡。' },
+            ],
+            disc: '※ 仅供教育演示，不构成任何投资建议。',
+          },
+        },
+
+        'sim-halving': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '반감기 공급 충격 & 연간 발행 인플레이션 시뮬레이터',
+            sub: '반감기 시대별 블록 보상·일일 채굴 규모·연간 인플레이션율(vs 금 ~1.7%)을 비교합니다.',
+            lblEpoch: '반감기 시대 선택',
+            lblPrice: 'BTC 시세 가정 (USD)',
+            epochs: [
+              { id: 1, label: '1차 2012', reward: 25, circ: 10500000, minedPct: 50.0, block: '210,000' },
+              { id: 2, label: '2차 2016', reward: 12.5, circ: 15750000, minedPct: 75.0, block: '420,000' },
+              { id: 3, label: '3차 2020', reward: 6.25, circ: 18375000, minedPct: 87.5, block: '630,000' },
+              { id: 4, label: '4차 2024(현재)', reward: 3.125, circ: 19850000, minedPct: 94.5, block: '840,000' },
+              { id: 5, label: '5차 2028', reward: 1.5625, circ: 20343750, minedPct: 96.9, block: '1,050,000' },
+            ],
+            kpiReward: '블록 보상',
+            kpiDailyBtc: '일일 신규 채굴량',
+            kpiDailyUsd: '일일 신규 공급(USD)',
+            kpiMined: '누적 채굴 비중',
+            barTitle: '연간 공급 인플레이션율 비교 (BTC vs 금)',
+            barBtc: '비트코인 연간 발행률',
+            barGold: '금(Gold) 연간 채굴 증가율',
+            belowGold: '금(~1.7%)보다 낮은 초저인플레이션 구간',
+            aboveGold: '금(~1.7%)보다 높은 초기 발행 구간',
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'Halving Supply Shock & Annual Issuance Simulator',
+            sub: 'Compare block subsidy, daily mined USD supply, and annual issuance rate vs. Gold (~1.7%) across epochs.',
+            lblEpoch: 'Select Halving Epoch',
+            lblPrice: 'Assumed BTC Price (USD)',
+            epochs: [
+              { id: 1, label: '1st · 2012', reward: 25, circ: 10500000, minedPct: 50.0, block: '210,000' },
+              { id: 2, label: '2nd · 2016', reward: 12.5, circ: 15750000, minedPct: 75.0, block: '420,000' },
+              { id: 3, label: '3rd · 2020', reward: 6.25, circ: 18375000, minedPct: 87.5, block: '630,000' },
+              { id: 4, label: '4th · 2024 (Now)', reward: 3.125, circ: 19850000, minedPct: 94.5, block: '840,000' },
+              { id: 5, label: '5th · 2028', reward: 1.5625, circ: 20343750, minedPct: 96.9, block: '1,050,000' },
+            ],
+            kpiReward: 'Block Subsidy',
+            kpiDailyBtc: 'Daily Mined BTC',
+            kpiDailyUsd: 'Daily New Supply (USD)',
+            kpiMined: 'Cumulative Mined %',
+            barTitle: 'Annual Supply Inflation (BTC vs. Gold)',
+            barBtc: 'Bitcoin Annual Issuance',
+            barGold: 'Gold Annual Mining Growth',
+            belowGold: 'Lower issuance than Gold (~1.7%)',
+            aboveGold: 'Higher early-epoch issuance than Gold (~1.7%)',
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: '半減期・供給ショック＆年率インフレ試算機',
+            sub: '半減期エポック別のブロック報酬・日次新規採掘額・年率発行率（金 約1.7%比）を比較します。',
+            lblEpoch: '半減期エポック選択',
+            lblPrice: 'BTC価格の前提 (USD)',
+            epochs: [
+              { id: 1, label: '第1次 2012', reward: 25, circ: 10500000, minedPct: 50.0, block: '210,000' },
+              { id: 2, label: '第2次 2016', reward: 12.5, circ: 15750000, minedPct: 75.0, block: '420,000' },
+              { id: 3, label: '第3次 2020', reward: 6.25, circ: 18375000, minedPct: 87.5, block: '630,000' },
+              { id: 4, label: '第4次 2024(現在)', reward: 3.125, circ: 19850000, minedPct: 94.5, block: '840,000' },
+              { id: 5, label: '第5次 2028', reward: 1.5625, circ: 20343750, minedPct: 96.9, block: '1,050,000' },
+            ],
+            kpiReward: 'ブロック報酬',
+            kpiDailyBtc: '日次新規採掘量',
+            kpiDailyUsd: '日次新規供給額(USD)',
+            kpiMined: '累計採掘比率',
+            barTitle: '年率供給インフレ率比較 (BTC vs 金)',
+            barBtc: 'ビットコイン年率発行率',
+            barGold: '金(Gold) 年率採掘増加率',
+            belowGold: '金（約1.7%）を下回る超低インフレ領域',
+            aboveGold: '金（約1.7%）を上回る初期発行領域',
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '减半供应冲击与年化发行通胀模拟器',
+            sub: '对比各减半周期的区块补贴、每日新增挖矿规模及年化通胀率（对标黄金约 1.7%）。',
+            lblEpoch: '选择减半周期',
+            lblPrice: '假设 BTC 价格 (USD)',
+            epochs: [
+              { id: 1, label: '第1次 2012', reward: 25, circ: 10500000, minedPct: 50.0, block: '210,000' },
+              { id: 2, label: '第2次 2016', reward: 12.5, circ: 15750000, minedPct: 75.0, block: '420,000' },
+              { id: 3, label: '第3次 2020', reward: 6.25, circ: 18375000, minedPct: 87.5, block: '630,000' },
+              { id: 4, label: '第4次 2024(当前)', reward: 3.125, circ: 19850000, minedPct: 94.5, block: '840,000' },
+              { id: 5, label: '第5次 2028', reward: 1.5625, circ: 20343750, minedPct: 96.9, block: '1,050,000' },
+            ],
+            kpiReward: '区块奖励',
+            kpiDailyBtc: '每日新增挖矿',
+            kpiDailyUsd: '日新增供应额(USD)',
+            kpiMined: '累计已挖比例',
+            barTitle: '年化供应通胀率对比 (BTC vs 黄金)',
+            barBtc: '比特币年化发行率',
+            barGold: '黄金年化开采增速',
+            belowGold: '低于黄金（约 1.7%）的超低通胀阶段',
+            aboveGold: '高于黄金（约 1.7%）的早期发行阶段',
+          },
+        },
+
+        'sim-exchange-cost': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '업비트 vs 바이낸스 실질 매수 단가·괴리 계산기',
+            sub: '글로벌 시세·환율·김치프리미엄·매수 금액에 따른 수수료·슬리피지 반영 실질 단가와 확보 Sats 차이를 계산합니다.',
+            lblGlobal: '글로벌 BTC 시세 (USD)',
+            lblFx: '원·달러 환율 (USD/KRW)',
+            lblKimp: '김치프리미엄 (%)',
+            lblAmt: '매수 금액 (원화)',
+            kpiUpbit: '업비트 실질 단가 (수수료 0.05%+슬리피지)',
+            kpiGlobal: '글로벌 환산 단가 (수수료 0.10%)',
+            kpiSpread: '실질 단가 괴리 (원화 차액)',
+            kpiSats: '확보 Sats 차이',
+            stratNeg: '역프리미엄 구간: 업비트 원화 지정가 매수가 글로벌 환산 대비 유리합니다. 단발 시장가보다 호가창 분할 지정가로 슬리피지를 최소화하세요.',
+            stratNorm: '정상 괴리 구간(0~+4%): 환전·송금 비용 대비 업비트 지정가 분할 매수가 실용적입니다. 대액 주문은 3~5회 분할 체결을 권장합니다.',
+            stratHigh: '과열 괴리 구간(+4% 초과): 업비트 실질 단가가 글로벌 대비 크게 높습니다. 원화 추격 매수를 자제하고 프리미엄 축소 대기 또는 분할 분산 전략을 검토하세요.',
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'Upbit vs. Binance Effective Cost & Spread Calculator',
+            sub: 'Compare Upbit effective fill price (0.05% fee + orderbook slippage) against Binance FX-converted cost (0.10% fee) and Sats difference.',
+            lblGlobal: 'Global BTC Price (USD)',
+            lblFx: 'USD/KRW Exchange Rate',
+            lblKimp: 'Kimchi Premium (%)',
+            lblAmt: 'Order Size (KRW)',
+            kpiUpbit: 'Upbit Effective Price (0.05% + Slippage)',
+            kpiGlobal: 'Global FX-Converted Price (0.10% Fee)',
+            kpiSpread: 'Effective Spread (KRW Diff)',
+            kpiSats: 'Sats Difference',
+            stratNeg: 'Negative premium zone: Upbit KRW limit orders yield more Sats per KRW than global FX conversion. Split limit orders to minimize slippage.',
+            stratNorm: 'Normal band (0% to +4%): Upbit limit fills are typically practical once FX/transfer friction is included. Split larger tickets into 3–5 tranches.',
+            stratHigh: 'Overheated spread (>+4%): Effective KRW unit cost is materially above global benchmarks. Avoid market chasing and consider waiting for spread mean-reversion.',
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: 'Upbit vs Binance 実質取得単価・乖離計算機',
+            sub: 'グローバル価格・為替・キムチプレミアム・注文額から手数料とスリッページ込みの実質単価と獲得Sats差を試算します。',
+            lblGlobal: 'グローバルBTC価格 (USD)',
+            lblFx: 'USD/KRW 為替レート',
+            lblKimp: 'キムチプレミアム (%)',
+            lblAmt: '購入金額 (KRW)',
+            kpiUpbit: 'Upbit実質単価 (0.05%+スリッページ)',
+            kpiGlobal: 'グローバル換算単価 (手数料0.10%)',
+            kpiSpread: '実質単価乖離 (KRW差額)',
+            kpiSats: '獲得Sats差',
+            stratNeg: '逆プレミアム圏：UpbitのKRW指値注文の方がグローバル換算より多くのSatsを確保できます。分割指値でスリッページを抑えましょう。',
+            stratNorm: '通常圏（0〜+4%）：送金・両替コストを考慮するとUpbitの分割指値が実用的です。大口は3〜5回に分けて約定させるのが有効です。',
+            stratHigh: '過熱圏（+4%超）：KRW実質単価がグローバル比で大きく割高です。成行追随を避け、乖離縮小の待機や分散執行を検討してください。',
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: 'Upbit vs Binance 实际买入单价与价差计算器',
+            sub: '综合全球市价、汇率、泡菜溢价与买入金额，测算含手续费与滑点的实际成交单价及到手 Sats 差额。',
+            lblGlobal: '全球 BTC 价格 (USD)',
+            lblFx: '美元/韩元汇率 (USD/KRW)',
+            lblKimp: '泡菜溢价 (%)',
+            lblAmt: '买入金额 (韩元 KRW)',
+            kpiUpbit: 'Upbit 实际单价 (0.05%+滑点)',
+            kpiGlobal: '全球折算单价 (0.10%手续费)',
+            kpiSpread: '实际单价偏离 (韩元差额)',
+            kpiSats: '到手 Sats 差额',
+            stratNeg: '负溢价区间：Upbit 韩元限价买入较全球折算更具成本优势，建议分批挂单以压缩滑点。',
+            stratNorm: '常规区间（0% 至 +4%）：计入换汇与跨境成本后，Upbit 分批限价成交具有较高实用性，大额订单建议拆分 3–5 笔。',
+            stratHigh: '过热区间（超过 +4%）：韩元实际单价显著高于全球基准，宜避免市价追高，关注溢价收敛或分散执行。',
+          },
+        },
+
+        'sim-btc-dominance': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: 'BTC.D 자금 순환 국면 시뮬레이터',
+            sub: 'BTC 가격 추세·도미넌스·스테이블코인(8.5%) 보정 여부에 따른 크립토 자금 로테이션 국면을 진단합니다.',
+            lblTrend: 'BTC 가격 추세',
+            trendUp: '상승 추세',
+            trendDown: '하락·조정',
+            lblBtcd: '비트코인 도미넌스 BTC.D (%)',
+            lblStable: '스테이블코인(8.5%) 시총 보정',
+            stableOn: '보정 적용 (실질 점유율)',
+            stableOff: '원시 BTC.D 기준',
+            kpiEff: '실질 BTC 점유율',
+            kpiPhase: '로테이션 진단 국면',
+            barTitle: '전체 크립토 시가총액 구성 비중 (100%)',
+            segBtc: '비트코인 (BTC)',
+            segAlt: '알트코인 (Alts)',
+            segStable: '스테이블코인',
+            phases: {
+              btcDom: { name: '1국면 · BTC 독주', tone: 'pill-orange', desc: 'BTC 상승과 높은 도미넌스가 결합된 기관·현물 주도 장세입니다. 알트 추격보다 BTC 중심 비중 유지가 안정적입니다.' },
+              largeAlt: { name: '2국면 · 대형 알트 확산', tone: 'pill-blue', desc: 'BTC가 견조한 가운데 도미넌스가 완만히 하락하며 대형 알트(ETH·SOL 등)로 자금이 확산되는 순환 구간입니다.' },
+              altHeat: { name: '3국면 · 알트 과열 경계', tone: 'pill-red', desc: '도미넌스가 낮아지며 중소형 알트로 투기 자금이 과도하게 쏠린 구간입니다. 변동성 확대와 수익 보호 리밸런싱을 점검하세요.' },
+              riskOff: { name: '4국면 · 리스크오프 회귀', tone: 'pill-gray', desc: '하락·조정장에서 알트 자금이 BTC와 스테이블코인으로 대피하며 BTC.D가 방어적으로 상승하는 위험 회피 구간입니다.' },
+              capitulation: { name: '조정·분산 약세 구간', tone: 'pill-red', desc: 'BTC 하락과 함께 도미넌스까지 밀리는 약세·혼조 구간입니다. 현금·스테이블 비중과 리스크 한도를 보수적으로 관리하세요.' },
+            },
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'BTC.D Capital Rotation Phase Simulator',
+            sub: 'Diagnose crypto capital rotation regimes using BTC price trend, BTC.D slider, and 8.5% stablecoin dilution adjustment.',
+            lblTrend: 'BTC Price Trend',
+            trendUp: 'Uptrend',
+            trendDown: 'Pullback / Downtrend',
+            lblBtcd: 'Bitcoin Dominance BTC.D (%)',
+            lblStable: 'Stablecoin (8.5%) Cap Adjustment',
+            stableOn: 'Adjusted (Ex-Stables)',
+            stableOff: 'Raw BTC.D',
+            kpiEff: 'Effective BTC Share',
+            kpiPhase: 'Rotation Regime',
+            barTitle: 'Total Crypto Market Cap Composition (100%)',
+            segBtc: 'Bitcoin (BTC)',
+            segAlt: 'Altcoins',
+            segStable: 'Stablecoins',
+            phases: {
+              btcDom: { name: 'Phase 1 · BTC Leadership', tone: 'pill-orange', desc: 'Rising BTC alongside high dominance signals spot/institutional leadership. Core BTC weight typically outperforms alt chasing.' },
+              largeAlt: { name: 'Phase 2 · Large-Cap Alt Rotation', tone: 'pill-blue', desc: 'Steady BTC with easing dominance indicates capital rotating into liquid large-cap altcoins.' },
+              altHeat: { name: 'Phase 3 · Altcoin Overheating', tone: 'pill-red', desc: 'Depressed dominance reflects speculative small-cap crowding. Review volatility limits and profit-taking rebalancing.' },
+              riskOff: { name: 'Phase 4 · Risk-Off Flight to BTC', tone: 'pill-gray', desc: 'During drawdowns, capital exits alts into BTC and stablecoins, pushing dominance defensively higher.' },
+              capitulation: { name: 'Drawdown / Broad De-Risking', tone: 'pill-red', desc: 'Both BTC price and dominance are soft. Maintain conservative cash/stablecoin buffers and strict risk sizing.' },
+            },
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: 'BTC.D 資金循環フェーズ・シミュレーター',
+            sub: 'BTC価格トレンド・BTC.D・ステーブルコイン（8.5%）補正の有無から暗号資産の資金循環局面を診断します。',
+            lblTrend: 'BTC価格トレンド',
+            trendUp: '上昇トレンド',
+            trendDown: '下落・調整',
+            lblBtcd: 'ビットコイン・ドミナンス BTC.D (%)',
+            lblStable: 'ステーブルコイン(8.5%)時価総額補正',
+            stableOn: '補正あり（実質占有率）',
+            stableOff: '生データBTC.D基準',
+            kpiEff: '実質BTC占有率',
+            kpiPhase: '資金循環フェーズ',
+            barTitle: '暗号資産全体の時価総額構成 (100%)',
+            segBtc: 'ビットコイン (BTC)',
+            segAlt: 'アルトコイン',
+            segStable: 'ステーブルコイン',
+            phases: {
+              btcDom: { name: '第1局面・BTC独走', tone: 'pill-orange', desc: 'BTC上昇と高ドミナンスが重なる現物・機関主導相場です。アルト追随よりBTC中核配分が安定しやすい局面です。' },
+              largeAlt: { name: '第2局面・大型アルト拡散', tone: 'pill-blue', desc: 'BTCが堅調なままドミナンスが緩やかに低下し、大型アルトへ資金が広がるローテーション局面です。' },
+              altHeat: { name: '第3局面・アルト過熱警戒', tone: 'pill-red', desc: 'ドミナンス低下と中小型アルトへの投機集中が目立つ局面です。変動性拡大に備えたリバランスを点検しましょう。' },
+              riskOff: { name: '第4局面・リスクオフ回帰', tone: 'pill-gray', desc: '調整局面でアルト資金がBTCとステーブルコインへ退避し、BTC.Dが防衛的に上昇する局面です。' },
+              capitulation: { name: '調整・広範リスク縮小', tone: 'pill-red', desc: 'BTC価格とドミナンスがともに軟調な局面です。現金・ステーブル比率を保守的に管理しましょう。' },
+            },
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: 'BTC.D 资金轮动阶段模拟器',
+            sub: '结合 BTC 价格趋势、市占率滑块与稳定币（8.5%）市值剔除开关，诊断加密资金轮动阶段。',
+            lblTrend: 'BTC 价格趋势',
+            trendUp: '上升趋势',
+            trendDown: '回调 / 下跌',
+            lblBtcd: '比特币市占率 BTC.D (%)',
+            lblStable: '稳定币 (8.5%) 市值校正',
+            stableOn: '剔除稳定币（真实占比）',
+            stableOff: '原始 BTC.D 口径',
+            kpiEff: '真实 BTC 占比',
+            kpiPhase: '资金轮动诊断',
+            barTitle: '加密总市值构成比例 (100%)',
+            segBtc: '比特币 (BTC)',
+            segAlt: '山寨币 (Alts)',
+            segStable: '稳定币',
+            phases: {
+              btcDom: { name: '阶段1 · BTC 领涨主导', tone: 'pill-orange', desc: 'BTC 上涨叠加高市占率，属于现货与机构主导行情，核心仓位聚焦 BTC 通常更具稳健性。' },
+              largeAlt: { name: '阶段2 · 大市值山寨扩散', tone: 'pill-blue', desc: 'BTC 走势稳健而市占率缓步回落，资金正有序轮动至主流大市值山寨币。' },
+              altHeat: { name: '阶段3 · 山寨过热警戒', tone: 'pill-red', desc: '市占率偏低且投机资金高度拥挤于中小山寨，需防范剧烈波动并核查止盈再平衡。' },
+              riskOff: { name: '阶段4 · 避险回流 BTC', tone: 'pill-gray', desc: '回调期资金从山寨撤离并回流 BTC 与稳定币，推动 BTC.D 呈现防御性走高。' },
+              capitulation: { name: '弱势调整与去风险期', tone: 'pill-red', desc: 'BTC 价格与市占率同步走弱，宜保守控制仓位并保留充足现金/稳定币缓冲。' },
+            },
+          },
+        },
+
+        'sim-etf-flows': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '미국 현물 ETF 기관 수급 흡수 배수 시뮬레이터',
+            sub: '일일 ETF 순유입·BTC 시세·CME 베이시스 트레이드 헤지 비중을 반영해 일일 신규 채굴량(450 BTC) 대비 실질 흡수 배수를 산출합니다.',
+            lblFlow: '일일 현물 ETF 순유입 (USD 백만)',
+            lblPrice: 'BTC 시세 가정 (USD)',
+            lblBasis: '베이시스 트레이드(CME 숏 헤지) 비중 (%)',
+            kpiNominal: '명목 유입 BTC',
+            kpiNet: '실질 방향성 순매수',
+            kpiMult: '일일 채굴(450 BTC) 흡수 배수',
+            barTitle: '유입 자금 내 방향성 수요 vs 헤지 비중 (100%)',
+            segDir: '방향성 현물 수요',
+            segHedge: '베이시스 헤지(중립)',
+            noteStrong: '강한 공급 흡수 구간: 실질 방향성 순매수만으로도 일일 신규 채굴량(450 BTC)의 여러 배를 흡수하여 유통 물량 압박이 커집니다.',
+            noteMild: '완만한 순유입 구간: 일일 채굴 물량을 상회하는 기관 수요가 유입 중입니다. 5일·20일 이동 누적 추세와 함께 확인하세요.',
+            noteFlat: '중립·소폭 수급 구간: 신규 채굴량 대비 흡수력이 제한적이므로 거시 금리·온체인 현물 수급을 병행 점검해야 합니다.',
+            noteOut: '순유출 구간: ETF 환매 물량이 시장에 추가 공급으로 작용합니다. 단기 변동성에 유의하고 다일간 누적 유출 지속 여부를 확인하세요.',
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'US Spot Bitcoin ETF Supply Absorption Simulator',
+            sub: 'Calculate real directional BTC demand and absorption multiple vs. 450 BTC/day issuance after deducting CME basis-trade hedge share.',
+            lblFlow: 'Daily Spot ETF Net Flow ($M)',
+            lblPrice: 'Assumed BTC Price (USD)',
+            lblBasis: 'CME Basis-Trade Hedge Share (%)',
+            kpiNominal: 'Nominal Flow (BTC)',
+            kpiNet: 'Directional Net Demand',
+            kpiMult: 'vs. 450 BTC Daily Issuance',
+            barTitle: 'Directional Spot Demand vs. Hedge Share (100%)',
+            segDir: 'Directional Demand',
+            segHedge: 'Basis-Trade Hedge',
+            noteStrong: 'Strong supply absorption: directional demand alone absorbs multiple times the 450 BTC daily issuance, tightening liquid float.',
+            noteMild: 'Healthy net inflow: institutional demand exceeds daily mining output. Confirm persistence via 5-day and 20-day rolling sums.',
+            noteFlat: 'Balanced flow: ETF absorption is modest relative to issuance; cross-check macro liquidity and native spot orderbooks.',
+            noteOut: 'Net outflow regime: ETF redemptions add incremental sell pressure. Monitor multi-day cumulative flow persistence rather than single-day prints.',
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: '米国現物ETF 機関需給・吸収倍率シミュレーター',
+            sub: '日次ETF純流入・BTC価格・CMEベーシス取引ヘッジ比率から、日次新規採掘量（450 BTC）に対する実質吸収倍率を算出します。',
+            lblFlow: '日次現物ETF純流入 (百万USD)',
+            lblPrice: 'BTC価格の前提 (USD)',
+            lblBasis: 'ベーシス取引(CMEショート)比率 (%)',
+            kpiNominal: '名目流入BTC',
+            kpiNet: '実質方向性純買い',
+            kpiMult: '日次採掘(450 BTC)吸収倍率',
+            barTitle: '流入資金の方向性需要 vs ヘッジ比率 (100%)',
+            segDir: '方向性現物需要',
+            segHedge: 'ベーシスヘッジ(中立)',
+            noteStrong: '強い供給吸収局面：実質方向性需要のみで日次新規採掘量（450 BTC）の数倍を吸収し、需給が引き締まります。',
+            noteMild: '堅調な純流入局面：日次採掘量を上回る機関需要が流入しています。5日・20日累積トレンドと併せて確認しましょう。',
+            noteFlat: '中立・小幅需給：新規発行に対する吸収力は限定的です。マクロ金利や現物板の需給を並行確認してください。',
+            noteOut: '純流出局面：ETF償還が市場の追加供給圧力となります。単日数値より数日間の連続流出有無を確認しましょう。',
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '美国现货 ETF 机构吸收倍数模拟器',
+            sub: '结合日净流入、BTC 价格与 CME 基差套利对冲占比，测算相对日新增挖矿量（450 BTC）的真实方向性吸收倍数。',
+            lblFlow: '日现货 ETF 净流入 (百万美元)',
+            lblPrice: '假设 BTC 价格 (USD)',
+            lblBasis: 'CME 基差对冲占比 (%)',
+            kpiNominal: '名义流入 BTC',
+            kpiNet: '真实方向性净买盘',
+            kpiMult: '日产(450 BTC)吸收倍数',
+            barTitle: '流入资金中方向性需求 vs 对冲占比 (100%)',
+            segDir: '方向性现货需求',
+            segHedge: '基差套利对冲',
+            noteStrong: '强力吸筹区间：仅真实方向性买盘即可吸收日新增挖矿（450 BTC）的数倍供应，显著收紧流通筹码。',
+            noteMild: '温和净流入区间：机构买盘高于日挖矿产出，建议结合 5 日及 20 日滚动累计流向验证持续性。',
+            noteFlat: '中性偏平区间：ETF 吸收力度有限，需同步观察宏观流动性与加密原生现货盘口。',
+            noteOut: '净流出区间：ETF 赎回带来额外抛压，应重点跟踪多日连续流出态势而非单日波动。',
+          },
+        },
+
+        'sim-onchain-mvrv': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '온체인 MVRV · NUPL · 거래소 유출입 시뮬레이터',
+            sub: '현물 시세와 실현 가격(Realized Price), 30일 거래소 순유출입 및 ETF 수탁 지갑 보정을 결합해 밸류에이션 국면을 판독합니다.',
+            lblSpot: '현물 BTC 시세 (USD)',
+            lblRealized: '실현 가격 Realized Price (USD)',
+            lblNetflow: '30일 거래소 순유출입 (BTC)',
+            lblFilter: 'ETF 수탁 지갑 이동 보정 (ETF Custody Filter)',
+            filterOn: '보정 ON (수탁 이동 35% 노이즈 제외)',
+            filterOff: '원시 거래소 유출입 기준',
+            kpiMvrv: 'MVRV 배수',
+            kpiNupl: 'NUPL (미실현 순손익률)',
+            kpiFlow: '보정 거래소 순유출입',
+            kpiZone: '온체인 심리 국면',
+            barTitle: '시가총액 구성: 실현 가치(원가) vs 미실현 평가손익 (100%)',
+            segReal: '실현 가치 (Realized Cap)',
+            segProfit: '미실현 평가이익',
+            segLoss: '미실현 평가손실 구간',
+            zones: [
+              { max: 1.0, name: '항복·저평가 (MVRV < 1.0)', tone: 'pill-green', desc: '시장 평균 매수단가(실현 가격) 이하 구간입니다. 역사적 장기 축적 존에 해당하나 변동성 지속에 대비한 분할 접근이 필요합니다.' },
+              { max: 1.8, name: '회복·축적 (1.0 ~ 1.8)', tone: 'pill-blue', desc: '건전한 초기 상승 및 매집 구간입니다. 거래소 순유출이 동반되면 장기 보유자 축적 신호로 해석할 수 있습니다.' },
+              { max: 2.6, name: '확장·낙관 (1.8 ~ 2.6)', tone: 'pill-orange', desc: '중기 강세 확장 구간입니다. 수익 실현 매물과 신규 유입이 교차하므로 추격 레버리지를 경계하세요.' },
+              { max: 3.5, name: '과열·도취 (2.6 ~ 3.5)', tone: 'pill-red', desc: '미실현 이익 비중이 높아져 장기 보유자 차익 실현 압력이 커지는 구간입니다. 단계적 리밸런싱 점검이 유리합니다.' },
+              { max: 99, name: '극단적 과열 (MVRV > 3.5)', tone: 'pill-red', desc: '역사적 사이클 고점 경고 구간입니다. 거래소 순유입 급증 여부와 함께 리스크 한도를 엄격히 점검하세요.' },
+            ],
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'On-Chain MVRV · NUPL · Exchange Flow Simulator',
+            sub: 'Combine Spot Price, Realized Price, 30-day exchange netflow, and ETF Custody Filter to inspect Bitcoin valuation regimes.',
+            lblSpot: 'Spot BTC Price (USD)',
+            lblRealized: 'Realized Price (USD)',
+            lblNetflow: '30-Day Exchange Netflow (BTC)',
+            lblFilter: 'ETF Custody Filter (Wallet Reshuffle Adj.)',
+            filterOn: 'Filter ON (Removes ~35% Custody Noise)',
+            filterOff: 'Raw Exchange Netflow',
+            kpiMvrv: 'MVRV Ratio',
+            kpiNupl: 'NUPL (%)',
+            kpiFlow: 'Adjusted 30d Netflow',
+            kpiZone: 'On-Chain Regime',
+            barTitle: 'Market Cap Breakdown: Realized Value vs. Unrealized P/L (100%)',
+            segReal: 'Realized Cap (Cost Basis)',
+            segProfit: 'Unrealized Profit',
+            segLoss: 'Underwater (Realized > Spot)',
+            zones: [
+              { max: 1.0, name: 'Capitulation / Deep Value (<1.0)', tone: 'pill-green', desc: 'Spot trades below aggregate cost basis. Historically aligns with deep value accumulation, though volatility remains elevated.' },
+              { max: 1.8, name: 'Recovery / Accumulation (1.0–1.8)', tone: 'pill-blue', desc: 'Constructive early-cycle expansion. Persistent exchange outflows reinforce long-term holder conviction.' },
+              { max: 2.6, name: 'Expansion / Optimism (1.8–2.6)', tone: 'pill-orange', desc: 'Mid-cycle bull expansion where fresh demand balances profit-taking. Avoid excessive leverage.' },
+              { max: 3.5, name: 'Overheated / Euphoria (2.6–3.5)', tone: 'pill-red', desc: 'High unrealized profits increase long-term holder distribution risk. Review staged rebalancing rules.' },
+              { max: 99, name: 'Extreme Overheat (>3.5)', tone: 'pill-red', desc: 'Historical cycle-top alert zone. Watch closely for spiking exchange inflows and enforce strict risk caps.' },
+            ],
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: 'オンチェーン MVRV・NUPL・取引所純流出入シミュレーター',
+            sub: '現物価格・実現価格（Realized Price）・30日取引所純流出入とETFカストディ補正を組み合わせてバリュエーション局面を診断します。',
+            lblSpot: '現物BTC価格 (USD)',
+            lblRealized: '実現価格 Realized Price (USD)',
+            lblNetflow: '30日取引所純流出入 (BTC)',
+            lblFilter: 'ETFカストディ移動補正 (ETF Custody Filter)',
+            filterOn: '補正ON（カストディ移動35%ノイズ除外）',
+            filterOff: '生データ取引所純流出入',
+            kpiMvrv: 'MVRV倍率',
+            kpiNupl: 'NUPL（未実現純損益率）',
+            kpiFlow: '補正後 30日純流出入',
+            kpiZone: 'オンチェーン心理局面',
+            barTitle: '時価総額の内訳：実現価値 vs 未実現評価損益 (100%)',
+            segReal: '実現価値 (Realized Cap)',
+            segProfit: '未実現評価益',
+            segLoss: '未実現評価損（実現価格割れ）',
+            zones: [
+              { max: 1.0, name: '降伏・割安 (MVRV < 1.0)', tone: 'pill-green', desc: '市場平均取得単価を下回る歴史的割安圏です。変動性に備えつつ段階的な積立検討に適した領域です。' },
+              { max: 1.8, name: '回復・蓄積 (1.0〜1.8)', tone: 'pill-blue', desc: '健全な初期上昇・蓄積フェーズです。取引所からの純流出が続けば長期保有層の買い集め裏付けとなります。' },
+              { max: 2.6, name: '拡大・楽観 (1.8〜2.6)', tone: 'pill-orange', desc: '中期の強気拡大局面です。利確売りと新規流入が交錯するため過度なレバレッジを控えましょう。' },
+              { max: 3.5, name: '過熱・陶酔 (2.6〜3.5)', tone: 'pill-red', desc: '未実現利益が膨らみ長期保有者の利益確定圧力が高まる局面です。段階的リバランスの点検が有効です。' },
+              { max: 99, name: '極端な過熱 (MVRV > 3.5)', tone: 'pill-red', desc: '歴史的な天井警戒ゾーンです。取引所純流入の急増有無を確認し、リスク上限を厳格に管理しましょう。' },
+            ],
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '链上 MVRV · NUPL · 交易所净流向模拟器',
+            sub: '结合现货价格、已实现价格（Realized Price）、30 日交易所净流向与 ETF 托管钱包过滤，判读比特币估值周期。',
+            lblSpot: 'BTC 现货价格 (USD)',
+            lblRealized: '已实现价格 Realized Price (USD)',
+            lblNetflow: '30 日交易所净流向 (BTC)',
+            lblFilter: 'ETF 托管钱包迁移过滤 (ETF Custody Filter)',
+            filterOn: '过滤开启（剔除约 35% 托管挪仓噪音）',
+            filterOff: '原始交易所净流向口径',
+            kpiMvrv: 'MVRV 倍数',
+            kpiNupl: 'NUPL (未实现净盈亏率)',
+            kpiFlow: '校正后 30 日净流向',
+            kpiZone: '链上情绪阶段',
+            barTitle: '市值构成：已实现成本 vs 未实现盈亏 (100%)',
+            segReal: '已实现市值 (Realized Cap)',
+            segProfit: '未实现浮盈',
+            segLoss: '水面之下（低于全网成本）',
+            zones: [
+              { max: 1.0, name: '投降·低估 (MVRV < 1.0)', tone: 'pill-green', desc: '现货跌破全网平均持仓成本，历史上多对应长期底部价值区间，但仍需分批应对高波动。' },
+              { max: 1.8, name: '复苏·吸筹 (1.0–1.8)', tone: 'pill-blue', desc: '健康的牛市初期与筹码累积区，若伴随交易所持续净流出则信号更具说服力。' },
+              { max: 2.6, name: '扩张·乐观 (1.8–2.6)', tone: 'pill-orange', desc: '中期趋势扩张阶段，获利盘与增量买盘交织，宜避免盲目加杠杆追涨。' },
+              { max: 3.5, name: '过热·亢奋 (2.6–3.5)', tone: 'pill-red', desc: '未实现浮盈比例偏高，长期持有者派发压力上升，建议核查分批再平衡计划。' },
+              { max: 99, name: '极度过热 (MVRV > 3.5)', tone: 'pill-red', desc: '历史周期顶部高危警戒区，需密切留意交易所净流入激增并严格控制风险敞口。' },
+            ],
+          },
+        },
+      };
+
+      function getDefaultState(simId, lang) {
+        if (simId === 'sim-fear-greed') {
+          const defaultAmt = lang === 'en' ? 1000 : (lang === 'ja' ? 150000 : (lang === 'zh' ? 7000 : 1000000));
+          return { index: 28, amount: defaultAmt, amountLang: lang };
+        }
+        if (simId === 'sim-halving') return { epochId: 4, price: 95000 };
+        if (simId === 'sim-exchange-cost') return { globalPrice: 95000, fx: 1440, kimp: 2.5, amtKrw: 10000000 };
+        if (simId === 'sim-btc-dominance') return { trend: 'up', btcd: 58, adjStable: true };
+        if (simId === 'sim-etf-flows') return { flowM: 350, price: 95000, basisPct: 20 };
+        if (simId === 'sim-onchain-mvrv') return { spot: 95000, realized: 42000, netflow: -25000, etfFilter: true };
+        return {};
+      }
+
+      function getState(simId, lang) {
+        if (!SIM_STATE[simId]) {
+          SIM_STATE[simId] = getDefaultState(simId, lang);
+        }
+        return SIM_STATE[simId];
+      }
+
+      function renderSimFearGreed(el, lang) {
+        const t = SIM_I18N['sim-fear-greed'][lang] || SIM_I18N['sim-fear-greed'].ko;
+        const st = getState('sim-fear-greed', lang);
+        const idx = simClamp(st.index, 0, 100);
+        const amt = Math.max(0, Number(st.amount) || 0);
+        const zone = t.zones.find(function (z) { return idx <= z.max; }) || t.zones[t.zones.length - 1];
+        const adjAmt = Math.round(amt * zone.mult);
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-fg-range">' + simEsc(t.lblIndex) + '</label><strong class="gd-sim-val">' + idx + '</strong></div>'
+          + '    <input id="sim-fg-range" class="gd-sim-range" type="range" min="0" max="100" step="1" value="' + idx + '" />'
+          + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
+            return '<button type="button" class="gd-sim-chip' + (idx === p.val ? ' active' : '') + '" data-fg-val="' + p.val + '">' + simEsc(p.label) + '</button>';
+          }).join('') + '</div>'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-fg-amt">' + simEsc(t.lblAmount) + '</label></div>'
+          + '    <input id="sim-fg-amt" class="gd-sim-input" type="number" min="0" step="100" value="' + amt + '" inputmode="numeric" />'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-gauge-wrap">'
+          +      renderGaugeSvg(idx, 'sim-fg-grad', t.title + ': ' + idx, '#F7931A')
+          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + idx + '</span><span class="pill ' + simEsc(zone.tone) + '">' + simEsc(zone.name) + '</span></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-kpis">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiZone) + '</small><strong>' + simEsc(zone.name) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMult) + '</small><strong class="is-accent">' + simEsc(zone.action) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiAdj) + '</small><strong>' + simEsc(t.curPrefix + fmtNum(adjAmt, 0) + t.curSuffix) + '</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(zone.note) + '</div>'
+          + '  <p class="gd-sim-disc">' + simEsc(t.disc) + '</p>'
+          + '</div>';
+
+        const rEl = el.querySelector('#sim-fg-range');
+        if (rEl) rEl.addEventListener('input', function () {
+          st.index = Number(rEl.value);
+          renderSimFearGreed(el, lang);
+        });
+        const aEl = el.querySelector('#sim-fg-amt');
+        if (aEl) aEl.addEventListener('change', function () {
+          st.amount = Math.max(0, Number(aEl.value) || 0);
+          renderSimFearGreed(el, lang);
+        });
+        el.querySelectorAll('[data-fg-val]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.index = Number(btn.getAttribute('data-fg-val'));
+            renderSimFearGreed(el, lang);
+          });
+        });
+      }
+
+      function renderSimHalving(el, lang) {
+        const t = SIM_I18N['sim-halving'][lang] || SIM_I18N['sim-halving'].ko;
+        const st = getState('sim-halving', lang);
+        const ep = t.epochs.find(function (e) { return e.id === st.epochId; }) || t.epochs[3];
+        const price = simClamp(st.price, 30000, 250000);
+        const dailyBtc = ep.reward * 144;
+        const dailyUsdM = (dailyBtc * price) / 1e6;
+        const annualBtc = dailyBtc * 365;
+        const inflationPct = (annualBtc / ep.circ) * 100;
+        const goldPct = 1.7;
+        const maxBar = Math.max(inflationPct, goldPct, 2.5);
+        const btcBarW = simClamp((inflationPct / maxBar) * 100, 4, 100);
+        const goldBarW = simClamp((goldPct / maxBar) * 100, 4, 100);
+        const statusMsg = inflationPct < goldPct ? t.belowGold : t.aboveGold;
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblEpoch) + '</span><strong class="gd-sim-val">Block ' + simEsc(ep.block) + '</strong></div>'
+          + '    <div class="gd-sim-presets">' + t.epochs.map(function (e) {
+            return '<button type="button" class="gd-sim-chip' + (e.id === ep.id ? ' active' : '') + '" data-ep-id="' + e.id + '">' + simEsc(e.label) + '</button>';
+          }).join('') + '</div>'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-hlv-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val">$' + fmtNum(price, 0) + '</strong></div>'
+          + '    <input id="sim-hlv-price" class="gd-sim-range" type="range" min="30000" max="250000" step="5000" value="' + price + '" />'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-sim-kpis is-4">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiReward) + '</small><strong class="is-accent">' + ep.reward + ' BTC</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDailyBtc) + '</small><strong>' + fmtNum(dailyBtc, 0) + ' BTC</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDailyUsd) + '</small><strong>$' + fmtNum(dailyUsdM, 1) + 'M</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMined) + '</small><strong>' + fmtNum(ep.minedPct, 1) + '%</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong><span class="pill ' + (inflationPct < goldPct ? 'pill-green' : 'pill-orange') + '">' + simEsc(statusMsg) + '</span></div>'
+          + '    <div class="gd-bars">'
+          + '      <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barBtc) + '</span><span class="gd-bar-meta">' + fmtNum(inflationPct, 2) + '% / yr</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-btc" style="width:' + btcBarW.toFixed(1) + '%;"></div></div></div>'
+          + '      <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barGold) + '</span><span class="gd-bar-meta">~' + fmtNum(goldPct, 1) + '% / yr</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-gold" style="width:' + goldBarW.toFixed(1) + '%;"></div></div></div>'
+          + '    </div>'
+          + '  </div>'
+          + '</div>';
+
+        el.querySelectorAll('[data-ep-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.epochId = Number(btn.getAttribute('data-ep-id'));
+            renderSimHalving(el, lang);
+          });
+        });
+        const pEl = el.querySelector('#sim-hlv-price');
+        if (pEl) pEl.addEventListener('input', function () {
+          st.price = Number(pEl.value);
+          renderSimHalving(el, lang);
+        });
+      }
+
+      function renderSimExchangeCost(el, lang) {
+        const t = SIM_I18N['sim-exchange-cost'][lang] || SIM_I18N['sim-exchange-cost'].ko;
+        const st = getState('sim-exchange-cost', lang);
+        const globalPrice = simClamp(st.globalPrice, 50000, 200000);
+        const fx = simClamp(st.fx, 1200, 1600);
+        const kimp = simClamp(st.kimp, -5, 15);
+        const amtKrw = simClamp(st.amtKrw, 1000000, 50000000);
+
+        const globalBaseKrw = globalPrice * fx;
+        const globalEffKrw = globalBaseKrw * 1.001; // 0.10% Binance spot fee
+        const slippageRate = 0.0002 + ((amtKrw / 1e7) * 0.0004); // modest KRW orderbook slippage
+        const upbitEffKrw = globalBaseKrw * (1 + kimp / 100) * (1 + 0.0005 + slippageRate);
+        const diffKrw = upbitEffKrw - globalEffKrw;
+        const diffPct = (diffKrw / globalEffKrw) * 100;
+
+        const upbitSats = Math.round((amtKrw / upbitEffKrw) * 1e8);
+        const globalSats = Math.round((amtKrw / globalEffKrw) * 1e8);
+        const satsDiff = upbitSats - globalSats;
+
+        const stratText = kimp < 0 ? t.stratNeg : (kimp <= 4 ? t.stratNorm : t.stratHigh);
+        const amtUsd = Math.round(amtKrw / fx);
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls is-2col">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-ex-global">' + simEsc(t.lblGlobal) + '</label><strong class="gd-sim-val">$' + fmtNum(globalPrice, 0) + '</strong></div>'
+          + '    <input id="sim-ex-global" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + globalPrice + '" />'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-ex-fx">' + simEsc(t.lblFx) + '</label><strong class="gd-sim-val">' + fmtNum(fx, 0) + ' KRW</strong></div>'
+          + '    <input id="sim-ex-fx" class="gd-sim-range" type="range" min="1200" max="1600" step="5" value="' + fx + '" />'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-ex-kimp">' + simEsc(t.lblKimp) + '</label><strong class="gd-sim-val">' + fmtSigned(kimp, 1, '%') + '</strong></div>'
+          + '    <input id="sim-ex-kimp" class="gd-sim-range" type="range" min="-5" max="15" step="0.5" value="' + kimp + '" />'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-ex-amt">' + simEsc(t.lblAmt) + '</label><strong class="gd-sim-val">₩' + fmtNum(amtKrw, 0) + ' (~$' + fmtNum(amtUsd, 0) + ')</strong></div>'
+          + '    <input id="sim-ex-amt" class="gd-sim-range" type="range" min="1000000" max="50000000" step="1000000" value="' + amtKrw + '" />'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-sim-kpis is-4">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiUpbit) + '</small><strong class="is-accent">₩' + fmtNum(Math.round(upbitEffKrw), 0) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiGlobal) + '</small><strong>₩' + fmtNum(Math.round(globalEffKrw), 0) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSpread) + '</small><strong>' + fmtSigned(diffPct, 2, '%') + ' (' + fmtSigned(Math.round(diffKrw / 10000), 0, '만₩') + ')</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSats) + '</small><strong>' + fmtSigned(satsDiff, 0, ' Sats') + '</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(stratText) + '</div>'
+          + '</div>';
+
+        const bindRange = function (id, key) {
+          const inp = el.querySelector(id);
+          if (inp) inp.addEventListener('input', function () {
+            st[key] = Number(inp.value);
+            renderSimExchangeCost(el, lang);
+          });
+        };
+        bindRange('#sim-ex-global', 'globalPrice');
+        bindRange('#sim-ex-fx', 'fx');
+        bindRange('#sim-ex-kimp', 'kimp');
+        bindRange('#sim-ex-amt', 'amtKrw');
+      }
+
+      function renderSimBtcDominance(el, lang) {
+        const t = SIM_I18N['sim-btc-dominance'][lang] || SIM_I18N['sim-btc-dominance'].ko;
+        const st = getState('sim-btc-dominance', lang);
+        const btcd = simClamp(st.btcd, 35, 72);
+        const stableShare = 8.5;
+        const effShare = st.adjStable ? Math.min(99, (btcd / (100 - stableShare)) * 100) : btcd;
+        const altShare = Math.max(0, 100 - btcd - stableShare);
+
+        let phase;
+        if (st.trend === 'up') {
+          if (effShare >= 58) phase = t.phases.btcDom;
+          else if (effShare >= 48) phase = t.phases.largeAlt;
+          else phase = t.phases.altHeat;
+        } else {
+          if (effShare >= 55) phase = t.phases.riskOff;
+          else phase = t.phases.capitulation;
+        }
+
+        const gaugePct = simClamp(((effShare - 35) / 40) * 100, 0, 100);
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblTrend) + '</span></div>'
+          + '    <div class="gd-sim-presets">'
+          + '      <button type="button" class="gd-sim-chip' + (st.trend === 'up' ? ' active' : '') + '" data-btcd-trend="up">' + simEsc(t.trendUp) + '</button>'
+          + '      <button type="button" class="gd-sim-chip' + (st.trend === 'down' ? ' active' : '') + '" data-btcd-trend="down">' + simEsc(t.trendDown) + '</button>'
+          + '      <button type="button" class="gd-sim-chip' + (st.adjStable ? ' active' : '') + '" data-btcd-stable="toggle">' + simEsc(st.adjStable ? t.stableOn : t.stableOff) + '</button>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-btcd-range">' + simEsc(t.lblBtcd) + '</label><strong class="gd-sim-val">' + fmtNum(btcd, 1) + '%</strong></div>'
+          + '    <input id="sim-btcd-range" class="gd-sim-range" type="range" min="35" max="72" step="0.5" value="' + btcd + '" />'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-gauge-wrap">'
+          +      renderGaugeSvg(gaugePct, 'sim-btcd-grad', t.title + ': ' + fmtNum(effShare, 1) + '%', '#F7931A')
+          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + fmtNum(effShare, 1) + '%</span><span class="pill ' + simEsc(phase.tone) + '">' + simEsc(phase.name) + '</span></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+          + '      <div class="gd-stack-seg sem-btc" style="width:' + btcd.toFixed(1) + '%;"></div>'
+          + '      <div class="gd-stack-seg sem-equities" style="width:' + altShare.toFixed(1) + '%;"></div>'
+          + '      <div class="gd-stack-seg sem-silver" style="width:' + stableShare.toFixed(1) + '%;"></div>'
+          + '    </div>'
+          + '    <div class="gd-stack-legend">'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segBtc) + '</span></span><span class="gd-legend-val">' + fmtNum(btcd, 1) + '%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-equities"></span><span>' + simEsc(t.segAlt) + '</span></span><span class="gd-legend-val">' + fmtNum(altShare, 1) + '%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-silver"></span><span>' + simEsc(t.segStable) + '</span></span><span class="gd-legend-val">' + fmtNum(stableShare, 1) + '%</span></div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(phase.desc) + '</div>'
+          + '</div>';
+
+        el.querySelectorAll('[data-btcd-trend]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.trend = btn.getAttribute('data-btcd-trend');
+            renderSimBtcDominance(el, lang);
+          });
+        });
+        const stbBtn = el.querySelector('[data-btcd-stable]');
+        if (stbBtn) stbBtn.addEventListener('click', function () {
+          st.adjStable = !st.adjStable;
+          renderSimBtcDominance(el, lang);
+        });
+        const rEl = el.querySelector('#sim-btcd-range');
+        if (rEl) rEl.addEventListener('input', function () {
+          st.btcd = Number(rEl.value);
+          renderSimBtcDominance(el, lang);
+        });
+      }
+
+      function renderSimEtfFlows(el, lang) {
+        const t = SIM_I18N['sim-etf-flows'][lang] || SIM_I18N['sim-etf-flows'].ko;
+        const st = getState('sim-etf-flows', lang);
+        const flowM = simClamp(st.flowM, -500, 1500);
+        const price = simClamp(st.price, 50000, 200000);
+        const basisPct = simClamp(st.basisPct, 0, 50);
+
+        const nominalBtc = (flowM * 1e6) / price;
+        const dirPct = 100 - basisPct;
+        const dirBtc = nominalBtc > 0 ? nominalBtc * (dirPct / 100) : nominalBtc;
+        const absorbMult = dirBtc / 450;
+
+        let noteText;
+        if (flowM < 0) noteText = t.noteOut;
+        else if (absorbMult >= 3) noteText = t.noteStrong;
+        else if (absorbMult >= 1) noteText = t.noteMild;
+        else noteText = t.noteFlat;
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-etf-flow">' + simEsc(t.lblFlow) + '</label><strong class="gd-sim-val">' + (flowM >= 0 ? '+$' : '-$') + fmtNum(Math.abs(flowM), 0) + 'M</strong></div>'
+          + '    <input id="sim-etf-flow" class="gd-sim-range" type="range" min="-500" max="1500" step="25" value="' + flowM + '" />'
+          + '  </div>'
+          + '  <div class="gd-sim-controls is-2col">'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-etf-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val">$' + fmtNum(price, 0) + '</strong></div>'
+          + '      <input id="sim-etf-price" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + price + '" />'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-etf-basis">' + simEsc(t.lblBasis) + '</label><strong class="gd-sim-val">' + basisPct + '%</strong></div>'
+          + '      <input id="sim-etf-basis" class="gd-sim-range" type="range" min="0" max="50" step="5" value="' + basisPct + '" />'
+          + '    </div>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-sim-kpis">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNominal) + '</small><strong>' + fmtSigned(Math.round(nominalBtc), 0, ' BTC') + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNet) + '</small><strong class="is-accent">' + fmtSigned(Math.round(dirBtc), 0, ' BTC') + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMult) + '</small><strong class="is-accent">' + fmtSigned(absorbMult, 1, 'x') + '</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+          + '      <div class="gd-stack-seg sem-btc" style="width:' + dirPct + '%;"></div>'
+          + '      <div class="gd-stack-seg sem-bonds" style="width:' + basisPct + '%;"></div>'
+          + '    </div>'
+          + '    <div class="gd-stack-legend">'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segDir) + '</span></span><span class="gd-legend-val">' + dirPct + '%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-bonds"></span><span>' + simEsc(t.segHedge) + '</span></span><span class="gd-legend-val">' + basisPct + '%</span></div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(noteText) + '</div>'
+          + '</div>';
+
+        const bindR = function (id, key) {
+          const inp = el.querySelector(id);
+          if (inp) inp.addEventListener('input', function () {
+            st[key] = Number(inp.value);
+            renderSimEtfFlows(el, lang);
+          });
+        };
+        bindR('#sim-etf-flow', 'flowM');
+        bindR('#sim-etf-price', 'price');
+        bindR('#sim-etf-basis', 'basisPct');
+      }
+
+      function renderSimOnchainMvrv(el, lang) {
+        const t = SIM_I18N['sim-onchain-mvrv'][lang] || SIM_I18N['sim-onchain-mvrv'].ko;
+        const st = getState('sim-onchain-mvrv', lang);
+        const spot = simClamp(st.spot, 30000, 250000);
+        const realized = simClamp(st.realized, 20000, 80000);
+        const rawFlow = simClamp(st.netflow, -80000, 80000);
+        const adjFlow = st.etfFilter ? Math.round(rawFlow * 0.65) : rawFlow;
+
+        const mvrv = spot / realized;
+        const nuplPct = ((spot - realized) / spot) * 100;
+        const zone = t.zones.find(function (z) { return mvrv <= z.max; }) || t.zones[t.zones.length - 1];
+        const gaugePct = simClamp(((mvrv - 0.5) / 4.0) * 100, 0, 100);
+
+        const isProfit = spot >= realized;
+        const realShare = isProfit ? simClamp((realized / spot) * 100, 5, 100) : simClamp((spot / realized) * 100, 5, 100);
+        const diffShare = Math.max(0, 100 - realShare);
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls is-2col">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-oc-spot">' + simEsc(t.lblSpot) + '</label><strong class="gd-sim-val">$' + fmtNum(spot, 0) + '</strong></div>'
+          + '    <input id="sim-oc-spot" class="gd-sim-range" type="range" min="30000" max="250000" step="1000" value="' + spot + '" />'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-oc-real">' + simEsc(t.lblRealized) + '</label><strong class="gd-sim-val">$' + fmtNum(realized, 0) + '</strong></div>'
+          + '    <input id="sim-oc-real" class="gd-sim-range" type="range" min="20000" max="80000" step="1000" value="' + realized + '" />'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-oc-flow">' + simEsc(t.lblNetflow) + '</label><strong class="gd-sim-val">' + fmtSigned(rawFlow, 0, ' BTC') + '</strong></div>'
+          + '    <input id="sim-oc-flow" class="gd-sim-range" type="range" min="-80000" max="80000" step="2500" value="' + rawFlow + '" />'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblFilter) + '</span></div>'
+          + '    <button type="button" class="gd-sim-chip' + (st.etfFilter ? ' active' : '') + '" data-oc-filter="toggle">' + simEsc(st.etfFilter ? t.filterOn : t.filterOff) + '</button>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-gauge-wrap">'
+          +      renderGaugeSvg(gaugePct, 'sim-oc-grad', 'MVRV ' + fmtNum(mvrv, 2), '#F7931A')
+          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + fmtNum(mvrv, 2) + 'x</span><span class="pill ' + simEsc(zone.tone) + '">' + simEsc(zone.name) + '</span></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-kpis">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMvrv) + '</small><strong class="is-accent">' + fmtNum(mvrv, 2) + 'x</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNupl) + '</small><strong>' + fmtSigned(nuplPct, 1, '%') + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiFlow) + '</small><strong>' + fmtSigned(adjFlow, 0, ' BTC') + '</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+          + '      <div class="gd-stack-seg sem-equities" style="width:' + realShare.toFixed(1) + '%;"></div>'
+          + '      <div class="gd-stack-seg ' + (isProfit ? 'sem-btc' : 'sem-copper') + '" style="width:' + diffShare.toFixed(1) + '%;"></div>'
+          + '    </div>'
+          + '    <div class="gd-stack-legend">'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-equities"></span><span>' + simEsc(t.segReal) + '</span></span><span class="gd-legend-val">' + fmtNum(realShare, 1) + '%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch ' + (isProfit ? 'sem-btc' : 'sem-copper') + '"></span><span>' + simEsc(isProfit ? t.segProfit : t.segLoss) + '</span></span><span class="gd-legend-val">' + fmtNum(diffShare, 1) + '%</span></div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(zone.desc) + '</div>'
+          + '</div>';
+
+        const bindR = function (id, key) {
+          const inp = el.querySelector(id);
+          if (inp) inp.addEventListener('input', function () {
+            st[key] = Number(inp.value);
+            renderSimOnchainMvrv(el, lang);
+          });
+        };
+        bindR('#sim-oc-spot', 'spot');
+        bindR('#sim-oc-real', 'realized');
+        bindR('#sim-oc-flow', 'netflow');
+        const fltBtn = el.querySelector('[data-oc-filter]');
+        if (fltBtn) fltBtn.addEventListener('click', function () {
+          st.etfFilter = !st.etfFilter;
+          renderSimOnchainMvrv(el, lang);
+        });
+      }
+
+      const RENDERERS = {
+        'sim-fear-greed': renderSimFearGreed,
+        'sim-halving': renderSimHalving,
+        'sim-exchange-cost': renderSimExchangeCost,
+        'sim-btc-dominance': renderSimBtcDominance,
+        'sim-etf-flows': renderSimEtfFlows,
+        'sim-onchain-mvrv': renderSimOnchainMvrv,
+      };
+
+      function mountAll(lang) {
+        activeLang = lang || activeLang || 'ko';
+        document.querySelectorAll('.gd-sim-card[data-sim-id]').forEach(function (el) {
+          const simId = el.getAttribute('data-sim-id');
+          const fn = RENDERERS[simId];
+          if (fn) fn(el, activeLang);
+        });
+      }
+
+      window.SatsPulseGuideSims = {
+        mountAll: mountAll,
+        ids: Object.keys(RENDERERS),
+      };
+    })();
+
+    const GD_PAYLOAD = {"mode":"article","slug":"btc-dominance-rotation","readMinutes":7,"simulator":{"id":"sim-btc-dominance","afterSectionIndex":2},"ui":{"ko":{"hubCrumb":"가이드","pageTitle":"비트코인 심층 가이드 아카이브 | SatsPulse","pageDesc":"김치프리미엄, 사토시 단위, 시가총액 밸류에이션, DCA 적립식 전략, 거시경제와 보안까지 데이터와 도식으로 정리한 SatsPulse 비트코인 심층 가이드 아카이브.","hubH1":"비트코인 심층 가이드 아카이브","hubSub":"지표 해석, 단위·전략, 밸류에이션·거시, 실전 보안까지 SatsPulse 실시간 도구와 바로 연결되는 심층 가이드 모음입니다.","readMinTpl":"약 {m}분 읽기","readCta":"읽기 →","emptyFilter":"선택한 카테고리에 등록된 가이드가 아직 없습니다.","toolsSecH":"실시간 비트코인 분석 도구 바로가기","toolsSecSub":"가이드에서 다룬 핵심 지표와 공식을 SatsPulse 실시간 계산기로 직접 검증해 보세요.","tool1Tag":"김프·환율","tool1T":"김치프리미엄 계산기","tool1D":"업비트·바이낸스 실시간 괴리율과 환율 반영 순차익 계산","tool2Tag":"단위 변환","tool2T":"사토시(Sats) 변환기","tool2D":"KRW·USD·JPY 법정화폐와 Sats·BTC 실시간 양방향 환산","tool3Tag":"밸류에이션","tool3T":"시총 비교 시뮬레이터","tool3D":"금·은·빅테크 대비 비트코인 목표 시가총액 및 단가 시뮬레이션","tool4Tag":"적립식 전략","tool4T":"DCA 적립식 백테스트","tool4D":"실제 역사적 시세 기반 적립식 매수 수익률·평균매수가 시뮬레이션","summaryTitle":"핵심 요약","tocTitle":"목차","pubLabel":"발행","updLabel":"업데이트","faqH":"자주 묻는 질문 (FAQ)","relH":"관련 가이드 및 도구","disc":"본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다."},"en":{"hubCrumb":"Guides","pageTitle":"Bitcoin Deep-Dive Guides Archive | SatsPulse","pageDesc":"Data-driven Bitcoin guides covering Kimchi Premium, Satoshi units, market cap valuation, DCA strategy, macroeconomics, and self-custody security.","hubH1":"Bitcoin Deep-Dive Guides","hubSub":"Structured guides on market indicators, units \u0026 strategy, valuation \u0026 macro, and practical security — linked directly to SatsPulse live tools.","readMinTpl":"{m} min read","readCta":"Read →","emptyFilter":"No guides are published in this category yet.","toolsSecH":"Open SatsPulse Live Tools","toolsSecSub":"Test the formulas and indicators covered in these guides with live market calculators.","tool1Tag":"Spread \u0026 FX","tool1T":"Kimchi Premium Calculator","tool1D":"Live Upbit vs. Binance spread and FX-adjusted arbitrage breakdown","tool2Tag":"Unit Conversion","tool2T":"Sats Converter","tool2D":"Instant two-way KRW, USD, JPY, Sats, and BTC conversion","tool3Tag":"Valuation","tool3T":"Market Cap Simulator","tool3D":"Simulate BTC price against Gold, Silver, and major global assets","tool4Tag":"DCA Strategy","tool4T":"DCA Backtest Simulator","tool4D":"Historical dollar-cost averaging return and harmonic average cost","summaryTitle":"Key Takeaways","tocTitle":"Table of Contents","pubLabel":"Published","updLabel":"Updated","faqH":"Frequently Asked Questions","relH":"Related Guides \u0026 Tools","disc":"This guide is provided for educational and informational purposes only based on public market data and economic principles. Nothing here constitutes financial or investment advice; all investment decisions remain solely your responsibility."},"ja":{"hubCrumb":"ガイド","pageTitle":"ビットコイン深掘りガイド一覧 | SatsPulse","pageDesc":"キムチプレミアム、サトシ単位、時価総額バリュエーション、DCA積立戦略、マクロ経済、セキュリティを図解とデータで解説するSatsPulseガイドアーカイブ。","hubH1":"ビットコイン深掘りガイド一覧","hubSub":"指標解釈・単位と戦略・バリュエーションとマクロ・実践セキュリティまで、SatsPulseのリアルタイム計算ツールと連動して学べます。","readMinTpl":"約{m}分","readCta":"読む →","emptyFilter":"このカテゴリにはまだガイドが登録されていません。","toolsSecH":"リアルタイム分析ツールを開く","toolsSecSub":"ガイドで解説した指標や計算式をSatsPulseのライブツールで直接検証できます。","tool1Tag":"乖離・為替","tool1T":"キムチプレミアム計算機","tool1D":"UpbitとBinanceのリアルタイム乖離率と為替反映差額を算出","tool2Tag":"単位換算","tool2T":"Sats換算ツール","tool2D":"KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算","tool3Tag":"時価総額","tool3T":"時価総額シミュレーター","tool3D":"金・銀・主要企業と比較したビットコイン目標価格シミュレーション","tool4Tag":"積立戦略","tool4T":"DCA積立バックテスト","tool4D":"過去の価格データに基づく積立投資リターン・平均取得単価検証","summaryTitle":"重要ポイント","tocTitle":"目次","pubLabel":"公開","updLabel":"更新","faqH":"よくある質問 (FAQ)","relH":"関連ガイド・ツール","disc":"本ガイドは公開市場データと経済原理に基づく情報提供・教育目的のコンテンツです。特定資産の売買推奨や投資助言ではなく、最終的な投資判断はご自身の責任で行ってください。"},"zh":{"hubCrumb":"指南","pageTitle":"比特币深度指南归档 | SatsPulse","pageDesc":"涵盖泡菜溢价、聪(Sats)单位、市值估值、定投(DCA)策略、宏观经济与安全实践的 SatsPulse 比特币深度图解指南归档。","hubH1":"比特币深度指南归档","hubSub":"从市场指标、单位策略、估值宏观到实务安全，每篇指南均与 SatsPulse 实时分析工具直接联动。","readMinTpl":"约 {m} 分钟","readCta":"阅读 →","emptyFilter":"该分类下暂无已发布的指南。","toolsSecH":"直达 SatsPulse 实时分析工具","toolsSecSub":"在实时计算器中亲手验证指南中介绍的核心公式与市场指标。","tool1Tag":"溢价与汇率","tool1T":"泡菜溢价计算器","tool1D":"实时追踪 Upbit 与 Binance 价差及汇率折算净差","tool2Tag":"单位换算","tool2T":"Sats 单位换算器","tool2D":"KRW、USD、JPY 法币与 Sats、BTC 实时双向换算","tool3Tag":"市值估值","tool3T":"市值对比模拟器","tool3D":"对标黄金、白银与全球核心资产模拟比特币目标单价","tool4Tag":"定投策略","tool4T":"DCA 定投回测","tool4D":"基于历史行情测算定期定额收益与调和平均成本","summaryTitle":"核心摘要","tocTitle":"目录","pubLabel":"发布","updLabel":"更新","faqH":"常见问题 (FAQ)","relH":"相关指南与工具","disc":"本指南基于公开市场数据与经济学原理编写，仅供信息参考与学习交流，不构成任何投资建议或收益承诺。投资决策及相应风险由用户自行承担。"}},"i18n":{"ko":{"title":"비트코인 도미넌스(BTC.D)와 알트코인 자금 순환(로테이션) 해석법","shortTitle":"비트코인 도미넌스와 자금 순환","description":"BTC.D = (BTC 시총 ÷ 전체 크립토 시총) × 100 공식부터 도미넌스 4단계 구간, 자금 순환 4국면, BTC 가격 × BTC.D 4분면 시나리오 매트릭스, 스테이블코인 시총 왜곡 함정과 포트폴리오 리밸런싱 원칙까지 정리합니다.","categoryLabel":"지표·심리","eyebrow":"SatsPulse 심층 가이드 #08","heroAlt":"비트코인 도미넌스(BTC.D) 게이지와 비트코인에서 대형·중소형 알트코인으로 이어지는 자금 순환 경로를 시각화한 SatsPulse 대표 일러스트","heroCaption":"비트코인 도미넌스는 크립토 시장의 위험 선호도를 보여주는 나침반이며, 반드시 비트코인 가격 방향과 함께 4분면으로 판독해야 합니다.","summaryBullets":["비트코인 도미넌스(BTC.D)는 전체 암호화폐 시가총액에서 비트코인이 차지하는 백분율 비중이며, 시장 자금의 리스크 온·오프 흐름을 포착합니다.","BTC.D 단독 방향만으로는 상승장인지 하락장인지 알 수 없으며, [BTC 가격 방향 × BTC.D 방향]의 4분면 매트릭스로 해석해야 정확합니다.","전형적 자금 순환은 1단계 BTC 독주 → 2단계 대형 알트 확산 → 3단계 중소형 알트 과열 → 4단계 리스크오프 BTC·현금 회귀 순서로 전개됩니다.","USDT·USDC 같은 스테이블코인 시가총액이 급증하면 분모가 커져 알트장이 아닌데도 BTC.D가 낮아 보이는 착시가 생기므로 함께 점검해야 합니다."],"formula":{"label":"비트코인 도미넌스(BTC.D) 산출 공식","expr":"BTC.D (%) = (비트코인 시가총액 ÷ 전체 암호화폐 시가총액) × 100","note":"예시: BTC 시총 $1.90T ÷ 전체 크립토 시총 $3.25T × 100 = 58.46% (스테이블코인 포함 여부 기준 확인 필수)"},"sections":[{"id":"what-is-btc-dominance","heading":"1. 비트코인 도미넌스(BTC.D)의 개념과 4단계 구간 해석","paragraphs":["비트코인 도미넌스(Bitcoin Dominance, 약칭 BTC.D)는 전 세계 암호화폐 전체 시가총액 가운데 비트코인이 차지하는 점유율(%)을 의미합니다. 주식시장에서 대형 우량주 지수와 중소형 성장주 지수의 상대 강도를 비교해 위험 선호도를 읽는 것과 유사하게, 크립토 시장에서는 BTC.D가 자금의 안전 선호(Flight to Quality)와 고위험 투기 선호(Risk-On)를 가르는 핵심 온도계 역할을 합니다.","시장에 거시 불확실성이 커지거나 하락장이 시작되면, 유동성이 얇은 알트코인에서 빠져나온 자금이 가장 유동성이 두텁고 기관 수요가 확실한 비트코인(또는 스테이블코인)으로 대피하면서 BTC.D가 상승하는 경향이 강합니다. 반대로 강세장 중후반에 비트코인이 전고점을 돌파하고 횡보·안정기에 접어들면, 수익을 낸 자금이 더 높은 베타(변동성)를 찾아 대형·중소형 알트코인으로 이동하며 BTC.D가 하락합니다.","실전에서는 BTC.D 절대 수치를 40% 이하, 40~50%, 50~60%, 60% 이상의 4단계 구간으로 나누어 포트폴리오 내 비트코인 코어 비중과 알트코인 노출 한도를 조절합니다."],"diagram":{"type":"gauge-zones","title":"비트코인 도미넌스(BTC.D) 4단계 구간별 시장 성격 게이지","subtitle":"40% 이하 알트 과열 구간부터 60%+ BTC 집중 구간까지의 위험 선호도 스펙트럼","value":58,"valueLabel":"BTC 우위·기관 주도 예시 (58%)","zones":[{"range":"40% 이하","title":"극단적 알트 시즌 · 과열 경계","desc":"투기 자금이 중소형 알트·밈코인까지 확산된 구간. 역사적으로 사이클 정점과 급락 위험이 컸습니다.","tone":"red"},{"range":"40% ~ 50%","title":"알트코인 확산 구간","desc":"이더리움·솔라나 등 대형 알트코인과 테마 섹터로 유동성이 활발히 순환하는 구간입니다.","tone":"orange"},{"range":"50% ~ 60%","title":"BTC 우위 · 균형 구간","desc":"현물 ETF 등 기관 자금이 BTC에 우선 유입되며 시장 중심을 잡는 건강한 주도장 구간입니다.","tone":"blue"},{"range":"60% 이상","title":"BTC 독주 · 리스크오프 방어","desc":"하락장 방어기 또는 강세장 극초입. 알트코인 대비 비트코인 상대 강도가 압도적인 구간입니다.","tone":"green"}],"caption":"※ 현물 ETF 시대에는 기관 자금이 BTC에 구조적으로 머무르므로 과거 사이클보다 BTC.D 하단이 높아질 수 있습니다."}},{"id":"capital-rotation-four-phases","heading":"2. 크립토 자금 순환(로테이션) 4국면 메커니즘","paragraphs":["암호화폐 시장의 자금은 무작위로 움직이기보다 유동성이 가장 크고 신뢰도가 높은 자산에서 출발해 점차 시가총액이 작은 자산으로 흘러내리는 폭포수(Waterfall) 구조를 자주 보입니다. 이 흐름을 이해하면 \"왜 비트코인이 먼저 오르고 알트코인이 뒤늦게 반응하는가\"를 명확히 파악할 수 있습니다.","다만 모든 사이클에서 4국면이 기계적으로 똑같이 반복되는 것은 아닙니다. 특히 미국 비트코인 현물 ETF가 자리 잡은 이후에는 전통 금융 계좌(401k·연기금·RIA)를 통해 유입된 자금이 온체인 알트코인으로 자유롭게 넘어가지 못하는 \"ETF 자금 고립 효과\"가 생겨나면서, 과거보다 1국면(BTC 독주)의 지속 기간이 길어지는 특징이 나타납니다."],"diagram":{"type":"step-cards","title":"크립토 시장 자금 순환(로테이션) 4국면","subtitle":"유동성 유입에서 과열과 리스크오프 회귀까지의 전형적 경로","cols":4,"steps":[{"badge":"1국면 · BTC 독주","title":"비트코인 선도 상승","value":"BTC ↑ · BTC.D ↑","desc":"신규 법정화폐·ETF 자금이 BTC에 집중 유입됩니다. 알트코인은 소외되거나 BTC 대비 약세를 보입니다."},{"badge":"2국면 · 대형 알트","title":"메이저 레이어1 확산","value":"BTC 횡보 · ETH/대형 ↑","desc":"BTC가 고점에서 숨을 고르는 동안 수익 자금이 이더리움 등 시총 상위 메이저 알트로 이동합니다."},{"badge":"3국면 · 중소형 과열","title":"알트 시즌 · 고베타 랠리","value":"BTC.D 급락 · 변동성 폭발","desc":"개인 FOMO가 극대화되며 중소형 알트·테마 코인이 단기 급등합니다. 리스크 관리가 가장 시급한 구간입니다."},{"badge":"4국면 · 리스크오프","title":"BTC·현금 회귀","value":"시장 급락 · BTC.D 반등","desc":"거시 충격이나 레버리지 청산이 발생하면 알트코인이 급락하고 자금이 BTC와 달러/스테이블로 대피합니다."}],"caption":"현물 ETF 시대의 기관 자금은 온체인 알트로 직접 이동하지 않으므로, 1국면이 과거보다 장기화될 수 있음을 염두에 두어야 합니다."}},{"id":"four-quadrant-matrix","heading":"3. BTC 가격 × BTC.D 4분면 시나리오 매트릭스","paragraphs":["초보 투자자가 가장 자주 범하는 실수는 \"BTC.D가 오르면 무조건 좋다\" 혹은 \"BTC.D가 떨어지면 무조건 알트장이다\"라고 단정 짓는 것입니다. 도미넌스는 비율 지표이므로 분자(BTC)와 분모(알트코인)가 동시에 오를 때와 동시에 떨어질 때의 의미가 정반대입니다.","예를 들어 BTC 가격이 급락하는데 BTC.D가 급등한다면 이는 강세 신호가 아니라 \"BTC도 떨어지지만 알트코인이 두 배로 폭락하고 있는 패닉 리스크오프\"를 뜻합니다. 반드시 아래 4분면 매트릭스처럼 BTC 가격 추세와 교차해 판독해야 합니다."],"table":{"headers":["시나리오 분면","BTC 가격 방향","BTC.D 방향","시장 내부 수급 해석","포트폴리오 대응 원칙"],"rows":[["1분면 · BTC 주도 강세장","상승 (↑)","상승 (↑)","신규 자금·기관 ETF가 BTC에 집중 유입, 알트는 상대 약세","BTC 코어 비중 유지·확대, 성급한 알트 추격 자제"],["2분면 · 본격 알트 로테이션","상승 또는 횡보 (↑/→)","하락 (↓)","BTC 안정 위에서 위험 선호 확산, 메이저·알트 초과 수익","선별적 대형 알트 비중 허용, 단계별 익절 기준 설정"],["3분면 · 패닉 리스크오프","하락 (↓)","상승 (↑)","시장 전반 급락 속 알트코인 투매 가속, BTC로 방어 집중","알트 손실 확대 경계, 현금·BTC 중심 방어 태세 전환"],["4분면 · 디커플링·약세장 말기","하락 (↓)","하락 (↓)","BTC 조정 중 일부 알트 버팀 또는 스테이블 시총 급증 착시","지속성 낮아 추세 확인 전 관망, 스테이블 비중 변화 점검"]]},"callout":{"tone":"info","title":"실전 판독 팁: ETH/BTC 및 TOTAL3 차트 병행","body":"BTC.D 변화가 진짜 알트코인 강세인지 확인하려면 이더리움 대비 비트코인 비율(ETH/BTC)과 비트코인·이더리움을 제외한 시총 지수(TOTAL3)가 함께 상승 추세로 돌아섰는지 교차 확인하세요."}},{"id":"stablecoin-trap-and-rebalancing","heading":"4. 스테이블코인 시총 확대 함정과 리밸런싱 원칙","paragraphs":["BTC.D를 해석할 때 반드시 경계해야 할 구조적 함정이 하나 있습니다. 바로 USDT(테더)·USDC 등 스테이블코인 시가총액이 전체 크립토 시총(분모)에 포함된다는 점입니다. 만약 시장에 대기 매수 자금이 몰려 USDT·USDC가 수백억 달러 신규 발행되면, 알트코인 가격이 전혀 오르지 않았는데도 분모가 커지면서 BTC.D가 인위적으로 하락하게 됩니다.","반대로 침체기에 투자자들이 비트코인을 팔아 스테이블코인으로 대피해도 분모 속 스테이블 비중이 유지되면서 BTC.D 상승폭이 둔화될 수 있습니다. 따라서 정밀한 로테이션 분석 시에는 스테이블코인 도미넌스(USDT.D + USDC.D)를 분리해서 함께 확인해야 오독을 피할 수 있습니다.","장기 투자자 관점에서 BTC.D의 가장 실용적인 활용법은 감정적 갈아타기를 막는 리밸런싱 기준선으로 삼는 것입니다. 예컨대 비트코인 중심 포트폴리오(코어 70~90%)를 원칙으로 두고, BTC.D가 과열 알트 구간(45% 이하)으로 내려갈 때 오히려 알트 수익을 비트코인이나 현금으로 환원하는 역발상 규칙이 장기 복리 방어에 훨씬 유리합니다."],"callout":{"tone":"warn","title":"스테이블코인 분모 착시와 신규 알트 발행(희석) 주의","body":"매년 수많은 신규 토큰이 상장되고 스테이블코인 공급이 늘어나면서 전체 크립토 시총(분모)이 구조적으로 커집니다. 따라서 10년 전 BTC.D 80%와 오늘날의 58%를 단순 수치 비교하지 말고 최근 1~2년 추세 범위 안에서 해석해야 합니다."}}],"faqs":[{"q":"BTC.D가 60%를 넘어가면 곧바로 알트 시즌이 시작되나요?","a":"반드시 그렇지는 않습니다. BTC.D가 60%를 넘어서는 구간은 거시 불안으로 알트코인이 투매되는 하락장일 수도 있고, 현물 ETF 자금이 BTC에만 집중되는 강세장 초입일 수도 있습니다. 알트 로테이션은 BTC 가격이 먼저 안정화되고 BTC.D가 고점에서 꺾이며 하락 추세를 형성할 때 확인하는 것이 안전합니다."},{"q":"현물 ETF 때문에 앞으로는 예전 같은 대규모 알트 시즌이 오지 않을 수도 있나요?","a":"미국 비트코인 현물 ETF 자금은 전통 증권 계좌에 머무르므로 과거처럼 거래소 내부에서 BTC를 팔아 즉시 중소형 알트로 옮기는 순환 강도가 약해질 수 있습니다. 그 결과 전면적인 동반 폭등보다 유동성과 펀더멘털이 검증된 소수 대형 자산 위주의 선별적 순환이 강화되는 추세입니다."},{"q":"BTC.D와 공포·탐욕 지수는 어떻게 함께 보면 좋은가요?","a":"공포·탐욕 지수가 극단적 공포(25 이하)이면서 BTC.D가 상승하는 구간은 시장이 리스크오프 바닥을 다지는 전형적 패턴입니다. 반대로 공포·탐욕 지수가 극단적 탐욕(75 이상)이면서 BTC.D가 급락하면 알트코인 투기 과열 정점이 가까웠다는 경고 신호로 활용할 수 있습니다."},{"q":"SatsPulse에서 비트코인 도미넌스를 어디서 확인할 수 있나요?","a":"SatsPulse 메인 대시보드 상단 핵심 지표 영역에서 실시간 비트코인 시가총액, 도미넌스(BTC.D), 공포·탐욕 지수, 김치프리미엄을 한 화면에서 통합 모니터링할 수 있습니다."}],"cta":{"title":"실시간 비트코인 도미넌스와 시장 심리를 대시보드에서 확인하세요","desc":"SatsPulse 메인 대시보드에서 BTC 가격, 도미넌스(BTC.D), 공포·탐욕 지수, 김치프리미엄을 한눈에 교차 모니터링할 수 있습니다.","btnLabel":"실시간 대시보드 열기 →"},"relatedCards":[{"tag":"실시간 대시보드","title":"SatsPulse 실시간 비트코인 대시보드","desc":"BTC 시세·도미넌스·공포탐욕·글로벌 시총을 한 화면에서 확인","href":"/"},{"tag":"지표·심리","title":"공포·탐욕 지수 해석과 역발상 전략","desc":"BTC.D와 함께 보는 6대 시장 심리 지표와 구간별 대응","href":"/guides/fear-greed-index-guide/"},{"tag":"밸류에이션","title":"미국 비트코인 현물 ETF 자금 흐름","desc":"기관 자금이 BTC 도미넌스 하단을 높이는 구조적 배경","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"지표·심리","title":"업비트 vs 바이낸스 가격·유동성 구조","desc":"국내 알트 수급과 글로벌 가격 발견 구조의 차이 분석","href":"/guides/upbit-vs-binance-liquidity/"}]},"en":{"title":"Bitcoin Dominance (BTC.D) \u0026 Altcoin Capital Rotation Explained","shortTitle":"BTC Dominance \u0026 Altcoin Rotation","description":"Master the BTC.D formula, 4 dominance zones, the 4-phase capital rotation cycle, the BTC price × BTC.D 4-quadrant matrix, stablecoin denominator traps, and disciplined portfolio rebalancing.","categoryLabel":"Indicators \u0026 Sentiment","eyebrow":"SatsPulse Deep-Dive #08","heroAlt":"SatsPulse illustration of Bitcoin Dominance gauge and capital rotation flow from BTC into large and small altcoins","heroCaption":"Bitcoin Dominance is a risk-appetite compass that must always be read alongside Bitcoin’s price direction in a four-quadrant matrix.","summaryBullets":["Bitcoin Dominance (BTC.D) measures Bitcoin’s percentage share of total crypto market capitalization, tracking risk-on vs. risk-off capital flows.","BTC.D alone cannot tell you whether the market is bullish or bearish—always combine it with BTC price direction in a 4-quadrant matrix.","Classic rotation flows through 4 phases: BTC leadership → large-cap alts → mid/small-cap alt froth → risk-off retreat back to BTC and cash.","Expanding stablecoin supply (USDT/USDC) inflates the denominator and can artificially depress BTC.D even without an altcoin rally."],"formula":{"label":"Bitcoin Dominance Formula","expr":"BTC.D (%) = (Bitcoin Market Cap ÷ Total Crypto Market Cap) × 100","note":"Example: $1.90T BTC ÷ $3.25T Total Crypto × 100 = 58.46% (check whether stablecoins are included in the denominator)"},"sections":[{"id":"what-is-btc-dominance","heading":"1. Understanding BTC.D and Its Four Market Zones","paragraphs":["Bitcoin Dominance (BTC.D) tracks Bitcoin’s share of total cryptocurrency market cap. Like comparing mega-cap blue chips to small-cap growth stocks, BTC.D reveals whether capital prefers liquidity and resilience (BTC) or higher-beta speculation (altcoins).","During macro stress or early bull recoveries, capital concentrates in Bitcoin, lifting BTC.D. Later in expansions, profits often rotate down the risk curve into major and smaller altcoins, pulling BTC.D lower."],"diagram":{"type":"gauge-zones","title":"Bitcoin Dominance (BTC.D) Four-Zone Risk Spectrum","subtitle":"From speculative altcoin froth (\u003c40%) to defensive BTC leadership (\u003e60%)","value":58,"valueLabel":"BTC-Led Institutional Regime Example (58%)","zones":[{"range":"≤ 40%","title":"Extreme Alt Froth","desc":"Speculative capital floods small caps and memes—historically near cycle tops.","tone":"red"},{"range":"40% – 50%","title":"Altcoin Expansion","desc":"Broad liquidity rotation into major Layer-1s and thematic sectors.","tone":"orange"},{"range":"50% – 60%","title":"BTC-Led Balance","desc":"Healthy BTC leadership backed by spot ETF and institutional inflows.","tone":"blue"},{"range":"60%+","title":"BTC Dominance / Risk-Off","desc":"Early bull accumulation or bear-market flight to quality in Bitcoin.","tone":"green"}],"caption":"Structural ETF inflows that stay locked in brokerage accounts may keep BTC.D higher than in pre-ETF cycles."}},{"id":"capital-rotation-four-phases","heading":"2. The Four-Phase Crypto Capital Rotation Cycle","paragraphs":["Liquidity typically enters through the deepest, most trusted asset—Bitcoin—before cascading into higher-beta assets. However, in the US Spot ETF era, institutional brokerage capital cannot seamlessly rotate into on-chain altcoins, often extending Phase 1 longer than historical norms."],"diagram":{"type":"step-cards","title":"Four Phases of Crypto Capital Rotation","subtitle":"Typical progression from BTC leadership to altcoin froth and risk-off reset","cols":4,"steps":[{"badge":"Phase 1 · BTC Solo","title":"Bitcoin Leads Rally","value":"BTC ↑ · BTC.D ↑","desc":"Fresh fiat and ETF inflows concentrate in BTC while altcoins lag in BTC pairs."},{"badge":"Phase 2 · Majors","title":"Large-Cap Rotation","value":"BTC Flat · Majors ↑","desc":"As BTC consolidates near highs, risk appetite spills into top-tier Layer-1 assets."},{"badge":"Phase 3 · Alt Froth","title":"Mid/Small-Cap Surge","value":"BTC.D ↓ · High Volatility","desc":"Retail FOMO peaks across smaller tokens—highest risk of sharp mean reversion."},{"badge":"Phase 4 · Risk-Off","title":"Flight Back to BTC","value":"Market ↓ · BTC.D ↑","desc":"Macro shocks or leverage flushes hit altcoins hardest as capital retreats to BTC/cash."}],"caption":"Spot ETF capital stays inside traditional accounts, making selective rotation more likely than indiscriminate alt surges."}},{"id":"four-quadrant-matrix","heading":"3. The BTC Price × BTC.D Four-Quadrant Scenario Matrix","paragraphs":["Because BTC.D is a ratio, rising dominance can mean either a healthy BTC-led bull market or a painful altcoin capitulation. Always map BTC price direction against BTC.D direction."],"table":{"headers":["Quadrant","BTC Price","BTC.D","Market Interpretation","Portfolio Action"],"rows":[["Q1 · BTC Bull Leadership","Up (↑)","Up (↑)","Fresh institutional/spot bids focused on BTC; alts lag","Maintain core BTC overweight; avoid premature alt chasing"],["Q2 · Altcoin Rotation","Up / Flat (↑/→)","Down (↓)","Risk appetite expanding on a stable BTC base","Selective major-alt exposure with strict profit-taking rules"],["Q3 · Panic Risk-Off","Down (↓)","Up (↑)","Broad sell-off where altcoins drop far faster than BTC","Reduce high-beta risk; prioritize BTC and cash defense"],["Q4 · Decoupling / Late Bear","Down (↓)","Down (↓)","Local alt bounce or stablecoin denominator expansion","Wait for trend confirmation; check USDT.D/USDC.D"]]},"callout":{"tone":"info","title":"Cross-Check with ETH/BTC and TOTAL3","body":"Confirm genuine altcoin rotation by verifying whether ETH/BTC and TOTAL3 (crypto market cap excluding BTC and ETH) are simultaneously breaking higher."}},{"id":"stablecoin-trap-and-rebalancing","heading":"4. The Stablecoin Denominator Trap \u0026 Rebalancing Discipline","paragraphs":["Because USDT and USDC market caps sit inside total crypto market cap, heavy stablecoin minting expands the denominator and lowers BTC.D even when altcoins are stagnant. Always monitor stablecoin dominance alongside BTC.D.","For long-term investors, keeping a 70%–90% BTC core and systematically trimming altcoin windfalls back into BTC or cash whenever BTC.D approaches frothy lows protects compounding over full cycles."],"callout":{"tone":"warn","title":"Denominator Drift Over Time","body":"Continuous new token launches and growing stablecoin supply permanently expand total market cap—compare BTC.D against its 1–2 year range rather than 2017 levels."}}],"faqs":[{"q":"Does BTC.D crossing 60% automatically guarantee an upcoming altcoin season?","a":"No. Rising dominance above 60% can reflect either early bull BTC leadership or bear-market flight to quality. Wait for BTC price stability and a clear downward turn in BTC.D before assuming altcoin rotation."},{"q":"Have US Spot Bitcoin ETFs permanently changed altcoin rotation?","a":"ETF inflows reside in traditional brokerage accounts that cannot directly buy on-chain altcoins, which tends to lengthen BTC leadership and favor selective liquidity over broad altcoin rallies."},{"q":"How do BTC.D and the Fear \u0026 Greed Index complement each other?","a":"Extreme Fear (\u003c25) paired with rising BTC.D often signals defensive bottoming, while Extreme Greed (\u003e75) paired with plunging BTC.D warns of late-cycle speculative froth."},{"q":"Where can I track live BTC Dominance on SatsPulse?","a":"SatsPulse displays live Bitcoin price, BTC Dominance, Fear \u0026 Greed Index, and Kimchi Premium together on the main dashboard."}],"cta":{"title":"Monitor Live BTC Dominance \u0026 Market Sentiment Together","desc":"Track real-time Bitcoin price, BTC.D, Fear \u0026 Greed Index, and Kimchi Premium in one dashboard on SatsPulse.","btnLabel":"Open Live Dashboard →"},"relatedCards":[{"tag":"Live Dashboard","title":"SatsPulse Live Bitcoin Dashboard","desc":"Track live BTC price, dominance, Fear \u0026 Greed, and global market cap","href":"/"},{"tag":"Indicators","title":"Fear \u0026 Greed Index Strategy","desc":"Combine BTC.D with 6 sentiment components for contrarian sizing","href":"/guides/fear-greed-index-guide/"},{"tag":"Valuation","title":"US Spot Bitcoin ETF Flows Guide","desc":"Why institutional ETF inflows structurally elevate BTC dominance","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"Indicators","title":"Upbit vs. Binance Price \u0026 Liquidity","desc":"Compare domestic altcoin retail flow with global USD price discovery","href":"/guides/upbit-vs-binance-liquidity/"}]},"ja":{"title":"ビットコインドミナンス(BTC.D)とアルトコイン資金循環の読み方","shortTitle":"BTCドミナンスとアルト資金循環","description":"BTC.D計算式から4段階の市場レンジ、資金ローテーション4局面、BTC価格×BTC.Dの4象限マトリクス、ステーブルコイン時価総額による錯覚とリバランス原則まで体系的に解説します。","categoryLabel":"指標・心理","eyebrow":"SatsPulse 深掘りガイド #08","heroAlt":"ビットコインドミナンスのゲージとBTCから大型・中小型アルトコインへの資金循環を描いたSatsPulse代表イラスト","heroCaption":"BTCドミナンスは暗号資産市場のリスク選好度を測る羅針盤であり、必ずBTC価格の方向と組み合わせて4象限で読み解きます。","summaryBullets":["BTC.Dは暗号資産全体の時価総額に占めるビットコインの比率であり、リスクオン・リスクオフの資金移動を捉えます。","BTC.D単独では強気・弱気を判断できず、「BTC価格方向 × BTC.D方向」の4象限マトリクスで判定することが不可欠です。","典型的な資金循環は、BTC独走 → 大型アルト → 中小型アルト過熱 → リスクオフ回帰の4局面をたどります。","USDT・USDCなどステーブルコイン時価総額の急増は分母を膨らませ、アルト高騰なしにBTC.Dを押し下げる錯覚を生みます。"],"formula":{"label":"ビットコインドミナンス(BTC.D)計算式","expr":"BTC.D (%) = (ビットコイン時価総額 ÷ 暗号資産全体の時価総額) × 100","note":"例: BTC時価総額 $1.90T ÷ 全体 $3.25T × 100 = 58.46%（ステーブルコイン含有有無の確認が重要）"},"sections":[{"id":"what-is-btc-dominance","heading":"1. BTC.Dの基本概念と4段階レンジの読み方","paragraphs":["ビットコインドミナンス（BTC.D）は暗号資産市場全体に占めるBTCのシェアを示します。マクロ不安や下落局面では流動性の高いBTCへ資金が退避して上昇し、強気相場の後半ではより高いベータを求める資金がアルトコインへ流れて低下する傾向があります。"],"diagram":{"type":"gauge-zones","title":"ビットコインドミナンス(BTC.D) 4段階レンジゲージ","subtitle":"40%以下のアルト過熱圏から60%以上のBTC集中圏までのリスク選好スペクトル","value":58,"valueLabel":"BTC主導・機関相場の例 (58%)","zones":[{"range":"40% 以下","title":"アルト過熱・天井警戒","desc":"中小型アルトやミームまで投機資金が拡散。急落リスクが最も高い領域です。","tone":"red"},{"range":"40% ~ 50%","title":"アルトコイン拡散圏","desc":"主要レイヤー1やテーマ銘柄へ活発に資金が循環する局面です。","tone":"orange"},{"range":"50% ~ 60%","title":"BTC優位・均衡圏","desc":"現物ETFなど機関資金がBTCを中心に市場を牽引する健全な領域です。","tone":"blue"},{"range":"60% 以上","title":"BTC独走・防御圏","desc":"強気初動または下落局面の逃避先としてBTCが圧倒的優位を示す領域です。","tone":"green"}],"caption":"※現物ETF時代は機関資金が証券口座内のBTCに滞留しやすく、過去より下限が切り上がる傾向があります。"}},{"id":"capital-rotation-four-phases","heading":"2. 資金循環（ローテーション）の4局面","paragraphs":["市場資金は最も流動性が厚いBTCから入り、段階的に大型・中小型アルトへ波及します。ただし現物ETF経由の資金はオンチェーンアルトへ直接流れにくいため、第1局面（BTC独走）が過去より長期化しやすい点に留意が必要です。"],"diagram":{"type":"step-cards","title":"暗号資産市場の資金循環4局面","subtitle":"BTC主導からアルト過熱、リスクオフ回帰までの典型フロー","cols":4,"steps":[{"badge":"第1局面 · BTC独走","title":"BTC先行上昇","value":"BTC ↑ · BTC.D ↑","desc":"新規法定通貨とETF資金がBTCに集中し、アルトは対BTCで弱含みます。"},{"badge":"第2局面 · 大型アルト","title":"メジャー銘柄へ波及","value":"BTC横ばい · 大型 ↑","desc":"BTC高値圏での保ち合い中、利益確定資金が主要大型アルトへ移動します。"},{"badge":"第3局面 · 中小型過熱","title":"アルトシーズン","value":"BTC.D急落 · 高変動","desc":"個人FOMOが最高潮に達し中小型銘柄が急騰。最もリスク管理が重要です。"},{"badge":"第4局面 · リスクオフ","title":"BTC・現金へ回帰","value":"相場下落 · BTC.D反発","desc":"レバレッジ清算やマクロ悪化でアルトが急落し、資金がBTC・現金へ戻ります。"}],"caption":"現物ETF時代の資金構造により、全面高よりも選別的な循環が強まりやすい傾向があります。"}},{"id":"four-quadrant-matrix","heading":"3. BTC価格 × BTC.D 4象限シナリオマトリクス","paragraphs":["BTC.Dは比率指標であるため、必ずBTC価格のトレンドと組み合わせて判断します。BTC下落＋BTC.D上昇は強気ではなく、アルトコインの急落を伴うパニック的なリスクオフを意味します。"],"table":{"headers":["シナリオ象限","BTC価格","BTC.D","市場需給の解釈","ポートフォリオ対応"],"rows":[["第1象限 · BTC主導強気","上昇 (↑)","上昇 (↑)","機関・ETF資金がBTCに集中、アルト出遅れ","BTCコア比率を維持、拙速なアルト追随を回避"],["第2象限 · アルト循環","上昇/横ばい","下落 (↓)","BTC安定を土台にリスク選好が大型アルトへ波及","選別的な大型アルト配分と段階的利確ルール"],["第3象限 · パニック回避","下落 (↓)","上昇 (↑)","全面安の中でアルト売りが加速しBTCへ退避","アルト比率縮小、BTC・現金中心の防御へ切替"],["第4象限 · 弱気終盤/錯覚","下落 (↓)","下落 (↓)","一部アルトの逆行高またはステーブル増加錯覚","持続性が低くトレンド確認まで様子見"]]},"callout":{"tone":"info","title":"ETH/BTCとTOTAL3の併用確認","body":"本物のアルト循環かどうかは、ETH/BTCおよびBTC・ETH除外時価総額（TOTAL3）が同時に上昇転換しているかで裏付けられます。"}},{"id":"stablecoin-trap-and-rebalancing","heading":"4. ステーブルコイン分母の罠とリバランス原則","paragraphs":["USDT・USDCの時価総額が拡大すると分母が大きくなり、アルトコインが上がっていなくてもBTC.Dが下がって見えます。ステーブルコイン比率と併せて確認し、過熱局面ではアルト利益をBTCコアへ戻す規律が長期資産を守ります。"],"callout":{"tone":"warn","title":"新規トークン発行による分母拡大に注意","body":"新規銘柄の上場とステーブルコイン増加で全体時価総額は構造的に拡大するため、10年前の水準ではなく直近1〜2年のレンジで比較してください。"}}],"faqs":[{"q":"BTC.Dが60%を超えたら必ずアルトシーズンが来ますか？","a":"いいえ。弱気相場のリスクオフでも60%を超えます。BTC価格が安定し、BTC.Dが高値から明確に下降転換するまでは先走り禁物です。"},{"q":"現物ETFの影響でアルト循環のパターンは変わりましたか？","a":"はい。伝統証券口座に滞留するETF資金はオンチェーンアルトへ直接流れないため、BTC主導期が長くなり選別的な循環が強まっています。"},{"q":"恐怖・強欲指数とはどう組み合わせるのが効果的ですか？","a":"極度の恐怖（25以下）×BTC.D上昇は底値圏の防御パターン、極度の強欲（75以上）×BTC.D急落は過熱天井の警戒シグナルとして機能します。"},{"q":"SatsPulseでBTC.Dはどこで確認できますか？","a":"SatsPulseのメインダッシュボード上部でBTC価格・ドミナンス・恐怖強欲指数・キムチプレミアムを一覧表示しています。"}],"cta":{"title":"リアルタイムのBTCドミナンスと市場心理を一覧確認","desc":"SatsPulseメインダッシュボードでBTC価格・BTC.D・恐怖強欲指数・キムチプレミアムを同時にチェックできます。","btnLabel":"ライブダッシュボードを開く →"},"relatedCards":[{"tag":"ライブダッシュボード","title":"SatsPulse リアルタイムダッシュボード","desc":"BTC価格・ドミナンス・恐怖強欲・世界時価総額を一画面で確認","href":"/"},{"tag":"指標・心理","title":"恐怖・強欲指数の解釈と逆張り戦略","desc":"BTC.Dと併用する6大心理指標の活用法","href":"/guides/fear-greed-index-guide/"},{"tag":"バリュエーション","title":"米国ビットコイン現物ETF資金フロー","desc":"機関資金がBTCドミナンス下限を押し上げる構造","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"指標・心理","title":"Upbit vs Binance 価格・流動性構造","desc":"ローカル需給とグローバル価格発見の違いを比較","href":"/guides/upbit-vs-binance-liquidity/"}]},"zh":{"title":"比特币市占率(BTC.D)与山寨币资金轮动(Rotation)解读指南","shortTitle":"BTC 市占率与山寨资金轮动","description":"从 BTC.D 计算公式出发，系统拆解 4 阶段市占率区间、资金轮动 4 阶段、BTC 价格×BTC.D 四象限矩阵、稳定币市值分母陷阱及投资组合再平衡纪律。","categoryLabel":"指标与情绪","eyebrow":"SatsPulse 深度指南 #08","heroAlt":"展示比特币市占率(BTC.D)仪表盘及资金从 BTC 向大盘与中小盘山寨币轮动路径的 SatsPulse 插画","heroCaption":"比特币市占率是加密市场风险偏好的指南针，必须与比特币价格方向结合成四象限共同判读。","summaryBullets":["比特币市占率（BTC.D）衡量 BTC 占整个加密市场总市值的百分比，直观反映风险偏好与避险资金流向。","单看 BTC.D 涨跌无法区分牛熊，必须结合 [BTC 价格方向 × BTC.D 方向] 的四象限矩阵进行解读。","经典资金轮动遵循：BTC 独涨 → 大盘山寨扩散 → 中小山寨过热 → 避险回流 BTC 与现金四个阶段。","USDT、USDC 等稳定币增发会扩大总市值分母，可能在并无山寨牛市时人为拉低 BTC.D。"],"formula":{"label":"比特币市占率(BTC.D)核心公式","expr":"BTC.D (%) = (比特币总市值 ÷ 加密市场总市值) × 100","note":"示例：$1.90T BTC ÷ $3.25T 加密总市值 × 100 = 58.46%（需确认分母是否包含稳定币）"},"sections":[{"id":"what-is-btc-dominance","heading":"1. BTC.D 核心逻辑与四阶段区间判读","paragraphs":["BTC.D 反映市场资金更偏好高流动性核心资产（BTC）还是高弹性投机标的（山寨币）。宏观承压或熊市初期，资金回流 BTC 推升 BTC.D；牛市中后期比特币企稳后，获利盘往往外溢至主流及中小山寨币，带动 BTC.D 回落。"],"diagram":{"type":"gauge-zones","title":"比特币市占率(BTC.D) 四阶段风险偏好仪表盘","subtitle":"从 ≤40% 山寨过热区到 60%+ BTC 防御主导区的完整光谱","value":58,"valueLabel":"BTC 机构主导示例 (58%)","zones":[{"range":"40% 以下","title":"极端山寨过热","desc":"投机情绪扩散至中小盘与 Meme 币，历史上常临近周期见顶与大幅回撤。","tone":"red"},{"range":"40% – 50%","title":"山寨扩散区间","desc":"流动性向以太坊等主流公链与核心赛道活跃轮动。","tone":"orange"},{"range":"50% – 60%","title":"BTC 主导均衡区","desc":"现货 ETF 等机构资金率先夯实 BTC 底座的健康主导阶段。","tone":"blue"},{"range":"60% 以上","title":"BTC 独秀 / 避险区","desc":"牛市极初期或熊市避险期，BTC 相对山寨币保持压倒性强势。","tone":"green"}],"caption":"※ 现货 ETF 时代机构资金沉淀在传统券商账户中，BTC.D 中枢可能高于历史周期。"}},{"id":"capital-rotation-four-phases","heading":"2. 加密市场资金轮动四阶段机制","paragraphs":["增量资金通常从流动性最深的比特币进入，再逐级向下传导。但现货 ETF 资金停留在传统金融体系内无法直接切换至链上山寨币，因此第 1 阶段（BTC 独涨）往往比以往更持久。"],"diagram":{"type":"step-cards","title":"加密资金轮动（Rotation）四阶段路径","subtitle":"从 BTC 领涨到山寨过热再到避险回流的典型演进","cols":4,"steps":[{"badge":"第1阶段 · BTC独涨","title":"比特币率先领涨","value":"BTC ↑ · BTC.D ↑","desc":"新增法币与 ETF 买盘集中流入 BTC，山寨币相对汇率走弱。"},{"badge":"第2阶段 · 主流大盘","title":"大盘公链承接轮动","value":"BTC横盘 · 主流 ↑","desc":"BTC 高位盘整期间，风险偏好外溢至以太坊等头部资产。"},{"badge":"第3阶段 · 中小过热","title":"全面山寨季与高波动","value":"BTC.D 急跌 · FOMO","desc":"散户情绪沸腾，中小盘短期暴涨，最需严守止盈与风控。"},{"badge":"第4阶段 · 避险回流","title":"资金退守 BTC 与现金","value":"大盘下跌 · BTC.D 反弹","desc":"宏观冲击或杠杆清算触发山寨急跌，资金迅速撤回 BTC。"}],"caption":"在 ETF 结构下，全面普涨的概率下降，具备流动性与基本面的头部标的更易获得轮动青睐。"}},{"id":"four-quadrant-matrix","heading":"3. BTC 价格 × BTC.D 四象限情景矩阵","paragraphs":["由于 BTC.D 是比值指标，上升既可能代表健康的 BTC 主升浪，也可能代表山寨币暴跌引发的避险恐慌。务必按下表四象限交叉判定。"],"table":{"headers":["情景象限","BTC 价格","BTC.D 方向","市场供需解读","仓位应对原则"],"rows":[["第一象限 · BTC 主导牛市","上涨 (↑)","上涨 (↑)","增量与 ETF 资金集中买入 BTC，山寨跑输","坚守 BTC 核心仓位，切忌过早追高弱势山寨"],["第二象限 · 山寨轮动季","上涨/横盘","下跌 (↓)","BTC 企稳托底，风险偏好向主流山寨扩散","精选大盘标的参与，预设分批止盈线"],["第三象限 · 恐慌避险期","下跌 (↓)","上涨 (↑)","全市场普跌且山寨跌幅远大于 BTC","果断降低高弹性仓位，退守 BTC 与现金"],["第四象限 · 分化/熊末错觉","下跌 (↓)","下跌 (↓)","局部山寨抗跌或稳定币增发稀释分母","持续性弱，先核查稳定币占比再做决策"]]},"callout":{"tone":"info","title":"结合 ETH/BTC 与 TOTAL3 交叉验证","body":"判断轮动真伪时，建议同步观察 ETH/BTC 汇率以及剔除 BTC/ETH 后的总市值（TOTAL3）是否同步突破上行。"}},{"id":"stablecoin-trap-and-rebalancing","heading":"4. 稳定币分母陷阱与组合再平衡纪律","paragraphs":["USDT 与 USDC 市值被计入加密总市值分母，当稳定币大规模增发时，即便山寨币毫无起色也会使 BTC.D 下降。长期投资者宜维持 70%–90% BTC 核心底仓，并在 BTC.D 跌入过热低位时将山寨超额收益分批转回 BTC 或现金。"],"callout":{"tone":"warn","title":"警惕分母长期扩容带来的历史不可比性","body":"新币持续发行与稳定币扩容会系统性做大分母，应以近 1–2 年区间而非 2017 年极值作为 BTC.D 参照。"}}],"faqs":[{"q":"BTC.D 突破 60% 就意味着山寨季马上到来吗？","a":"不一定。熊市避险或 ETF 单边吸筹同样会推高 BTC.D 超过 60%。需待 BTC 企稳且 BTC.D 明确高位拐头下行后，再确认轮动信号。"},{"q":"美国现货 ETF 是否改变了传统的山寨轮动节奏？","a":"是的。传统券商账户中的 ETF 资金难以直接流向链上小盘山寨币，导致 BTC 主导周期拉长、山寨行情更趋分化。"},{"q":"BTC.D 如何与恐惧贪婪指数配合使用？","a":"极度恐惧（\u003c25）叠加 BTC.D 走高常对应防御筑底；极度贪婪（\u003e75）叠加 BTC.D 急跌则往往预警阶段性过热见顶。"},{"q":"在 SatsPulse 哪里可以查看实时 BTC 市占率？","a":"在 SatsPulse 首页实时仪表盘顶部即可同屏查看 BTC 价格、市占率（BTC.D）、恐惧贪婪指数与泡菜溢价。"}],"cta":{"title":"在 SatsPulse 仪表盘实时追踪 BTC 市占率与市场情绪","desc":"同屏监测比特币价格、BTC.D、恐惧贪婪指数与实时泡菜溢价，把握资金轮动节奏。","btnLabel":"打开实时仪表盘 →"},"relatedCards":[{"tag":"实时仪表盘","title":"SatsPulse 比特币实时仪表盘","desc":"同屏查看 BTC 价格、市占率、恐惧贪婪与全球市值","href":"/"},{"tag":"指标与情绪","title":"恐惧贪婪指数解读与逆向策略","desc":"结合 BTC.D 运用六大情绪维度进行仓位管理","href":"/guides/fear-greed-index-guide/"},{"tag":"估值分析","title":"美国比特币现货 ETF 资金流向","desc":"解析机构资金抬升 BTC 市占率中枢的结构动因","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"指标与情绪","title":"Upbit vs Binance 价格与流动性","desc":"对比韩国本土散户与全球美元定价结构差异","href":"/guides/upbit-vs-binance-liquidity/"}]}}};
 
     function gdEsc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
@@ -868,49 +2224,6 @@
       if (!Number.isFinite(v)) return min;
       return Math.max(min, Math.min(max, v));
     }
-
-    function gdGetTheme() {
-      const attr = document.documentElement.getAttribute('data-theme');
-      if (attr === 'light' || attr === 'dark') return attr;
-      try {
-        return localStorage.getItem('sp_theme') === 'light' ? 'light' : 'dark';
-      } catch (e) {
-        return 'light';
-      }
-    }
-
-    function syncGuideThemeImages() {
-      const isLight = gdGetTheme() === 'light';
-      document.querySelectorAll('.gd-theme-img').forEach((img) => {
-        const target = isLight
-          ? (img.getAttribute('data-src-light') || img.getAttribute('data-src-dark'))
-          : (img.getAttribute('data-src-dark') || img.getAttribute('data-src-light'));
-        if (target && img.getAttribute('src') !== target) {
-          img.setAttribute('src', target);
-        }
-      });
-    }
-
-    (function bindGuideThemeSync() {
-      syncGuideThemeImages();
-      if (typeof MutationObserver !== 'undefined') {
-        const obs = new MutationObserver((muts) => {
-          for (let i = 0; i < muts.length; i++) {
-            if (muts[i].attributeName === 'data-theme') {
-              syncGuideThemeImages();
-              break;
-            }
-          }
-        });
-        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      }
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-          setTimeout(syncGuideThemeImages, 0);
-        });
-      }
-    })();
 
     function gdRenderDiagram(diagram) {
       if (!diagram || !diagram.type) return '';
@@ -1033,15 +2346,13 @@
           grid.innerHTML = '<div class="gd-empty">' + gdEsc(ui.emptyFilter || '') + '</div>';
           return;
         }
-        const isLight = gdGetTheme() === 'light';
-        grid.innerHTML = items.map((g) => {
+        grid.innerHTML = items.map((g, idx) => {
           const loc = (g.i18n && (g.i18n[lang] || g.i18n.ko)) || {};
           const readText = (ui.readMinTpl || '{m} min').replace('{m}', String(g.readMinutes || 5));
-          const darkSrc = g.heroImage;
-          const lightSrc = g.heroImageLight || g.heroImage;
-          const activeSrc = isLight ? lightSrc : darkSrc;
+          const thumbSrc = g.thumbImage || g.heroImage;
+          const loadAttr = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
           return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/">'
-            + '<div class="gd-hub-thumb"><img class="gd-theme-img" src="' + gdEsc(activeSrc) + '" data-src-dark="' + gdEsc(darkSrc) + '" data-src-light="' + gdEsc(lightSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
+            + '<div class="gd-hub-thumb"><img src="' + gdEsc(thumbSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="800" height="450" ' + loadAttr + ' decoding="async" /></div>'
             + '<div class="gd-hub-body"><div>'
             + '<div class="gd-hub-meta"><span class="pill ' + gdEsc(g.pillClass || 'pill-orange') + '">' + gdEsc(loc.categoryLabel || '') + '</span>'
             + '<span class="gd-hub-read">' + gdEsc(readText) + '</span></div>'
@@ -1052,7 +2363,6 @@
             + '<span class="gd-card-cta">' + gdEsc(ui.readCta || '읽기 →') + '</span>'
             + '</div></div></a>';
         }).join('');
-        syncGuideThemeImages();
       }
 
       function applyGuideHubLang(lang) {
@@ -1077,6 +2387,42 @@
       });
       applyGuideHubLang(curLang);
     } else if (GD_PAYLOAD.mode === 'article') {
+      let tocObserver = null;
+
+      function setActiveTocLink(id) {
+        if (!id) return;
+        document.querySelectorAll('#gd-aside-toc-list .gd-aside-link').forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('data-toc-id') === id);
+        });
+      }
+
+      function initTocObserver() {
+        if (tocObserver) {
+          tocObserver.disconnect();
+          tocObserver = null;
+        }
+        if (typeof IntersectionObserver === 'undefined') return;
+        const targets = [];
+        document.querySelectorAll('#gd-sections > section[id], #faq').forEach((el) => {
+          if (el.id && el.id !== 'gd-simulator') targets.push(el);
+        });
+        if (!targets.length) return;
+        tocObserver = new IntersectionObserver((entries) => {
+          let best = null;
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              if (!best || entries[i].boundingClientRect.top < best.boundingClientRect.top) {
+                best = entries[i];
+              }
+            }
+          }
+          if (best && best.target && best.target.id) {
+            setActiveTocLink(best.target.id);
+          }
+        }, { rootMargin: '-88px 0px -55% 0px', threshold: 0.05 });
+        targets.forEach((el) => tocObserver.observe(el));
+      }
+
       function applyGuideArticleLang(lang) {
         const i18nMap = GD_PAYLOAD.i18n || {};
         if (!i18nMap[lang]) lang = 'ko';
@@ -1126,6 +2472,15 @@
           )).join('');
         }
 
+        const asideToc = document.getElementById('gd-aside-toc-list');
+        if (asideToc && Array.isArray(loc.sections)) {
+          asideToc.innerHTML = loc.sections.map((s, idx) => (
+            '<li><a class="gd-aside-link' + (idx === 0 ? ' active' : '') + '" href="#' + gdEsc(s.id) + '" data-toc-id="' + gdEsc(s.id) + '">' + gdEsc(s.heading) + '</a></li>'
+          )).join('') + (Array.isArray(loc.faqs) && loc.faqs.length
+            ? '<li><a class="gd-aside-link" href="#faq" data-toc-id="faq">' + gdEsc(ui.faqH || 'FAQ') + '</a></li>'
+            : '');
+        }
+
         if (loc.formula) {
           setText('gd-formula-label', loc.formula.label);
           setText('gd-formula-expr', loc.formula.expr);
@@ -1136,9 +2491,10 @@
           }
         }
 
+        const simCfg = GD_PAYLOAD.simulator || null;
         const secWrap = document.getElementById('gd-sections');
         if (secWrap && Array.isArray(loc.sections)) {
-          secWrap.innerHTML = loc.sections.map((sec) => {
+          secWrap.innerHTML = loc.sections.map((sec, idx) => {
             const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdEsc(p) + '</p>').join('');
             const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
               ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('') + '</ul>'
@@ -1148,7 +2504,7 @@
               tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
                 + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
                 + '</tr></thead><tbody>'
-                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
+                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td' + (String(c).indexOf('\n') !== -1 ? ' class="is-preline"' : '') + '>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
                 + '</tbody></table></div>'
                 + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
             }
@@ -1158,15 +2514,25 @@
                 + '<div class="gd-callout-title">' + gdEsc(sec.callout.title) + '</div>'
                 + '<p>' + gdEsc(sec.callout.body) + '</p></div>'
               : '';
-            return '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
+            const secHtml = '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
               + '<h2>' + gdEsc(sec.heading) + '</h2>' + pHtml + bHtml + tHtml + dHtml + cHtml + '</section>';
+            const simHtml = simCfg && simCfg.id && simCfg.afterSectionIndex === idx
+              ? '<section class="card gd-section gd-sim-card" id="gd-simulator" data-sim-id="' + gdEsc(simCfg.id) + '" style="scroll-margin-top:84px;"></section>'
+              : '';
+            return secHtml + simHtml;
           }).join('');
+        }
+
+        if (simCfg && simCfg.id && window.SatsPulseGuideSims && typeof window.SatsPulseGuideSims.mountAll === 'function') {
+          window.SatsPulseGuideSims.mountAll(lang);
         }
 
         if (loc.cta) {
           setText('gd-cta-title', loc.cta.title);
           setText('gd-cta-desc', loc.cta.desc);
           setText('gd-cta-btn', loc.cta.btnLabel);
+          setText('gd-aside-cta-title', loc.cta.title);
+          setText('gd-aside-cta-btn', loc.cta.btnLabel);
         }
 
         const faqWrap = document.getElementById('gd-faq-list');
@@ -1189,6 +2555,8 @@
             + '<span class="kp-link-arrow" aria-hidden="true">→</span></a>'
           )).join('');
         }
+
+        initTocObserver();
       }
 
       document.querySelectorAll('.lang-btn').forEach((b) => {

@@ -12,49 +12,6 @@
       return Math.max(min, Math.min(max, v));
     }
 
-    function gdGetTheme() {
-      const attr = document.documentElement.getAttribute('data-theme');
-      if (attr === 'light' || attr === 'dark') return attr;
-      try {
-        return localStorage.getItem('sp_theme') === 'light' ? 'light' : 'dark';
-      } catch (e) {
-        return 'light';
-      }
-    }
-
-    function syncGuideThemeImages() {
-      const isLight = gdGetTheme() === 'light';
-      document.querySelectorAll('.gd-theme-img').forEach((img) => {
-        const target = isLight
-          ? (img.getAttribute('data-src-light') || img.getAttribute('data-src-dark'))
-          : (img.getAttribute('data-src-dark') || img.getAttribute('data-src-light'));
-        if (target && img.getAttribute('src') !== target) {
-          img.setAttribute('src', target);
-        }
-      });
-    }
-
-    (function bindGuideThemeSync() {
-      syncGuideThemeImages();
-      if (typeof MutationObserver !== 'undefined') {
-        const obs = new MutationObserver((muts) => {
-          for (let i = 0; i < muts.length; i++) {
-            if (muts[i].attributeName === 'data-theme') {
-              syncGuideThemeImages();
-              break;
-            }
-          }
-        });
-        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      }
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-          setTimeout(syncGuideThemeImages, 0);
-        });
-      }
-    })();
-
     function gdRenderDiagram(diagram) {
       if (!diagram || !diagram.type) return '';
       const headHtml = '<div class="gd-diagram-head"><h3 class="gd-diagram-title">' + gdEsc(diagram.title || '') + '</h3>'
@@ -176,15 +133,13 @@
           grid.innerHTML = '<div class="gd-empty">' + gdEsc(ui.emptyFilter || '') + '</div>';
           return;
         }
-        const isLight = gdGetTheme() === 'light';
-        grid.innerHTML = items.map((g) => {
+        grid.innerHTML = items.map((g, idx) => {
           const loc = (g.i18n && (g.i18n[lang] || g.i18n.ko)) || {};
           const readText = (ui.readMinTpl || '{m} min').replace('{m}', String(g.readMinutes || 5));
-          const darkSrc = g.heroImage;
-          const lightSrc = g.heroImageLight || g.heroImage;
-          const activeSrc = isLight ? lightSrc : darkSrc;
+          const thumbSrc = g.thumbImage || g.heroImage;
+          const loadAttr = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
           return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/">'
-            + '<div class="gd-hub-thumb"><img class="gd-theme-img" src="' + gdEsc(activeSrc) + '" data-src-dark="' + gdEsc(darkSrc) + '" data-src-light="' + gdEsc(lightSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
+            + '<div class="gd-hub-thumb"><img src="' + gdEsc(thumbSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="800" height="450" ' + loadAttr + ' decoding="async" /></div>'
             + '<div class="gd-hub-body"><div>'
             + '<div class="gd-hub-meta"><span class="pill ' + gdEsc(g.pillClass || 'pill-orange') + '">' + gdEsc(loc.categoryLabel || '') + '</span>'
             + '<span class="gd-hub-read">' + gdEsc(readText) + '</span></div>'
@@ -195,7 +150,6 @@
             + '<span class="gd-card-cta">' + gdEsc(ui.readCta || '읽기 →') + '</span>'
             + '</div></div></a>';
         }).join('');
-        syncGuideThemeImages();
       }
 
       function applyGuideHubLang(lang) {
@@ -220,6 +174,42 @@
       });
       applyGuideHubLang(curLang);
     } else if (GD_PAYLOAD.mode === 'article') {
+      let tocObserver = null;
+
+      function setActiveTocLink(id) {
+        if (!id) return;
+        document.querySelectorAll('#gd-aside-toc-list .gd-aside-link').forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('data-toc-id') === id);
+        });
+      }
+
+      function initTocObserver() {
+        if (tocObserver) {
+          tocObserver.disconnect();
+          tocObserver = null;
+        }
+        if (typeof IntersectionObserver === 'undefined') return;
+        const targets = [];
+        document.querySelectorAll('#gd-sections > section[id], #faq').forEach((el) => {
+          if (el.id && el.id !== 'gd-simulator') targets.push(el);
+        });
+        if (!targets.length) return;
+        tocObserver = new IntersectionObserver((entries) => {
+          let best = null;
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              if (!best || entries[i].boundingClientRect.top < best.boundingClientRect.top) {
+                best = entries[i];
+              }
+            }
+          }
+          if (best && best.target && best.target.id) {
+            setActiveTocLink(best.target.id);
+          }
+        }, { rootMargin: '-88px 0px -55% 0px', threshold: 0.05 });
+        targets.forEach((el) => tocObserver.observe(el));
+      }
+
       function applyGuideArticleLang(lang) {
         const i18nMap = GD_PAYLOAD.i18n || {};
         if (!i18nMap[lang]) lang = 'ko';
@@ -269,6 +259,15 @@
           )).join('');
         }
 
+        const asideToc = document.getElementById('gd-aside-toc-list');
+        if (asideToc && Array.isArray(loc.sections)) {
+          asideToc.innerHTML = loc.sections.map((s, idx) => (
+            '<li><a class="gd-aside-link' + (idx === 0 ? ' active' : '') + '" href="#' + gdEsc(s.id) + '" data-toc-id="' + gdEsc(s.id) + '">' + gdEsc(s.heading) + '</a></li>'
+          )).join('') + (Array.isArray(loc.faqs) && loc.faqs.length
+            ? '<li><a class="gd-aside-link" href="#faq" data-toc-id="faq">' + gdEsc(ui.faqH || 'FAQ') + '</a></li>'
+            : '');
+        }
+
         if (loc.formula) {
           setText('gd-formula-label', loc.formula.label);
           setText('gd-formula-expr', loc.formula.expr);
@@ -279,9 +278,10 @@
           }
         }
 
+        const simCfg = GD_PAYLOAD.simulator || null;
         const secWrap = document.getElementById('gd-sections');
         if (secWrap && Array.isArray(loc.sections)) {
-          secWrap.innerHTML = loc.sections.map((sec) => {
+          secWrap.innerHTML = loc.sections.map((sec, idx) => {
             const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdEsc(p) + '</p>').join('');
             const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
               ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('') + '</ul>'
@@ -291,7 +291,7 @@
               tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
                 + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
                 + '</tr></thead><tbody>'
-                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
+                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td' + (String(c).indexOf('\n') !== -1 ? ' class="is-preline"' : '') + '>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
                 + '</tbody></table></div>'
                 + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
             }
@@ -301,15 +301,25 @@
                 + '<div class="gd-callout-title">' + gdEsc(sec.callout.title) + '</div>'
                 + '<p>' + gdEsc(sec.callout.body) + '</p></div>'
               : '';
-            return '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
+            const secHtml = '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
               + '<h2>' + gdEsc(sec.heading) + '</h2>' + pHtml + bHtml + tHtml + dHtml + cHtml + '</section>';
+            const simHtml = simCfg && simCfg.id && simCfg.afterSectionIndex === idx
+              ? '<section class="card gd-section gd-sim-card" id="gd-simulator" data-sim-id="' + gdEsc(simCfg.id) + '" style="scroll-margin-top:84px;"></section>'
+              : '';
+            return secHtml + simHtml;
           }).join('');
+        }
+
+        if (simCfg && simCfg.id && window.SatsPulseGuideSims && typeof window.SatsPulseGuideSims.mountAll === 'function') {
+          window.SatsPulseGuideSims.mountAll(lang);
         }
 
         if (loc.cta) {
           setText('gd-cta-title', loc.cta.title);
           setText('gd-cta-desc', loc.cta.desc);
           setText('gd-cta-btn', loc.cta.btnLabel);
+          setText('gd-aside-cta-title', loc.cta.title);
+          setText('gd-aside-cta-btn', loc.cta.btnLabel);
         }
 
         const faqWrap = document.getElementById('gd-faq-list');
@@ -332,6 +342,8 @@
             + '<span class="kp-link-arrow" aria-hidden="true">→</span></a>'
           )).join('');
         }
+
+        initTocObserver();
       }
 
       document.querySelectorAll('.lang-btn').forEach((b) => {

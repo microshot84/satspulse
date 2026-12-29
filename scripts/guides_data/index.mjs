@@ -116,7 +116,7 @@ import { guide15MddRiskRebalancing } from './guide_15_mdd_risk_rebalancing.mjs';
  * @property {string} updatedAt - ISO date string (YYYY-MM-DD)
  * @property {number} readMinutes - Estimated reading time in minutes
  * @property {string} heroImage - Root-relative dark WebP path (e.g. "/assets/guides/guide-01-kimchi-premium.webp")
- * @property {string} [heroImageLight] - Root-relative light WebP path (e.g. "/assets/guides/guide-01-kimchi-premium-light.webp")
+ * @property {{id:string, afterSectionIndex:number}} [simulator] - Optional official interactive simulator config
  * @property {{href:string, badgeKey?:string}} relatedTool - Primary tool link for CTA banner
  * @property {Array<{href:string}>} [relatedLinks] - Optional metadata reference list
  * @property {{ko:GuideLocaleContent, en:GuideLocaleContent, ja:GuideLocaleContent, zh:GuideLocaleContent}} i18n

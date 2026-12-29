@@ -9,7 +9,6 @@ export const guide11SelfCustody = {
   updatedAt: '2026-12-29',
   readMinutes: 9,
   heroImage: '/assets/guides/guide-11-self-custody.webp',
-  heroImageLight: '/assets/guides/guide-11-self-custody-light.webp',
   relatedTool: { href: '/tools/sats/' },
   i18n: {
     ko: {
