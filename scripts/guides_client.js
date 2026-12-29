@@ -1,0 +1,292 @@
+    const GD_PAYLOAD = __GUIDES_PAYLOAD__;
+
+    function gdEsc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function gdClamp(n, min, max) {
+      const v = Number(n);
+      if (!Number.isFinite(v)) return min;
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function gdRenderDiagram(diagram) {
+      if (!diagram || !diagram.type) return '';
+      const headHtml = '<div class="gd-diagram-head"><h3 class="gd-diagram-title">' + gdEsc(diagram.title || '') + '</h3>'
+        + (diagram.subtitle ? '<p class="gd-diagram-sub">' + gdEsc(diagram.subtitle) + '</p>' : '')
+        + '</div>';
+      const capHtml = diagram.caption ? '<p class="gd-diagram-caption">' + gdEsc(diagram.caption) + '</p>' : '';
+      let inner = '';
+
+      if (diagram.type === 'semantic-bars') {
+        const items = Array.isArray(diagram.items) ? diagram.items : [];
+        inner = '<div class="gd-bars">' + items.map((it) => {
+          const pct = gdClamp(it.pct, 0, 100);
+          const colorCls = it.colorClass || 'sem-btc';
+          return '<div class="gd-bar-row">'
+            + '<div class="gd-bar-head"><span>' + gdEsc(it.label) + '</span>'
+            + '<span class="gd-bar-meta">'
+            + (it.badge ? '<span class="gd-bar-badge">' + gdEsc(it.badge) + '</span>' : '')
+            + '<span>' + gdEsc(it.value) + '</span></span></div>'
+            + '<div class="gd-bar-track"><div class="gd-bar-fill ' + gdEsc(colorCls) + '" style="width:' + pct + '%;"></div></div>'
+            + '</div>';
+        }).join('') + '</div>';
+      } else if (diagram.type === 'stacked-bar') {
+        const segs = Array.isArray(diagram.segments) ? diagram.segments : [];
+        const barHtml = '<div class="gd-stack-bar" role="img" aria-label="' + gdEsc(diagram.title || '') + '">'
+          + segs.map((seg) => {
+            const pct = gdClamp(seg.pct, 0, 100);
+            const colorCls = seg.colorClass || 'sem-btc';
+            return '<div class="gd-stack-seg ' + gdEsc(colorCls) + '" style="width:' + pct + '%;" title="' + gdEsc(seg.label + ' ' + seg.value) + '"></div>';
+          }).join('') + '</div>';
+        const legendHtml = '<div class="gd-stack-legend">' + segs.map((seg) => {
+          const colorCls = seg.colorClass || 'sem-btc';
+          return '<div class="gd-legend-item"><span class="gd-legend-left">'
+            + '<span class="gd-swatch ' + gdEsc(colorCls) + '" aria-hidden="true"></span>'
+            + '<span>' + gdEsc(seg.label) + '</span></span>'
+            + '<span class="gd-legend-val">' + gdEsc(seg.value) + '</span></div>';
+        }).join('') + '</div>';
+        inner = barHtml + legendHtml;
+      } else if (diagram.type === 'gauge-zones') {
+        const val = gdClamp(diagram.value, 0, 100);
+        const theta = Math.PI * (1 - val / 100);
+        const dotX = (120 + 88 * Math.cos(theta)).toFixed(1);
+        const dotY = (112 - 88 * Math.sin(theta)).toFixed(1);
+        const tipX = (120 + 66 * Math.cos(theta)).toFixed(1);
+        const tipY = (112 - 66 * Math.sin(theta)).toFixed(1);
+        const gradId = 'gd-gauge-grad-' + Math.round(val);
+        const svgHtml = '<div class="gd-gauge-wrap">'
+          + '<svg class="gd-gauge-svg" viewBox="0 0 240 130" role="img" aria-label="' + gdEsc((diagram.title || '') + ': ' + val) + '">'
+          + '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="0%">'
+          + '<stop offset="0%" stop-color="#E11D48"/>'
+          + '<stop offset="35%" stop-color="#F7931A"/>'
+          + '<stop offset="68%" stop-color="#0284C7"/>'
+          + '<stop offset="100%" stop-color="#059669"/>'
+          + '</linearGradient></defs>'
+          + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>'
+          + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="url(#' + gradId + ')" stroke-width="14" stroke-linecap="round" opacity="0.92"/>'
+          + '<line x1="120" y1="112" x2="' + tipX + '" y2="' + tipY + '" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>'
+          + '<circle cx="120" cy="112" r="6" fill="var(--text)"/>'
+          + '<circle cx="' + dotX + '" cy="' + dotY + '" r="7" fill="#F7931A" stroke="var(--bg-card)" stroke-width="2.5"/>'
+          + '</svg>'
+          + '<div class="gd-gauge-readout"><span class="gd-gauge-val">' + gdEsc(String(val)) + '</span>'
+          + (diagram.valueLabel ? '<span class="gd-gauge-label">' + gdEsc(diagram.valueLabel) + '</span>' : '')
+          + '</div></div>';
+        const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
+        const zonesHtml = '<div class="gd-gauge-zones">' + zones.map((z) => {
+          const tone = z.tone ? 'is-' + z.tone : 'is-orange';
+          return '<div class="gd-zone-card ' + gdEsc(tone) + '">'
+            + '<div class="gd-zone-head"><span>' + gdEsc(z.title) + '</span><span class="gd-zone-range">' + gdEsc(z.range) + '</span></div>'
+            + '<p class="gd-zone-desc">' + gdEsc(z.desc) + '</p></div>';
+        }).join('') + '</div>';
+        inner = svgHtml + zonesHtml;
+      } else if (diagram.type === 'step-cards') {
+        const steps = Array.isArray(diagram.steps) ? diagram.steps : [];
+        const colsCls = diagram.cols === 4 ? ' is-cols-4' : (diagram.cols === 2 ? ' is-cols-2' : '');
+        inner = '<div class="gd-steps-grid' + colsCls + '">' + steps.map((st) => {
+          return '<div class="gd-step-card">'
+            + (st.badge ? '<span class="gd-step-badge">' + gdEsc(st.badge) + '</span>' : '')
+            + '<h4 class="gd-step-title">' + gdEsc(st.title) + '</h4>'
+            + (st.value ? '<div class="gd-step-val">' + gdEsc(st.value) + '</div>' : '')
+            + '<p class="gd-step-desc">' + gdEsc(st.desc) + '</p>'
+            + '</div>';
+        }).join('') + '</div>';
+      }
+
+      return '<div class="gd-diagram-box">' + headHtml + inner + capHtml + '</div>';
+    }
+
+    if (GD_PAYLOAD.mode === 'hub') {
+      let activeFilter = 'all';
+
+      function renderHubCards(lang) {
+        const ui = (GD_PAYLOAD.ui && (GD_PAYLOAD.ui[lang] || GD_PAYLOAD.ui.ko)) || {};
+        const filters = GD_PAYLOAD.filters || [];
+        const filterObj = filters.find((f) => f.id === activeFilter) || filters[0];
+        const allowedCats = filterObj ? filterObj.categories : [];
+        const items = (GD_PAYLOAD.guides || []).filter((g) => activeFilter === 'all' || allowedCats.includes(g.category));
+
+        const filterRow = document.getElementById('gd-filters');
+        if (filterRow) {
+          filterRow.innerHTML = filters.map((f) => {
+            const cnt = f.id === 'all'
+              ? (GD_PAYLOAD.guides || []).length
+              : (GD_PAYLOAD.guides || []).filter((g) => f.categories.includes(g.category)).length;
+            const isAct = f.id === activeFilter;
+            const lbl = (f.label && (f.label[lang] || f.label.ko)) || f.id;
+            return '<button type="button" class="gd-filter-btn' + (isAct ? ' active' : '') + '" data-filter="' + gdEsc(f.id) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">'
+              + '<span>' + gdEsc(lbl) + '</span><span class="gd-filter-count">' + cnt + '</span></button>';
+          }).join('');
+          filterRow.querySelectorAll('.gd-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeFilter = btn.getAttribute('data-filter') || 'all';
+              renderHubCards(curLang);
+            });
+          });
+        }
+
+        const grid = document.getElementById('gd-hub-grid');
+        if (!grid) return;
+        if (!items.length) {
+          grid.innerHTML = '<div class="gd-empty">' + gdEsc(ui.emptyFilter || '') + '</div>';
+          return;
+        }
+        grid.innerHTML = items.map((g) => {
+          const loc = (g.i18n && (g.i18n[lang] || g.i18n.ko)) || {};
+          const readText = (ui.readMinTpl || '{m} min').replace('{m}', String(g.readMinutes || 5));
+          return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/">'
+            + '<div class="gd-hub-thumb"><img src="' + gdEsc(g.heroImage) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
+            + '<div class="gd-hub-body"><div>'
+            + '<div class="gd-hub-meta"><span class="pill ' + gdEsc(g.pillClass || 'pill-orange') + '">' + gdEsc(loc.categoryLabel || '') + '</span>'
+            + '<span class="gd-hub-read">' + gdEsc(readText) + '</span></div>'
+            + '<h2 class="gd-hub-title">' + gdEsc(loc.title || '') + '</h2>'
+            + '<p class="gd-hub-desc">' + gdEsc(loc.description || '') + '</p>'
+            + '</div><div class="gd-hub-foot">'
+            + '<span class="gd-hub-date">' + gdEsc(g.updatedAt || g.publishedAt || '') + '</span>'
+            + '<span class="gd-card-cta">' + gdEsc(ui.readCta || '읽기 →') + '</span>'
+            + '</div></div></a>';
+        }).join('');
+      }
+
+      function applyGuideHubLang(lang) {
+        if (!GD_PAYLOAD.ui || !GD_PAYLOAD.ui[lang]) lang = 'ko';
+        curLang = lang;
+        document.documentElement.lang = lang;
+        safeSet('sp_lang', lang);
+        syncShellNav(lang);
+        const ui = GD_PAYLOAD.ui[lang] || GD_PAYLOAD.ui.ko;
+        document.querySelectorAll('[data-gd-ui]').forEach((el) => {
+          const k = el.getAttribute('data-gd-ui');
+          if (ui[k] != null) el.textContent = ui[k];
+        });
+        if (ui.pageTitle) document.title = ui.pageTitle;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && ui.pageDesc) metaDesc.setAttribute('content', ui.pageDesc);
+        renderHubCards(lang);
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.addEventListener('click', () => applyGuideHubLang(b.getAttribute('data-lang')));
+      });
+      applyGuideHubLang(curLang);
+    } else if (GD_PAYLOAD.mode === 'article') {
+      function applyGuideArticleLang(lang) {
+        const i18nMap = GD_PAYLOAD.i18n || {};
+        if (!i18nMap[lang]) lang = 'ko';
+        curLang = lang;
+        document.documentElement.lang = lang;
+        safeSet('sp_lang', lang);
+        syncShellNav(lang);
+
+        const ui = (GD_PAYLOAD.ui && (GD_PAYLOAD.ui[lang] || GD_PAYLOAD.ui.ko)) || {};
+        const loc = i18nMap[lang] || i18nMap.ko;
+        if (!loc) return;
+
+        document.querySelectorAll('[data-gd-ui]').forEach((el) => {
+          const k = el.getAttribute('data-gd-ui');
+          if (ui[k] != null) el.textContent = ui[k];
+        });
+
+        document.title = loc.title + ' | SatsPulse';
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && loc.description) metaDesc.setAttribute('content', loc.description);
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val != null) el.textContent = val;
+        };
+
+        setText('gd-crumb-current', loc.shortTitle || loc.title);
+        setText('gd-eyebrow', loc.eyebrow);
+        setText('gd-cat-pill', loc.categoryLabel);
+        setText('gd-h1', loc.title);
+        setText('gd-sub', loc.description);
+        setText('gd-read-time', (ui.readMinTpl || '{m} min').replace('{m}', String(GD_PAYLOAD.readMinutes || 5)));
+
+        const heroImg = document.getElementById('gd-hero-img');
+        if (heroImg && loc.heroAlt) heroImg.setAttribute('alt', loc.heroAlt);
+        setText('gd-hero-cap', loc.heroCaption);
+
+        const sumList = document.getElementById('gd-summary-list');
+        if (sumList && Array.isArray(loc.summaryBullets)) {
+          sumList.innerHTML = loc.summaryBullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('');
+        }
+
+        const tocList = document.getElementById('gd-toc-list');
+        if (tocList && Array.isArray(loc.sections)) {
+          tocList.innerHTML = loc.sections.map((s) => (
+            '<li><a class="gd-toc-link" href="#' + gdEsc(s.id) + '">' + gdEsc(s.heading) + '</a></li>'
+          )).join('');
+        }
+
+        if (loc.formula) {
+          setText('gd-formula-label', loc.formula.label);
+          setText('gd-formula-expr', loc.formula.expr);
+          const noteEl = document.getElementById('gd-formula-note');
+          if (noteEl) {
+            noteEl.textContent = loc.formula.note || '';
+            noteEl.style.display = loc.formula.note ? '' : 'none';
+          }
+        }
+
+        const secWrap = document.getElementById('gd-sections');
+        if (secWrap && Array.isArray(loc.sections)) {
+          secWrap.innerHTML = loc.sections.map((sec) => {
+            const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdEsc(p) + '</p>').join('');
+            const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
+              ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('') + '</ul>'
+              : '';
+            let tHtml = '';
+            if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
+              tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
+                + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
+                + '</tr></thead><tbody>'
+                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
+                + '</tbody></table></div>';
+            }
+            const dHtml = sec.diagram ? gdRenderDiagram(sec.diagram) : '';
+            const cHtml = sec.callout
+              ? '<div class="gd-callout' + (sec.callout.tone === 'warn' ? ' is-warn' : (sec.callout.tone === 'tip' ? ' is-tip' : '')) + '">'
+                + '<div class="gd-callout-title">' + gdEsc(sec.callout.title) + '</div>'
+                + '<p>' + gdEsc(sec.callout.body) + '</p></div>'
+              : '';
+            return '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
+              + '<h2>' + gdEsc(sec.heading) + '</h2>' + pHtml + bHtml + tHtml + dHtml + cHtml + '</section>';
+          }).join('');
+        }
+
+        if (loc.cta) {
+          setText('gd-cta-title', loc.cta.title);
+          setText('gd-cta-desc', loc.cta.desc);
+          setText('gd-cta-btn', loc.cta.btnLabel);
+        }
+
+        const faqWrap = document.getElementById('gd-faq-list');
+        if (faqWrap && Array.isArray(loc.faqs)) {
+          faqWrap.innerHTML = loc.faqs.map((f) => (
+            '<div class="kp-faq-item">'
+            + '<div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>' + gdEsc(f.q) + '</span></div>'
+            + '<p class="kp-faq-a">' + gdEsc(f.a) + '</p>'
+            + '</div>'
+          )).join('');
+        }
+
+        const relWrap = document.getElementById('gd-related-links');
+        if (relWrap && Array.isArray(loc.relatedCards)) {
+          relWrap.innerHTML = loc.relatedCards.map((c) => (
+            '<a class="kp-link" href="' + gdEsc(c.href) + '">'
+            + '<span><span class="kp-link-tag">' + gdEsc(c.tag) + '</span>'
+            + '<span class="kp-link-t">' + gdEsc(c.title) + '</span>'
+            + '<span class="kp-link-d">' + gdEsc(c.desc) + '</span></span>'
+            + '<span class="kp-link-arrow" aria-hidden="true">→</span></a>'
+          )).join('');
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.addEventListener('click', () => applyGuideArticleLang(b.getAttribute('data-lang')));
+      });
+      applyGuideArticleLang(curLang);
+    }
