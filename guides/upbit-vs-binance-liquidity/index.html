@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light only" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SatsPulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>(function(){try{var t=localStorage.getItem('sp_theme')==='dark'?'dark':'light',d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='dark'?'dark':'light only';var mc=document.getElementById('meta-color-scheme'),mt=document.getElementById('meta-theme-color');if(mc)mc.setAttribute('content',t==='dark'?'dark':'light only');if(mt)mt.setAttribute('content',t==='dark'?'#0B0E14':'#FFFFFF');}catch(e){}})();</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695" crossorigin="anonymous"></script>
+  <title>업비트 vs 바이낸스 가격 구조 — 원·달러 환율과 거래소 유동성 차이 | SatsPulse</title>
+  <meta name="naver-site-verification" content="e79098995f21bea1d3910b74cd85fd2cdf889e6c" />
+  <link rel="canonical" href="https://satspulse.net/guides/upbit-vs-binance-liquidity/" />
+  <meta name="description" content="국내 최대 원화 거래소 업비트와 글로벌 최대 유동성 허브 바이낸스의 기축 통화·호가 깊이·슬리피지·원·달러 환율 연동 구조를 해부하고, 실질 매수 단가 공식과 분할 체결 실전 전략을 정리합니다." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="SatsPulse" />
+  <meta property="og:title" content="업비트 vs 바이낸스 가격 구조 — 원·달러 환율과 거래소 유동성 차이 | SatsPulse" />
+  <meta property="og:description" content="국내 최대 원화 거래소 업비트와 글로벌 최대 유동성 허브 바이낸스의 기축 통화·호가 깊이·슬리피지·원·달러 환율 연동 구조를 해부하고, 실질 매수 단가 공식과 분할 체결 실전 전략을 정리합니다." />
+  <meta property="og:url" content="https://satspulse.net/guides/upbit-vs-binance-liquidity/" />
+  <meta property="og:image" content="https://satspulse.net/assets/guides/guide-07-upbit-vs-binance.webp" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="업비트 vs 바이낸스 가격 구조 — 원·달러 환율과 거래소 유동성 차이 | SatsPulse" />
+  <meta name="twitter:description" content="국내 최대 원화 거래소 업비트와 글로벌 최대 유동성 허브 바이낸스의 기축 통화·호가 깊이·슬리피지·원·달러 환율 연동 구조를 해부하고, 실질 매수 단가 공식과 분할 체결 실전 전략을 정리합니다." />
+  <meta name="twitter:image" content="https://satspulse.net/assets/guides/guide-07-upbit-vs-binance.webp" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"업비트 vs 바이낸스 가격 구조 — 원·달러 환율과 거래소 유동성 차이","description":"국내 최대 원화 거래소 업비트와 글로벌 최대 유동성 허브 바이낸스의 기축 통화·호가 깊이·슬리피지·원·달러 환율 연동 구조를 해부하고, 실질 매수 단가 공식과 분할 체결 실전 전략을 정리합니다.","image":["https://satspulse.net/assets/guides/guide-07-upbit-vs-binance.webp"],"datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"ko","mainEntityOfPage":{"@type":"WebPage","@id":"https://satspulse.net/guides/upbit-vs-binance-liquidity/"},"author":{"@type":"Organization","name":"SatsPulse","url":"https://satspulse.net"},"publisher":{"@type":"Organization","name":"SatsPulse","url":"https://satspulse.net","logo":{"@type":"ImageObject","url":"https://satspulse.net/brand-icon-dark.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SatsPulse","item":"https://satspulse.net/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://satspulse.net/guides/"},{"@type":"ListItem","position":3,"name":"업비트 vs 바이낸스 가격·유동성 구조","item":"https://satspulse.net/guides/upbit-vs-binance-liquidity/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"차트 분석을 할 때 업비트 차트와 바이낸스 차트 중 어느 것을 봐야 하나요?","acceptedAnswer":{"@type":"Answer","text":"기술적 지지·저항선, 거래량 추세, 글로벌 시장 구조는 반드시 바이낸스(BTC/USDT)나 코인베이스(BTC/USD) 같은 달러 기준 차트로 분석해야 합니다. 업비트 원화 차트에는 원·달러 환율 변동과 김치프리미엄 노이즈가 섞여 있어 글로벌 추세선이 왜곡되기 쉽습니다."}},{"@type":"Question","name":"업비트 수수료(0.05%)가 바이낸스 기본 수수료(0.10%)보다 싼데 업비트가 무조건 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"표면 거래 수수료율은 업비트가 낮지만, 실질 매수 단가에는 김치프리미엄과 호가 스프레드(슬리피지)가 함께 반영됩니다. 김프가 +3%인 상태에서 업비트로 매수하면 수수료 0.05% 절감보다 훨씬 큰 +3%의 프리미엄을 지불하게 되므로 총비용 관점으로 비교해야 합니다."}},{"@type":"Question","name":"급락장에서 업비트 가격이 바이낸스 환산가보다 갑자기 더 크게 떨어지거나 덜 떨어지는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"급락 초입에는 국내 개인의 패닉 매도가 쏟아지며 역프리미엄이 벌어지기도 하고, 반대로 반등 기대 매수세가 몰리면 김프가 급격히 확대되기도 합니다. 외국인 마켓메이커의 즉각적인 차익거래가 막혀 있기 때문에 국내 단기 심리가 호가에 그대로 증폭 반영됩니다."}},{"@type":"Question","name":"업비트에서 바이낸스로 코인을 옮겨 거래할 때 주의할 점은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"100만 원 이상 전송 시 트래블룰(Travel Rule)에 따라 본인 명의 계정 일치 여부 확인이 필요하며, 네트워크 혼잡 시 전송 지연과 출금 수수료가 발생합니다. 또한 반복적 외환 송금을 동반한 차익거래는 외국환거래법 위반 소지가 있으므로 각별히 유의해야 합니다."}}]}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+  :root { color-scheme: light only; }
+  :root, :root[data-theme="light"] {
+    --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
+    --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
+    --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
+    --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
+    --header-bg: rgba(255, 255, 255, 0.88); --header-bg-solid: #FFFFFF; --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --radius-lg: 16px; --radius-md: 12px;
+    --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Inter', monospace;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="dark"], [data-theme="dark"] {
+    --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
+    --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
+    --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
+    --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
+    --header-bg: rgba(11, 14, 20, 0.88); --header-bg-solid: #0B0E14; --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background-color: #FAFAFA; overflow-x: clip; }
+  html[data-theme="dark"] { background-color: #0B0E14; }
+  body { margin: 0; font-family: var(--font-sans); background-color: #FAFAFA; background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+  html[data-theme="dark"] body, [data-theme="dark"] body { background-color: #0B0E14; }
+  a { color: inherit; text-decoration: none; }
+  button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+  .hidden { display: none !important; }
+  .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px); background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
+  .brand-accent { color: var(--btc-deep); }
+  .nav-links { display: flex; align-items: center; gap: 16px; }
+  .nav-links a { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.15s ease; }
+  .nav-links a:hover, .nav-links a.is-current { color: var(--btc-deep); }
+  .nav-links a.is-current { font-weight: 800; }
+  .brand-icon { display: block; flex-shrink: 0; border-radius: 22.65%; object-fit: cover; }
+  .brand-mini-icon { display: block; width: 17px; height: 17px; flex-shrink: 0; border-radius: 5px; object-fit: cover; align-self: center; }
+  .nav-about-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px !important; font-weight: 800 !important; color: var(--btc-deep) !important; background: var(--btc-tint); border: 1px solid var(--btc-border); transition: all 0.18s ease; }
+  .nav-about-pill:hover { background: var(--btc); border-color: var(--btc); color: #FFFFFF !important; }
+  footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 26px 0; margin-top: auto; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .footer-links a:hover { color: var(--btc-deep); }
+  .footer-disclaimer { margin: 14px 0 0; font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+  @media (max-width: 1040px) { .nav-links { gap: 12px; } .nav-links a { font-size: 12.5px; } }
+  .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .lang-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+  .mobile-quick-nav { display: none; position: sticky; top: calc(62px + env(safe-area-inset-top, 0px)); z-index: 39; border-top: 1px solid var(--border); background: var(--header-bg); }
+  .mobile-quick-nav::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 28px; pointer-events: none; background: linear-gradient(to right, transparent, var(--header-bg-solid)); }
+  .mobile-quick-track { display: flex; align-items: center; gap: 6px; padding: 8px 28px 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mobile-quick-track::-webkit-scrollbar { display: none; }
+  .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
+  .mobile-quick-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .mobile-quick-chip.active { background: var(--btc-tint); border-color: var(--btc-border); color: var(--btc-deep); }
+  main { flex: 1; padding: 28px 0 56px; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
+  .breadcrumb a:hover { color: var(--btc-deep); }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pill-orange { background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-gray { background: var(--bg-subtle); color: var(--text-muted); }
+  .pill-blue { background: var(--blue-bg); color: var(--blue); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
+  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 24px; }
+  .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+  .stat-box small { display: block; font-size: 11px; color: var(--text-soft); font-weight: 600; }
+  .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; }
+  .prose-section { margin: 0 0 24px; }
+  .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; }
+  .step-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0 24px; }
+  .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .step-card.is-events { border-left: 3px solid var(--btc); }
+  .step-card.is-macro { border-left: 3px solid var(--blue); }
+  .step-card.is-watch { border-left: 3px solid var(--green); }
+  .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+  .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; }
+  .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
+  .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
+  .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
+  .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
+  .source-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-chip { display: inline-flex; gap: 6px; padding: 6px 10px; border-radius: 8px; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .source-chip b { color: var(--btc-deep); }
+  .nav-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
+  .btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .btn-primary { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .btn-primary:hover { opacity: 0.92; color: #FFFFFF; }
+  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+  .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .hub-card:hover { border-color: var(--btc-border); transform: translateY(-2px); }
+  .hub-card h2 { margin: 8px 0 6px; font-size: 16px; line-height: 1.4; }
+  .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
+  footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  .sp-ptr { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; z-index: 120; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background-color: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.16); font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate3d(-50%, -60px, 0); transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease; }
+  .sp-ptr.is-dragging { transition: border-color 0.15s ease; }
+  .sp-ptr.is-armed { border-color: var(--btc-border); color: var(--btc-deep); }
+  .sp-ptr-ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--btc); transition: transform 0.18s ease; }
+  .sp-ptr.is-armed .sp-ptr-ico { transform: rotate(180deg); }
+  .sp-ptr.is-loading .sp-ptr-ico { animation: sp-ptr-spin 0.75s linear infinite; }
+  @keyframes sp-ptr-spin { to { transform: rotate(360deg); } }
+  .brand-icon { display: block; flex-shrink: 0; border-radius: 22.65%; object-fit: cover; }
+  .brand-icon-light { display: block; }
+  .brand-icon-dark { display: none !important; }
+  :root[data-theme="dark"] .brand-icon-light { display: none !important; }
+  :root[data-theme="dark"] .brand-icon-dark { display: block !important; }
+  @media (max-width: 920px) {
+    .nav-links { gap: 11px; }
+    .nav-links a { font-size: 12px; }
+  }
+  @media (max-width: 780px), (display-mode: standalone) {
+    header, .mobile-quick-nav {
+      background-color: var(--header-bg-solid);
+      background: var(--header-bg-solid);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    :root[data-theme="light"] header, :root[data-theme="light"] .mobile-quick-nav { background-color: #FFFFFF; background: #FFFFFF; }
+    :root[data-theme="dark"] header, :root[data-theme="dark"] .mobile-quick-nav { background-color: #0B0E14; background: #0B0E14; }
+  }
+  @media (max-width: 780px) {
+    header { overflow: visible; }
+    header::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 120px;
+      background: inherit;
+      pointer-events: none;
+    }
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: block; }
+  }
+  @media (display-mode: standalone) {
+    header::before { display: none; }
+  }
+  @media (max-width: 720px) {
+    .container, .header-container { padding: 0 14px; }
+    .card { padding: 20px 18px; }
+    h1 { font-size: 22px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .hub-grid { grid-template-columns: 1fr; }
+  }
+
+  :root, :root[data-theme="light"] { --kp-th: #475569; }
+  :root[data-theme="dark"] { --kp-th: #9aa4b2; }
+
+  /* 5-level typography scale (>= 12px everywhere) */
+  h1 { font-size: 26px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; color: var(--text); }
+  .gd-section { margin-top: 22px; }
+  .gd-section > h2, .gd-h2 { margin: 0 0 12px; font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--text); }
+  .gd-section h3, .gd-card-title, .kp-card-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }
+  .gd-section p, .gd-body-p, .kp-faq-a, .gd-table td, .gd-card-desc, .kp-card-desc, .subtitle {
+    margin: 0 0 12px; font-size: 14px; font-weight: 400; line-height: 1.72; color: var(--text-muted);
+  }
+  .gd-section p:last-child { margin-bottom: 0; }
+  .gd-table td { margin: 0; }
+  .gd-section .pill, .card .pill, .gd-hub-card .pill { font-size: 12px; }
+
+  /* Article hero header & metadata */
+  .gd-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .gd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+  .gd-meta-dot { color: var(--text-soft); }
+
+  /* 16:9 Hero Illustration Frame (.gd-hero-fig) */
+  .gd-hero-fig { margin: 18px 0 0; }
+  .gd-hero-frame {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--bg-subtle);
+  }
+  .gd-hero-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gd-hero-fig figcaption {
+    margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-muted);
+  }
+
+  /* Summary callout & TOC */
+  .gd-summary {
+    margin-top: 18px; padding: 16px 18px; border-radius: var(--radius-md);
+    background: var(--btc-tint); border: 1px solid var(--btc-border); border-left: 3px solid var(--btc);
+  }
+  .gd-summary-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--btc-deep); letter-spacing: 0.02em; }
+  .gd-summary ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .gd-summary li { font-size: 14px; line-height: 1.65; color: var(--text); }
+
+  .gd-toc {
+    margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+    background: var(--bg-subtle); border: 1px solid var(--border);
+  }
+  .gd-toc-title { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: 0.04em; }
+  .gd-toc-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .gd-toc-link {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 5px 12px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: var(--text-muted); background: var(--bg-card); border: 1px solid var(--border);
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .gd-toc-link:hover { border-color: var(--btc-border); color: var(--btc-deep); background: var(--btc-tint); }
+
+  /* 2-line stacked formula box (.gd-formula) — zero horizontal overflow */
+  .gd-formula {
+    padding: 16px 18px; margin: 16px 0 0; border-radius: var(--radius-md);
+    background: var(--btc-tint); border-left: 3px solid var(--btc);
+  }
+  .gd-formula-label {
+    display: block; font-size: 12px; font-weight: 800; color: var(--btc-deep);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .gd-formula-expr {
+    display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+    color: var(--text); overflow-wrap: anywhere; word-break: break-word; white-space: normal; line-height: 1.65;
+  }
+  .gd-formula-note {
+    display: inline-flex; align-items: center; margin-top: 8px; padding: 4px 10px;
+    border-radius: 8px; background: var(--bg-card); border: 1px solid var(--btc-border);
+    font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+    overflow-wrap: anywhere; word-break: break-word; line-height: 1.5;
+  }
+
+  /* Article body lists & section callout */
+  .gd-bullets { margin: 10px 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .gd-bullets li { font-size: 14px; line-height: 1.7; color: var(--text-muted); }
+  .gd-callout {
+    margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-md);
+    background: var(--bg-subtle); border: 1px solid var(--border); border-left: 3px solid var(--blue);
+  }
+  .gd-callout.is-warn { border-left-color: var(--btc); background: var(--btc-tint); }
+  .gd-callout.is-tip { border-left-color: var(--green); }
+  .gd-callout-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--text); }
+  .gd-callout p { margin: 0; font-size: 14px; line-height: 1.68; color: var(--text-muted); }
+
+  /* Safe scrollable comparison table (.gd-table-wrap) */
+  .gd-table-wrap { margin-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-md); border: 1px solid var(--border); }
+  .gd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .gd-table th, .gd-table td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .gd-table tr:last-child td { border-bottom: 0; }
+  .gd-table th {
+    font-size: 12.5px; font-weight: 700; color: var(--kp-th);
+    background: var(--bg-subtle); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;
+  }
+
+  /* Inline diagram / chart container (.gd-diagram-box) */
+  .gd-diagram-box {
+    margin-top: 16px; padding: 16px 18px; border-radius: var(--radius-md);
+    background: var(--bg-subtle); border: 1px solid var(--border);
+  }
+  .gd-diagram-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .gd-diagram-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+  .gd-diagram-sub { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+  .gd-diagram-caption { margin: 12px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
+
+  /* SatsPulse semantic asset colors */
+  .sem-btc { background: linear-gradient(90deg, #F7931A, #FBBF24); }
+  .sem-gold { background: linear-gradient(90deg, #D97706, #FACC15); }
+  .sem-silver { background: linear-gradient(90deg, #94A3B8, #E2E8F0); box-shadow: inset 0 0 0 1px rgba(100, 116, 139, 0.45); }
+  .sem-copper { background: linear-gradient(90deg, #B45309, #EA580C); }
+  .sem-stock { background: linear-gradient(90deg, #059669, #34D399); }
+  .sem-equities { background: linear-gradient(90deg, #2563EB, #60A5FA); }
+  .sem-bonds { background: linear-gradient(90deg, #7C3AED, #A78BFA); }
+
+  /* Diagram 1: semantic-bars */
+  .gd-bars { display: flex; flex-direction: column; gap: 11px; }
+  .gd-bar-row { display: flex; flex-direction: column; gap: 5px; }
+  .gd-bar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--text); }
+  .gd-bar-meta { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
+  .gd-bar-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+  .gd-bar-track { height: 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); overflow: hidden; }
+  .gd-bar-fill { height: 100%; border-radius: 999px; min-width: 4px; transition: width 0.25s ease; }
+
+  /* Diagram 2: stacked-bar (outer radius 10px, inner 90-degree sharp boundaries) */
+  .gd-stack-bar {
+    display: flex; width: 100%; height: 22px;
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--bg-card);
+  }
+  .gd-stack-seg { height: 100%; border-radius: 0; min-width: 2px; }
+  .gd-stack-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 14px; margin-top: 12px; }
+  .gd-legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text); }
+  .gd-legend-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .gd-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+  .gd-legend-val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+
+  /* Diagram 3: gauge-zones (title strictly outside SVG) */
+  .gd-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .gd-gauge-svg { width: 100%; max-width: 300px; height: auto; display: block; overflow: visible; }
+  .gd-gauge-readout { display: flex; align-items: baseline; gap: 8px; }
+  .gd-gauge-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--text); }
+  .gd-gauge-label { font-size: 13px; font-weight: 700; color: var(--btc-deep); }
+  .gd-gauge-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gd-zone-card {
+    padding: 12px 14px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
+    border-left: 3px solid var(--btc);
+  }
+  .gd-zone-card.is-red { border-left-color: var(--red); }
+  .gd-zone-card.is-orange { border-left-color: var(--btc); }
+  .gd-zone-card.is-blue { border-left-color: var(--blue); }
+  .gd-zone-card.is-green { border-left-color: var(--green); }
+  .gd-zone-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--text); }
+  .gd-zone-range { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .gd-zone-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+
+  /* Diagram 4: step-cards (3-4 column comparison/flow grid) */
+  .gd-steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .gd-steps-grid.is-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .gd-steps-grid.is-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .gd-step-card {
+    padding: 13px 14px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  }
+  .gd-step-badge {
+    display: inline-flex; align-self: flex-start; padding: 2px 8px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border);
+  }
+  .gd-step-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); }
+  .gd-step-val { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--btc-deep); }
+  .gd-step-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+
+  /* Related tool CTA banner */
+  .gd-cta {
+    margin-top: 22px; padding: 18px 20px; border-radius: var(--radius-lg);
+    background: var(--btc-tint); border: 1px solid var(--btc-border);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .gd-cta-text { flex: 1; min-width: 220px; }
+  .gd-cta-title { margin: 0 0 4px; font-size: 16px; font-weight: 800; color: var(--text); }
+  .gd-cta-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+  .gd-cta-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding: 9px 18px; border-radius: 10px;
+    background: var(--btc); color: #FFFFFF; font-size: 13.5px; font-weight: 800;
+    white-space: nowrap; transition: opacity 0.15s ease;
+  }
+  .gd-cta-btn:hover { opacity: 0.92; color: #FFFFFF; }
+
+  /* FAQ (matching tools_shared_css .kp-faq-*) */
+  .kp-faq-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .kp-faq-item:last-child { border-bottom: 0; }
+  .kp-faq-q { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--text); }
+  .kp-qb { flex-shrink: 0; font-weight: 800; color: #F7931A; }
+  .kp-faq-a { margin: 0; padding-left: 26px; }
+
+  /* Related 2x2 cards (.kp-links compatible) & standalone disclaimer (.kp-disc-box) */
+  .kp-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px; }
+  .kp-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 44px; padding: 14px 16px; border: 1px solid var(--border);
+    border-radius: var(--radius-md); background: var(--bg-subtle);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .kp-link:hover { border-color: var(--btc-border); background: var(--btc-tint); }
+  .kp-link-tag { display: inline-block; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: var(--btc-deep); }
+  .kp-link-t { display: block; font-size: 15px; font-weight: 700; color: var(--text); }
+  .kp-link-d { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+  .kp-link-arrow { flex-shrink: 0; font-size: 16px; font-weight: 700; color: var(--btc-deep); }
+  .kp-disc-box {
+    margin-top: 16px; padding: 14px 16px; font-size: 13.5px; line-height: 1.65;
+    color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .kp-disc-box p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--text-muted); }
+
+  /* Guides Hub (/guides/) filter tabs & 16:9 thumbnail card grid */
+  .gd-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .gd-filter-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 36px; padding: 6px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--text-muted);
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    transition: all 0.15s ease;
+  }
+  .gd-filter-btn > span, .gd-filter-count {
+    font-family: inherit; font-variant-numeric: tabular-nums;
+    line-height: 1; vertical-align: middle;
+  }
+  .gd-filter-btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .gd-filter-btn.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .gd-filter-count { font-size: 12px; opacity: 0.85; }
+
+  .gd-hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+  .gd-hub-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .gd-hub-card:hover { border-color: var(--btc-border); transform: translateY(-2px); }
+  .gd-hub-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--bg-subtle); overflow: hidden; border-bottom: 1px solid var(--border); }
+  .gd-hub-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gd-hub-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px 18px; }
+  .gd-hub-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .gd-hub-read { font-size: 12px; font-weight: 600; color: var(--text-muted); font-family: var(--font-mono); }
+  .gd-hub-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }
+  .gd-hub-desc {
+    margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .gd-hub-foot {
+    padding-top: 10px; border-top: 1px solid var(--border-soft);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .gd-hub-date { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+  .gd-card-cta { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: var(--btc-deep); }
+  .gd-empty { margin-top: 18px; padding: 28px 18px; text-align: center; font-size: 14px; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 22px; }
+    .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2 {
+      grid-template-columns: 1fr;
+    }
+    .gd-cta { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-container header-inner">
+      <a href="/" class="brand-link">
+        <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="28" height="28" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="28" height="28" alt="" decoding="async" />
+        <span>Sats<span class="brand-accent">Pulse</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/" data-shell-i18n="dashNav">대시보드</a>
+        <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/tools/" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/guides/" class="is-current" aria-current="page" data-shell-i18n="guidesNav">가이드</a>
+        <a href="/about/" class="nav-about-pill"><img class="brand-mini-icon brand-icon-light" src="/brand-icon-light.png" width="17" height="17" alt="" decoding="async" /><img class="brand-mini-icon brand-icon-dark" src="/brand-icon-dark.png" width="17" height="17" alt="" decoding="async" /><span data-shell-i18n="about">SatsPulse란?</span></a>
+      </nav>
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
+          <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="/" class="mobile-quick-chip" data-shell-i18n="dashNav">대시보드</a>
+        <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/tools/" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" class="mobile-quick-chip" data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" class="mobile-quick-chip" data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/guides/" class="mobile-quick-chip active" aria-current="page" data-shell-i18n="guidesNav">가이드</a>
+        <a href="/about/" class="mobile-quick-chip" data-shell-i18n="about">SatsPulse란?</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="container">
+      
+    <nav class="breadcrumb">
+      <a href="/">SatsPulse</a><span>/</span>
+      <a href="/guides/" data-gd-ui="hubCrumb">가이드</a><span>/</span>
+      <span id="gd-crumb-current">업비트 vs 바이낸스 가격·유동성 구조</span>
+    </nav>
+
+    <article class="card">
+      <div class="gd-eyebrow">
+        <span class="pill pill-orange" id="gd-cat-pill">지표·심리</span>
+        <span class="pill pill-gray" id="gd-eyebrow">SatsPulse 심층 가이드 #07</span>
+      </div>
+      <h1 id="gd-h1" style="margin:0 0 8px;">업비트 vs 바이낸스 가격 구조 — 원·달러 환율과 거래소 유동성 차이</h1>
+      <p class="subtitle" id="gd-sub" style="margin:0;">국내 최대 원화 거래소 업비트와 글로벌 최대 유동성 허브 바이낸스의 기축 통화·호가 깊이·슬리피지·원·달러 환율 연동 구조를 해부하고, 실질 매수 단가 공식과 분할 체결 실전 전략을 정리합니다.</p>
+      <div class="gd-meta">
+        <span><span data-gd-ui="pubLabel">발행</span> <time datetime="2026-12-29">2026-12-29</time></span>
+        <span class="gd-meta-dot" aria-hidden="true">·</span>
+        <span><span data-gd-ui="updLabel">업데이트</span> <time datetime="2026-12-29">2026-12-29</time></span>
+        <span class="gd-meta-dot" aria-hidden="true">·</span>
+        <span id="gd-read-time">약 7분 읽기</span>
+      </div>
+
+      <figure class="gd-hero-fig">
+        <div class="gd-hero-frame">
+          <img id="gd-hero-img" class="gd-theme-img" src="/assets/guides/guide-07-upbit-vs-binance.webp" data-src-dark="/assets/guides/guide-07-upbit-vs-binance.webp" data-src-light="/assets/guides/guide-07-upbit-vs-binance-light.webp" alt="업비트 KRW 원화 마켓과 바이낸스 글로벌 USDT 마켓의 호가 유동성, 환율 브릿지, 가격 발견 구조를 비교한 SatsPulse 대표 일러스트" width="1600" height="900" fetchpriority="high" decoding="async" />
+        </div>
+        <figcaption id="gd-hero-cap">업비트와 바이낸스의 가격 차이는 단순한 거래소별 오차가 아니라 기축 통화, 참여자 구성, 호가 깊이, 환율이 결합된 구조적 결과입니다.</figcaption>
+      </figure>
+      <script>(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t==='light'||(!t&&localStorage.getItem('sp_theme')==='light')){var el=document.getElementById('gd-hero-img');var s=el&&el.getAttribute('data-src-light');if(s)el.setAttribute('src',s);}}catch(e){}})();</script>
+
+      <div class="gd-summary">
+        <div class="gd-summary-title" data-gd-ui="summaryTitle">핵심 요약</div>
+        <ul id="gd-summary-list"><li>국내 투자자의 실질 원화 매수 단가는 [글로벌 시세 × USD/KRW × (1 + 김프 + 수수료 + 슬리피지)]의 네 가지 변수가 합쳐져 결정됩니다.</li><li>바이낸스(USDT·글로벌 기관/선물 연동)가 24시간 글로벌 가격 발견을 주도하며, 업비트(KRW·국내 개인 현물 중심)는 환율과 국내 수급을 덧입혀 따라갑니다.</li><li>대규모 시장가 주문 시 호가창 깊이(Order-Book Depth) 차이에 따라 슬리피지 비용이 크게 벌어지므로 지정가 분할 체결이 필수입니다.</li><li>원·달러 환율이 급등하면 글로벌 달러 BTC가 횡보해도 업비트 원화 시세가 상승하는 &quot;환율 착시&quot;가 발생하므로 반드시 USD 차트와 병행 점검해야 합니다.</li></ul>
+      </div>
+      <nav class="gd-toc" aria-label="Table of Contents">
+        <div class="gd-toc-title" data-gd-ui="tocTitle">목차</div>
+        <ol class="gd-toc-list" id="gd-toc-list"><li><a class="gd-toc-link" href="#three-structural-axes">1. 업비트와 바이낸스를 가르는 3대 가격 구조 축</a></li><li><a class="gd-toc-link" href="#liquidity-and-price-discovery">2. 글로벌 USDT 유동성 vs 원화 현물 유동성과 가격 발견 비중</a></li><li><a class="gd-toc-link" href="#seven-point-comparison">3. 업비트 vs 바이낸스 7개 항목 구조 비교표</a></li><li><a class="gd-toc-link" href="#fx-illusion-and-split-execution">4. 환율 착시(KRW vs USD 괴리)와 실전 분할 체결 전략</a></li></ol>
+      </nav>
+      <div class="gd-formula">
+        <span class="gd-formula-label" id="gd-formula-label">국내 투자자 실질 매수 단가 공식</span>
+        <code class="gd-formula-expr" id="gd-formula-expr">실질 매수 단가(KRW) = 글로벌 BTC(USD) × USD/KRW 환율 × (1 + 김치프리미엄 + 거래 수수료 + 슬리피지)</code>
+        <span class="gd-formula-note" id="gd-formula-note">예시: $95,000 × 1,420원 × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,478,450원 (단순 환산가 대비 약 +2.65% 비용 반영)</span>
+      </div>
+    </article>
+
+    <div id="gd-sections"><section class="card gd-section" id="three-structural-axes" style="scroll-margin-top:84px;">
+      <h2>1. 업비트와 바이낸스를 가르는 3대 가격 구조 축</h2>
+      <p>같은 순간에 거래되는 동일한 1 BTC라도 업비트(Upbit) KRW 마켓과 바이낸스(Binance) BTC/USDT 마켓의 체결가와 호가 움직임은 미묘하게, 때로는 수 퍼센트 이상 다르게 움직입니다. 이 차이를 정확히 이해하려면 두 거래소가 서 있는 세 가지 구조적 축—기축 통화·결제망, 호가 깊이·슬리피지, 환율·프리미엄 브릿지—를 분리해서 살펴봐야 합니다.</p><p>바이낸스는 전 세계 기관, 마켓메이커, 선물·옵션 차익거래 봇이 한데 모이는 글로벌 스테이블코인(USDT/FDUSD) 유동성 허브입니다. 반면 업비트는 한국 실명확인 입출금계정을 보유한 내국인 개인 투자자가 중심인 현물 전용 원화 마켓입니다. 참여자의 성격과 자본 이동 제약이 다르기 때문에, 글로벌 거시 지표(CPI·FOMC) 발표 직후의 1차 가격 반응은 바이낸스와 CME 선물에서 먼저 일어나고 업비트가 수 초에서 수 분 시차로 수렴하는 패턴이 반복됩니다.</p><div class="gd-diagram-box">
+    <div class="gd-diagram-head">
+      <h3 class="gd-diagram-title">업비트 vs 바이낸스 가격 괴리를 만드는 3대 구조 축</h3>
+      <p class="gd-diagram-sub">기축 통화 · 호가 유동성 · 환율 브릿지 관점의 핵심 메커니즘</p>
+    </div><div class="gd-steps-grid">
+      <div class="gd-step-card">
+        <span class="gd-step-badge">구조 축 01</span>
+        <h4 class="gd-step-title">기축 통화 · 결제망</h4>
+        <div class="gd-step-val">KRW 실명계좌 vs USDT 글로벌망</div>
+        <p class="gd-step-desc">업비트는 은행 실명계좌 기반 원화 입출금으로 내국인 현물 중심이며, 바이낸스는 글로벌 24시간 스테이블코인 정산망을 가집니다.</p>
+      </div>
+      <div class="gd-step-card">
+        <span class="gd-step-badge">구조 축 02</span>
+        <h4 class="gd-step-title">호가 깊이 · 슬리피지</h4>
+        <div class="gd-step-val">±2% 오더북 유동성 격차</div>
+        <p class="gd-step-desc">바이낸스는 글로벌 마켓메이커와 무기한 선물 헤지가 결합되어 대량 주문 시에도 호가 스프레드와 슬리피지가 매우 얇습니다.</p>
+      </div>
+      <div class="gd-step-card">
+        <span class="gd-step-badge">구조 축 03</span>
+        <h4 class="gd-step-title">환율 · 프리미엄 브릿지</h4>
+        <div class="gd-step-val">USD/KRW × (1 + 김프)</div>
+        <p class="gd-step-desc">두 시장을 연결하는 다리는 원·달러 환율과 김치프리미엄입니다. 자본 이동 제약 때문에 즉각 차익거래가 차단됩니다.</p>
+      </div></div><p class="gd-diagram-caption">실전 매매에서는 차트 추세를 바이낸스 USD/USDT 기준으로 판단하고, 체결 비용과 김프·환율은 업비트 기준으로 관리하는 이원화 접근이 유리합니다.</p></div>
+    </section><section class="card gd-section" id="liquidity-and-price-discovery" style="scroll-margin-top:84px;">
+      <h2>2. 글로벌 USDT 유동성 vs 원화 현물 유동성과 가격 발견 비중</h2>
+      <p>글로벌 비트코인 가격 발견(Price Discovery)은 단일 거래소가 독점하지 않지만, 현물과 무기한 선물 거래량이 집중된 바이낸스(USDT)와 미국 기관 현물·ETF 수탁 연동이 강한 코인베이스(USD)가 양대 축을 형성합니다. 한국 원화 마켓은 글로벌 전체 BTC 현물 거래량 중 시기에 따라 약 3~10% 내외를 차지하며, 특히 아시아 시간대와 알트코인 강세장에서는 단기 모멘텀을 증폭시키는 역할을 합니다.</p><p>유동성 깊이의 차이는 소액 매수(수십만~수백만 원)에서는 크게 체감되지 않지만, 변동성이 폭발하는 급락·급등장이나 수천만~수억 원 규모의 일괄 시장가 주문에서는 즉시 체결 단가 차이(슬리피지)로 나타납니다. 업비트에서 급하게 시장가로 체결하면 글로벌 시세 대비 불리한 호가를 긁게 되는 이유입니다.</p><div class="gd-diagram-box">
+    <div class="gd-diagram-head">
+      <h3 class="gd-diagram-title">글로벌 비트코인 유동성 및 가격 발견 구조 비교 (상대 비중 예시)</h3>
+      <p class="gd-diagram-sub">현물·파생 결합 유동성 깊이와 글로벌 기준가 형성 영향력</p>
+    </div><div class="gd-bars">
+        <div class="gd-bar-row">
+          <div class="gd-bar-head">
+            <span>글로벌 USDT 현물·선물 허브 (바이낸스 등)</span>
+            <span class="gd-bar-meta">
+              <span class="gd-bar-badge">글로벌 기준축</span>
+              <span>가격 발견 주도 · 최상위 호가 깊이</span>
+            </span>
+          </div>
+          <div class="gd-bar-track"><div class="gd-bar-fill sem-btc" style="width:100%;"></div></div>
+        </div>
+        <div class="gd-bar-row">
+          <div class="gd-bar-head">
+            <span>미국 USD 현물·ETF 수탁 허브 (코인베이스 등)</span>
+            <span class="gd-bar-meta">
+              <span class="gd-bar-badge">기관 기준축</span>
+              <span>기관 수급·현물 ETF 결제 기준</span>
+            </span>
+          </div>
+          <div class="gd-bar-track"><div class="gd-bar-fill sem-equities" style="width:68%;"></div></div>
+        </div>
+        <div class="gd-bar-row">
+          <div class="gd-bar-head">
+            <span>한국 KRW 현물 마켓 (업비트 등)</span>
+            <span class="gd-bar-meta">
+              <span class="gd-bar-badge">로컬 수급축</span>
+              <span>글로벌 현물 ~3~10% · 아시아 리테일 핵심</span>
+            </span>
+          </div>
+          <div class="gd-bar-track"><div class="gd-bar-fill sem-gold" style="width:28%;"></div></div>
+        </div>
+        <div class="gd-bar-row">
+          <div class="gd-bar-head">
+            <span>기타 지역 법정화폐 마켓 (JPY·EUR 등)</span>
+            <span class="gd-bar-meta">
+              <span class="gd-bar-badge">보조 유동성</span>
+              <span>지역별 현물 유동성 분산</span>
+            </span>
+          </div>
+          <div class="gd-bar-track"><div class="gd-bar-fill sem-silver" style="width:18%;"></div></div>
+        </div></div><p class="gd-diagram-caption">※ 시장 국면(미국 장 시간 vs 아시아 장 시간, 알트장 여부)에 따라 거래소별 거래량 점유율은 유동적으로 변동합니다.</p></div>
+    </section><section class="card gd-section" id="seven-point-comparison" style="scroll-margin-top:84px;">
+      <h2>3. 업비트 vs 바이낸스 7개 항목 구조 비교표</h2>
+      <p>두 거래소는 어느 한쪽이 절대적으로 우월하기보다 역할과 제도적 환경이 다릅니다. 업비트는 한국 원화 직접 입출금, 규제 준수(특금법·트래블룰), 직관적인 세무·자금 출처 소명 편의성에서 압도적인 장점을 가지며, 바이낸스는 글로벌 가격 기준성, 초저 스프레드, 다양한 파생·유동성 도구에서 강점을 보입니다.</p><p>아래 7개 항목 비교표를 통해 본인의 투자 목적(장기 현물 적립 vs 글로벌 기준가 추적)에 맞는 구조적 차이를 명확히 구분해 두시기 바랍니다.</p><div class="gd-table-wrap"><table class="gd-table"><thead><tr><th>비교 항목</th><th>업비트 (Upbit KRW)</th><th>바이낸스 (Binance USDT)</th></tr></thead><tbody><tr><td>1. 기축 통화</td><td>대한민국 원화 (KRW)</td><td>테더(USDT), FDUSD 등 스테이블코인</td></tr><tr><td>2. 주요 참여자</td><td>국내 개인 투자자 중심 (실명확인 계좌)</td><td>글로벌 개인·기관·마켓메이커·알고리즘 봇</td></tr><tr><td>3. 지원 상품</td><td>현물(Spot) 거래 전용</td><td>현물 + 무기한 선물·옵션·마진 등 파생 전반</td></tr><tr><td>4. 거래 수수료</td><td>KRW 마켓 기본 0.05% (지정가/시장가 동일)</td><td>현물 기본 0.10% (VIP·BNB 할인 시 0.075% 이하)</td></tr><tr><td>5. 호가 깊이·슬리피지</td><td>국내 최상위이나 급변동 시 호가 공백 발생 가능</td><td>글로벌 최상위 ±2% 호가 깊이, 초저 슬리피지</td></tr><tr><td>6. 가격 결정 구조</td><td>글로벌 시세 × USD/KRW × (1 + 김프)</td><td>글로벌 24시간 실시간 기준가(Price Discovery) 주도</td></tr><tr><td>7. 입출금·규제</td><td>국내 은행 24시간 원화 입출금, 트래블룰 적용</td><td>원화 직접 입출금 불가, 해외 송금·가상자산 전송 필요</td></tr></tbody></table></div><div class="gd-callout">
+          <div class="gd-callout-title">테더(USDT) 자체의 미세 괴리도 체크하세요</div>
+          <p>바이낸스 BTC/USDT는 달러(USD) 자체가 아니라 스테이블코인 USDT로 표시됩니다. 시장 스트레스 구간에서는 USDT/USD가 0.997~1.003 범위로 흔들릴 수 있으므로, 정밀 비교 시 USD/KRW 공식 환율과 USDT 프리미엄을 함께 확인하는 습관이 중요합니다.</p>
+        </div>
+    </section><section class="card gd-section" id="fx-illusion-and-split-execution" style="scroll-margin-top:84px;">
+      <h2>4. 환율 착시(KRW vs USD 괴리)와 실전 분할 체결 전략</h2>
+      <p>국내 투자자가 업비트 원화 차트만 보고 매매할 때 가장 흔히 겪는 오류가 &quot;환율 착시&quot;입니다. 예를 들어 글로벌 바이낸스 BTC 가격이 $90,000에서 횡보하는 동안 원·달러 환율이 1,350원에서 1,450원으로 7.4% 상승하면, 업비트 차트에서는 비트코인이 마치 강한 상승 돌파를 만든 것처럼 보입니다.</p><p>반대로 글로벌 BTC가 5% 상승해 기술적 저항선을 돌파했더라도 같은 날 원·달러 환율이 급락하거나 김치프리미엄이 축소되면, 업비트 원화 가격은 제자리에 머물러 매수·매도 타이밍 판단을 흐리게 만듭니다. 따라서 모든 기술적 지지·저항선과 추세 판단은 반드시 글로벌 USD/USDT 차트를 기준으로 삼아야 합니다.</p><p>실제 업비트에서 원화로 매수·매도를 집행할 때는 아래 세 가지 체결 원칙을 지키면 불필요한 슬리피지와 고김프 진입 비용을 크게 줄일 수 있습니다.</p><ul class="gd-bullets"><li>지정가 분할 체결(TWAP 방식): 변동성이 큰 미국 CPI·FOMC 발표 직후 15분간은 시장가 주문을 피하고, 3~5회로 나누어 최우선 매수·매도 호가 부근에 지정가로 체결하세요.</li><li>김프·환율 필터 병행: 매수 전 SatsPulse 김치프리미엄 계산기에서 현재 김프가 정상 구간(0~+2%)인지, 과열 구간(+5% 이상)인지 먼저 확인하세요.</li><li>장기 원화 기준 수익률 복기: 원화 평가액이 올랐을 때 &quot;BTC 달러 상승분&quot;과 &quot;원·달러 환율 상승분&quot;을 분리해 기록하면 실제 자산 성과를 객관적으로 파악할 수 있습니다.</li></ul><div class="gd-callout is-tip">
+          <div class="gd-callout-title">실전 체결 루틴: 글로벌 차트로 방향 판단 → 업비트 김프 확인 후 지정가 분할</div>
+          <p>1) 바이낸스 USD/USDT 차트로 글로벌 추세 확인 → 2) SatsPulse에서 실시간 김프와 USD/KRW 환율 점검 → 3) 업비트 호가창 스프레드가 안정될 때 지정가 분할 주문 집행. 이 3단계만 지켜도 연간 체감 체결 비용을 1~3%p 절감할 수 있습니다.</p>
+        </div>
+    </section></div>
+    <aside class="gd-cta">
+        <div class="gd-cta-text">
+          <h2 class="gd-cta-title" id="gd-cta-title">업비트 vs 바이낸스 실시간 가격 괴리와 환율 영향을 바로 확인하세요</h2>
+          <p class="gd-cta-desc" id="gd-cta-desc">SatsPulse 김치프리미엄 계산기에서 실시간 업비트 KRW, 바이낸스 USD, 원·달러 환율과 수수료 반영 실질 단가를 즉시 비교할 수 있습니다.</p>
+        </div>
+        <a class="gd-cta-btn" id="gd-cta-btn" href="/kimchi-premium/">실시간 김치프리미엄 확인 →</a>
+      </aside>
+    <section class="card gd-section" id="faq" style="scroll-margin-top:84px;">
+        <h2 data-gd-ui="faqH">자주 묻는 질문 (FAQ)</h2>
+        <div id="gd-faq-list">
+          <div class="kp-faq-item">
+            <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>차트 분석을 할 때 업비트 차트와 바이낸스 차트 중 어느 것을 봐야 하나요?</span></div>
+            <p class="kp-faq-a">기술적 지지·저항선, 거래량 추세, 글로벌 시장 구조는 반드시 바이낸스(BTC/USDT)나 코인베이스(BTC/USD) 같은 달러 기준 차트로 분석해야 합니다. 업비트 원화 차트에는 원·달러 환율 변동과 김치프리미엄 노이즈가 섞여 있어 글로벌 추세선이 왜곡되기 쉽습니다.</p>
+          </div>
+          <div class="kp-faq-item">
+            <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>업비트 수수료(0.05%)가 바이낸스 기본 수수료(0.10%)보다 싼데 업비트가 무조건 유리한가요?</span></div>
+            <p class="kp-faq-a">표면 거래 수수료율은 업비트가 낮지만, 실질 매수 단가에는 김치프리미엄과 호가 스프레드(슬리피지)가 함께 반영됩니다. 김프가 +3%인 상태에서 업비트로 매수하면 수수료 0.05% 절감보다 훨씬 큰 +3%의 프리미엄을 지불하게 되므로 총비용 관점으로 비교해야 합니다.</p>
+          </div>
+          <div class="kp-faq-item">
+            <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>급락장에서 업비트 가격이 바이낸스 환산가보다 갑자기 더 크게 떨어지거나 덜 떨어지는 이유는 무엇인가요?</span></div>
+            <p class="kp-faq-a">급락 초입에는 국내 개인의 패닉 매도가 쏟아지며 역프리미엄이 벌어지기도 하고, 반대로 반등 기대 매수세가 몰리면 김프가 급격히 확대되기도 합니다. 외국인 마켓메이커의 즉각적인 차익거래가 막혀 있기 때문에 국내 단기 심리가 호가에 그대로 증폭 반영됩니다.</p>
+          </div>
+          <div class="kp-faq-item">
+            <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>업비트에서 바이낸스로 코인을 옮겨 거래할 때 주의할 점은 무엇인가요?</span></div>
+            <p class="kp-faq-a">100만 원 이상 전송 시 트래블룰(Travel Rule)에 따라 본인 명의 계정 일치 여부 확인이 필요하며, 네트워크 혼잡 시 전송 지연과 출금 수수료가 발생합니다. 또한 반복적 외환 송금을 동반한 차익거래는 외국환거래법 위반 소지가 있으므로 각별히 유의해야 합니다.</p>
+          </div></div>
+      </section>
+    <section class="card gd-section" id="related">
+        <h2 data-gd-ui="relH">관련 가이드 및 도구</h2>
+        <div class="kp-links" id="gd-related-links">
+          <a class="kp-link" href="/kimchi-premium/">
+            <span>
+              <span class="kp-link-tag">실시간 도구</span>
+              <span class="kp-link-t">실시간 김치프리미엄 계산기</span>
+              <span class="kp-link-d">업비트·바이낸스 괴리율과 환율·수수료 차감 순차익 실시간 계산</span>
+            </span>
+            <span class="kp-link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="kp-link" href="/guides/kimchi-premium-guide/">
+            <span>
+              <span class="kp-link-tag">지표·심리</span>
+              <span class="kp-link-t">김치프리미엄(김프) 해석과 대응</span>
+              <span class="kp-link-d">90일 밴드 5단계 구간별 전략과 차익거래 4대 장벽 분석</span>
+            </span>
+            <span class="kp-link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="kp-link" href="/guides/btc-dominance-rotation/">
+            <span>
+              <span class="kp-link-tag">지표·심리</span>
+              <span class="kp-link-t">비트코인 도미넌스와 자금 순환</span>
+              <span class="kp-link-d">BTC.D 4분면 매트릭스와 알트코인 로테이션 판독법</span>
+            </span>
+            <span class="kp-link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="kp-link" href="/guides/dca-backtest-strategy/">
+            <span>
+              <span class="kp-link-tag">단위·전략</span>
+              <span class="kp-link-t">DCA 적립식 vs 거치식 백테스트</span>
+              <span class="kp-link-d">고김프 구간을 회피하는 분할 적립 매수 체크리스트</span>
+            </span>
+            <span class="kp-link-arrow" aria-hidden="true">→</span>
+          </a></div>
+      </section>
+
+    <div class="kp-disc-box" role="note">
+      <p data-gd-ui="disc">본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다.</p>
+    </div>
+  
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
+          <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
+          <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
+        </div>
+        <div class="footer-links">
+          <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>
+          <a href="/tools/" data-shell-i18n="tools">계산기</a>
+          <a href="/briefings/" data-shell-i18n="fBp">브리핑 아카이브</a>
+          <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a>
+          <a href="/guides/" data-shell-i18n="guide">지표 가이드</a>
+          <a href="/about/" data-shell-i18n="fAbout">서비스 소개 · 데이터 기준</a>
+          <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer" data-shell-i18n="disclaimer">SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    'use strict';
+    function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch { return fb; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    let curTheme = safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light';
+    let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
+
+    const SHELL_NAV_I18N = {
+      ko: { dashNav: '대시보드', fBp: '브리핑 아카이브', fAbout: '서비스 소개 · 데이터 기준', guide: '지표 가이드', guidesNav: '가이드', disclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.', kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브' },
+      en: { dashNav: 'Dashboard', fBp: 'Briefings Archive', fAbout: 'About & Data Standards', guide: 'Indicator Guides', guidesNav: 'Guides', disclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.', kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Reports', events: 'Events & Guide', about: 'Why SatsPulse', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points' },
+      ja: { dashNav: 'ダッシュボード', fBp: 'ブリーフィング一覧', fAbout: 'サービス紹介・データ基準', guide: '指標ガイド', guidesNav: 'ガイド', disclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。', kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング' },
+      zh: { dashNav: '总览', fBp: '简报归档', fAbout: '服务介绍 · 数据标准', guide: '指标指南', guidesNav: '指南', disclaimer: 'SatsPulse 综合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与财经媒体报道，仅为信息参考提供看板与市场简报，不构成任何投资建议。', kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档' }
+    };
+
+    const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
+    function shellT(k) { return (SHELL_NAV_I18N[curLang] || SHELL_NAV_I18N.ko)[k] || ''; }
+    function shellSent(k) { return ((SHELL_SENT[curLang] || SHELL_SENT.ko)[k]) || String(k || '').toUpperCase(); }
+
+    function syncShellNav(lang) {
+      const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
+      document.querySelectorAll('[data-shell-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-shell-i18n');
+        if (navDict[key]) el.textContent = navDict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
+    }
+
+    function applyTheme(t) {
+      curTheme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light only';
+      const mc = document.getElementById('meta-color-scheme');
+      const mt = document.getElementById('meta-theme-color');
+      if (mc) mc.setAttribute('content', t === 'dark' ? 'dark' : 'light only');
+      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FFFFFF');
+      const tb = document.getElementById('theme-toggle');
+      if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
+      if (im) im.classList.toggle('hidden', t === 'dark');
+      if (isn) isn.classList.toggle('hidden', t !== 'dark');
+      safeSet('sp_theme', t);
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => syncShellNav(b.getAttribute('data-lang'))));
+    applyTheme(curTheme);
+    syncShellNav(curLang);
+
+    (function initStandalonePtr() {
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (!isStandalone) return;
+      const PTR_I18N = {
+        ko: { pull: '당겨서 새로고침', release: '놓으면 새로고침', loading: '새로고침 중…' },
+        en: { pull: 'Pull to refresh', release: 'Release to refresh', loading: 'Refreshing…' },
+        ja: { pull: '引っ張って更新', release: '離して更新', loading: '更新中…' },
+        zh: { pull: '下拉刷新', release: '松开刷新', loading: '刷新中…' }
+      };
+      const THRESHOLD = 70;
+      const IGNORE_SEL = 'input, textarea, select, button, [contenteditable="true"], canvas, .mobile-quick-nav, .mobile-quick-track, .chart-wrap, .dca-chart-wrap, .table-wrap, .modal-overlay, [role="dialog"]';
+      const el = document.createElement('div');
+      el.className = 'sp-ptr';
+      el.setAttribute('aria-hidden', 'true');
+      const ARROW_PATH = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v14m0 0l-5-5m5 5l5-5"/>';
+      const SPIN_PATH = '<path stroke-linecap="round" d="M20 12a8 8 0 11-2.34-5.66"/>';
+      el.innerHTML = '<svg class="sp-ptr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + ARROW_PATH + '</svg><span class="sp-ptr-txt"></span>';
+      document.body.appendChild(el);
+      const ico = el.querySelector('.sp-ptr-ico'), txt = el.querySelector('.sp-ptr-txt');
+      function getDict() { const l = document.documentElement.lang || curLang || 'ko'; return PTR_I18N[l] || PTR_I18N.ko; }
+      function hasScrollableParent(node) {
+        let cur = node && node.nodeType === 1 ? node : (node && node.parentElement);
+        while (cur && cur !== document.body && cur !== document.documentElement) {
+          const cs = window.getComputedStyle(cur);
+          if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 2) return true;
+          if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollTop > 0) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+      let tracking = false, lockedOut = false, refreshing = false, startX = 0, startY = 0, pullDist = 0;
+      function resetPtr() {
+        tracking = false; pullDist = 0;
+        el.classList.remove('is-dragging', 'is-armed');
+        el.style.opacity = '0'; el.style.transform = 'translate3d(-50%, -60px, 0)';
+      }
+      window.addEventListener('touchstart', (e) => {
+        if (refreshing || e.touches.length !== 1 || (window.scrollY || document.documentElement.scrollTop || 0) > 0) { tracking = false; return; }
+        const target = e.target;
+        if ((target && target.closest && target.closest(IGNORE_SEL)) || hasScrollableParent(target)) { tracking = false; return; }
+        tracking = true; lockedOut = false; pullDist = 0; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!tracking || lockedOut || refreshing || e.touches.length !== 1) return;
+        if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) { lockedOut = true; resetPtr(); return; }
+        const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+        if (dy <= 0) { if (dy < -6) lockedOut = true; if (pullDist > 0) resetPtr(); return; }
+        if (Math.abs(dx) > dy * 0.75 && pullDist < 16) { lockedOut = true; resetPtr(); return; }
+        if (dy < 10) return;
+        pullDist = dy;
+        const armed = pullDist >= THRESHOLD, d = getDict();
+        txt.textContent = armed ? d.release : d.pull;
+        el.classList.add('is-dragging'); el.classList.toggle('is-armed', armed);
+        const visY = Math.min(52, (pullDist - 10) * 0.52);
+        el.style.opacity = String(Math.min(1, (pullDist - 10) / 38));
+        el.style.transform = 'translate3d(-50%, ' + visY.toFixed(1) + 'px, 0)';
+      }, { passive: true });
+      function onEnd() {
+        if (!tracking || refreshing) return;
+        if (!lockedOut && pullDist >= THRESHOLD && (window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+          refreshing = true; tracking = false;
+          el.classList.remove('is-dragging'); el.classList.add('is-armed', 'is-loading');
+          ico.innerHTML = SPIN_PATH; txt.textContent = getDict().loading;
+          el.style.opacity = '1'; el.style.transform = 'translate3d(-50%, 16px, 0)';
+          setTimeout(() => { window.location.reload(); }, 180);
+        } else { resetPtr(); }
+      }
+      window.addEventListener('touchend', onEnd, { passive: true });
+      window.addEventListener('touchcancel', resetPtr, { passive: true });
+    })();
+
+        const GD_PAYLOAD = {"mode":"article","slug":"upbit-vs-binance-liquidity","readMinutes":7,"ui":{"ko":{"hubCrumb":"가이드","pageTitle":"비트코인 심층 가이드 아카이브 | SatsPulse","pageDesc":"김치프리미엄, 사토시 단위, 시가총액 밸류에이션, DCA 적립식 전략, 거시경제와 보안까지 데이터와 도식으로 정리한 SatsPulse 비트코인 심층 가이드 아카이브.","hubH1":"비트코인 심층 가이드 아카이브","hubSub":"지표 해석, 단위·전략, 밸류에이션·거시, 실전 보안까지 SatsPulse 실시간 도구와 바로 연결되는 심층 가이드 모음입니다.","readMinTpl":"약 {m}분 읽기","readCta":"읽기 →","emptyFilter":"선택한 카테고리에 등록된 가이드가 아직 없습니다.","toolsSecH":"실시간 비트코인 분석 도구 바로가기","toolsSecSub":"가이드에서 다룬 핵심 지표와 공식을 SatsPulse 실시간 계산기로 직접 검증해 보세요.","tool1Tag":"김프·환율","tool1T":"김치프리미엄 계산기","tool1D":"업비트·바이낸스 실시간 괴리율과 환율 반영 순차익 계산","tool2Tag":"단위 변환","tool2T":"사토시(Sats) 변환기","tool2D":"KRW·USD·JPY 법정화폐와 Sats·BTC 실시간 양방향 환산","tool3Tag":"밸류에이션","tool3T":"시총 비교 시뮬레이터","tool3D":"금·은·빅테크 대비 비트코인 목표 시가총액 및 단가 시뮬레이션","tool4Tag":"적립식 전략","tool4T":"DCA 적립식 백테스트","tool4D":"실제 역사적 시세 기반 적립식 매수 수익률·평균매수가 시뮬레이션","summaryTitle":"핵심 요약","tocTitle":"목차","pubLabel":"발행","updLabel":"업데이트","faqH":"자주 묻는 질문 (FAQ)","relH":"관련 가이드 및 도구","disc":"본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다."},"en":{"hubCrumb":"Guides","pageTitle":"Bitcoin Deep-Dive Guides Archive | SatsPulse","pageDesc":"Data-driven Bitcoin guides covering Kimchi Premium, Satoshi units, market cap valuation, DCA strategy, macroeconomics, and self-custody security.","hubH1":"Bitcoin Deep-Dive Guides","hubSub":"Structured guides on market indicators, units \u0026 strategy, valuation \u0026 macro, and practical security — linked directly to SatsPulse live tools.","readMinTpl":"{m} min read","readCta":"Read →","emptyFilter":"No guides are published in this category yet.","toolsSecH":"Open SatsPulse Live Tools","toolsSecSub":"Test the formulas and indicators covered in these guides with live market calculators.","tool1Tag":"Spread \u0026 FX","tool1T":"Kimchi Premium Calculator","tool1D":"Live Upbit vs. Binance spread and FX-adjusted arbitrage breakdown","tool2Tag":"Unit Conversion","tool2T":"Sats Converter","tool2D":"Instant two-way KRW, USD, JPY, Sats, and BTC conversion","tool3Tag":"Valuation","tool3T":"Market Cap Simulator","tool3D":"Simulate BTC price against Gold, Silver, and major global assets","tool4Tag":"DCA Strategy","tool4T":"DCA Backtest Simulator","tool4D":"Historical dollar-cost averaging return and harmonic average cost","summaryTitle":"Key Takeaways","tocTitle":"Table of Contents","pubLabel":"Published","updLabel":"Updated","faqH":"Frequently Asked Questions","relH":"Related Guides \u0026 Tools","disc":"This guide is provided for educational and informational purposes only based on public market data and economic principles. Nothing here constitutes financial or investment advice; all investment decisions remain solely your responsibility."},"ja":{"hubCrumb":"ガイド","pageTitle":"ビットコイン深掘りガイド一覧 | SatsPulse","pageDesc":"キムチプレミアム、サトシ単位、時価総額バリュエーション、DCA積立戦略、マクロ経済、セキュリティを図解とデータで解説するSatsPulseガイドアーカイブ。","hubH1":"ビットコイン深掘りガイド一覧","hubSub":"指標解釈・単位と戦略・バリュエーションとマクロ・実践セキュリティまで、SatsPulseのリアルタイム計算ツールと連動して学べます。","readMinTpl":"約{m}分","readCta":"読む →","emptyFilter":"このカテゴリにはまだガイドが登録されていません。","toolsSecH":"リアルタイム分析ツールを開く","toolsSecSub":"ガイドで解説した指標や計算式をSatsPulseのライブツールで直接検証できます。","tool1Tag":"乖離・為替","tool1T":"キムチプレミアム計算機","tool1D":"UpbitとBinanceのリアルタイム乖離率と為替反映差額を算出","tool2Tag":"単位換算","tool2T":"Sats換算ツール","tool2D":"KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算","tool3Tag":"時価総額","tool3T":"時価総額シミュレーター","tool3D":"金・銀・主要企業と比較したビットコイン目標価格シミュレーション","tool4Tag":"積立戦略","tool4T":"DCA積立バックテスト","tool4D":"過去の価格データに基づく積立投資リターン・平均取得単価検証","summaryTitle":"重要ポイント","tocTitle":"目次","pubLabel":"公開","updLabel":"更新","faqH":"よくある質問 (FAQ)","relH":"関連ガイド・ツール","disc":"本ガイドは公開市場データと経済原理に基づく情報提供・教育目的のコンテンツです。特定資産の売買推奨や投資助言ではなく、最終的な投資判断はご自身の責任で行ってください。"},"zh":{"hubCrumb":"指南","pageTitle":"比特币深度指南归档 | SatsPulse","pageDesc":"涵盖泡菜溢价、聪(Sats)单位、市值估值、定投(DCA)策略、宏观经济与安全实践的 SatsPulse 比特币深度图解指南归档。","hubH1":"比特币深度指南归档","hubSub":"从市场指标、单位策略、估值宏观到实务安全，每篇指南均与 SatsPulse 实时分析工具直接联动。","readMinTpl":"约 {m} 分钟","readCta":"阅读 →","emptyFilter":"该分类下暂无已发布的指南。","toolsSecH":"直达 SatsPulse 实时分析工具","toolsSecSub":"在实时计算器中亲手验证指南中介绍的核心公式与市场指标。","tool1Tag":"溢价与汇率","tool1T":"泡菜溢价计算器","tool1D":"实时追踪 Upbit 与 Binance 价差及汇率折算净差","tool2Tag":"单位换算","tool2T":"Sats 单位换算器","tool2D":"KRW、USD、JPY 法币与 Sats、BTC 实时双向换算","tool3Tag":"市值估值","tool3T":"市值对比模拟器","tool3D":"对标黄金、白银与全球核心资产模拟比特币目标单价","tool4Tag":"定投策略","tool4T":"DCA 定投回测","tool4D":"基于历史行情测算定期定额收益与调和平均成本","summaryTitle":"核心摘要","tocTitle":"目录","pubLabel":"发布","updLabel":"更新","faqH":"常见问题 (FAQ)","relH":"相关指南与工具","disc":"本指南基于公开市场数据与经济学原理编写，仅供信息参考与学习交流，不构成任何投资建议或收益承诺。投资决策及相应风险由用户自行承担。"}},"i18n":{"ko":{"title":"업비트 vs 바이낸스 가격 구조 — 원·달러 환율과 거래소 유동성 차이","shortTitle":"업비트 vs 바이낸스 가격·유동성 구조","description":"국내 최대 원화 거래소 업비트와 글로벌 최대 유동성 허브 바이낸스의 기축 통화·호가 깊이·슬리피지·원·달러 환율 연동 구조를 해부하고, 실질 매수 단가 공식과 분할 체결 실전 전략을 정리합니다.","categoryLabel":"지표·심리","eyebrow":"SatsPulse 심층 가이드 #07","heroAlt":"업비트 KRW 원화 마켓과 바이낸스 글로벌 USDT 마켓의 호가 유동성, 환율 브릿지, 가격 발견 구조를 비교한 SatsPulse 대표 일러스트","heroCaption":"업비트와 바이낸스의 가격 차이는 단순한 거래소별 오차가 아니라 기축 통화, 참여자 구성, 호가 깊이, 환율이 결합된 구조적 결과입니다.","summaryBullets":["국내 투자자의 실질 원화 매수 단가는 [글로벌 시세 × USD/KRW × (1 + 김프 + 수수료 + 슬리피지)]의 네 가지 변수가 합쳐져 결정됩니다.","바이낸스(USDT·글로벌 기관/선물 연동)가 24시간 글로벌 가격 발견을 주도하며, 업비트(KRW·국내 개인 현물 중심)는 환율과 국내 수급을 덧입혀 따라갑니다.","대규모 시장가 주문 시 호가창 깊이(Order-Book Depth) 차이에 따라 슬리피지 비용이 크게 벌어지므로 지정가 분할 체결이 필수입니다.","원·달러 환율이 급등하면 글로벌 달러 BTC가 횡보해도 업비트 원화 시세가 상승하는 \"환율 착시\"가 발생하므로 반드시 USD 차트와 병행 점검해야 합니다."],"formula":{"label":"국내 투자자 실질 매수 단가 공식","expr":"실질 매수 단가(KRW) = 글로벌 BTC(USD) × USD/KRW 환율 × (1 + 김치프리미엄 + 거래 수수료 + 슬리피지)","note":"예시: $95,000 × 1,420원 × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,478,450원 (단순 환산가 대비 약 +2.65% 비용 반영)"},"sections":[{"id":"three-structural-axes","heading":"1. 업비트와 바이낸스를 가르는 3대 가격 구조 축","paragraphs":["같은 순간에 거래되는 동일한 1 BTC라도 업비트(Upbit) KRW 마켓과 바이낸스(Binance) BTC/USDT 마켓의 체결가와 호가 움직임은 미묘하게, 때로는 수 퍼센트 이상 다르게 움직입니다. 이 차이를 정확히 이해하려면 두 거래소가 서 있는 세 가지 구조적 축—기축 통화·결제망, 호가 깊이·슬리피지, 환율·프리미엄 브릿지—를 분리해서 살펴봐야 합니다.","바이낸스는 전 세계 기관, 마켓메이커, 선물·옵션 차익거래 봇이 한데 모이는 글로벌 스테이블코인(USDT/FDUSD) 유동성 허브입니다. 반면 업비트는 한국 실명확인 입출금계정을 보유한 내국인 개인 투자자가 중심인 현물 전용 원화 마켓입니다. 참여자의 성격과 자본 이동 제약이 다르기 때문에, 글로벌 거시 지표(CPI·FOMC) 발표 직후의 1차 가격 반응은 바이낸스와 CME 선물에서 먼저 일어나고 업비트가 수 초에서 수 분 시차로 수렴하는 패턴이 반복됩니다."],"diagram":{"type":"step-cards","title":"업비트 vs 바이낸스 가격 괴리를 만드는 3대 구조 축","subtitle":"기축 통화 · 호가 유동성 · 환율 브릿지 관점의 핵심 메커니즘","cols":3,"steps":[{"badge":"구조 축 01","title":"기축 통화 · 결제망","value":"KRW 실명계좌 vs USDT 글로벌망","desc":"업비트는 은행 실명계좌 기반 원화 입출금으로 내국인 현물 중심이며, 바이낸스는 글로벌 24시간 스테이블코인 정산망을 가집니다."},{"badge":"구조 축 02","title":"호가 깊이 · 슬리피지","value":"±2% 오더북 유동성 격차","desc":"바이낸스는 글로벌 마켓메이커와 무기한 선물 헤지가 결합되어 대량 주문 시에도 호가 스프레드와 슬리피지가 매우 얇습니다."},{"badge":"구조 축 03","title":"환율 · 프리미엄 브릿지","value":"USD/KRW × (1 + 김프)","desc":"두 시장을 연결하는 다리는 원·달러 환율과 김치프리미엄입니다. 자본 이동 제약 때문에 즉각 차익거래가 차단됩니다."}],"caption":"실전 매매에서는 차트 추세를 바이낸스 USD/USDT 기준으로 판단하고, 체결 비용과 김프·환율은 업비트 기준으로 관리하는 이원화 접근이 유리합니다."}},{"id":"liquidity-and-price-discovery","heading":"2. 글로벌 USDT 유동성 vs 원화 현물 유동성과 가격 발견 비중","paragraphs":["글로벌 비트코인 가격 발견(Price Discovery)은 단일 거래소가 독점하지 않지만, 현물과 무기한 선물 거래량이 집중된 바이낸스(USDT)와 미국 기관 현물·ETF 수탁 연동이 강한 코인베이스(USD)가 양대 축을 형성합니다. 한국 원화 마켓은 글로벌 전체 BTC 현물 거래량 중 시기에 따라 약 3~10% 내외를 차지하며, 특히 아시아 시간대와 알트코인 강세장에서는 단기 모멘텀을 증폭시키는 역할을 합니다.","유동성 깊이의 차이는 소액 매수(수십만~수백만 원)에서는 크게 체감되지 않지만, 변동성이 폭발하는 급락·급등장이나 수천만~수억 원 규모의 일괄 시장가 주문에서는 즉시 체결 단가 차이(슬리피지)로 나타납니다. 업비트에서 급하게 시장가로 체결하면 글로벌 시세 대비 불리한 호가를 긁게 되는 이유입니다."],"diagram":{"type":"semantic-bars","title":"글로벌 비트코인 유동성 및 가격 발견 구조 비교 (상대 비중 예시)","subtitle":"현물·파생 결합 유동성 깊이와 글로벌 기준가 형성 영향력","items":[{"label":"글로벌 USDT 현물·선물 허브 (바이낸스 등)","value":"가격 발견 주도 · 최상위 호가 깊이","badge":"글로벌 기준축","pct":100,"colorClass":"sem-btc"},{"label":"미국 USD 현물·ETF 수탁 허브 (코인베이스 등)","value":"기관 수급·현물 ETF 결제 기준","badge":"기관 기준축","pct":68,"colorClass":"sem-equities"},{"label":"한국 KRW 현물 마켓 (업비트 등)","value":"글로벌 현물 ~3~10% · 아시아 리테일 핵심","badge":"로컬 수급축","pct":28,"colorClass":"sem-gold"},{"label":"기타 지역 법정화폐 마켓 (JPY·EUR 등)","value":"지역별 현물 유동성 분산","badge":"보조 유동성","pct":18,"colorClass":"sem-silver"}],"caption":"※ 시장 국면(미국 장 시간 vs 아시아 장 시간, 알트장 여부)에 따라 거래소별 거래량 점유율은 유동적으로 변동합니다."}},{"id":"seven-point-comparison","heading":"3. 업비트 vs 바이낸스 7개 항목 구조 비교표","paragraphs":["두 거래소는 어느 한쪽이 절대적으로 우월하기보다 역할과 제도적 환경이 다릅니다. 업비트는 한국 원화 직접 입출금, 규제 준수(특금법·트래블룰), 직관적인 세무·자금 출처 소명 편의성에서 압도적인 장점을 가지며, 바이낸스는 글로벌 가격 기준성, 초저 스프레드, 다양한 파생·유동성 도구에서 강점을 보입니다.","아래 7개 항목 비교표를 통해 본인의 투자 목적(장기 현물 적립 vs 글로벌 기준가 추적)에 맞는 구조적 차이를 명확히 구분해 두시기 바랍니다."],"table":{"headers":["비교 항목","업비트 (Upbit KRW)","바이낸스 (Binance USDT)"],"rows":[["1. 기축 통화","대한민국 원화 (KRW)","테더(USDT), FDUSD 등 스테이블코인"],["2. 주요 참여자","국내 개인 투자자 중심 (실명확인 계좌)","글로벌 개인·기관·마켓메이커·알고리즘 봇"],["3. 지원 상품","현물(Spot) 거래 전용","현물 + 무기한 선물·옵션·마진 등 파생 전반"],["4. 거래 수수료","KRW 마켓 기본 0.05% (지정가/시장가 동일)","현물 기본 0.10% (VIP·BNB 할인 시 0.075% 이하)"],["5. 호가 깊이·슬리피지","국내 최상위이나 급변동 시 호가 공백 발생 가능","글로벌 최상위 ±2% 호가 깊이, 초저 슬리피지"],["6. 가격 결정 구조","글로벌 시세 × USD/KRW × (1 + 김프)","글로벌 24시간 실시간 기준가(Price Discovery) 주도"],["7. 입출금·규제","국내 은행 24시간 원화 입출금, 트래블룰 적용","원화 직접 입출금 불가, 해외 송금·가상자산 전송 필요"]]},"callout":{"tone":"info","title":"테더(USDT) 자체의 미세 괴리도 체크하세요","body":"바이낸스 BTC/USDT는 달러(USD) 자체가 아니라 스테이블코인 USDT로 표시됩니다. 시장 스트레스 구간에서는 USDT/USD가 0.997~1.003 범위로 흔들릴 수 있으므로, 정밀 비교 시 USD/KRW 공식 환율과 USDT 프리미엄을 함께 확인하는 습관이 중요합니다."}},{"id":"fx-illusion-and-split-execution","heading":"4. 환율 착시(KRW vs USD 괴리)와 실전 분할 체결 전략","paragraphs":["국내 투자자가 업비트 원화 차트만 보고 매매할 때 가장 흔히 겪는 오류가 \"환율 착시\"입니다. 예를 들어 글로벌 바이낸스 BTC 가격이 $90,000에서 횡보하는 동안 원·달러 환율이 1,350원에서 1,450원으로 7.4% 상승하면, 업비트 차트에서는 비트코인이 마치 강한 상승 돌파를 만든 것처럼 보입니다.","반대로 글로벌 BTC가 5% 상승해 기술적 저항선을 돌파했더라도 같은 날 원·달러 환율이 급락하거나 김치프리미엄이 축소되면, 업비트 원화 가격은 제자리에 머물러 매수·매도 타이밍 판단을 흐리게 만듭니다. 따라서 모든 기술적 지지·저항선과 추세 판단은 반드시 글로벌 USD/USDT 차트를 기준으로 삼아야 합니다.","실제 업비트에서 원화로 매수·매도를 집행할 때는 아래 세 가지 체결 원칙을 지키면 불필요한 슬리피지와 고김프 진입 비용을 크게 줄일 수 있습니다."],"bullets":["지정가 분할 체결(TWAP 방식): 변동성이 큰 미국 CPI·FOMC 발표 직후 15분간은 시장가 주문을 피하고, 3~5회로 나누어 최우선 매수·매도 호가 부근에 지정가로 체결하세요.","김프·환율 필터 병행: 매수 전 SatsPulse 김치프리미엄 계산기에서 현재 김프가 정상 구간(0~+2%)인지, 과열 구간(+5% 이상)인지 먼저 확인하세요.","장기 원화 기준 수익률 복기: 원화 평가액이 올랐을 때 \"BTC 달러 상승분\"과 \"원·달러 환율 상승분\"을 분리해 기록하면 실제 자산 성과를 객관적으로 파악할 수 있습니다."],"callout":{"tone":"tip","title":"실전 체결 루틴: 글로벌 차트로 방향 판단 → 업비트 김프 확인 후 지정가 분할","body":"1) 바이낸스 USD/USDT 차트로 글로벌 추세 확인 → 2) SatsPulse에서 실시간 김프와 USD/KRW 환율 점검 → 3) 업비트 호가창 스프레드가 안정될 때 지정가 분할 주문 집행. 이 3단계만 지켜도 연간 체감 체결 비용을 1~3%p 절감할 수 있습니다."}}],"faqs":[{"q":"차트 분석을 할 때 업비트 차트와 바이낸스 차트 중 어느 것을 봐야 하나요?","a":"기술적 지지·저항선, 거래량 추세, 글로벌 시장 구조는 반드시 바이낸스(BTC/USDT)나 코인베이스(BTC/USD) 같은 달러 기준 차트로 분석해야 합니다. 업비트 원화 차트에는 원·달러 환율 변동과 김치프리미엄 노이즈가 섞여 있어 글로벌 추세선이 왜곡되기 쉽습니다."},{"q":"업비트 수수료(0.05%)가 바이낸스 기본 수수료(0.10%)보다 싼데 업비트가 무조건 유리한가요?","a":"표면 거래 수수료율은 업비트가 낮지만, 실질 매수 단가에는 김치프리미엄과 호가 스프레드(슬리피지)가 함께 반영됩니다. 김프가 +3%인 상태에서 업비트로 매수하면 수수료 0.05% 절감보다 훨씬 큰 +3%의 프리미엄을 지불하게 되므로 총비용 관점으로 비교해야 합니다."},{"q":"급락장에서 업비트 가격이 바이낸스 환산가보다 갑자기 더 크게 떨어지거나 덜 떨어지는 이유는 무엇인가요?","a":"급락 초입에는 국내 개인의 패닉 매도가 쏟아지며 역프리미엄이 벌어지기도 하고, 반대로 반등 기대 매수세가 몰리면 김프가 급격히 확대되기도 합니다. 외국인 마켓메이커의 즉각적인 차익거래가 막혀 있기 때문에 국내 단기 심리가 호가에 그대로 증폭 반영됩니다."},{"q":"업비트에서 바이낸스로 코인을 옮겨 거래할 때 주의할 점은 무엇인가요?","a":"100만 원 이상 전송 시 트래블룰(Travel Rule)에 따라 본인 명의 계정 일치 여부 확인이 필요하며, 네트워크 혼잡 시 전송 지연과 출금 수수료가 발생합니다. 또한 반복적 외환 송금을 동반한 차익거래는 외국환거래법 위반 소지가 있으므로 각별히 유의해야 합니다."}],"cta":{"title":"업비트 vs 바이낸스 실시간 가격 괴리와 환율 영향을 바로 확인하세요","desc":"SatsPulse 김치프리미엄 계산기에서 실시간 업비트 KRW, 바이낸스 USD, 원·달러 환율과 수수료 반영 실질 단가를 즉시 비교할 수 있습니다.","btnLabel":"실시간 김치프리미엄 확인 →"},"relatedCards":[{"tag":"실시간 도구","title":"실시간 김치프리미엄 계산기","desc":"업비트·바이낸스 괴리율과 환율·수수료 차감 순차익 실시간 계산","href":"/kimchi-premium/"},{"tag":"지표·심리","title":"김치프리미엄(김프) 해석과 대응","desc":"90일 밴드 5단계 구간별 전략과 차익거래 4대 장벽 분석","href":"/guides/kimchi-premium-guide/"},{"tag":"지표·심리","title":"비트코인 도미넌스와 자금 순환","desc":"BTC.D 4분면 매트릭스와 알트코인 로테이션 판독법","href":"/guides/btc-dominance-rotation/"},{"tag":"단위·전략","title":"DCA 적립식 vs 거치식 백테스트","desc":"고김프 구간을 회피하는 분할 적립 매수 체크리스트","href":"/guides/dca-backtest-strategy/"}]},"en":{"title":"Upbit vs. Binance Price Structure — USD/KRW FX \u0026 Exchange Liquidity","shortTitle":"Upbit vs. Binance Price \u0026 Liquidity","description":"Compare Upbit KRW and Binance USDT across base currencies, order-book depth, slippage, and USD/KRW FX linkage—plus the all-in KRW execution formula and split-order tactics.","categoryLabel":"Indicators \u0026 Sentiment","eyebrow":"SatsPulse Deep-Dive #07","heroAlt":"SatsPulse illustration comparing Upbit KRW spot books and Binance global USDT liquidity bridged by USD/KRW FX","heroCaption":"Price differences between Upbit and Binance stem from structural differences in base currency, participant mix, order-book depth, and FX.","summaryBullets":["A KRW investor’s effective purchase price equals Global BTC (USD) × USD/KRW × (1 + Kimchi Premium + Fee + Slippage).","Binance leads 24/7 global price discovery via deep USDT spot and perpetual markets, while Upbit reflects domestic KRW retail flow on top of FX.","Order-book depth differences widen slippage on large market orders during volatility spikes, making limit-order slicing essential.","A surging USD/KRW exchange rate can make KRW charts look bullish even when global USD Bitcoin is flat—always verify USD charts first."],"formula":{"label":"Effective KRW Acquisition Cost Formula","expr":"Effective KRW Price = Global BTC (USD) × USD/KRW × (1 + Kimchi Premium + Trading Fee + Slippage)","note":"Example: $95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ ₩138,478,450 (+2.65% over raw parity)"},"sections":[{"id":"three-structural-axes","heading":"1. Three Structural Axes Separating Upbit and Binance","paragraphs":["Even though both venues trade the exact same Bitcoin, Upbit KRW and Binance BTC/USDT frequently diverge by 1% to 5%+. The gap is driven by three structural pillars: base-currency rails, order-book depth, and the FX/premium bridge.","Binance aggregates global institutions, market makers, and derivatives arbitrageurs in USDT, while Upbit serves real-name Korean retail accounts in spot-only KRW. After major macro releases like CPI or FOMC, price discovery happens first on global USD/USDT venues and futures before propagating to KRW books."],"diagram":{"type":"step-cards","title":"Three Structural Drivers Behind Upbit vs. Binance Divergence","subtitle":"Settlement rails, order-book depth, and cross-border FX friction","cols":3,"steps":[{"badge":"Axis 01","title":"Base Currency \u0026 Rails","value":"KRW Bank Rails vs. Global USDT","desc":"Upbit operates on domestic real-name KRW banking rails; Binance settles 24/7 global stablecoin liquidity."},{"badge":"Axis 02","title":"Book Depth \u0026 Slippage","value":"±2% Liquidity Depth Gap","desc":"Global market makers and perpetual hedging keep Binance’s spreads razor-thin even during large block fills."},{"badge":"Axis 03","title":"FX \u0026 Premium Bridge","value":"USD/KRW × (1 + Premium)","desc":"Capital controls and Travel Rule checks prevent instant cross-border arbitrage between the two venues."}],"caption":"Best practice: analyze trend structure on USD/USDT charts, then manage execution cost and spread on KRW books."}},{"id":"liquidity-and-price-discovery","heading":"2. Global USDT Liquidity vs. KRW Spot Liquidity","paragraphs":["Global Bitcoin price discovery is anchored by Binance (USDT spot + derivatives) and Coinbase (US institutional spot and ETF custody flows). Korean KRW venues typically represent 3%–10% of global spot volume, punching above their weight during Asian sessions and retail altcoin surges.","For small tickets, book depth differences are minor, but during sudden macro sell-offs or large lump-sum market buys, thinner local order books can inflict noticeable slippage."],"diagram":{"type":"semantic-bars","title":"Global Bitcoin Liquidity \u0026 Price-Discovery Weight (Illustrative)","subtitle":"Relative depth and benchmark influence across major market hubs","items":[{"label":"Global USDT Spot \u0026 Perp Hub (Binance, etc.)","value":"Primary 24/7 Price Discovery","badge":"Global Core","pct":100,"colorClass":"sem-btc"},{"label":"US USD Spot \u0026 ETF Hub (Coinbase, etc.)","value":"Institutional \u0026 ETF Benchmark","badge":"Institutional Core","pct":68,"colorClass":"sem-equities"},{"label":"Korean KRW Spot Market (Upbit, etc.)","value":"~3%–10% Global Spot · Asia Retail Hub","badge":"Local Flow","pct":28,"colorClass":"sem-gold"},{"label":"Other Regional Fiat Markets (JPY, EUR)","value":"Distributed Regional Liquidity","badge":"Secondary","pct":18,"colorClass":"sem-silver"}],"caption":"Volume shares fluctuate dynamically between US trading hours, Asian hours, and high-volatility events."}},{"id":"seven-point-comparison","heading":"3. Seven-Point Structural Comparison: Upbit vs. Binance","paragraphs":["Rather than one venue being universally superior, each serves a distinct structural role. Upbit excels in regulated KRW banking integration and clean domestic compliance; Binance leads in global liquidity, derivatives hedging, and benchmark pricing."],"table":{"headers":["Dimension","Upbit (KRW)","Binance (USDT)"],"rows":[["1. Quote Currency","Korean Won (KRW)","USDT, FDUSD \u0026 global stablecoins"],["2. Core Participants","Domestic Korean retail (real-name accounts)","Global retail, institutions, market makers, bots"],["3. Product Scope","Spot only","Spot, perpetual futures, options, margin"],["4. Base Trading Fee","0.05% KRW spot (maker/taker)","0.10% spot base (lower with VIP/BNB)"],["5. Order-Book Depth","Deepest in Korea; can thin out in fast spikes","Deepest global ±2% depth; minimal slippage"],["6. Pricing Mechanism","Global BTC × USD/KRW × (1 + Kimchi Premium)","Leads global 24/7 price discovery"],["7. Funding \u0026 Rules","24/7 Korean bank rails, Travel Rule compliant","No direct KRW rails; crypto/stablecoin transfers"]]},"callout":{"tone":"info","title":"Account for Minor USDT Peg Deviations","body":"Binance BTC/USDT is quoted in Tether rather than pure USD. During stress events, USDT/USD can drift within 0.997–1.003, slightly shifting apparent KRW parity."}},{"id":"fx-illusion-and-split-execution","heading":"4. Avoiding the FX Illusion and Executing Split Limit Orders","paragraphs":["Relying solely on KRW charts creates an FX illusion: if USD/KRW jumps 7% while global BTC stays flat, KRW charts flash a breakout that never occurred globally. Conversely, a falling USD/KRW can mask a real global breakout.","To protect execution quality on KRW venues, analyze technical structure on USD/USDT charts, check live Kimchi Premium levels before entering, and slice larger tickets into limit orders rather than hitting market buys during volatile macro prints."],"bullets":["Limit-order slicing (TWAP): Avoid market orders during the first 15 minutes after CPI or FOMC releases; split entries into 3–5 limit tranches.","Spread pre-check: Confirm whether the Kimchi Premium sits in the normal 0%–2% band before executing.","Decompose KRW returns: Separate USD Bitcoin performance from USD/KRW currency movement in your portfolio log."],"callout":{"tone":"tip","title":"Three-Step Execution Routine","body":"1) Read trend direction on global USD/USDT charts → 2) Check live Kimchi Premium \u0026 USD/KRW on SatsPulse → 3) Place sliced limit orders once spreads normalize."}}],"faqs":[{"q":"Should I use Upbit or Binance charts for technical analysis?","a":"Always use global USD or USDT charts (Binance/Coinbase) for trendlines and support/resistance. KRW charts blend FX moves and local Kimchi Premium swings, which distort global technical levels."},{"q":"Upbit’s 0.05% fee is lower than Binance’s 0.10% — does that mean Upbit is always cheaper?","a":"Not necessarily. Headline trading fees are only one component of effective cost. Paying a +3% Kimchi Premium or wide slippage dwarfs a 0.05% fee advantage."},{"q":"Why do Upbit prices sometimes lag or overshoot global sell-offs?","a":"Because foreign market makers cannot instantly arbitrage across KRW banking rails, concentrated domestic retail panic or dip-buying temporarily pushes the spread negative or sharply positive."},{"q":"What should I watch out for when transferring crypto between Upbit and Binance?","a":"Transfers over ₩1M require Travel Rule identity matching, network congestion can delay settlement, and repeated FX-funded arbitrage loops carry strict Korean foreign-exchange regulatory risks."}],"cta":{"title":"Compare Live Upbit vs. Binance Pricing \u0026 FX Parity Now","desc":"Check real-time Upbit KRW, Binance USD, USD/KRW FX, and net spread breakdown in the SatsPulse Kimchi Premium Calculator.","btnLabel":"Open Kimchi Premium Calculator →"},"relatedCards":[{"tag":"Live Tool","title":"Kimchi Premium Calculator","desc":"Live Upbit vs. Binance spread and FX-adjusted breakdown","href":"/kimchi-premium/"},{"tag":"Indicators","title":"Kimchi Premium Guide \u0026 Strategy","desc":"5 spread regimes, 90-day bands, and 4 arbitrage barriers","href":"/guides/kimchi-premium-guide/"},{"tag":"Indicators","title":"BTC Dominance \u0026 Altcoin Rotation","desc":"4-quadrant BTC.D matrix and capital rotation phases","href":"/guides/btc-dominance-rotation/"},{"tag":"Strategy","title":"DCA vs. Lump-Sum Backtest","desc":"Practical rules for avoiding high-premium entries","href":"/guides/dca-backtest-strategy/"}]},"ja":{"title":"Upbit vs Binance 価格構造 — USD/KRW為替と取引所流動性の違い","shortTitle":"Upbit vs Binance 価格・流動性構造","description":"韓国最大級のKRW取引所Upbitと世界最大のUSDT流動性ハブBinanceの基軸通貨・板の厚み・スリッページ・為替連動構造を比較し、実質取得単価の計算式と分割指値戦略を解説します。","categoryLabel":"指標・心理","eyebrow":"SatsPulse 深掘りガイド #07","heroAlt":"Upbit KRW現物市場とBinanceグローバルUSDT市場の板流動性および為替ブリッジを比較したSatsPulse代表イラスト","heroCaption":"UpbitとBinanceの価格差は単なる誤差ではなく、基軸通貨・参加者層・板の厚み・為替が組み合わさった構造的結果です。","summaryBullets":["KRW投資家の実質取得単価は [グローバル価格 × USD/KRW × (1 + キムチプレミアム + 手数料 + スリッページ)] で決まります。","Binance（USDT・機関/先物連動）が24時間のグローバル価格発見を主導し、Upbit（KRW・韓国個人現物中心）は為替と国内需給を反映して追随します。","急変時の大口成行注文では板の厚み（Order-Book Depth）の差がスリッページに直結するため、指値分割約定が有効です。","USD/KRW為替の上昇だけでKRW建てチャートが高く見える「為替錯覚」を避けるため、必ずUSDチャートと併用してください。"],"formula":{"label":"実質取得単価の計算式","expr":"実質取得単価(KRW) = グローバルBTC(USD) × USD/KRW為替 × (1 + キムチプレミアム + 手数料 + スリッページ)","note":"例: $95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,478,450 KRW（単純換算比 +2.65%）"},"sections":[{"id":"three-structural-axes","heading":"1. UpbitとBinanceを分ける3つの構造軸","paragraphs":["同じ瞬間の1 BTCであっても、Upbit KRW市場とBinance BTC/USDT市場の価格と値動きには構造的な違いが生じます。その背景にあるのが「基軸通貨・決済網」「板の厚み・スリッページ」「為替・プレミアムブリッジ」の3軸です。","Binanceは世界中の機関投資家・マーケットメイカー・先物アービトラージが集中するUSDTハブである一方、Upbitは韓国実名口座を持つ国内個人投資家の現物取引が中心です。そのためCPIやFOMC発表直後の初動はグローバル市場が先行します。"],"diagram":{"type":"step-cards","title":"Upbit vs Binanceの価格乖離を生む3大構造軸","subtitle":"決済網・板流動性・為替ブリッジの観点からの整理","cols":3,"steps":[{"badge":"構造軸 01","title":"基軸通貨・決済網","value":"KRW実名口座 vs グローバルUSDT","desc":"Upbitは韓国銀行実名口座ベースの現物市場、Binanceは24時間グローバルなステーブルコイン決済網を持ちます。"},{"badge":"構造軸 02","title":"板の厚み・スリッページ","value":"±2%オーダーブック流動性差","desc":"Binanceは世界規模のマーケットメイカーと無期限先物ヘッジにより大口注文でもスプレッドが極めて狭いです。"},{"badge":"構造軸 03","title":"為替・プレミアム接続","value":"USD/KRW × (1 + 乖離率)","desc":"外為規制とトラベルルールにより即時裁定が遮断され、為替と国内需給の差が価格に表れます。"}],"caption":"実践ではグローバルUSD/USDTチャートでトレンドを判断し、KRW側では乖離率と約定コストを管理するのが合理的です。"}},{"id":"liquidity-and-price-discovery","heading":"2. グローバルUSDT流動性 vs KRW現物流動性の価格発見力","paragraphs":["ビットコインのグローバル価格発見はBinance（USDT現物・先物）とCoinbase（米国機関・ETF決済）が二大軸を担います。韓国KRW市場は世界現物出来高の約3〜10%を占め、アジア時間帯のモメンタムを左右します。","小額注文では差が目立ちにくいものの、急落・急騰時の大口成行注文では板の厚みの差がそのままスリッページコストに跳ね返ります。"],"diagram":{"type":"semantic-bars","title":"グローバルBTC流動性・価格発見力の相対比較（概念図）","subtitle":"主要マーケットハブごとの板の厚みと基準価格形成への影響度","items":[{"label":"グローバルUSDT現物・先物ハブ (Binance等)","value":"24時間価格発見を主導・最厚オーダーブック","badge":"世界基準軸","pct":100,"colorClass":"sem-btc"},{"label":"米国USD現物・ETFハブ (Coinbase等)","value":"機関需給・現物ETF決済ベンチマーク","badge":"機関基準軸","pct":68,"colorClass":"sem-equities"},{"label":"韓国KRW現物市場 (Upbit等)","value":"世界現物の約3〜10%・アジア個人の中核","badge":"ローカル需給","pct":28,"colorClass":"sem-gold"},{"label":"その他地域法定通貨 (JPY・EUR等)","value":"地域別現物流動性に分散","badge":"補助流動性","pct":18,"colorClass":"sem-silver"}],"caption":"※米国時間帯・アジア時間帯・相場局面によって各市場のシェアは変動します。"}},{"id":"seven-point-comparison","heading":"3. Upbit vs Binance 7項目構造比較表","paragraphs":["両取引所は優劣ではなく役割が異なります。Upbitは韓国ウォン直接入出金と規制準拠の利便性に強みがあり、Binanceは世界最高水準の流動性と価格発見力に強みがあります。"],"table":{"headers":["比較項目","Upbit (KRW)","Binance (USDT)"],"rows":[["1. 基軸通貨","韓国ウォン (KRW)","USDT・FDUSD等のステーブルコイン"],["2. 主な参加者","韓国国内の個人投資家中心（実名口座）","世界中の個人・機関・マーケットメイカー"],["3. 取扱商品","現物取引のみ","現物＋無期限先物・オプション・マージン"],["4. 基本手数料","KRW現物 0.05%（メイカー・テイカー共通）","現物基本 0.10%（VIP・BNB割引あり）"],["5. 板の厚み","韓国内最大だが急変時は板薄化あり","世界最大級の±2%板厚・超低スリッページ"],["6. 価格形成","グローバル価格 × USD/KRW × (1 + プレミアム)","24時間グローバル基準価格を主導"],["7. 入出金・規制","韓国銀行24時間入出金・トラベルルール準拠","KRW直接入出金不可・暗号資産送金が必要"]]},"callout":{"tone":"info","title":"USDT自体のペグ乖離にも注意","body":"Binance BTC/USDTは純粋な米ドルではなくUSDT建てです。市場ストレス時にはUSDT/USDが0.997〜1.003の範囲で揺れるため、厳密な比較時は為替とUSDTプレミアムも併せて確認しましょう。"}},{"id":"fx-illusion-and-split-execution","heading":"4. 為替錯覚の回避と分割指値約定の実践ルール","paragraphs":["KRW建てチャートだけを見ていると、グローバルBTCが横ばいでもUSD/KRW為替が7%上昇しただけで強気ブレイクに見える「為替錯覚」に陥ります。テクニカル分析は必ずUSD/USDTチャートを基準に行いましょう。"],"bullets":["分割指値（TWAP方式）：CPI・FOMC発表直後の15分間は成行注文を避け、3〜5回に分けて指値約定させます。","乖離率の事前確認：SatsPulseキムチプレミアム計算機で正常帯（0〜+2%）かどうかを事前に確認します。","為替寄与の分離記録：KRW評価損益を「BTCドル変動分」と「USD/KRW為替変動分」に分けて振り返ります。"],"callout":{"tone":"tip","title":"実践3ステップ約定ルーティン","body":"①グローバルUSD/USDTチャートで方向確認 → ②SatsPulseでリアルタイム乖離率と為替を確認 → ③スプレッド安定後に分割指値で約定。"}}],"faqs":[{"q":"チャート分析はUpbitとBinanceのどちらを見るべきですか？","a":"トレンドラインやサポート・レジスタンスは必ずBinance（BTC/USDT）やCoinbase（BTC/USD）などのドル基準チャートで分析してください。KRWチャートには為替とプレミアムのノイズが混入します。"},{"q":"Upbitの手数料0.05%はBinanceの0.10%より安いので常に有利ですか？","a":"表面手数料は低くても、+3%のキムチプレミアムや急変時のスリッページを払えば手数料差は簡単に吹き飛びます。実質トータルコストで比較する必要があります。"},{"q":"急落時にUpbitの価格がグローバル換算と大きくずれるのはなぜですか？","a":"海外マーケットメイカーによる即時裁定が制限されているため、国内個人のパニック売り（逆プレミアム）や押し目買い（プレミアム拡大）が板に直接反映されるためです。"},{"q":"UpbitとBinance間で送金する際の注意点は？","a":"100万ウォン以上の送金ではトラベルルールによる本人確認一致が必要で、ネットワーク混雑による遅延リスクもあります。反復的な外為送金を伴う裁定行為は法規制上のリスクが高いため注意が必要です。"}],"cta":{"title":"Upbit vs Binanceのリアルタイム乖離率と為替換算を確認","desc":"SatsPulseキムチプレミアム計算機でUpbit KRW・Binance USD・為替・手数料込みの実質差額を即座にチェックできます。","btnLabel":"キムチプレミアム計算機を開く →"},"relatedCards":[{"tag":"ライブツール","title":"キムチプレミアム計算機","desc":"Upbit・Binance乖離率と為替・手数料反映のリアルタイム算出","href":"/kimchi-premium/"},{"tag":"指標・心理","title":"キムチプレミアム解釈と対応戦略","desc":"90日バンド5段階区間と裁定取引の4大障壁","href":"/guides/kimchi-premium-guide/"},{"tag":"指標・心理","title":"BTCドミナンスとアルト循環","desc":"4象限マトリクスで読む資金ローテーション","href":"/guides/btc-dominance-rotation/"},{"tag":"単位・戦略","title":"DCA積立 vs 一括バックテスト","desc":"高プレミアム区間を回避する積立チェックリスト","href":"/guides/dca-backtest-strategy/"}]},"zh":{"title":"Upbit vs Binance 价格结构 — 韩元汇率与交易所流动性差异解析","shortTitle":"Upbit vs Binance 价格与流动性","description":"深度拆解韩国最大韩元交易所 Upbit 与全球最大流动性枢纽 Binance 在计价货币、盘口深度、滑点与 USD/KRW 汇率联动上的结构差异，并提供实际买入成本公式与分批限价策略。","categoryLabel":"指标与情绪","eyebrow":"SatsPulse 深度指南 #07","heroAlt":"对比 Upbit KRW 现货盘口与 Binance 全球 USDT 流动性及汇率桥梁结构的 SatsPulse 代表插画","heroCaption":"Upbit 与 Binance 的价差并非偶然误差，而是计价货币、参与者结构、盘口深度与汇率共同作用的结果。","summaryBullets":["韩元投资者的实际买入单价由 [全球市价 × USD/KRW × (1 + 泡菜溢价 + 手续费 + 滑点)] 四大变量共同决定。","Binance（USDT 与全球机构/合约联动）主导 24 小时全球价格发现，Upbit（KRW 与韩国散户现货）叠加汇率与本土情绪跟随。","剧烈波动时大额市价单会因盘口深度（Order-Book Depth）差异产生显著滑点，分批限价成交至关重要。","USD/KRW 汇率飙升会导致美元 BTC 横盘时韩元图表依然上涨的“汇率错觉”，务必以美元图表为准。"],"formula":{"label":"实际买入单价核心公式","expr":"实际买入单价(KRW) = 全球 BTC(USD) × USD/KRW 汇率 × (1 + 泡菜溢价 + 交易手续费 + 滑点)","note":"示例：$95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,478,450 KRW（较基准折算高约 +2.65%）"},"sections":[{"id":"three-structural-axes","heading":"1. 决定 Upbit 与 Binance 价差的三大结构轴","paragraphs":["同一秒钟交易的同一枚比特币，在 Upbit KRW 市场与 Binance BTC/USDT 市场之间常常出现 1% 至 5% 以上的价差。其背后是计价结算网络、盘口深度滑点以及汇率溢价桥梁这三大结构性差异。","Binance 汇聚全球做市商、机构与永续合约套利盘，主导 CPI、FOMC 等宏观事件发布后的第一时间价格发现；Upbit 则以韩国实名银行账户个人现货为主，因跨境资本受限而呈现本土情绪放大特征。"],"diagram":{"type":"step-cards","title":"Upbit vs Binance 价格结构差异三大核心轴","subtitle":"计价结算网 · 盘口深度 · 汇率溢价桥梁","cols":3,"steps":[{"badge":"结构轴 01","title":"计价货币与结算网","value":"KRW 实名账户 vs 全球 USDT","desc":"Upbit 依托韩国银行实名账户服务本土现货；Binance 联通全球 24 小时稳定币结算网络。"},{"badge":"结构轴 02","title":"盘口深度与滑点","value":"±2% 订单簿流动性差距","desc":"Binance 叠加全球做市商与衍生品对冲，大额成交时价差与滑点极薄。"},{"badge":"结构轴 03","title":"汇率与溢价桥梁","value":"USD/KRW × (1 + 泡菜溢价)","desc":"外汇限额与旅行规则阻断即时套利，使汇率与本土供需直接显性化为溢价。"}],"caption":"实务建议：用全球 USD/USDT 图表判断趋势方向，在 KRW 市场侧重点管理溢价与成交成本。"}},{"id":"liquidity-and-price-discovery","heading":"2. 全球 USDT 流动性 vs 韩元现货流动性与价格发现权重","paragraphs":["全球比特币价格发现由 Binance（USDT 现货与衍生品）和 Coinbase（美国机构与现货 ETF 托管基准）共同主导。韩国 KRW 现货通常占全球现货成交量的 3%–10%，在亚洲时段及山寨行情中对短线情绪影响显著。","小额买单对盘口厚度感知有限，但在急跌急涨或大额市价买入时，较薄的本地盘口会迅速放大滑点损耗。"],"diagram":{"type":"semantic-bars","title":"全球比特币流动性与价格发现影响力对比（示意）","subtitle":"各主要市场枢纽的订单簿深度与基准定价权重","items":[{"label":"全球 USDT 现货与合约枢纽 (Binance 等)","value":"主导 24 小时价格发现 · 最深盘口","badge":"全球核心","pct":100,"colorClass":"sem-btc"},{"label":"美国 USD 现货与 ETF 枢纽 (Coinbase 等)","value":"机构资金与现货 ETF 结算基准","badge":"机构核心","pct":68,"colorClass":"sem-equities"},{"label":"韩国 KRW 现货市场 (Upbit 等)","value":"约占全球现货 3%–10% · 亚洲散户核心","badge":"本土供需","pct":28,"colorClass":"sem-gold"},{"label":"其他区域法币市场 (JPY / EUR 等)","value":"区域现货流动性分散","badge":"辅助流动性","pct":18,"colorClass":"sem-silver"}],"caption":"※ 不同交易时段（美盘/亚盘）与市场行情下，各市场成交量占比动态变化。"}},{"id":"seven-point-comparison","heading":"3. Upbit vs Binance 七大维度结构对比表","paragraphs":["两家交易所并非简单的绝对优劣，而是定位与合规环境截然不同。通过以下七项对比可清晰识别各自优势与成本结构。"],"table":{"headers":["对比维度","Upbit (KRW)","Binance (USDT)"],"rows":[["1. 计价货币","韩元 (KRW)","USDT、FDUSD 等全球稳定币"],["2. 核心参与者","韩国本土个人投资者（实名账户）","全球个人、机构、做市商与量化机器人"],["3. 产品范围","仅现货交易","现货 + 永续合约、期权、杠杆衍生品"],["4. 基础费率","KRW 现货 0.05%（挂单/吃单同率）","现货基础 0.10%（VIP/BNB 享折扣）"],["5. 盘口深度","韩国最深，但剧烈波动时易现断层","全球最深 ±2% 盘口，滑点极低"],["6. 定价机制","全球价 × USD/KRW × (1 + 泡菜溢价)","主导全球 24 小时实时基准价"],["7. 出入金与合规","韩国银行 24 小时直连，遵循旅行规则","不支持韩元直连，需链上/稳定币划转"]]},"callout":{"tone":"info","title":"留意 USDT 自身锚定微幅波动","body":"Binance BTC/USDT 以泰达币而非纯美元计价，市场承压时 USDT/USD 可能在 0.997–1.003 区间波动，精密比价时应同时核对汇率与 USDT 溢价。"}},{"id":"fx-illusion-and-split-execution","heading":"4. 规避汇率错觉与分批限价成交实战策略","paragraphs":["只盯韩元图表极易落入“汇率错觉”：当美元 BTC 横盘而 USD/KRW 汇率大涨 7% 时，韩元图表看似强势突破，实则全球趋势并未改变。所有技术分析均应以 USD/USDT 图表为基准。"],"bullets":["分批限价成交（TWAP）：在 CPI、FOMC 公布后的前 15 分钟避免市价追单，拆分为 3–5 笔限价单挂单。","下单前核查溢价：先在 SatsPulse 泡菜溢价计算器确认溢价是否处于 0%–+2% 正常区间。","拆解收益归因：定期将韩元账面收益拆分为“BTC 美元涨跌”与“USD/KRW 汇率涨跌”两部分复盘。"],"callout":{"tone":"tip","title":"三步实战成交例程","body":"① 用全球 USD/USDT 图表确认方向 → ② 在 SatsPulse 核对实时溢价与汇率 → ③ 待盘口价差稳定后执行分批限价单。"}}],"faqs":[{"q":"做技术分析时应该看 Upbit 图表还是 Binance 图表？","a":"务必以 Binance（BTC/USDT）或 Coinbase（BTC/USD）等美元基准图表分析趋势线与支撑阻力，因为韩元图表混入了汇率和本土溢价噪声。"},{"q":"Upbit 0.05% 的费率低于 Binance 的 0.10%，是否意味着在 Upbit 买更划算？","a":"不一定。手续费只是总成本的一小部分；若在 +3% 泡菜溢价或宽滑点时买入，溢价成本远大于 0.05% 的费率优势。"},{"q":"急跌时为何 Upbit 价格有时会大幅偏离全球折算价？","a":"由于海外做市商无法直接介入韩元实名盘口进行即时套利，本土散户的恐慌抛售或抄底买盘会直接放大为负溢价或高溢价。"},{"q":"在 Upbit 与 Binance 之间划转资产需要注意什么？","a":"单笔 100 万韩元以上需满足旅行规则（Travel Rule）实名一致校验，同时需考虑链上拥堵延迟与手续费；频繁跨境购汇套利涉及严格的外汇合规风险，不建议个人尝试。"}],"cta":{"title":"立即核对 Upbit vs Binance 实时价差与汇率折算","desc":"在 SatsPulse 泡菜溢价计算器中实时查看 Upbit KRW、Binance USD、USD/KRW 汇率及扣费净差。","btnLabel":"打开泡菜溢价计算器 →"},"relatedCards":[{"tag":"实时工具","title":"泡菜溢价计算器","desc":"实时追踪 Upbit 与 Binance 价差及汇率折算净差","href":"/kimchi-premium/"},{"tag":"指标与情绪","title":"泡菜溢价深度解读与应对","desc":"90 日区间五阶段策略与套利四大结构壁垒","href":"/guides/kimchi-premium-guide/"},{"tag":"指标与情绪","title":"BTC 市占率与山寨资金轮动","desc":"BTC.D 四象限矩阵与资金轮动阶段判读","href":"/guides/btc-dominance-rotation/"},{"tag":"单位与策略","title":"DCA 定投 vs 一次性买入回测","desc":"规避高溢价区间的定投执行清单","href":"/guides/dca-backtest-strategy/"}]}}};
+
+    function gdEsc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function gdClamp(n, min, max) {
+      const v = Number(n);
+      if (!Number.isFinite(v)) return min;
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function gdGetTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'light' || attr === 'dark') return attr;
+      try {
+        return localStorage.getItem('sp_theme') === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        return 'light';
+      }
+    }
+
+    function syncGuideThemeImages() {
+      const isLight = gdGetTheme() === 'light';
+      document.querySelectorAll('.gd-theme-img').forEach((img) => {
+        const target = isLight
+          ? (img.getAttribute('data-src-light') || img.getAttribute('data-src-dark'))
+          : (img.getAttribute('data-src-dark') || img.getAttribute('data-src-light'));
+        if (target && img.getAttribute('src') !== target) {
+          img.setAttribute('src', target);
+        }
+      });
+    }
+
+    (function bindGuideThemeSync() {
+      syncGuideThemeImages();
+      if (typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver((muts) => {
+          for (let i = 0; i < muts.length; i++) {
+            if (muts[i].attributeName === 'data-theme') {
+              syncGuideThemeImages();
+              break;
+            }
+          }
+        });
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          setTimeout(syncGuideThemeImages, 0);
+        });
+      }
+    })();
+
+    function gdRenderDiagram(diagram) {
+      if (!diagram || !diagram.type) return '';
+      const headHtml = '<div class="gd-diagram-head"><h3 class="gd-diagram-title">' + gdEsc(diagram.title || '') + '</h3>'
+        + (diagram.subtitle ? '<p class="gd-diagram-sub">' + gdEsc(diagram.subtitle) + '</p>' : '')
+        + '</div>';
+      const capHtml = diagram.caption ? '<p class="gd-diagram-caption">' + gdEsc(diagram.caption) + '</p>' : '';
+      let inner = '';
+
+      if (diagram.type === 'semantic-bars') {
+        const items = Array.isArray(diagram.items) ? diagram.items : [];
+        inner = '<div class="gd-bars">' + items.map((it) => {
+          const pct = gdClamp(it.pct, 0, 100);
+          const colorCls = it.colorClass || 'sem-btc';
+          return '<div class="gd-bar-row">'
+            + '<div class="gd-bar-head"><span>' + gdEsc(it.label) + '</span>'
+            + '<span class="gd-bar-meta">'
+            + (it.badge ? '<span class="gd-bar-badge">' + gdEsc(it.badge) + '</span>' : '')
+            + '<span>' + gdEsc(it.value) + '</span></span></div>'
+            + '<div class="gd-bar-track"><div class="gd-bar-fill ' + gdEsc(colorCls) + '" style="width:' + pct + '%;"></div></div>'
+            + '</div>';
+        }).join('') + '</div>';
+      } else if (diagram.type === 'stacked-bar') {
+        const segs = Array.isArray(diagram.segments) ? diagram.segments : [];
+        const barHtml = '<div class="gd-stack-bar" role="img" aria-label="' + gdEsc(diagram.title || '') + '">'
+          + segs.map((seg) => {
+            const pct = gdClamp(seg.pct, 0, 100);
+            const colorCls = seg.colorClass || 'sem-btc';
+            return '<div class="gd-stack-seg ' + gdEsc(colorCls) + '" style="width:' + pct + '%;" title="' + gdEsc(seg.label + ' ' + seg.value) + '"></div>';
+          }).join('') + '</div>';
+        const legendHtml = '<div class="gd-stack-legend">' + segs.map((seg) => {
+          const colorCls = seg.colorClass || 'sem-btc';
+          return '<div class="gd-legend-item"><span class="gd-legend-left">'
+            + '<span class="gd-swatch ' + gdEsc(colorCls) + '" aria-hidden="true"></span>'
+            + '<span>' + gdEsc(seg.label) + '</span></span>'
+            + '<span class="gd-legend-val">' + gdEsc(seg.value) + '</span></div>';
+        }).join('') + '</div>';
+        inner = barHtml + legendHtml;
+      } else if (diagram.type === 'gauge-zones') {
+        const val = gdClamp(diagram.value, 0, 100);
+        const theta = Math.PI * (1 - val / 100);
+        const dotX = (120 + 88 * Math.cos(theta)).toFixed(1);
+        const dotY = (112 - 88 * Math.sin(theta)).toFixed(1);
+        const tipX = (120 + 66 * Math.cos(theta)).toFixed(1);
+        const tipY = (112 - 66 * Math.sin(theta)).toFixed(1);
+        const gradId = 'gd-gauge-grad-' + Math.round(val);
+        const svgHtml = '<div class="gd-gauge-wrap">'
+          + '<svg class="gd-gauge-svg" viewBox="0 0 240 130" role="img" aria-label="' + gdEsc((diagram.title || '') + ': ' + val) + '">'
+          + '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="0%">'
+          + '<stop offset="0%" stop-color="#E11D48"/>'
+          + '<stop offset="35%" stop-color="#F7931A"/>'
+          + '<stop offset="68%" stop-color="#0284C7"/>'
+          + '<stop offset="100%" stop-color="#059669"/>'
+          + '</linearGradient></defs>'
+          + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>'
+          + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="url(#' + gradId + ')" stroke-width="14" stroke-linecap="round" opacity="0.92"/>'
+          + '<line x1="120" y1="112" x2="' + tipX + '" y2="' + tipY + '" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>'
+          + '<circle cx="120" cy="112" r="6" fill="var(--text)"/>'
+          + '<circle cx="' + dotX + '" cy="' + dotY + '" r="7" fill="#F7931A" stroke="var(--bg-card)" stroke-width="2.5"/>'
+          + '</svg>'
+          + '<div class="gd-gauge-readout"><span class="gd-gauge-val">' + gdEsc(String(val)) + '</span>'
+          + (diagram.valueLabel ? '<span class="gd-gauge-label">' + gdEsc(diagram.valueLabel) + '</span>' : '')
+          + '</div></div>';
+        const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
+        const zonesHtml = '<div class="gd-gauge-zones">' + zones.map((z) => {
+          const tone = z.tone ? 'is-' + z.tone : 'is-orange';
+          return '<div class="gd-zone-card ' + gdEsc(tone) + '">'
+            + '<div class="gd-zone-head"><span>' + gdEsc(z.title) + '</span><span class="gd-zone-range">' + gdEsc(z.range) + '</span></div>'
+            + '<p class="gd-zone-desc">' + gdEsc(z.desc) + '</p></div>';
+        }).join('') + '</div>';
+        inner = svgHtml + zonesHtml;
+      } else if (diagram.type === 'step-cards') {
+        const steps = Array.isArray(diagram.steps) ? diagram.steps : [];
+        const colsCls = diagram.cols === 4 ? ' is-cols-4' : (diagram.cols === 2 ? ' is-cols-2' : '');
+        inner = '<div class="gd-steps-grid' + colsCls + '">' + steps.map((st) => {
+          return '<div class="gd-step-card">'
+            + (st.badge ? '<span class="gd-step-badge">' + gdEsc(st.badge) + '</span>' : '')
+            + '<h4 class="gd-step-title">' + gdEsc(st.title) + '</h4>'
+            + (st.value ? '<div class="gd-step-val">' + gdEsc(st.value) + '</div>' : '')
+            + '<p class="gd-step-desc">' + gdEsc(st.desc) + '</p>'
+            + '</div>';
+        }).join('') + '</div>';
+      }
+
+      return '<div class="gd-diagram-box">' + headHtml + inner + capHtml + '</div>';
+    }
+
+    if (GD_PAYLOAD.mode === 'hub') {
+      let activeFilter = 'all';
+
+      function renderHubCards(lang) {
+        const ui = (GD_PAYLOAD.ui && (GD_PAYLOAD.ui[lang] || GD_PAYLOAD.ui.ko)) || {};
+        const filters = GD_PAYLOAD.filters || [];
+        const filterObj = filters.find((f) => f.id === activeFilter) || filters[0];
+        const allowedCats = filterObj ? filterObj.categories : [];
+        const items = (GD_PAYLOAD.guides || []).filter((g) => activeFilter === 'all' || allowedCats.includes(g.category));
+
+        const filterRow = document.getElementById('gd-filters');
+        if (filterRow) {
+          filterRow.innerHTML = filters.map((f) => {
+            const cnt = f.id === 'all'
+              ? (GD_PAYLOAD.guides || []).length
+              : (GD_PAYLOAD.guides || []).filter((g) => f.categories.includes(g.category)).length;
+            const isAct = f.id === activeFilter;
+            const lbl = (f.label && (f.label[lang] || f.label.ko)) || f.id;
+            return '<button type="button" class="gd-filter-btn' + (isAct ? ' active' : '') + '" data-filter="' + gdEsc(f.id) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">'
+              + '<span>' + gdEsc(lbl) + '</span><span class="gd-filter-count">' + cnt + '</span></button>';
+          }).join('');
+          filterRow.querySelectorAll('.gd-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeFilter = btn.getAttribute('data-filter') || 'all';
+              renderHubCards(curLang);
+            });
+          });
+        }
+
+        const grid = document.getElementById('gd-hub-grid');
+        if (!grid) return;
+        if (!items.length) {
+          grid.innerHTML = '<div class="gd-empty">' + gdEsc(ui.emptyFilter || '') + '</div>';
+          return;
+        }
+        const isLight = gdGetTheme() === 'light';
+        grid.innerHTML = items.map((g) => {
+          const loc = (g.i18n && (g.i18n[lang] || g.i18n.ko)) || {};
+          const readText = (ui.readMinTpl || '{m} min').replace('{m}', String(g.readMinutes || 5));
+          const darkSrc = g.heroImage;
+          const lightSrc = g.heroImageLight || g.heroImage;
+          const activeSrc = isLight ? lightSrc : darkSrc;
+          return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/">'
+            + '<div class="gd-hub-thumb"><img class="gd-theme-img" src="' + gdEsc(activeSrc) + '" data-src-dark="' + gdEsc(darkSrc) + '" data-src-light="' + gdEsc(lightSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
+            + '<div class="gd-hub-body"><div>'
+            + '<div class="gd-hub-meta"><span class="pill ' + gdEsc(g.pillClass || 'pill-orange') + '">' + gdEsc(loc.categoryLabel || '') + '</span>'
+            + '<span class="gd-hub-read">' + gdEsc(readText) + '</span></div>'
+            + '<h2 class="gd-hub-title">' + gdEsc(loc.title || '') + '</h2>'
+            + '<p class="gd-hub-desc">' + gdEsc(loc.description || '') + '</p>'
+            + '</div><div class="gd-hub-foot">'
+            + '<span class="gd-hub-date">' + gdEsc(g.updatedAt || g.publishedAt || '') + '</span>'
+            + '<span class="gd-card-cta">' + gdEsc(ui.readCta || '읽기 →') + '</span>'
+            + '</div></div></a>';
+        }).join('');
+        syncGuideThemeImages();
+      }
+
+      function applyGuideHubLang(lang) {
+        if (!GD_PAYLOAD.ui || !GD_PAYLOAD.ui[lang]) lang = 'ko';
+        curLang = lang;
+        document.documentElement.lang = lang;
+        safeSet('sp_lang', lang);
+        syncShellNav(lang);
+        const ui = GD_PAYLOAD.ui[lang] || GD_PAYLOAD.ui.ko;
+        document.querySelectorAll('[data-gd-ui]').forEach((el) => {
+          const k = el.getAttribute('data-gd-ui');
+          if (ui[k] != null) el.textContent = ui[k];
+        });
+        if (ui.pageTitle) document.title = ui.pageTitle;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && ui.pageDesc) metaDesc.setAttribute('content', ui.pageDesc);
+        renderHubCards(lang);
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.addEventListener('click', () => applyGuideHubLang(b.getAttribute('data-lang')));
+      });
+      applyGuideHubLang(curLang);
+    } else if (GD_PAYLOAD.mode === 'article') {
+      function applyGuideArticleLang(lang) {
+        const i18nMap = GD_PAYLOAD.i18n || {};
+        if (!i18nMap[lang]) lang = 'ko';
+        curLang = lang;
+        document.documentElement.lang = lang;
+        safeSet('sp_lang', lang);
+        syncShellNav(lang);
+
+        const ui = (GD_PAYLOAD.ui && (GD_PAYLOAD.ui[lang] || GD_PAYLOAD.ui.ko)) || {};
+        const loc = i18nMap[lang] || i18nMap.ko;
+        if (!loc) return;
+
+        document.querySelectorAll('[data-gd-ui]').forEach((el) => {
+          const k = el.getAttribute('data-gd-ui');
+          if (ui[k] != null) el.textContent = ui[k];
+        });
+
+        document.title = loc.title + ' | SatsPulse';
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && loc.description) metaDesc.setAttribute('content', loc.description);
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val != null) el.textContent = val;
+        };
+
+        setText('gd-crumb-current', loc.shortTitle || loc.title);
+        setText('gd-eyebrow', loc.eyebrow);
+        setText('gd-cat-pill', loc.categoryLabel);
+        setText('gd-h1', loc.title);
+        setText('gd-sub', loc.description);
+        setText('gd-read-time', (ui.readMinTpl || '{m} min').replace('{m}', String(GD_PAYLOAD.readMinutes || 5)));
+
+        const heroImg = document.getElementById('gd-hero-img');
+        if (heroImg && loc.heroAlt) heroImg.setAttribute('alt', loc.heroAlt);
+        setText('gd-hero-cap', loc.heroCaption);
+
+        const sumList = document.getElementById('gd-summary-list');
+        if (sumList && Array.isArray(loc.summaryBullets)) {
+          sumList.innerHTML = loc.summaryBullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('');
+        }
+
+        const tocList = document.getElementById('gd-toc-list');
+        if (tocList && Array.isArray(loc.sections)) {
+          tocList.innerHTML = loc.sections.map((s) => (
+            '<li><a class="gd-toc-link" href="#' + gdEsc(s.id) + '">' + gdEsc(s.heading) + '</a></li>'
+          )).join('');
+        }
+
+        if (loc.formula) {
+          setText('gd-formula-label', loc.formula.label);
+          setText('gd-formula-expr', loc.formula.expr);
+          const noteEl = document.getElementById('gd-formula-note');
+          if (noteEl) {
+            noteEl.textContent = loc.formula.note || '';
+            noteEl.style.display = loc.formula.note ? '' : 'none';
+          }
+        }
+
+        const secWrap = document.getElementById('gd-sections');
+        if (secWrap && Array.isArray(loc.sections)) {
+          secWrap.innerHTML = loc.sections.map((sec) => {
+            const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdEsc(p) + '</p>').join('');
+            const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
+              ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('') + '</ul>'
+              : '';
+            let tHtml = '';
+            if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
+              tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
+                + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
+                + '</tr></thead><tbody>'
+                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
+                + '</tbody></table></div>';
+            }
+            const dHtml = sec.diagram ? gdRenderDiagram(sec.diagram) : '';
+            const cHtml = sec.callout
+              ? '<div class="gd-callout' + (sec.callout.tone === 'warn' ? ' is-warn' : (sec.callout.tone === 'tip' ? ' is-tip' : '')) + '">'
+                + '<div class="gd-callout-title">' + gdEsc(sec.callout.title) + '</div>'
+                + '<p>' + gdEsc(sec.callout.body) + '</p></div>'
+              : '';
+            return '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
+              + '<h2>' + gdEsc(sec.heading) + '</h2>' + pHtml + bHtml + tHtml + dHtml + cHtml + '</section>';
+          }).join('');
+        }
+
+        if (loc.cta) {
+          setText('gd-cta-title', loc.cta.title);
+          setText('gd-cta-desc', loc.cta.desc);
+          setText('gd-cta-btn', loc.cta.btnLabel);
+        }
+
+        const faqWrap = document.getElementById('gd-faq-list');
+        if (faqWrap && Array.isArray(loc.faqs)) {
+          faqWrap.innerHTML = loc.faqs.map((f) => (
+            '<div class="kp-faq-item">'
+            + '<div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>' + gdEsc(f.q) + '</span></div>'
+            + '<p class="kp-faq-a">' + gdEsc(f.a) + '</p>'
+            + '</div>'
+          )).join('');
+        }
+
+        const relWrap = document.getElementById('gd-related-links');
+        if (relWrap && Array.isArray(loc.relatedCards)) {
+          relWrap.innerHTML = loc.relatedCards.map((c) => (
+            '<a class="kp-link" href="' + gdEsc(c.href) + '">'
+            + '<span><span class="kp-link-tag">' + gdEsc(c.tag) + '</span>'
+            + '<span class="kp-link-t">' + gdEsc(c.title) + '</span>'
+            + '<span class="kp-link-d">' + gdEsc(c.desc) + '</span></span>'
+            + '<span class="kp-link-arrow" aria-hidden="true">→</span></a>'
+          )).join('');
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.addEventListener('click', () => applyGuideArticleLang(b.getAttribute('data-lang')));
+      });
+      applyGuideArticleLang(curLang);
+    }
+
+  })();
+  </script>
+</body>
+</html>

@@ -283,10 +283,11 @@ export function renderGuidesHubPage(guides, opts = {}) {
       const loc = g.i18n?.ko || {};
       const catMeta = GUIDE_CATEGORIES[g.category] || { pillClass: 'pill-orange' };
       const readText = ko.readMinTpl.replace('{m}', String(g.readMinutes || 5));
+      const lightImg = g.heroImageLight || g.heroImage;
       return `
         <a class="gd-hub-card" href="/guides/${esc(g.slug)}/">
           <div class="gd-hub-thumb">
-            <img src="${esc(g.heroImage)}" alt="${esc(loc.heroAlt || loc.title || '')}" width="1600" height="900" loading="lazy" decoding="async" />
+            <img class="gd-theme-img" src="${esc(g.heroImage)}" data-src-dark="${esc(g.heroImage)}" data-src-light="${esc(lightImg)}" alt="${esc(loc.heroAlt || loc.title || '')}" width="1600" height="900" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -316,6 +317,7 @@ export function renderGuidesHubPage(guides, opts = {}) {
     </div>
 
     <div class="gd-hub-grid" id="gd-hub-grid">${cardsHtml}</div>
+    <script>(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t==='light'||(!t&&localStorage.getItem('sp_theme')==='light')){var imgs=document.querySelectorAll('#gd-hub-grid .gd-theme-img');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('data-src-light');if(s)imgs[i].setAttribute('src',s);}}}catch(e){}})();</script>
 
     <section class="card gd-section" id="guide-tools">
       <h2 data-gd-ui="toolsSecH">${esc(ko.toolsSecH)}</h2>
@@ -384,6 +386,7 @@ export function renderGuidesHubPage(guides, opts = {}) {
       updatedAt: g.updatedAt,
       readMinutes: g.readMinutes,
       heroImage: g.heroImage,
+      heroImageLight: g.heroImageLight || g.heroImage,
       i18n: compactI18n,
     };
   });
@@ -550,10 +553,11 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
 
       <figure class="gd-hero-fig">
         <div class="gd-hero-frame">
-          <img id="gd-hero-img" src="${esc(guide.heroImage)}" alt="${esc(ko.heroAlt || ko.title)}" width="1600" height="900" fetchpriority="high" decoding="async" />
+          <img id="gd-hero-img" class="gd-theme-img" src="${esc(guide.heroImage)}" data-src-dark="${esc(guide.heroImage)}" data-src-light="${esc(guide.heroImageLight || guide.heroImage)}" alt="${esc(ko.heroAlt || ko.title)}" width="1600" height="900" fetchpriority="high" decoding="async" />
         </div>
         <figcaption id="gd-hero-cap">${esc(ko.heroCaption)}</figcaption>
       </figure>
+      <script>(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t==='light'||(!t&&localStorage.getItem('sp_theme')==='light')){var el=document.getElementById('gd-hero-img');var s=el&&el.getAttribute('data-src-light');if(s)el.setAttribute('src',s);}}catch(e){}})();</script>
 
       ${summaryHtml}
       ${tocHtml}

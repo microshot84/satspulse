@@ -105,7 +105,7 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
   const kpi = (id, label, extra = '') => `<div class="kp-kpi"><small><span data-i18n="${label}">${T(label)}</span>${extra}</small><strong class="tabular" id="${id}">--</strong></div>`;
 
   const bodyHtml = `
-    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span data-i18n="crumb">${T('crumb')}</span></nav>
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><a href="/tools/" data-i18n="crumbHub">${T('crumbHub')}</a><span>/</span><span data-i18n="crumb">${T('crumb')}</span></nav>
     <div class="card">
       <div class="kp-hero">
         <div>
@@ -235,7 +235,8 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'SatsPulse', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: '김치프리미엄', item: url },
+        { '@type': 'ListItem', position: 2, name: ko.crumbHub, item: `${SITE_URL}/tools/` },
+        { '@type': 'ListItem', position: 3, name: ko.crumb, item: url },
       ],
     },
     {

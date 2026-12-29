@@ -16,7 +16,7 @@ export const MCAP_DESC = {
 
 export const MCAP_DICT = {
   ko: {
-    crumbHub: '분석 도구',
+    crumbHub: '분석 도구 허브',
     crumb: '시총 목표가 시뮬레이터',
     h1: '글로벌 시총 목표가 시뮬레이터',
     sub: '금·은·엔비디아·애플·마이크로소프트 등 글로벌 주요 자산의 시가총액에 비트코인이 도달할 경우 1 BTC 예상 가격(USD·KRW), 현재가 대비 배수, 상승 여력을 실시간 시세 기준으로 역산합니다.',
@@ -89,7 +89,7 @@ export const MCAP_DICT = {
     disc: '투자 면책 고지: 글로벌 시총 목표가 시뮬레이터는 공개 벤치마크 시가총액과 실시간 현물 시세를 활용한 단순 수학적 역산 도구입니다. 산출된 목표가는 미래 가격을 예측하거나 보장하지 않으며, 투자 권유나 재무적 조언이 아닙니다.',
   },
   en: {
-    crumbHub: 'Tools',
+    crumbHub: 'Tools Hub',
     crumb: 'Market Cap Simulator',
     h1: 'Global Market Cap Target Price Simulator',
     sub: 'Compare Bitcoin against Gold, Silver, NVIDIA, Apple, Microsoft, and global equities/bonds. Simulate implied 1 BTC target prices (USD & KRW), upside multiples, and market cap ratios in real time.',
@@ -162,7 +162,7 @@ export const MCAP_DICT = {
     disc: 'Investment Disclaimer: The Global Market Cap Target Price Simulator is a mathematical scenario tool based on public reference market caps and live spot quotes. Outputs are not price predictions or investment advice.',
   },
   ja: {
-    crumbHub: '分析ツール',
+    crumbHub: '分析ツールハブ',
     crumb: '時価総額シミュレーター',
     h1: '世界時価総額 目標価格シミュレーター',
     sub: '金・銀・NVIDIA・Apple・Microsoftなど世界の主要資産の時価総額にビットコインが到達した場合の1 BTC想定価格(USD・KRW)、現在価格比倍率、上昇余地をリアルタイム逆算します。',
@@ -235,7 +235,7 @@ export const MCAP_DICT = {
     disc: '投資免責事項：世界時価総額目標価格シミュレーターは公開参考時価総額と現物相場に基づく単純逆算ツールです。将来の価格を予測・保証するものではなく、投資助言ではありません。',
   },
   zh: {
-    crumbHub: '分析工具',
+    crumbHub: '分析工具中心',
     crumb: '市值目标价模拟器',
     h1: '全球市值目标价模拟器',
     sub: '将比特币实时市值与黄金、白银、英伟达、苹果、微软等全球主要资产对标，按达成比例(10%–150%)或自定义目标市值实时反推单枚 BTC 预期价格(USD 与 KRW)、当前倍数与上涨空间。',

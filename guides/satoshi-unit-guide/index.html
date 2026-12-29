@@ -546,10 +546,11 @@
 
       <figure class="gd-hero-fig">
         <div class="gd-hero-frame">
-          <img id="gd-hero-img" src="/assets/guides/guide-02-satoshi.webp" alt="1 비트코인이 1억 사토시(Sats)로 분할되는 계층 구조와 소액 적립 개념을 표현한 SatsPulse 사토시 가이드 대표 일러스트" width="1600" height="900" fetchpriority="high" decoding="async" />
+          <img id="gd-hero-img" class="gd-theme-img" src="/assets/guides/guide-02-satoshi.webp" data-src-dark="/assets/guides/guide-02-satoshi.webp" data-src-light="/assets/guides/guide-02-satoshi-light.webp" alt="1 비트코인이 1억 사토시(Sats)로 분할되는 계층 구조와 소액 적립 개념을 표현한 SatsPulse 사토시 가이드 대표 일러스트" width="1600" height="900" fetchpriority="high" decoding="async" />
         </div>
         <figcaption id="gd-hero-cap">비트코인 가격을 1 BTC가 아닌 사토시(Sats) 단위로 사고하면 단위 편향을 벗어나 일관된 장기 적립 루틴을 설계할 수 있습니다.</figcaption>
       </figure>
+      <script>(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t==='light'||(!t&&localStorage.getItem('sp_theme')==='light')){var el=document.getElementById('gd-hero-img');var s=el&&el.getAttribute('data-src-light');if(s)el.setAttribute('src',s);}}catch(e){}})();</script>
 
       <div class="gd-summary">
         <div class="gd-summary-title" data-gd-ui="summaryTitle">핵심 요약</div>
@@ -841,6 +842,49 @@
       return Math.max(min, Math.min(max, v));
     }
 
+    function gdGetTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'light' || attr === 'dark') return attr;
+      try {
+        return localStorage.getItem('sp_theme') === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        return 'light';
+      }
+    }
+
+    function syncGuideThemeImages() {
+      const isLight = gdGetTheme() === 'light';
+      document.querySelectorAll('.gd-theme-img').forEach((img) => {
+        const target = isLight
+          ? (img.getAttribute('data-src-light') || img.getAttribute('data-src-dark'))
+          : (img.getAttribute('data-src-dark') || img.getAttribute('data-src-light'));
+        if (target && img.getAttribute('src') !== target) {
+          img.setAttribute('src', target);
+        }
+      });
+    }
+
+    (function bindGuideThemeSync() {
+      syncGuideThemeImages();
+      if (typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver((muts) => {
+          for (let i = 0; i < muts.length; i++) {
+            if (muts[i].attributeName === 'data-theme') {
+              syncGuideThemeImages();
+              break;
+            }
+          }
+        });
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          setTimeout(syncGuideThemeImages, 0);
+        });
+      }
+    })();
+
     function gdRenderDiagram(diagram) {
       if (!diagram || !diagram.type) return '';
       const headHtml = '<div class="gd-diagram-head"><h3 class="gd-diagram-title">' + gdEsc(diagram.title || '') + '</h3>'
@@ -962,11 +1006,15 @@
           grid.innerHTML = '<div class="gd-empty">' + gdEsc(ui.emptyFilter || '') + '</div>';
           return;
         }
+        const isLight = gdGetTheme() === 'light';
         grid.innerHTML = items.map((g) => {
           const loc = (g.i18n && (g.i18n[lang] || g.i18n.ko)) || {};
           const readText = (ui.readMinTpl || '{m} min').replace('{m}', String(g.readMinutes || 5));
+          const darkSrc = g.heroImage;
+          const lightSrc = g.heroImageLight || g.heroImage;
+          const activeSrc = isLight ? lightSrc : darkSrc;
           return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/">'
-            + '<div class="gd-hub-thumb"><img src="' + gdEsc(g.heroImage) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
+            + '<div class="gd-hub-thumb"><img class="gd-theme-img" src="' + gdEsc(activeSrc) + '" data-src-dark="' + gdEsc(darkSrc) + '" data-src-light="' + gdEsc(lightSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
             + '<div class="gd-hub-body"><div>'
             + '<div class="gd-hub-meta"><span class="pill ' + gdEsc(g.pillClass || 'pill-orange') + '">' + gdEsc(loc.categoryLabel || '') + '</span>'
             + '<span class="gd-hub-read">' + gdEsc(readText) + '</span></div>'
@@ -977,6 +1025,7 @@
             + '<span class="gd-card-cta">' + gdEsc(ui.readCta || '읽기 →') + '</span>'
             + '</div></div></a>';
         }).join('');
+        syncGuideThemeImages();
       }
 
       function applyGuideHubLang(lang) {

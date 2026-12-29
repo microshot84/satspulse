@@ -1,7 +1,7 @@
 /**
  * SatsPulse Deep-Dive Guides Data Registry & Schema
  *
- * Guide modules (01..05 in Batch 1; expandable to 15) are imported and
+ * Guide modules (01..10 in Batches 1 & 2; expandable to 15) are imported and
  * registered in `GUIDES`.
  */
 import { guide01KimchiPremium } from './guide_01_kimchi_premium.mjs';
@@ -9,6 +9,11 @@ import { guide02Satoshi } from './guide_02_satoshi.mjs';
 import { guide03Dca } from './guide_03_dca.mjs';
 import { guide04FearGreed } from './guide_04_fear_greed.mjs';
 import { guide05MarketCap } from './guide_05_marketcap.mjs';
+import { guide06BitcoinHalving } from './guide_06_bitcoin_halving.mjs';
+import { guide07UpbitVsBinance } from './guide_07_upbit_vs_binance.mjs';
+import { guide08BtcDominance } from './guide_08_btc_dominance.mjs';
+import { guide09SpotBitcoinEtf } from './guide_09_spot_bitcoin_etf.mjs';
+import { guide10OnchainMetrics } from './guide_10_onchain_metrics.mjs';
 
 /**
  * @typedef {'indicator' | 'strategy' | 'valuation' | 'macro' | 'security'} GuideCategoryId
@@ -106,7 +111,8 @@ import { guide05MarketCap } from './guide_05_marketcap.mjs';
  * @property {string} publishedAt - ISO date string (YYYY-MM-DD)
  * @property {string} updatedAt - ISO date string (YYYY-MM-DD)
  * @property {number} readMinutes - Estimated reading time in minutes
- * @property {string} heroImage - Root-relative WebP path (e.g. "/assets/guides/guide-01-kimchi-premium.webp")
+ * @property {string} heroImage - Root-relative dark WebP path (e.g. "/assets/guides/guide-01-kimchi-premium.webp")
+ * @property {string} [heroImageLight] - Root-relative light WebP path (e.g. "/assets/guides/guide-01-kimchi-premium-light.webp")
  * @property {{href:string, badgeKey?:string}} relatedTool - Primary tool link for CTA banner
  * @property {Array<{href:string}>} [relatedLinks] - Optional metadata reference list
  * @property {{ko:GuideLocaleContent, en:GuideLocaleContent, ja:GuideLocaleContent, zh:GuideLocaleContent}} i18n
@@ -205,4 +211,9 @@ export const GUIDES = [
   guide03Dca,
   guide04FearGreed,
   guide05MarketCap,
+  guide06BitcoinHalving,
+  guide07UpbitVsBinance,
+  guide08BtcDominance,
+  guide09SpotBitcoinEtf,
+  guide10OnchainMetrics,
 ];
