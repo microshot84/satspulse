@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light only" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SatsPulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>(function(){try{var t=localStorage.getItem('sp_theme')==='dark'?'dark':'light',d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='dark'?'dark':'light only';var mc=document.getElementById('meta-color-scheme'),mt=document.getElementById('meta-theme-color');if(mc)mc.setAttribute('content',t==='dark'?'dark':'light only');if(mt)mt.setAttribute('content',t==='dark'?'#0B0E14':'#FFFFFF');}catch(e){}})();</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8996860436632695" crossorigin="anonymous"></script>
+  <title>비트코인 적립식(DCA) 백테스트 계산기 — 과거 수익률·평단가·거치식 비교 | SatsPulse</title>
+  <meta name="naver-site-verification" content="e79098995f21bea1d3910b74cd85fd2cdf889e6c" />
+  <link rel="canonical" href="https://satspulse.net/tools/dca/" />
+  <meta name="description" content="비트코인 적립식 매수(DCA) 백테스트 계산기. KRW·USD·JPY 기준 매주·격주·매월 6개월~5년 누적 수익률, 연환산 CAGR, 조화평균 매입 단가, 거치식(Lump-Sum) 대비 성과와 확보 사토시(Sats)를 실시간 시세로 시뮬레이션하세요." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="SatsPulse" />
+  <meta property="og:title" content="비트코인 적립식(DCA) 백테스트 계산기 — 과거 수익률·평단가·거치식 비교 | SatsPulse" />
+  <meta property="og:description" content="비트코인 적립식 매수(DCA) 백테스트 계산기. KRW·USD·JPY 기준 매주·격주·매월 6개월~5년 누적 수익률, 연환산 CAGR, 조화평균 매입 단가, 거치식(Lump-Sum) 대비 성과와 확보 사토시(Sats)를 실시간 시세로 시뮬레이션하세요." />
+  <meta property="og:url" content="https://satspulse.net/tools/dca/" />
+  <meta property="og:image" content="https://satspulse.net/og-image.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="비트코인 적립식(DCA) 백테스트 계산기 — 과거 수익률·평단가·거치식 비교 | SatsPulse" />
+  <meta name="twitter:description" content="비트코인 적립식 매수(DCA) 백테스트 계산기. KRW·USD·JPY 기준 매주·격주·매월 6개월~5년 누적 수익률, 연환산 CAGR, 조화평균 매입 단가, 거치식(Lump-Sum) 대비 성과와 확보 사토시(Sats)를 실시간 시세로 시뮬레이션하세요." />
+  <meta name="twitter:image" content="https://satspulse.net/og-image.png?v=2" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"비트코인 적립식(DCA) 백테스트 계산기 — 과거 수익률·평단가·거치식 비교 | SatsPulse","description":"비트코인 적립식 매수(DCA) 백테스트 계산기. KRW·USD·JPY 기준 매주·격주·매월 6개월~5년 누적 수익률, 연환산 CAGR, 조화평균 매입 단가, 거치식(Lump-Sum) 대비 성과와 확보 사토시(Sats)를 실시간 시세로 시뮬레이션하세요.","url":"https://satspulse.net/tools/dca/","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":["ko","en","ja","zh"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SatsPulse","url":"https://satspulse.net"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SatsPulse","item":"https://satspulse.net/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://satspulse.net/tools/"},{"@type":"ListItem","position":3,"name":"적립식(DCA) 백테스트","item":"https://satspulse.net/tools/dca/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"적립식(DCA) 매수는 매주와 매월 중 어느 주기가 더 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"3년 이상 장기 백테스트에서는 매주·격주·매월 간의 최종 수익률 차이가 대체로 미미합니다. 본인의 급여 주기와 거래소 수수료, 자동이체 편의성에 맞춰 하락장에서도 꾸준히 유지할 수 있는 주기를 선택하는 것이 가장 중요합니다."}},{"@type":"Question","name":"왜 과거 백테스트에서 거치식(Lump-Sum) 수익률이 더 높게 나오는 구간이 있나요?","acceptedAnswer":{"@type":"Answer","text":"비트코인 가격이 시작일보다 종료일에 크게 상승한 우상향 구간에서는 첫날 전체 자금을 투입한 거치식이 시장 노출 기간이 길어 수익률이 높게 나타납니다. 반면 시작 직후 하락이 발생하거나 고점 부근에서 진입한 경우에는 DCA가 최대 낙폭(MDD)을 줄이고 더 빠르게 수익 전환합니다."}},{"@type":"Question","name":"이 계산기의 과거 시세와 수익률은 어떤 기준으로 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"바이낸스 BTC/USD 주간 과거 시세와 실시간 현재가 및 환율을 기반으로 각 적립일의 매수 BTC(Sats)를 누적 합산합니다. 거래 수수료, 슬리피지, 과거 일별 환율 변동 및 세금은 반영되지 않은 시뮬레이션 참고치입니다."}},{"@type":"Question","name":"연환산 수익률(CAGR)과 단순 누적 수익률은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"단순 누적 수익률은 총 투자 원금 대비 현재 평가 손익 비율이며, CAGR(연평균 복합 성장률)은 전체 투자 기간을 연 단위로 환산해 1년·3년·5년 등 서로 다른 기간의 성과를 동일한 기준선에서 비교할 수 있게 해주는 지표입니다."}}]}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+  :root { color-scheme: light only; }
+  :root, :root[data-theme="light"] {
+    --bg: #FAFAFA; --bg-card: #FFFFFF; --bg-subtle: #F3F4F6; --text: #111827;
+    --text-muted: #6B7280; --text-soft: #9CA3AF; --border: #E5E7EB; --border-soft: #F3F4F6;
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
+    --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
+    --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
+    --header-bg: rgba(255, 255, 255, 0.88); --header-bg-solid: #FFFFFF; --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --radius-lg: 16px; --radius-md: 12px;
+    --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Inter', monospace;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="dark"], [data-theme="dark"] {
+    --bg: #0B0E14; --bg-card: #131822; --bg-subtle: #1B2230; --text: #F3F4F6;
+    --text-muted: #9CA3AF; --text-soft: #6B7280; --border: #1F2937; --border-soft: #18202F;
+    --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
+    --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
+    --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
+    --header-bg: rgba(11, 14, 20, 0.88); --header-bg-solid: #0B0E14; --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background-color: #FAFAFA; overflow-x: clip; }
+  html[data-theme="dark"] { background-color: #0B0E14; }
+  body { margin: 0; font-family: var(--font-sans); background-color: #FAFAFA; background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+  html[data-theme="dark"] body, [data-theme="dark"] body { background-color: #0B0E14; }
+  a { color: inherit; text-decoration: none; }
+  button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+  .hidden { display: none !important; }
+  .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  .header-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px); background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .header-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-link { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
+  .brand-accent { color: var(--btc-deep); }
+  .nav-links { display: flex; align-items: center; gap: 16px; }
+  .nav-links a { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color 0.15s ease; }
+  .nav-links a:hover, .nav-links a.is-current { color: var(--btc-deep); }
+  .nav-links a.is-current { font-weight: 800; }
+  .brand-icon { display: block; flex-shrink: 0; border-radius: 22.65%; object-fit: cover; }
+  .brand-mini-icon { display: block; width: 17px; height: 17px; flex-shrink: 0; border-radius: 5px; object-fit: cover; align-self: center; }
+  .nav-about-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px !important; font-weight: 800 !important; color: var(--btc-deep) !important; background: var(--btc-tint); border: 1px solid var(--btc-border); transition: all 0.18s ease; }
+  .nav-about-pill:hover { background: var(--btc); border-color: var(--btc); color: #FFFFFF !important; }
+  footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 26px 0; margin-top: auto; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .footer-links a:hover { color: var(--btc-deep); }
+  .footer-disclaimer { margin: 14px 0 0; font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+  @media (max-width: 1040px) { .nav-links { gap: 12px; } .nav-links a { font-size: 12.5px; } }
+  .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .lang-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .lang-btn.active { background: var(--bg-card); color: var(--btc-deep); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .theme-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+  .mobile-quick-nav { display: none; position: sticky; top: calc(62px + env(safe-area-inset-top, 0px)); z-index: 39; border-top: 1px solid var(--border); background: var(--header-bg); }
+  .mobile-quick-nav::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 28px; pointer-events: none; background: linear-gradient(to right, transparent, var(--header-bg-solid)); }
+  .mobile-quick-track { display: flex; align-items: center; gap: 6px; padding: 8px 28px 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mobile-quick-track::-webkit-scrollbar { display: none; }
+  .mobile-quick-chip { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); white-space: nowrap; transition: all 0.15s ease; }
+  .mobile-quick-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .mobile-quick-chip.active { background: var(--btc-tint); border-color: var(--btc-border); color: var(--btc-deep); }
+  main { flex: 1; padding: 28px 0 56px; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
+  .breadcrumb a:hover { color: var(--btc-deep); }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pill-orange { background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-gray { background: var(--bg-subtle); color: var(--text-muted); }
+  .pill-blue { background: var(--blue-bg); color: var(--blue); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
+  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 24px; }
+  .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+  .stat-box small { display: block; font-size: 11px; color: var(--text-soft); font-weight: 600; }
+  .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; }
+  .prose-section { margin: 0 0 24px; }
+  .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; }
+  .step-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0 24px; }
+  .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .step-card.is-events { border-left: 3px solid var(--btc); }
+  .step-card.is-macro { border-left: 3px solid var(--blue); }
+  .step-card.is-watch { border-left: 3px solid var(--green); }
+  .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+  .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; }
+  .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
+  .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
+  .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
+  .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
+  .source-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-chip { display: inline-flex; gap: 6px; padding: 6px 10px; border-radius: 8px; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .source-chip b { color: var(--btc-deep); }
+  .nav-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
+  .btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .btn-primary { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .btn-primary:hover { opacity: 0.92; color: #FFFFFF; }
+  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+  .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .hub-card:hover { border-color: var(--btc-border); transform: translateY(-2px); }
+  .hub-card h2 { margin: 8px 0 6px; font-size: 16px; line-height: 1.4; }
+  .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hub-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 12px; }
+  footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 22px 0; font-size: 12px; color: var(--text-soft); }
+  .sp-ptr { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; z-index: 120; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background-color: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.16); font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate3d(-50%, -60px, 0); transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease; }
+  .sp-ptr.is-dragging { transition: border-color 0.15s ease; }
+  .sp-ptr.is-armed { border-color: var(--btc-border); color: var(--btc-deep); }
+  .sp-ptr-ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--btc); transition: transform 0.18s ease; }
+  .sp-ptr.is-armed .sp-ptr-ico { transform: rotate(180deg); }
+  .sp-ptr.is-loading .sp-ptr-ico { animation: sp-ptr-spin 0.75s linear infinite; }
+  @keyframes sp-ptr-spin { to { transform: rotate(360deg); } }
+  .brand-icon { display: block; flex-shrink: 0; border-radius: 22.65%; object-fit: cover; }
+  .brand-icon-light { display: block; }
+  .brand-icon-dark { display: none !important; }
+  :root[data-theme="dark"] .brand-icon-light { display: none !important; }
+  :root[data-theme="dark"] .brand-icon-dark { display: block !important; }
+  @media (max-width: 920px) {
+    .nav-links { gap: 11px; }
+    .nav-links a { font-size: 12px; }
+  }
+  @media (max-width: 780px), (display-mode: standalone) {
+    header, .mobile-quick-nav {
+      background-color: var(--header-bg-solid);
+      background: var(--header-bg-solid);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    :root[data-theme="light"] header, :root[data-theme="light"] .mobile-quick-nav { background-color: #FFFFFF; background: #FFFFFF; }
+    :root[data-theme="dark"] header, :root[data-theme="dark"] .mobile-quick-nav { background-color: #0B0E14; background: #0B0E14; }
+  }
+  @media (max-width: 780px) {
+    header { overflow: visible; }
+    header::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 120px;
+      background: inherit;
+      pointer-events: none;
+    }
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: block; }
+  }
+  @media (display-mode: standalone) {
+    header::before { display: none; }
+  }
+  @media (max-width: 720px) {
+    .container, .header-container { padding: 0 14px; }
+    .card { padding: 20px 18px; }
+    h1 { font-size: 22px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .hub-grid { grid-template-columns: 1fr; }
+  }
+
+  :root, :root[data-theme="light"] { --kp-th: #475569; }
+  :root[data-theme="dark"] { --kp-th: #9aa4b2; }
+  h1 { font-size:26px; font-weight:800; color:var(--text); }
+  .kp-hero { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:6px; }
+  .kp-section { margin-top:22px; }
+  .kp-section > h2, .kp-section .kp-h2 { margin:0 0 12px; font-size:18px; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
+  .kp-section p, .kp-desc, .kp-faq-a, .kp-table td, .kp-card-desc { margin:0 0 12px; font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-table td { margin:0; }
+  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section h3, .kp-card-title { margin:0 0 6px; font-size:15px; font-weight:700; color:var(--text); }
+  .kp-section .pill, .card .pill { font-size:12px; }
+  .kp-kpi-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:16px; }
+  .kp-kpi { grid-column:span 2; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 16px; min-width:0; }
+  .kp-kpi.is-half { grid-column:span 3; }
+  .kp-kpi.is-main { border-left:3px solid var(--btc); grid-column:span 6; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .kp-kpi small { display:flex; justify-content:space-between; align-items:center; gap:6px; min-height:22px; font-size:12px; color:var(--text-muted); font-weight:600; }
+  .kp-kpi strong { display:block; margin-top:4px; font-size:19px; font-weight:700; font-family:var(--font-mono); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; color:var(--text); }
+  .kp-kpi.is-main strong { font-size:30px; margin:0; }
+  .kp-kpi-sub { display:block; margin-top:4px; font-size:12.5px; font-weight:600; color:var(--text-muted); font-family:var(--font-mono); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .kp-live { font-size:12px; color:var(--text-muted); margin-top:12px; }
+  .kp-formula { padding:16px 18px; margin:14px 0; border-radius:var(--radius-md); background:var(--btc-tint); border-left:3px solid var(--btc); }
+  .kp-formula small { display:block; font-size:12px; font-weight:800; color:var(--btc-deep); text-transform:uppercase; letter-spacing:0.04em; }
+  .kp-formula code { display:block; margin-top:6px; font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--text); overflow-wrap:anywhere; word-break:break-word; white-space:normal; line-height:1.65; }
+  .kp-formula .kp-formula-sub { display:block; margin-top:4px; font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--text-muted); overflow-wrap:anywhere; word-break:break-word; }
+  .kp-table-wrap { overflow-x:auto; }
+  .kp-table { width:100%; border-collapse:collapse; font-size:14px; }
+  .kp-table th, .kp-table td { padding:11px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); }
+  .kp-table th { font-size:12.5px; font-weight:700; color:var(--kp-th); text-transform:uppercase; letter-spacing:0.03em; }
+  .kp-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .kp-faq-item { padding:14px 0; border-bottom:1px solid var(--border); }
+  .kp-faq-item:last-child { border-bottom:0; }
+  .kp-faq-q { display:flex; align-items:baseline; gap:8px; margin:0 0 8px; font-size:15px; font-weight:700; line-height:1.5; color:var(--text); }
+  .kp-qb { flex-shrink:0; font-weight:800; color:#F7931A; }
+  .kp-faq-a { margin:0; padding-left:26px; }
+  .kp-links { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:6px; }
+  .kp-link { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--bg-subtle); transition:border-color 0.15s ease, background 0.15s ease; }
+  .kp-link:hover { border-color:var(--btc-border); background:var(--btc-tint); }
+  .kp-link-t { display:block; font-size:15px; font-weight:700; color:var(--text); }
+  .kp-link-d { display:block; margin-top:2px; font-size:12.5px; line-height:1.5; color:var(--text-muted); }
+  .kp-link-arrow { flex-shrink:0; font-size:16px; font-weight:700; color:var(--btc-deep); }
+  .kp-disc-box { margin-top:16px; padding:14px 16px; font-size:13.5px; line-height:1.65; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); }
+  .kp-disc-box p { margin:0; font-size:13.5px; line-height:1.65; color:var(--text-muted); }
+  .tl-ctrl-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; }
+  .tl-seg { display:inline-flex; gap:4px; padding:3px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; }
+  .tl-seg-btn { display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:6px 14px; border-radius:8px; font-size:12.5px; font-weight:800; color:var(--text-muted); transition:all 0.15s ease; }
+  .tl-seg-btn.active { background:var(--btc); color:#FFFFFF; }
+  .tl-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .tl-chip { display:inline-flex; align-items:center; justify-content:center; min-height:32px; gap:6px; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); transition:all 0.15s ease; }
+  .tl-chip:hover { border-color:var(--btc-border); color:var(--btc-deep); }
+  .tl-chip.active { background:var(--btc-tint); border-color:var(--btc-border); color:var(--btc-deep); }
+  .tl-input-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+  .tl-input-grid.is-cols-2 { grid-template-columns:repeat(2,1fr); }
+  .tl-field label { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; font-size:12px; font-weight:700; color:var(--text-muted); }
+  .tl-field input, .tl-field select { width:100%; padding:10px 12px; font-size:15px; font-family:var(--font-mono); color:var(--text); background:var(--bg-card); border:1px solid var(--border); border-radius:10px; }
+  .tl-field select { font-family:var(--font-sans); font-size:14px; font-weight:600; }
+  .tl-field input:focus, .tl-field select:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .tl-ms-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:14px; }
+  .tl-ms-card { padding:14px 16px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border); }
+  .tl-ms-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.5px; font-weight:700; color:var(--text); }
+  .tl-ms-pct { font-family:var(--font-mono); color:var(--btc-deep); font-weight:800; }
+  .tl-bar-track { height:10px; margin-top:8px; border-radius:999px; background:var(--border); overflow:hidden; }
+  .tl-bar-fill { height:100%; width:0%; border-radius:999px; background:var(--btc); transition:width 0.25s ease; }
+  .tl-bar-fill.is-blue { background:var(--blue); }
+  .tl-bar-fill.is-green { background:var(--green); }
+  .tl-ms-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-top:8px; font-size:12px; color:var(--text-muted); }
+  .tl-everyday-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+  .tl-item-card { display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; padding:13px 14px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border); transition:border-color 0.15s ease, background 0.15s ease; }
+  .tl-item-card:hover, .tl-item-card.active { border-color:var(--btc-border); background:var(--btc-tint); }
+  .tl-item-top { display:flex; justify-content:space-between; align-items:center; width:100%; gap:6px; }
+  .tl-item-name { font-size:14px; font-weight:700; color:var(--text); }
+  .tl-item-fiat { font-size:12px; font-family:var(--font-mono); color:var(--text-muted); }
+  .tl-item-sats { font-size:15px; font-weight:800; font-family:var(--font-mono); color:var(--btc-deep); }
+  .tl-slider-box { margin-top:14px; padding:14px 16px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border); }
+  .tl-slider-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; font-size:12.5px; font-weight:700; color:var(--text); }
+  .tl-slider-val { font-size:16px; font-weight:800; font-family:var(--font-mono); color:var(--btc-deep); }
+  .tl-range { width:100%; accent-color:var(--btc); cursor:pointer; }
+  .tl-cmp-wrap { margin-top:14px; display:flex; flex-direction:column; gap:12px; }
+  .tl-cmp-row { display:flex; flex-direction:column; gap:6px; }
+  .tl-cmp-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; font-weight:700; color:var(--text); }
+  .tl-cmp-val { font-family:var(--font-mono); font-size:13px; color:var(--text-muted); }
+  .tl-cmp-track { height:14px; border-radius:999px; background:var(--bg-subtle); border:1px solid var(--border); overflow:hidden; }
+  .tl-cmp-fill { height:100%; border-radius:999px; transition:width 0.25s ease; }
+  .tl-cmp-fill.is-btc { background:var(--btc); }
+  .tl-cmp-fill.is-target { background:var(--blue); }
+  .tl-cmp-fill.is-bench { background:var(--text-muted); opacity:0.55; }
+  .tl-hub-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px; }
+  .tl-hub-card { display:flex; flex-direction:column; justify-content:space-between; gap:14px; padding:20px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border); transition:border-color 0.15s ease, background 0.15s ease; }
+  .tl-hub-card:hover { border-color:var(--btc-border); }
+  .tl-hub-use { margin:0; padding:10px 12px; border-radius:10px; background:var(--bg-card); border:1px solid var(--border); font-size:13px; line-height:1.6; color:var(--text-muted); }
+  .tl-hub-use b { color:var(--text); font-weight:700; }
+  .tl-hub-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .tl-open-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; background:var(--bg-card); border:1px solid var(--border); color:var(--text); transition:all 0.15s ease; }
+  .tl-hub-card:hover .tl-open-btn, .tl-open-btn:hover { border-color:var(--btc-border); background:var(--btc-tint); color:var(--btc-deep); }
+  @media (max-width:720px) {
+    h1 { font-size:22px; }
+    .kp-kpi-grid { grid-template-columns:repeat(2,1fr); }
+    .kp-kpi, .kp-kpi.is-half { grid-column:span 1; }
+    .kp-kpi.is-main { grid-column:span 2; }
+    .kp-kpi.is-main strong { font-size:24px; }
+    .tl-input-grid, .tl-input-grid.is-cols-2, .tl-ms-grid, .tl-everyday-grid, .kp-cards, .kp-links, .tl-hub-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:640px) {
+    .tl-input-grid, .tl-input-grid.is-cols-2 { grid-template-columns:1fr; }
+    .kp-kpi.is-main { flex-direction:column; align-items:flex-start; gap:6px; }
+  }
+
+  .dca-controls-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+  .dca-ctrl-card { padding:14px 16px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border); display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .dca-ctrl-label { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--text-muted); }
+  .dca-ctrl-card input { width:100%; padding:10px 12px; font-size:15px; font-family:var(--font-mono); color:var(--text); background:var(--bg-card); border:1px solid var(--border); border-radius:10px; }
+  .dca-ctrl-card input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .dca-seg-full { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:3px; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; }
+  .dca-seg-full.is-4 { grid-template-columns:repeat(4,1fr); }
+  .dca-seg-full .tl-seg-btn { padding:6px 8px; text-align:center; }
+  .dca-kpi-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
+  .dca-kpi-4 .kp-kpi { grid-column:auto; }
+  .dca-cmp-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+  .dca-cmp-cell { padding:14px 16px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border); display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .dca-cmp-lbl { font-size:12px; font-weight:700; color:var(--text-muted); }
+  .dca-cmp-val { font-size:16px; font-weight:800; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--text); overflow-wrap:anywhere; }
+  .dca-cmp-note { font-size:12px; line-height:1.5; color:var(--text-muted); }
+  .dca-chart-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .dca-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12px; color:var(--text-muted); }
+  .dca-legend span { display:inline-flex; align-items:center; gap:6px; }
+  .dca-swatch { display:inline-block; width:14px; height:3px; border-radius:2px; background:var(--btc); }
+  .dca-swatch.is-cost { background:none; border-top:2px dashed #64748B; height:0; }
+  .dca-chart-wrap { position:relative; width:100%; height:240px; }
+  .dca-chart-wrap svg { width:100%; height:100%; display:block; overflow:visible; }
+  .dca-tip { display:none; position:absolute; z-index:5; pointer-events:none; padding:8px 10px; font-size:12px; line-height:1.5; color:var(--text); background:var(--bg-card); border:1px solid var(--btc-border); border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,0.15); white-space:nowrap; }
+  @media (max-width:860px) {
+    .dca-controls-grid { grid-template-columns:1fr; }
+    .dca-kpi-4 { grid-template-columns:repeat(2,1fr); }
+    .dca-cmp-strip { grid-template-columns:1fr; }
+  }
+  @media (max-width:640px) {
+    .dca-chart-wrap { height:210px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-container header-inner">
+      <a href="/" class="brand-link">
+        <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="28" height="28" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="28" height="28" alt="" decoding="async" />
+        <span>Sats<span class="brand-accent">Pulse</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/" data-shell-i18n="dashNav">대시보드</a>
+        <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>
+        <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/tools/" class="is-current" aria-current="page" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/about/" class="nav-about-pill"><img class="brand-mini-icon brand-icon-light" src="/brand-icon-light.png" width="17" height="17" alt="" decoding="async" /><img class="brand-mini-icon brand-icon-dark" src="/brand-icon-dark.png" width="17" height="17" alt="" decoding="async" /><span data-shell-i18n="about">SatsPulse란?</span></a>
+      </nav>
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle Theme" aria-pressed="false">
+          <svg id="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+      <div class="mobile-quick-track">
+        <a href="/" class="mobile-quick-chip" data-shell-i18n="dashNav">대시보드</a>
+        <a href="/kimchi-premium/" class="mobile-quick-chip" data-shell-i18n="kimchi">김치프리미엄</a>
+        <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
+        <a href="/tools/" class="mobile-quick-chip active" aria-current="page" data-shell-i18n="tools">계산기</a>
+        <a href="/briefings/" class="mobile-quick-chip" data-shell-i18n="briefings">브리핑</a>
+        <a href="/weekly/" class="mobile-quick-chip" data-shell-i18n="weekly">주간 리포트</a>
+        <a href="/about/" class="mobile-quick-chip" data-shell-i18n="about">SatsPulse란?</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="container">
+      
+    <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><a href="/tools/" data-i18n="crumbHub">계산기 허브</a><span>/</span><span data-i18n="crumb">적립식(DCA) 백테스트</span></nav>
+
+    <div class="card">
+      <div class="kp-hero">
+        <div>
+          <h1 style="margin:0 0 6px;" data-i18n="h1">비트코인 적립식(DCA) 백테스트 계산기</h1>
+          <p class="subtitle" style="margin:0;" data-i18n="sub">매주·격주·매월 일정 금액을 비트코인에 분할 적립했을 때의 실제 누적 수익률, 조화평균 매입 단가, 확보 사토시(Sats), 거치식 대비 성과를 실시간 시세와 과거 데이터로 검증합니다.</p>
+        </div>
+      </div>
+
+      <div class="tl-ctrl-row">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:12.5px;font-weight:700;color:var(--text-muted);" data-i18n="curLabel">기준 통화</span>
+          <div class="tl-seg" role="group" aria-label="Currency">
+            <button type="button" class="tl-seg-btn active" data-cur="KRW" aria-pressed="true">KRW (₩)</button>
+            <button type="button" class="tl-seg-btn" data-cur="USD" aria-pressed="false">USD ($)</button>
+            <button type="button" class="tl-seg-btn" data-cur="JPY" aria-pressed="false">JPY (¥)</button>
+          </div>
+        </div>
+        <span class="pill pill-orange tabular" id="dca-range-badge">--</span>
+      </div>
+
+      <div class="dca-controls-grid">
+        <div class="dca-ctrl-card">
+          <label class="dca-ctrl-label" for="dca-amount"><span data-i18n="amtLabel">매회 투자 금액</span><span id="dca-amt-cur">KRW</span></label>
+          <input id="dca-amount" type="number" inputmode="decimal" min="1" step="any" value="100000" />
+          <div class="tl-chips" id="dca-presets" style="margin-top:2px;"></div>
+        </div>
+        <div class="dca-ctrl-card">
+          <span class="dca-ctrl-label" data-i18n="freqLabel">적립 주기</span>
+          <div class="dca-seg-full" role="group" aria-label="Frequency">
+            <button type="button" class="tl-seg-btn active" data-freq="weekly" aria-pressed="true" data-i18n="freqWeekly">매주</button>
+            <button type="button" class="tl-seg-btn" data-freq="biweekly" aria-pressed="false" data-i18n="freqBiweekly">격주</button>
+            <button type="button" class="tl-seg-btn" data-freq="monthly" aria-pressed="false" data-i18n="freqMonthly">매월</button>
+          </div>
+        </div>
+        <div class="dca-ctrl-card">
+          <span class="dca-ctrl-label" data-i18n="horizonLabel">투자 기간</span>
+          <div class="dca-seg-full is-4" role="group" aria-label="Horizon">
+            <button type="button" class="tl-seg-btn" data-horizon="6M" aria-pressed="false">6M</button>
+            <button type="button" class="tl-seg-btn" data-horizon="1Y" aria-pressed="false">1Y</button>
+            <button type="button" class="tl-seg-btn active" data-horizon="3Y" aria-pressed="true">3Y</button>
+            <button type="button" class="tl-seg-btn" data-horizon="5Y" aria-pressed="false">5Y</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dca-kpi-4" aria-live="polite">
+        <div class="kp-kpi">
+          <small><span data-i18n="kInvested">총 투자 원금</span></small>
+          <strong class="tabular" id="kpi-invested">--</strong>
+          <span class="kp-kpi-sub" id="kpi-buys">--</span>
+        </div>
+        <div class="kp-kpi">
+          <small><span data-i18n="kValue">현재 평가 금액</span></small>
+          <strong class="tabular" id="kpi-value">--</strong>
+          <span class="kp-kpi-sub" id="kpi-profit">--</span>
+        </div>
+        <div class="kp-kpi">
+          <small><span data-i18n="kRoi">누적 수익률 / CAGR</span><span class="pill pill-green tabular" id="kpi-mult">--x</span></small>
+          <strong class="tabular" id="kpi-roi">--%</strong>
+          <span class="kp-kpi-sub" id="kpi-cagr">--</span>
+        </div>
+        <div class="kp-kpi">
+          <small><span data-i18n="kAvgCost">평균 매입 단가</span></small>
+          <strong class="tabular" id="kpi-avg-cost">$--</strong>
+          <span class="kp-kpi-sub" id="kpi-avg-gap">--</span>
+        </div>
+      </div>
+
+      <div class="dca-cmp-strip" aria-live="polite">
+        <div class="dca-cmp-cell">
+          <span class="dca-cmp-lbl" data-i18n="cmpAvgLabel">DCA 평균 매입 단가 vs 현재가</span>
+          <span class="dca-cmp-val" id="cmp-avg-val">--</span>
+          <span class="dca-cmp-note" id="cmp-avg-note">--</span>
+        </div>
+        <div class="dca-cmp-cell">
+          <span class="dca-cmp-lbl" data-i18n="cmpLumpLabel">동일 원금 첫날 거치식(Lump-Sum) 대비</span>
+          <span class="dca-cmp-val" id="cmp-lump-val">--</span>
+          <span class="dca-cmp-note" id="cmp-lump-note">--</span>
+        </div>
+        <div class="dca-cmp-cell">
+          <span class="dca-cmp-lbl" data-i18n="cmpSatsLabel">총 확보 사토시 (Sats)</span>
+          <span class="dca-cmp-val" id="cmp-sats-val">--</span>
+          <span class="dca-cmp-note" id="cmp-sats-note">--</span>
+        </div>
+      </div>
+
+      <div class="kp-live" id="dca-status">기준 시세 폴백 데이터 표시 중 · 과거 데이터 출처: {src} ({n}회 적립 기준)</div>
+    </div>
+
+    <section class="card kp-section" id="chart">
+      <div class="dca-chart-head">
+        <h2 class="kp-h2" style="margin:0;" data-i18n="chartH">누적 투자 원금 vs 평가액 추이</h2>
+        <div class="dca-legend">
+          <span><i class="dca-swatch"></i><span data-i18n="legValue">누적 평가 금액</span></span>
+          <span><i class="dca-swatch is-cost"></i><span data-i18n="legCost">누적 투자 원금</span></span>
+        </div>
+      </div>
+      <div class="dca-chart-wrap" id="dca-chart-wrap">
+        <svg id="dca-chart" role="img" aria-label="DCA Backtest Chart"></svg>
+        <div class="dca-tip" id="dca-tip"></div>
+      </div>
+    </section>
+
+    <section class="card kp-section" id="harmonic-mean">
+      <h2 data-i18n="s1h">1. 적립식(DCA)과 조화평균(Harmonic Mean) 단가 절감 원리</h2>
+      <p data-i18n="s1p1">적립식 분할 매수(Dollar-Cost Averaging, DCA)는 비트코인 가격 등락을 예측하지 않고 정해진 주기마다 동일한 법정화폐 금액을 기계적으로 매수하는 전략입니다. 매회 동일한 금액을 투입하면 가격이 비쌀 때는 적은 수량의 BTC가 매수되고, 가격이 하락할 때는 자동으로 더 많은 BTC(Sats)가 매수됩니다.</p>
+      <div class="kp-formula">
+        <small data-i18n="s1fLabel">DCA 평균 매입 단가 공식 (조화평균 원리)</small>
+        <code data-i18n="s1fLine1">평균 매입 단가 = 총 투자 원금 ÷ Σ(매회 투자금 ÷ i회차 BTC 가격)</code>
+        <span class="kp-formula-sub" data-i18n="s1fLine2">조화평균(Harmonic Mean) ≤ 산술평균(Arithmetic Mean) — 변동성이 클수록 단가 절감 효과 확대</span>
+      </div>
+      <p data-i18n="s1p2">수학적으로 정액 분할 매수의 평균 단가는 각 시점 가격의 산술평균이 아니라 조화평균(Harmonic Mean)으로 수렴합니다. 모든 가격이 동일하지 않은 한 조화평균은 항상 산술평균보다 낮거나 같으므로, 변동성이 큰 자산일수록 적립식 매수는 자연스럽게 평균 단가를 낮추는 완충 장치로 작동합니다.</p>
+    </section>
+
+    <section class="card kp-section" id="dca-vs-lumpsum">
+      <h2 data-i18n="s2h">2. DCA vs 거치식(Lump-Sum) 장세별 성과 비교</h2>
+      <p data-i18n="s2p1">동일한 총 투자금을 첫날 한 번에 투입하는 거치식(Lump-Sum)과 기간에 걸쳐 나누어 투입하는 DCA는 시장 국면에 따라 유불리가 뚜렷하게 갈립니다.</p>
+      <div class="kp-table-wrap"><table class="kp-table">
+        <thead><tr><th data-i18n="thRegime">시장 국면</th><th data-i18n="thAdvantage">우세 전략</th><th data-i18n="thMechanism">성과 차이 메커니즘</th><th data-i18n="thNote">투자자 체크포인트</th></tr></thead>
+        <tbody><tr>
+          <td style="font-weight:700;color:var(--text);" data-i18n="r0a">지속 강세장 (우상향)</td>
+          <td style="white-space:nowrap;font-weight:700;color:var(--btc-deep);" data-i18n="r0b">거치식 (Lump-Sum)</td>
+          <td data-i18n="r0c">초기 저점에 전체 자금이 노출되어 복리 효과가 극대화됩니다. DCA는 상승 구간에서 평단가가 점진적으로 올라갑니다.</td>
+          <td data-i18n="r0d">장기 상승 확신이 크더라도 고점 진입 리스크와 심리적 변동성 감내 여력을 함께 점검해야 합니다.</td>
+        </tr><tr>
+          <td style="font-weight:700;color:var(--text);" data-i18n="r1a">하락 후 반등장 (V·U자)</td>
+          <td style="white-space:nowrap;font-weight:700;color:var(--btc-deep);" data-i18n="r1b">적립식 (DCA)</td>
+          <td data-i18n="r1c">하락 구간에서 낮은 가격으로 많은 사토시를 확보해 평균 단가를 크게 낮추며, 반등 시 손익분기점 도달 속도가 빠릅니다.</td>
+          <td data-i18n="r1d">급락장에서 적립을 중단하지 않고 규칙을 유지하는 것이 조화평균 효과의 핵심입니다.</td>
+        </tr><tr>
+          <td style="font-weight:700;color:var(--text);" data-i18n="r2a">박스권 횡보·고변동장</td>
+          <td style="white-space:nowrap;font-weight:700;color:var(--btc-deep);" data-i18n="r2b">적립식 (DCA)</td>
+          <td data-i18n="r2c">가격이 제자리로 돌아와도 저점 구간 매수 비중이 커져 거치식(0% 부근) 대비 플러스(+) 수익 구조를 만들 수 있습니다.</td>
+          <td data-i18n="r2d">방향성이 불명확한 구간일수록 매수 타이밍 고민을 줄이는 시간 분산 가치가 커집니다.</td>
+        </tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="card kp-section" id="cadence-compounding">
+      <h2 data-i18n="s3h">3. 주간·월간 주기 선택과 장기 복리(1년·3년·5년) 해석</h2>
+      <p data-i18n="s3p1">백테스트 결과에서 매주(Weekly), 격주(Biweekly), 매월(Monthly) 적립 간의 장기 누적 수익률 차이는 대체로 크지 않습니다. 주기가 짧을수록 단기 급락일을 포착할 확률이 높아지지만 거래 횟수가 늘어나고, 월간 적립은 급여일에 맞춰 현금흐름을 자동화하기 쉽다는 실무적 장점이 있습니다.</p>
+      <p data-i18n="s3p2">투자 기간(6개월·1년·3년·5년)은 주기보다 훨씬 큰 영향을 미칩니다. 6개월~1년의 단기 백테스트는 시작 시점의 사이클 위치에 따라 손익 편차가 크지만, 3년~5년 이상 반감기 사이클을 관통하는 구간에서는 단기 변동성이 희석되고 누적 보유 사토시(Sats) 수량과 연환산 복리 수익률(CAGR)의 안정성이 높아집니다.</p>
+    </section>
+
+    <section class="card kp-section" id="checkpoints">
+      <h2 data-i18n="s4h">4. 수수료·김치프리미엄·감정 통제 실전 체크포인트</h2>
+      <div class="kp-cards"><div class="step-card is-events">
+        <h3 class="kp-card-title" data-i18n="s4c1t">거래 수수료 및 출금 비용 관리</h3>
+        <p class="kp-card-desc" style="margin:0;" data-i18n="s4c1d">적립 주기가 지나치게 잦으면 소액 매수 수수료와 온체인 출금 시 발생하는 UTXO 단편화 비용이 누적됩니다. 일정 수량 이상 모아 출금하는 습관이 효율적입니다.</p>
+      </div><div class="step-card is-macro">
+        <h3 class="kp-card-title" data-i18n="s4c2t">김치프리미엄 구간 점검</h3>
+        <p class="kp-card-desc" style="margin:0;" data-i18n="s4c2d">국내 원화 거래소에서 적립할 때는 환율과 김치프리미엄이 매입 단가에 반영됩니다. 프리미엄이 역사적 상단(5%+)에 치우친 날에는 비중 조절을 참고할 수 있습니다.</p>
+      </div><div class="step-card is-watch">
+        <h3 class="kp-card-title" data-i18n="s4c3t">고정 현금흐름과 자동화</h3>
+        <p class="kp-card-desc" style="margin:0;" data-i18n="s4c3d">생활비나 단기 필요 자금을 제외한 잉여 현금흐름으로 금액을 설정해야 하락장에서도 강제 매도 없이 최소 1개 사이클 이상 적립을 지속할 수 있습니다.</p>
+      </div><div class="step-card is-events">
+        <h3 class="kp-card-title" data-i18n="s4c4t">평가 금액보다 사토시(Sats) 축적 관점</h3>
+        <p class="kp-card-desc" style="margin:0;" data-i18n="s4c4d">단기 원화·달러 평가액 등락에 흔들리기보다 매회 확보되는 사토시 수량과 평균 매입 단가 추이를 함께 기록하면 감정적 추격 매수를 줄일 수 있습니다.</p>
+      </div></div>
+    </section>
+
+    <section class="card kp-section" id="faq">
+      <h2 data-i18n="s5h">5. 자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list" style="margin:0;"><div class="kp-faq-item">
+        <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span data-i18n="f1q">적립식(DCA) 매수는 매주와 매월 중 어느 주기가 더 유리한가요?</span></div>
+        <p class="kp-faq-a" data-i18n="f1a">3년 이상 장기 백테스트에서는 매주·격주·매월 간의 최종 수익률 차이가 대체로 미미합니다. 본인의 급여 주기와 거래소 수수료, 자동이체 편의성에 맞춰 하락장에서도 꾸준히 유지할 수 있는 주기를 선택하는 것이 가장 중요합니다.</p>
+      </div><div class="kp-faq-item">
+        <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span data-i18n="f2q">왜 과거 백테스트에서 거치식(Lump-Sum) 수익률이 더 높게 나오는 구간이 있나요?</span></div>
+        <p class="kp-faq-a" data-i18n="f2a">비트코인 가격이 시작일보다 종료일에 크게 상승한 우상향 구간에서는 첫날 전체 자금을 투입한 거치식이 시장 노출 기간이 길어 수익률이 높게 나타납니다. 반면 시작 직후 하락이 발생하거나 고점 부근에서 진입한 경우에는 DCA가 최대 낙폭(MDD)을 줄이고 더 빠르게 수익 전환합니다.</p>
+      </div><div class="kp-faq-item">
+        <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span data-i18n="f3q">이 계산기의 과거 시세와 수익률은 어떤 기준으로 계산되나요?</span></div>
+        <p class="kp-faq-a" data-i18n="f3a">바이낸스 BTC/USD 주간 과거 시세와 실시간 현재가 및 환율을 기반으로 각 적립일의 매수 BTC(Sats)를 누적 합산합니다. 거래 수수료, 슬리피지, 과거 일별 환율 변동 및 세금은 반영되지 않은 시뮬레이션 참고치입니다.</p>
+      </div><div class="kp-faq-item">
+        <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span data-i18n="f4q">연환산 수익률(CAGR)과 단순 누적 수익률은 어떻게 다른가요?</span></div>
+        <p class="kp-faq-a" data-i18n="f4a">단순 누적 수익률은 총 투자 원금 대비 현재 평가 손익 비율이며, CAGR(연평균 복합 성장률)은 전체 투자 기간을 연 단위로 환산해 1년·3년·5년 등 서로 다른 기간의 성과를 동일한 기준선에서 비교할 수 있게 해주는 지표입니다.</p>
+      </div></div>
+    </section>
+
+    <section class="card kp-section" id="related">
+      <h2 data-i18n="relH">관련 페이지</h2>
+      <div class="kp-links">
+        <a class="kp-link" href="/tools/"><span><span class="kp-link-t" data-i18n="relHub">비트코인 계산기 허브</span><span class="kp-link-d" data-i18n="relHubD">Sats·시총·김프·DCA 도구 한눈에 보기</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/tools/sats/"><span><span class="kp-link-t" data-i18n="relSats">Sats 단위 변환기</span><span class="kp-link-d" data-i18n="relSatsD">KRW·USD·JPY ↔ Sats·BTC 실시간 환산</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/tools/marketcap/"><span><span class="kp-link-t" data-i18n="relMcap">시총 기반 목표가 시뮬레이터</span><span class="kp-link-d" data-i18n="relMcapD">금·애플·글로벌 자산 시총 대비 BTC 목표가</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/kimchi-premium/"><span><span class="kp-link-t" data-i18n="relKimp">실시간 김치프리미엄 분석</span><span class="kp-link-d" data-i18n="relKimpD">90일·1년 김프 밴드와 적립 매수 구간 점검</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="kp-disc-box" role="note">
+      <p data-i18n="disc">본 페이지의 적립식(DCA) 백테스트 결과는 공개된 과거 BTC/USD 시세와 현재 환율을 바탕으로 산출한 교육·참고용 시뮬레이션이며, 거래 수수료·세금·과거 환율 변동은 미반영되었습니다. 과거 성과는 미래 수익을 보장하지 않으며, 모든 투자 판단의 책임은 이용자 본인에게 있습니다.</p>
+    </div>
+  
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
+          <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
+          <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
+        </div>
+        <div class="footer-links">
+          <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>
+          <a href="/tools/" data-shell-i18n="tools">계산기</a>
+          <a href="/briefings/" data-shell-i18n="fBp">브리핑 아카이브</a>
+          <a href="/weekly/" data-shell-i18n="weekly">주간 리포트</a>
+          <a href="/#guide" data-shell-i18n="guide">지표 가이드</a>
+          <a href="/about/" data-shell-i18n="fAbout">서비스 소개 · 데이터 기준</a>
+          <a href="/privacy/" data-shell-i18n="privacy">개인정보처리방침</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer" data-shell-i18n="disclaimer">SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    'use strict';
+    function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch { return fb; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    let curTheme = safeGet('sp_theme', 'light') === 'dark' ? 'dark' : 'light';
+    let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
+
+    const SHELL_NAV_I18N = {
+      ko: { dashNav: '대시보드', fBp: '브리핑 아카이브', fAbout: '서비스 소개 · 데이터 기준', guide: '지표 가이드', disclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.', kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브' },
+      en: { dashNav: 'Dashboard', fBp: 'Briefings Archive', fAbout: 'About & Data Standards', guide: 'Indicator Guides', disclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.', kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Reports', events: 'Events & Guide', about: 'Why SatsPulse', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points' },
+      ja: { dashNav: 'ダッシュボード', fBp: 'ブリーフィング一覧', fAbout: 'サービス紹介・データ基準', guide: '指標ガイド', disclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。', kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング' },
+      zh: { dashNav: '总览', fBp: '简报归档', fAbout: '服务介绍 · 数据标准', guide: '指标指南', disclaimer: 'SatsPulse 综合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与财经媒体报道，仅为信息参考提供看板与市场简报，不构成任何投资建议。', kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档' }
+    };
+
+    const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
+    function shellT(k) { return (SHELL_NAV_I18N[curLang] || SHELL_NAV_I18N.ko)[k] || ''; }
+    function shellSent(k) { return ((SHELL_SENT[curLang] || SHELL_SENT.ko)[k]) || String(k || '').toUpperCase(); }
+
+    function syncShellNav(lang) {
+      const navDict = SHELL_NAV_I18N[lang] || SHELL_NAV_I18N.ko;
+      document.querySelectorAll('[data-shell-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-shell-i18n');
+        if (navDict[key]) el.textContent = navDict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const isAct = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
+    }
+
+    function applyTheme(t) {
+      curTheme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light only';
+      const mc = document.getElementById('meta-color-scheme');
+      const mt = document.getElementById('meta-theme-color');
+      if (mc) mc.setAttribute('content', t === 'dark' ? 'dark' : 'light only');
+      if (mt) mt.setAttribute('content', t === 'dark' ? '#0B0E14' : '#FFFFFF');
+      const tb = document.getElementById('theme-toggle');
+      if (tb) tb.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      const im = document.getElementById('icon-moon'), isn = document.getElementById('icon-sun');
+      if (im) im.classList.toggle('hidden', t === 'dark');
+      if (isn) isn.classList.toggle('hidden', t !== 'dark');
+      safeSet('sp_theme', t);
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(curTheme === 'light' ? 'dark' : 'light'));
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => syncShellNav(b.getAttribute('data-lang'))));
+    applyTheme(curTheme);
+    syncShellNav(curLang);
+
+    (function initStandalonePtr() {
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (!isStandalone) return;
+      const PTR_I18N = {
+        ko: { pull: '당겨서 새로고침', release: '놓으면 새로고침', loading: '새로고침 중…' },
+        en: { pull: 'Pull to refresh', release: 'Release to refresh', loading: 'Refreshing…' },
+        ja: { pull: '引っ張って更新', release: '離して更新', loading: '更新中…' },
+        zh: { pull: '下拉刷新', release: '松开刷新', loading: '刷新中…' }
+      };
+      const THRESHOLD = 70;
+      const IGNORE_SEL = 'input, textarea, select, button, [contenteditable="true"], canvas, .mobile-quick-nav, .mobile-quick-track, .chart-wrap, .dca-chart-wrap, .table-wrap, .modal-overlay, [role="dialog"]';
+      const el = document.createElement('div');
+      el.className = 'sp-ptr';
+      el.setAttribute('aria-hidden', 'true');
+      const ARROW_PATH = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v14m0 0l-5-5m5 5l5-5"/>';
+      const SPIN_PATH = '<path stroke-linecap="round" d="M20 12a8 8 0 11-2.34-5.66"/>';
+      el.innerHTML = '<svg class="sp-ptr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + ARROW_PATH + '</svg><span class="sp-ptr-txt"></span>';
+      document.body.appendChild(el);
+      const ico = el.querySelector('.sp-ptr-ico'), txt = el.querySelector('.sp-ptr-txt');
+      function getDict() { const l = document.documentElement.lang || curLang || 'ko'; return PTR_I18N[l] || PTR_I18N.ko; }
+      function hasScrollableParent(node) {
+        let cur = node && node.nodeType === 1 ? node : (node && node.parentElement);
+        while (cur && cur !== document.body && cur !== document.documentElement) {
+          const cs = window.getComputedStyle(cur);
+          if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 2) return true;
+          if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollTop > 0) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+      let tracking = false, lockedOut = false, refreshing = false, startX = 0, startY = 0, pullDist = 0;
+      function resetPtr() {
+        tracking = false; pullDist = 0;
+        el.classList.remove('is-dragging', 'is-armed');
+        el.style.opacity = '0'; el.style.transform = 'translate3d(-50%, -60px, 0)';
+      }
+      window.addEventListener('touchstart', (e) => {
+        if (refreshing || e.touches.length !== 1 || (window.scrollY || document.documentElement.scrollTop || 0) > 0) { tracking = false; return; }
+        const target = e.target;
+        if ((target && target.closest && target.closest(IGNORE_SEL)) || hasScrollableParent(target)) { tracking = false; return; }
+        tracking = true; lockedOut = false; pullDist = 0; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!tracking || lockedOut || refreshing || e.touches.length !== 1) return;
+        if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) { lockedOut = true; resetPtr(); return; }
+        const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+        if (dy <= 0) { if (dy < -6) lockedOut = true; if (pullDist > 0) resetPtr(); return; }
+        if (Math.abs(dx) > dy * 0.75 && pullDist < 16) { lockedOut = true; resetPtr(); return; }
+        if (dy < 10) return;
+        pullDist = dy;
+        const armed = pullDist >= THRESHOLD, d = getDict();
+        txt.textContent = armed ? d.release : d.pull;
+        el.classList.add('is-dragging'); el.classList.toggle('is-armed', armed);
+        const visY = Math.min(52, (pullDist - 10) * 0.52);
+        el.style.opacity = String(Math.min(1, (pullDist - 10) / 38));
+        el.style.transform = 'translate3d(-50%, ' + visY.toFixed(1) + 'px, 0)';
+      }, { passive: true });
+      function onEnd() {
+        if (!tracking || refreshing) return;
+        if (!lockedOut && pullDist >= THRESHOLD && (window.scrollY || document.documentElement.scrollTop || 0) <= 0) {
+          refreshing = true; tracking = false;
+          el.classList.remove('is-dragging'); el.classList.add('is-armed', 'is-loading');
+          ico.innerHTML = SPIN_PATH; txt.textContent = getDict().loading;
+          el.style.opacity = '1'; el.style.transform = 'translate3d(-50%, 16px, 0)';
+          setTimeout(() => { window.location.reload(); }, 180);
+        } else { resetPtr(); }
+      }
+      window.addEventListener('touchend', onEnd, { passive: true });
+      window.addEventListener('touchcancel', resetPtr, { passive: true });
+    })();
+
+    // Client script for /tools/dca/ (inlined by tool_dca_page.mjs)
+const DD = {"ko":{"crumbHub":"계산기 허브","crumb":"적립식(DCA) 백테스트","h1":"비트코인 적립식(DCA) 백테스트 계산기","sub":"매주·격주·매월 일정 금액을 비트코인에 분할 적립했을 때의 실제 누적 수익률, 조화평균 매입 단가, 확보 사토시(Sats), 거치식 대비 성과를 실시간 시세와 과거 데이터로 검증합니다.","curLabel":"기준 통화","amtLabel":"매회 투자 금액","freqLabel":"적립 주기","freqWeekly":"매주","freqBiweekly":"격주","freqMonthly":"매월","horizonLabel":"투자 기간","kInvested":"총 투자 원금","kValue":"현재 평가 금액","kRoi":"누적 수익률 / CAGR","kAvgCost":"평균 매입 단가","buysFmt":"총 {n}회 매수","profitFmt":"평가 손익 {v}","cagrFmt":"연환산 CAGR {v}%","avgGapFmt":"현재가 대비 {v}","cmpAvgLabel":"DCA 평균 매입 단가 vs 현재가","cmpAvgNote":"현재가 대비 {v} 괴리","cmpLumpLabel":"동일 원금 첫날 거치식(Lump-Sum) 대비","cmpLumpNote":"거치식 평가액 {v} ({r}) · {w}","betterDca":"DCA 우세","betterLump":"거치식 우세","cmpSatsLabel":"총 확보 사토시 (Sats)","cmpSatsNote":"회당 평균 {v} Sats 적립","chartH":"누적 투자 원금 vs 평가액 추이","legValue":"누적 평가 금액","legCost":"누적 투자 원금","statusLive":"실시간 시세 연동됨 · 과거 데이터 출처: {src} ({n}회 적립 기준)","statusFallback":"기준 시세 폴백 데이터 표시 중 · 과거 데이터 출처: {src} ({n}회 적립 기준)","ttCost":"누적 원금","s1h":"1. 적립식(DCA)과 조화평균(Harmonic Mean) 단가 절감 원리","s1p1":"적립식 분할 매수(Dollar-Cost Averaging, DCA)는 비트코인 가격 등락을 예측하지 않고 정해진 주기마다 동일한 법정화폐 금액을 기계적으로 매수하는 전략입니다. 매회 동일한 금액을 투입하면 가격이 비쌀 때는 적은 수량의 BTC가 매수되고, 가격이 하락할 때는 자동으로 더 많은 BTC(Sats)가 매수됩니다.","s1fLabel":"DCA 평균 매입 단가 공식 (조화평균 원리)","s1fLine1":"평균 매입 단가 = 총 투자 원금 ÷ Σ(매회 투자금 ÷ i회차 BTC 가격)","s1fLine2":"조화평균(Harmonic Mean) ≤ 산술평균(Arithmetic Mean) — 변동성이 클수록 단가 절감 효과 확대","s1p2":"수학적으로 정액 분할 매수의 평균 단가는 각 시점 가격의 산술평균이 아니라 조화평균(Harmonic Mean)으로 수렴합니다. 모든 가격이 동일하지 않은 한 조화평균은 항상 산술평균보다 낮거나 같으므로, 변동성이 큰 자산일수록 적립식 매수는 자연스럽게 평균 단가를 낮추는 완충 장치로 작동합니다.","s2h":"2. DCA vs 거치식(Lump-Sum) 장세별 성과 비교","s2p1":"동일한 총 투자금을 첫날 한 번에 투입하는 거치식(Lump-Sum)과 기간에 걸쳐 나누어 투입하는 DCA는 시장 국면에 따라 유불리가 뚜렷하게 갈립니다.","thRegime":"시장 국면","thAdvantage":"우세 전략","thMechanism":"성과 차이 메커니즘","thNote":"투자자 체크포인트","r0a":"지속 강세장 (우상향)","r0b":"거치식 (Lump-Sum)","r0c":"초기 저점에 전체 자금이 노출되어 복리 효과가 극대화됩니다. DCA는 상승 구간에서 평단가가 점진적으로 올라갑니다.","r0d":"장기 상승 확신이 크더라도 고점 진입 리스크와 심리적 변동성 감내 여력을 함께 점검해야 합니다.","r1a":"하락 후 반등장 (V·U자)","r1b":"적립식 (DCA)","r1c":"하락 구간에서 낮은 가격으로 많은 사토시를 확보해 평균 단가를 크게 낮추며, 반등 시 손익분기점 도달 속도가 빠릅니다.","r1d":"급락장에서 적립을 중단하지 않고 규칙을 유지하는 것이 조화평균 효과의 핵심입니다.","r2a":"박스권 횡보·고변동장","r2b":"적립식 (DCA)","r2c":"가격이 제자리로 돌아와도 저점 구간 매수 비중이 커져 거치식(0% 부근) 대비 플러스(+) 수익 구조를 만들 수 있습니다.","r2d":"방향성이 불명확한 구간일수록 매수 타이밍 고민을 줄이는 시간 분산 가치가 커집니다.","s3h":"3. 주간·월간 주기 선택과 장기 복리(1년·3년·5년) 해석","s3p1":"백테스트 결과에서 매주(Weekly), 격주(Biweekly), 매월(Monthly) 적립 간의 장기 누적 수익률 차이는 대체로 크지 않습니다. 주기가 짧을수록 단기 급락일을 포착할 확률이 높아지지만 거래 횟수가 늘어나고, 월간 적립은 급여일에 맞춰 현금흐름을 자동화하기 쉽다는 실무적 장점이 있습니다.","s3p2":"투자 기간(6개월·1년·3년·5년)은 주기보다 훨씬 큰 영향을 미칩니다. 6개월~1년의 단기 백테스트는 시작 시점의 사이클 위치에 따라 손익 편차가 크지만, 3년~5년 이상 반감기 사이클을 관통하는 구간에서는 단기 변동성이 희석되고 누적 보유 사토시(Sats) 수량과 연환산 복리 수익률(CAGR)의 안정성이 높아집니다.","s4h":"4. 수수료·김치프리미엄·감정 통제 실전 체크포인트","s4c1t":"거래 수수료 및 출금 비용 관리","s4c1d":"적립 주기가 지나치게 잦으면 소액 매수 수수료와 온체인 출금 시 발생하는 UTXO 단편화 비용이 누적됩니다. 일정 수량 이상 모아 출금하는 습관이 효율적입니다.","s4c2t":"김치프리미엄 구간 점검","s4c2d":"국내 원화 거래소에서 적립할 때는 환율과 김치프리미엄이 매입 단가에 반영됩니다. 프리미엄이 역사적 상단(5%+)에 치우친 날에는 비중 조절을 참고할 수 있습니다.","s4c3t":"고정 현금흐름과 자동화","s4c3d":"생활비나 단기 필요 자금을 제외한 잉여 현금흐름으로 금액을 설정해야 하락장에서도 강제 매도 없이 최소 1개 사이클 이상 적립을 지속할 수 있습니다.","s4c4t":"평가 금액보다 사토시(Sats) 축적 관점","s4c4d":"단기 원화·달러 평가액 등락에 흔들리기보다 매회 확보되는 사토시 수량과 평균 매입 단가 추이를 함께 기록하면 감정적 추격 매수를 줄일 수 있습니다.","s5h":"5. 자주 묻는 질문 (FAQ)","f1q":"적립식(DCA) 매수는 매주와 매월 중 어느 주기가 더 유리한가요?","f1a":"3년 이상 장기 백테스트에서는 매주·격주·매월 간의 최종 수익률 차이가 대체로 미미합니다. 본인의 급여 주기와 거래소 수수료, 자동이체 편의성에 맞춰 하락장에서도 꾸준히 유지할 수 있는 주기를 선택하는 것이 가장 중요합니다.","f2q":"왜 과거 백테스트에서 거치식(Lump-Sum) 수익률이 더 높게 나오는 구간이 있나요?","f2a":"비트코인 가격이 시작일보다 종료일에 크게 상승한 우상향 구간에서는 첫날 전체 자금을 투입한 거치식이 시장 노출 기간이 길어 수익률이 높게 나타납니다. 반면 시작 직후 하락이 발생하거나 고점 부근에서 진입한 경우에는 DCA가 최대 낙폭(MDD)을 줄이고 더 빠르게 수익 전환합니다.","f3q":"이 계산기의 과거 시세와 수익률은 어떤 기준으로 계산되나요?","f3a":"바이낸스 BTC/USD 주간 과거 시세와 실시간 현재가 및 환율을 기반으로 각 적립일의 매수 BTC(Sats)를 누적 합산합니다. 거래 수수료, 슬리피지, 과거 일별 환율 변동 및 세금은 반영되지 않은 시뮬레이션 참고치입니다.","f4q":"연환산 수익률(CAGR)과 단순 누적 수익률은 어떻게 다른가요?","f4a":"단순 누적 수익률은 총 투자 원금 대비 현재 평가 손익 비율이며, CAGR(연평균 복합 성장률)은 전체 투자 기간을 연 단위로 환산해 1년·3년·5년 등 서로 다른 기간의 성과를 동일한 기준선에서 비교할 수 있게 해주는 지표입니다.","relH":"관련 페이지","relHub":"비트코인 계산기 허브","relHubD":"Sats·시총·김프·DCA 도구 한눈에 보기","relSats":"Sats 단위 변환기","relSatsD":"KRW·USD·JPY ↔ Sats·BTC 실시간 환산","relMcap":"시총 기반 목표가 시뮬레이터","relMcapD":"금·애플·글로벌 자산 시총 대비 BTC 목표가","relKimp":"실시간 김치프리미엄 분석","relKimpD":"90일·1년 김프 밴드와 적립 매수 구간 점검","disc":"본 페이지의 적립식(DCA) 백테스트 결과는 공개된 과거 BTC/USD 시세와 현재 환율을 바탕으로 산출한 교육·참고용 시뮬레이션이며, 거래 수수료·세금·과거 환율 변동은 미반영되었습니다. 과거 성과는 미래 수익을 보장하지 않으며, 모든 투자 판단의 책임은 이용자 본인에게 있습니다."},"en":{"crumbHub":"Tools Hub","crumb":"DCA Backtest Calculator","h1":"Bitcoin DCA Backtest Calculator","sub":"Simulate recurring weekly, biweekly, or monthly Bitcoin purchases over 6M to 5Y. Inspect cumulative ROI, harmonic-mean cost basis, accumulated Satoshis, and DCA vs lump-sum performance using real historical prices.","curLabel":"Currency","amtLabel":"Amount per Buy","freqLabel":"Frequency","freqWeekly":"Weekly","freqBiweekly":"Biweekly","freqMonthly":"Monthly","horizonLabel":"Horizon","kInvested":"Total Invested","kValue":"Current Value","kRoi":"Total ROI / CAGR","kAvgCost":"Average Cost Basis","buysFmt":"{n} total buys","profitFmt":"Net P\u0026L {v}","cagrFmt":"Annualized CAGR {v}%","avgGapFmt":"{v} vs spot","cmpAvgLabel":"DCA Avg Cost vs Current Spot","cmpAvgNote":"{v} vs live spot price","cmpLumpLabel":"vs Day-1 Lump-Sum (Same Principal)","cmpLumpNote":"Lump-Sum {v} ({r}) · {w}","betterDca":"DCA leads","betterLump":"Lump-Sum leads","cmpSatsLabel":"Total Accumulated Satoshis","cmpSatsNote":"Avg {v} Sats per buy","chartH":"Cumulative Principal vs Portfolio Value","legValue":"Portfolio Value","legCost":"Total Invested","statusLive":"Live price synced · Historical source: {src} ({n} buys)","statusFallback":"Fallback reference data · Historical source: {src} ({n} buys)","ttCost":"Invested","s1h":"1. How DCA Lowers Cost Basis via the Harmonic Mean","s1p1":"Dollar-Cost Averaging (DCA) invests a fixed fiat amount into Bitcoin on a set schedule regardless of short-term price swings. Because the fiat spend is constant, you automatically buy fewer BTC when prices spike and accumulate more Satoshis during pullbacks.","s1fLabel":"DCA Cost Basis Formula (Harmonic Mean)","s1fLine1":"Avg Cost Basis = Total Invested ÷ Σ(Buy Amount ÷ BTC Price_i)","s1fLine2":"Harmonic Mean ≤ Arithmetic Mean — higher volatility widens the cost-averaging cushion","s1p2":"Mathematically, fixed-fiat recurring purchases converge to the harmonic mean of purchase prices rather than the simple arithmetic average. Unless every purchase occurs at the exact same price, the harmonic mean is strictly lower than the arithmetic mean, helping smooth volatile entry points.","s2h":"2. DCA vs Lump-Sum Across Market Regimes","s2p1":"Whether deploying capital all at once (Lump-Sum) or spreading buys over time (DCA) wins depends heavily on the path of Bitcoin prices during the holding window.","thRegime":"Market Regime","thAdvantage":"Favored Strategy","thMechanism":"Performance Mechanism","thNote":"Practical Takeaway","r0a":"Sustained Bull Trend","r0b":"Lump-Sum","r0c":"Full capital captures early upside from day one, whereas DCA gradually raises average cost as prices climb.","r0d":"Even with high conviction, weigh peak-entry drawdown risk and emotional tolerance before deploying all at once.","r1a":"Drawdown \u0026 Recovery (V/U)","r1b":"DCA","r1c":"Consistent buys during dips accumulate significantly more Sats, lowering break-even price on the rebound.","r1d":"Maintaining the schedule through sharp drawdowns is essential to realize the harmonic-mean benefit.","r2a":"Range-Bound / Volatile Chop","r2b":"DCA","r2c":"Even if price finishes near its starting level, heavier Sat accumulation at trough prices can generate net positive ROI.","r2d":"Time diversification removes timing stress when macro direction is uncertain.","s3h":"3. Frequency Choice \u0026 Multi-Year Compounding (1Y / 3Y / 5Y)","s3p1":"Over multi-year windows, differences between weekly, biweekly, and monthly DCA are typically modest. Weekly buys capture more intra-month dips, while monthly schedules align naturally with paychecks and reduce execution friction.","s3p2":"Time horizon matters far more than buy cadence. Short 6M–1Y windows remain sensitive to cycle entry points, whereas 3Y–5Y horizons spanning a full halving cycle tend to smooth short-term drawdowns and stabilize annualized CAGR.","s4h":"4. Practical Checkpoints: Fees, Premiums \u0026 Discipline","s4c1t":"Trading Fees \u0026 UTXO Management","s4c1d":"Overly frequent micro-buys can accumulate trading fees and create fragmented on-chain UTXOs. Batching withdrawals once a threshold is reached keeps future network fees low.","s4c2t":"Local Premium \u0026 FX Awareness","s4c2d":"When buying in local fiat markets such as KRW, exchange premiums and FX rates affect effective entry price. Monitoring premium bands helps avoid overpaying during local spikes.","s4c3t":"Sustainable Cash Flow Automation","s4c3d":"Size recurring buys strictly within discretionary cash flow so you are never forced to liquidate during a bear market drawdown.","s4c4t":"Track Satoshis Alongside Fiat ROI","s4c4d":"Monitoring cumulative Sats stacked and average cost basis alongside fiat valuation helps keep focus on long-term accumulation rather than daily noise.","s5h":"5. Frequently Asked Questions (FAQ)","f1q":"Is weekly or monthly Bitcoin DCA better over the long run?","f1a":"Across 3-year and 5-year horizons, cumulative returns between weekly, biweekly, and monthly DCA are usually very close. Pick the cadence that matches your income flow and fee structure so you can stay consistent.","f2q":"Why does Lump-Sum sometimes outperform DCA in historical backtests?","f2a":"In strong uptrends where the ending price is much higher than day one, Lump-Sum benefits from longer full-capital market exposure. DCA shines when drawdowns occur after starting, reducing max drawdown and psychological regret.","f3q":"What data and assumptions power this DCA backtest?","f3a":"The simulator combines historical Binance BTC/USD weekly prices with live spot price and FX rates. Trading fees, slippage, historical FX fluctuations, and taxes are excluded for clarity.","f4q":"How is CAGR different from simple cumulative ROI?","f4a":"Cumulative ROI shows total percentage gain or loss over total invested principal, while CAGR normalizes the return into an annualized compound rate so 1Y, 3Y, and 5Y horizons can be compared fairly.","relH":"Related Pages","relHub":"Bitcoin Tools Hub","relHubD":"Explore Sats, Market Cap, Kimchi Premium \u0026 DCA tools","relSats":"Sats Unit Converter","relSatsD":"Convert KRW, USD, JPY ↔ Sats \u0026 BTC live","relMcap":"Market Cap Target Simulator","relMcapD":"Model BTC price vs Gold, Apple \u0026 global assets","relKimp":"Live Kimchi Premium Tracker","relKimpD":"Check 90D/1Y KRW premium bands before buying","disc":"Backtest outputs are educational simulations based on historical BTC/USD prices and current FX rates, excluding trading fees, taxes, and historical FX shifts. Past performance does not guarantee future results and nothing here is financial advice."},"ja":{"crumbHub":"計算ツールハブ","crumb":"積立(DCA)バックテスト","h1":"ビットコイン積立(DCA)バックテスト計算機","sub":"毎週・隔週・毎月一定額をビットコインに積立投資した場合の累計収益率、調和平均取得単価、獲得サトシ(Sats)、一括投資(Lump-Sum)比較を過去データとリアルタイム相場で検証します。","curLabel":"基準通貨","amtLabel":"1回あたり投資額","freqLabel":"積立頻度","freqWeekly":"毎週","freqBiweekly":"隔週","freqMonthly":"毎月","horizonLabel":"投資期間","kInvested":"累計投資元本","kValue":"現在の評価額","kRoi":"累計収益率 / CAGR","kAvgCost":"平均取得単価","buysFmt":"計 {n}回買付","profitFmt":"評価損益 {v}","cagrFmt":"年率CAGR {v}%","avgGapFmt":"現在価格比 {v}","cmpAvgLabel":"DCA平均取得単価 vs 現在価格","cmpAvgNote":"現在価格比 {v} 乖離","cmpLumpLabel":"同額の初日一括投資(Lump-Sum)比較","cmpLumpNote":"一括評価額 {v} ({r}) · {w}","betterDca":"DCA優勢","betterLump":"一括投資優勢","cmpSatsLabel":"累計獲得サトシ (Sats)","cmpSatsNote":"1回平均 {v} Sats 獲得","chartH":"累計投資元本 vs 評価額の推移","legValue":"累計評価額","legCost":"累計投資元本","statusLive":"リアルタイム相場連動中 · 過去データ出典: {src} ({n}回積立)","statusFallback":"基準フォールバックデータ表示中 · 出典: {src} ({n}回積立)","ttCost":"累計元本","s1h":"1. 定額積立(DCA)と調和平均による単価低減の仕組み","s1p1":"ドルコスト平均法(DCA)は相場予測を行わず、一定周期ごとに同額の法定通貨でビットコインを買い続ける手法です。価格が高い時は購入数量が少なく、下落時は自動的に多くのBTC(Sats)を買い増す構造になります。","s1fLabel":"DCA平均取得単価の計算式（調和平均の原理）","s1fLine1":"平均取得単価 = 累計投資元本 ÷ Σ(1回投資額 ÷ i回目BTC価格)","s1fLine2":"調和平均(Harmonic Mean) ≤ 算術平均(Arithmetic Mean) — 変動が大きいほど単価低減効果が拡大","s1p2":"数学的に定額積立の平均単価は算術平均ではなく調和平均に収束します。価格が一定でない限り調和平均は常に算術平均を下回るため、ボラティリティの高い資産ほど取得単価を抑える緩衝効果が生まれます。","s2h":"2. DCA vs 一括投資(Lump-Sum) 相場局面別の比較","s2p1":"同額の元本を初日に一括投入する戦略と、期間分散するDCAは相場展開によって優位性が変わります。","thRegime":"相場局面","thAdvantage":"優勢な戦略","thMechanism":"パフォーマンス差の要因","thNote":"実戦チェックポイント","r0a":"継続的な上昇相場","r0b":"一括投資 (Lump-Sum)","r0c":"初日から全額が上昇を享受できるため複利効果が最大化します。DCAは上昇につれ平均単価が上がります。","r0d":"高値掴み時のドローダウン耐性と資金余力を事前に確認する必要があります。","r1a":"下落後の反発相場","r1b":"定額積立 (DCA)","r1c":"下落局面で安価に多くのSatsを積み増せるため平均単価が大きく下がり、反発時の損益分岐点が早まります。","r1d":"急落時に積立を止めず継続することが調和平均効果を活かす鍵です。","r2a":"レンジ・高変動相場","r2b":"定額積立 (DCA)","r2c":"価格が元の水準に戻っただけでも安値圏での購入比率が高まり、一括投資よりプラス収支になりやすくなります。","r2d":"方向感が不透明な局面ほど時間分散の心理的メリットが大きくなります。","s3h":"3. 積立頻度の選択と長期複利(1年・3年・5年)の読み解き方","s3p1":"長期バックテストでは毎週・隔週・毎月の最終収益率差は比較的小さく収束します。毎週は短期下落を拾いやすく、毎月は給与日と合わせた自動積立に向いています。","s3p2":"頻度よりも重要なのは投資期間です。6ヶ月〜1年では開始時期の影響が強く出ますが、半減期サイクルを跨ぐ3年〜5年では短期ノイズが薄まり、累計Satsと年率CAGRの安定性が高まります。","s4h":"4. 手数料・プレミアム・感情管理の実戦チェックポイント","s4c1t":"取引手数料とUTXO管理","s4c1d":"極端に少額・高頻度な買付は手数料やオンチェーン出金時のUTXO細分化コストを招きます。一定額まとまってから出金するのが効率的です。","s4c2t":"地域プレミアムと為替の確認","s4c2d":"円建てやウォン建て取引所では為替変動とプレミアムが取得単価に影響します。極端な過熱局面を把握しておくと無理のない継続に役立ちます。","s4c3t":"余剰キャッシュフローでの自動化","s4c3d":"生活防衛資金を除いた余剰資金の範囲で設定することで、弱気相場でも強制売却せずサイクルを乗り切れます。","s4c4t":"評価額だけでなく獲得Satsを記録","s4c4d":"日々の法定通貨評価額の増減より、積み上がるSats総量と平均単価の推移を見ることで感情的な売買を抑えられます。","s5h":"5. よくある質問 (FAQ)","f1q":"毎週積立と毎月積立はどちらが有利ですか？","f1a":"3年以上の長期データでは毎週・隔週・毎月のリターン差はわずかです。給与サイクルや取引所手数料に合わせ、下落相場でも迷わず継続できる頻度を選ぶのが最善です。","f2q":"バックテストで一括投資の方が高リターンになる場合があるのはなぜですか？","f2a":"開始時点より終了時点の価格が大きく上昇した局面では、初日から全額を市場に置いた一括投資の方が有利になります。一方、開始後に下落を挟む場合はDCAの方が最大下落幅を抑えやすくなります。","f3q":"この計算機の過去相場と収益率は何を基準にしていますか？","f3a":"Binanceの過去BTC/USD週足データと現在のリアルタイム相場・為替レートを基に算出しています。取引手数料、スリッページ、過去為替変動および税金は含まれていません。","f4q":"年率CAGRと単純累計収益率の違いは何ですか？","f4a":"単純収益率は累計投資元本に対する損益率であり、CAGR（年平均成長率）は異なる投資期間(1年・3年・5年)を年率ベースに正規化して比較するための指標です。","relH":"関連ページ","relHub":"ビットコイン計算ツールハブ","relHubD":"Sats・時価総額・キムプレ・DCAツール一覧","relSats":"Sats単位変換ツール","relSatsD":"KRW・USD・JPY ↔ Sats・BTC リアルタイム換算","relMcap":"時価総額目標価格シミュレーター","relMcapD":"金・Apple・世界資産比のBTC目標価格試算","relKimp":"リアルタイム キムチプレミアム分析","relKimpD":"90日・1年プレミアム帯と積立環境を確認","disc":"本ページの積立(DCA)バックテストは公開過去BTC/USD相場と現在為替レートに基づく参考シミュレーションであり、手数料・税金・過去為替変動は反映されていません。過去実績は将来成果を保証せず、投資判断は自己責任で行ってください。"},"zh":{"crumbHub":"计算器中心","crumb":"定投(DCA)回测","h1":"比特币定投(DCA)历史回测计算器","sub":"模拟按周、双周或按月固定金额分批买入比特币的历史累计收益率、调和平均成本、累计聪(Sats)数量以及与一次性买入(Lump-Sum)的实战对比。","curLabel":"计价货币","amtLabel":"每期投入金额","freqLabel":"定投频率","freqWeekly":"每周","freqBiweekly":"双周","freqMonthly":"每月","horizonLabel":"回测周期","kInvested":"累计投入本金","kValue":"当前持仓市值","kRoi":"累计收益率 / CAGR","kAvgCost":"平均买入成本","buysFmt":"共定投 {n} 期","profitFmt":"浮动盈亏 {v}","cagrFmt":"年化 CAGR {v}%","avgGapFmt":"较现价 {v}","cmpAvgLabel":"DCA 平均买入成本 vs 当前现价","cmpAvgNote":"较当前现价偏离 {v}","cmpLumpLabel":"对比同本金首日一次性买入(Lump-Sum)","cmpLumpNote":"一次性买入市值 {v} ({r}) · {w}","betterDca":"定投占优","betterLump":"一次性占优","cmpSatsLabel":"累计获得聪 (Sats)","cmpSatsNote":"每期平均积累 {v} Sats","chartH":"累计投入本金 vs 持仓市值走势","legValue":"累计持仓市值","legCost":"累计投入本金","statusLive":"实时行情已同步 · 历史数据源：{src}（共 {n} 期）","statusFallback":"显示基准回退数据 · 历史数据源：{src}（共 {n} 期）","ttCost":"累计本金","s1h":"1. 定投(DCA)与调和平均(Harmonic Mean)降本原理","s1p1":"定期定额投资(Dollar-Cost Averaging, DCA)不预测短期涨跌，而是在固定周期投入相同金额的法币买入比特币。由于单期金额固定，币价高位时买入份额更少，回调低位时自动买入更多 BTC(Sats)。","s1fLabel":"DCA 平均买入成本公式（调和平均原理）","s1fLine1":"平均买入成本 = 累计投入本金 ÷ Σ(每期投入金额 ÷ 第 i 期 BTC 价格)","s1fLine2":"调和平均数(Harmonic Mean) ≤ 算术平均数(Arithmetic Mean) — 波动越大，摊薄成本效应越明显","s1p2":"从数学上看，定额分批买入的持仓均价收敛于各期价格的调和平均数而非简单算术平均数。只要各期价格不完全相同，调和平均数恒低于算术平均数，从而在剧烈波动中形成天然的成本缓冲。","s2h":"2. 不同行情下 DCA 与一次性买入(Lump-Sum)对比","s2p1":"同样一笔总资金，首日全额买入与分期定投在不同市场周期下的表现差异显著。","thRegime":"市场行情","thAdvantage":"占优策略","thMechanism":"收益差异机制","thNote":"实战关注点","r0a":"单边持续牛市","r0b":"一次性买入 (Lump-Sum)","r0c":"全额资金从第一天起享受复利上涨，而定投在上涨过程中会逐步抬高持仓均价。","r0d":"需评估高位入场的回撤风险与自身心理承受能力，避免盲目满仓。","r1a":"深跌后反弹行情","r1b":"定期定额 (DCA)","r1c":"下跌区间以更低价格积累大量 Sats，显著拉低均价，反弹时更快回到盈亏平衡点。","r1d":"暴跌期间不中断扣款纪律，是发挥调和平均降本优势的关键。","r2a":"宽幅震荡/横盘行情","r2b":"定期定额 (DCA)","r2c":"即便价格最终回到原点，低谷区积累的筹码占比更高，仍可创造正收益优势。","r2d":"宏观方向不明朗时，时间分散能有效降低择时焦虑。","s3h":"3. 周投/月投频率选择与长期复利(1年·3年·5年)解读","s3p1":"在跨年度长期回测中，每周、双周与每月定投的最终收益率差距通常较小。周投能更灵敏地捕捉短期急跌，而月投更契合工资现金流并减少操作频率。","s3p2":"相比定投频率，持仓周期的影响要大得多。6个月至1年的短期回测受入场时点影响较大，而跨越减半周期的3年至5年维度下，短期波动被平滑，累计 Sats 数量与年化 CAGR 表现更具参考性。","s4h":"4. 手续费、溢价与情绪纪律实战要点","s4c1t":"控制交易费率与 UTXO 碎片","s4c1d":"过于频繁的极小额买入会累积交易成本并在链上提币时产生零碎 UTXO，建议在交易所累积至一定额度后再合并提币。","s4c2t":"关注本地溢价与汇率波动","s4c2d":"使用韩元等本地法币渠道定投时，汇率与泡菜溢价都会计入实际成本，可在溢价极端过热区间灵活审视节奏。","s4c3t":"以闲置现金流实现自动化","s4c3d":"只使用不影响日常开支的闲置资金设定定投额度，才能在熊市回撤中避免被迫割肉，完整走完周期。","s4c4t":"以累计 Sats 数量替代短期焦虑","s4c4d":"除了关注法币估值盈亏，同步记录每期买入的 Sats 数量与均价变化，有助于减少追涨杀跌。","s5h":"5. 常见问题 (FAQ)","f1q":"比特币定投选每周还是每月更划算？","f1a":"在 3 年以上的长期回测中，每周、双周与每月的最终收益率差异通常不大。结合自身发薪周期、费率结构并选择在熊市也能坚持执行的频率最为重要。","f2q":"为什么回测中某些区间一次性买入的收益高于定投？","f2a":"在期末价格远高于起点的单边牛市中，首日全额投入资金的在场时间更长，因此总收益更高；但在入场后遭遇下跌或高位震荡时，定投能显著降低最大回撤并更快翻正。","f3q":"本计算器的历史行情与收益率基于什么数据计算？","f3a":"结合 Binance 历史 BTC/USD 周线收盘价与当前实时现货价及汇率计算每期买入的 BTC(Sats)。结果未扣除交易手续费、滑点、历史汇率波动及税费。","f4q":"年化收益率(CAGR)与简单累计收益率有何区别？","f4a":"简单累计收益率衡量当前总盈亏占总投入本金的比例；CAGR（年复合增长率）则将不同周期（如 1年、3年、5年）换算为统一的年度复合增速，便于横向比较。","relH":"相关页面","relHub":"比特币计算器中心","relHubD":"一站式浏览 Sats、市值、泡菜溢价与定投工具","relSats":"Sats 单位换算器","relSatsD":"KRW·USD·JPY ↔ Sats·BTC 实时双向换算","relMcap":"市值目标价模拟器","relMcapD":"对标黄金、苹果与全球资产推算 BTC 目标价","relKimp":"实时泡菜溢价追踪","relKimpD":"查看 90天/1年溢价区间辅助定投评估","disc":"本页定投(DCA)回测结果基于公开历史 BTC/USD 行情与当前汇率生成，仅供教育与信息参考，未计入手续费、税费及历史汇率波动。历史表现不代表未来收益，投资决策请自行审慎判断。"}};
+const D_TITLES = {"ko":"비트코인 적립식(DCA) 백테스트 계산기 — 과거 수익률·평단가·거치식 비교 | SatsPulse","en":"Bitcoin DCA Backtest Calculator — Historical ROI, Avg Cost \u0026 Lump-Sum | SatsPulse","ja":"ビットコイン積立(DCA)バックテスト計算機 — 過去利回り・平均取得単価比較 | SatsPulse","zh":"比特币定投(DCA)回测计算器 — 历史收益、均价与一次性买入对比 | SatsPulse"};
+const $ = (id) => document.getElementById(id);
+
+const CUR_SYM = { KRW: '₩', USD: '$', JPY: '¥' };
+const DEFAULT_AMT = { KRW: 100000, USD: 100, JPY: 10000 };
+const PRESETS = {
+  KRW: [
+    { v: 50000, l: { ko: '5만', en: '₩50K', ja: '5万KRW', zh: '5万KRW' } },
+    { v: 100000, l: { ko: '10만', en: '₩100K', ja: '10万KRW', zh: '10万KRW' } },
+    { v: 300000, l: { ko: '30만', en: '₩300K', ja: '30万KRW', zh: '30万KRW' } },
+    { v: 1000000, l: { ko: '100만', en: '₩1M', ja: '100万KRW', zh: '100万KRW' } },
+  ],
+  USD: [
+    { v: 25, l: { ko: '$25', en: '$25', ja: '$25', zh: '$25' } },
+    { v: 100, l: { ko: '$100', en: '$100', ja: '$100', zh: '$100' } },
+    { v: 250, l: { ko: '$250', en: '$250', ja: '$250', zh: '$250' } },
+    { v: 1000, l: { ko: '$1,000', en: '$1,000', ja: '$1,000', zh: '$1,000' } },
+  ],
+  JPY: [
+    { v: 5000, l: { ko: '¥5,000', en: '¥5,000', ja: '¥5,000', zh: '¥5,000' } },
+    { v: 10000, l: { ko: '¥10,000', en: '¥10,000', ja: '¥10,000', zh: '¥10,000' } },
+    { v: 30000, l: { ko: '¥30,000', en: '¥30,000', ja: '¥30,000', zh: '¥30,000' } },
+    { v: 100000, l: { ko: '¥100,000', en: '¥100,000', ja: '¥100,000', zh: '¥100,000' } },
+  ],
+};
+
+// Realistic 5-year BTC/USD quarterly-to-monthly anchor fallback so chart/KPIs render immediately offline
+const FALLBACK_ANCHORS = [
+  [2021, 1, 33100], [2021, 4, 57700], [2021, 7, 41500], [2021, 10, 61300],
+  [2022, 1, 38500], [2022, 4, 37600], [2022, 7, 23300], [2022, 10, 20500],
+  [2023, 1, 23100], [2023, 4, 29200], [2023, 7, 29200], [2023, 10, 34600],
+  [2024, 1, 42600], [2024, 4, 60600], [2024, 7, 64600], [2024, 10, 70200],
+  [2025, 1, 102400], [2025, 4, 84500], [2025, 7, 114000], [2025, 10, 108000],
+  [2026, 1, 96500], [2026, 4, 92000], [2026, 7, 98500], [2026, 10, 95000],
+];
+
+function buildFallbackWeekly(liveUsd) {
+  const now = Date.now();
+  const pts = [];
+  const anchors = FALLBACK_ANCHORS.map(([y, m, p]) => ({ ts: Date.UTC(y, m - 1, 15), p }));
+  const filtered = anchors.filter((a) => a.ts < now - 7 * 86400000);
+  filtered.push({ ts: now, p: liveUsd || 95000 });
+  for (let i = 0; i < filtered.length - 1; i++) {
+    const a = filtered[i], b = filtered[i + 1];
+    const weeks = Math.max(1, Math.round((b.ts - a.ts) / (7 * 86400000)));
+    for (let w = 0; w < weeks; w++) {
+      const r = w / weeks;
+      pts.push({ ts: a.ts + w * 7 * 86400000, p: a.p + (b.p - a.p) * r });
+    }
+  }
+  pts.push(filtered[filtered.length - 1]);
+  return pts;
+}
+
+const st = {
+  usd: 95000,
+  fx: { USD: 1, KRW: 1450, JPY: 155 },
+  liveMode: 'fallback',
+  sourceName: 'Reference',
+  weeklyHistory: null,
+  cur: 'KRW',
+  amount: 100000,
+  freq: 'weekly',
+  horizon: '3Y',
+};
+
+function T(k) { const d = DD[curLang] || DD.ko; return d[k] != null ? d[k] : (DD.ko[k] || ''); }
+function fmtTpl(k, map) {
+  let s = T(k);
+  Object.keys(map).forEach((key) => { s = s.replace(`{${key}}`, String(map[key])); });
+  return s;
+}
+function fCur(val, cur, dec) {
+  const sym = CUR_SYM[cur] || '$';
+  const d = dec != null ? dec : (cur === 'USD' ? 0 : 0);
+  return sym + Number(val).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fUsd(val) {
+  return '$' + Math.round(val).toLocaleString('en-US');
+}
+function fCompact(val, cur) {
+  const sym = CUR_SYM[cur] || '$';
+  const abs = Math.abs(val);
+  const sign = val < 0 ? '-' : '';
+  if (cur === 'KRW') {
+    if (abs >= 1e8) return sign + sym + (abs / 1e8).toFixed(1) + '억';
+    if (abs >= 1e4) return sign + sym + Math.round(abs / 1e4).toLocaleString('en-US') + '만';
+    return sign + sym + Math.round(abs).toLocaleString('en-US');
+  }
+  if (cur === 'JPY') {
+    if (abs >= 1e8) return sign + sym + (abs / 1e8).toFixed(1) + '億';
+    if (abs >= 1e4) return sign + sym + Math.round(abs / 1e4).toLocaleString('en-US') + '万';
+    return sign + sym + Math.round(abs).toLocaleString('en-US');
+  }
+  if (abs >= 1e6) return sign + sym + (abs / 1e6).toFixed(1) + 'M';
+  if (abs >= 1e3) return sign + sym + (abs / 1e3).toFixed(0) + 'k';
+  return sign + sym + Math.round(abs).toLocaleString('en-US');
+}
+function fmtYmd(ts) {
+  const dt = new Date(ts);
+  const pad = (n) => String(n).padStart(2, '0');
+  return dt.getFullYear() + '.' + pad(dt.getMonth() + 1) + '.' + pad(dt.getDate());
+}
+
+async function getJson(url) {
+  try {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+
+function readCache() {
+  try {
+    const c = JSON.parse(safeGet('sp_live_cache_v1', '') || 'null');
+    if (!c || !c.ts || Date.now() - c.ts > 86400000 || !c.live) return null;
+    const usd = Number(c.live.priceUsd);
+    const krw = c.fx && Number(c.fx.KRW);
+    const jpy = c.fx && Number(c.fx.JPY);
+    if (usd > 0) return { usd, krw: krw > 0 ? krw : 0, jpy: jpy > 0 ? jpy : 0 };
+  } catch (e) {}
+  return null;
+}
+
+function writeCache(usd, fx) {
+  try {
+    let c = null;
+    try { c = JSON.parse(safeGet('sp_live_cache_v1', '') || 'null'); } catch (e) {}
+    if (!c || typeof c !== 'object') c = {};
+    c.ts = Date.now();
+    c.live = Object.assign({}, c.live || {}, { priceUsd: usd });
+    c.fx = Object.assign({}, c.fx || {}, fx);
+    safeSet('sp_live_cache_v1', JSON.stringify(c));
+  } catch (e) {}
+}
+
+async function loadData() {
+  const c = readCache();
+  if (c) {
+    st.usd = c.usd;
+    if (c.krw > 0) st.fx.KRW = c.krw;
+    if (c.jpy > 0) st.fx.JPY = c.jpy;
+  }
+  st.weeklyHistory = buildFallbackWeekly(st.usd);
+  renderAll();
+
+  const liveTask = (async () => {
+    let usd = 0, krw = 0, jpy = 0;
+    const pj = await getJson('/api/market-live');
+    if (pj) {
+      if (pj.binance && parseFloat(pj.binance.lastPrice) > 0) usd = parseFloat(pj.binance.lastPrice);
+      if (pj.fx) {
+        if (pj.fx.KRW > 0) krw = pj.fx.KRW;
+        if (pj.fx.JPY > 0) jpy = pj.fx.JPY;
+      }
+    }
+    if (!(usd > 0)) {
+      const b = await getJson('https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT') || await getJson('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');
+      if (b && parseFloat(b.price) > 0) usd = parseFloat(b.price);
+    }
+    if (!(krw > 0 && jpy > 0)) {
+      const e = await getJson('https://open.er-api.com/v6/latest/USD');
+      if (e && e.rates) {
+        if (!(krw > 0) && e.rates.KRW > 0) krw = e.rates.KRW;
+        if (!(jpy > 0) && e.rates.JPY > 0) jpy = e.rates.JPY;
+      }
+    }
+    if (usd > 0) {
+      st.usd = usd;
+      if (krw > 0) st.fx.KRW = krw;
+      if (jpy > 0) st.fx.JPY = jpy;
+      st.liveMode = 'live';
+      writeCache(st.usd, { KRW: st.fx.KRW, JPY: st.fx.JPY });
+    }
+  })();
+
+  const histTask = (async () => {
+    const urls = [
+      'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1w&limit=265',
+      'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1w&limit=265',
+    ];
+    for (const u of urls) {
+      const arr = await getJson(u);
+      if (Array.isArray(arr) && arr.length >= 20) {
+        const parsed = arr
+          .filter((k) => Array.isArray(k) && parseFloat(k[4]) > 0)
+          .map((k) => ({ ts: Number(k[0]), p: parseFloat(k[4]) }));
+        if (parsed.length >= 20) {
+          st.weeklyHistory = parsed;
+          st.sourceName = 'Binance';
+          return;
+        }
+      }
+    }
+    const cg = await getJson('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=365&interval=daily');
+    if (cg && Array.isArray(cg.prices)) {
+      const pts = cg.prices
+        .filter((x) => Array.isArray(x) && x[1] > 0)
+        .map((x) => ({ ts: Number(x[0]), p: Number(x[1]) }));
+      if (pts.length >= 30) {
+        st.weeklyHistory = pts.filter((_, i) => i % 7 === 0 || i === pts.length - 1);
+        st.sourceName = 'CoinGecko';
+      }
+    }
+  })();
+
+  await Promise.all([liveTask, histTask]);
+  if (st.sourceName === 'Reference') {
+    st.weeklyHistory = buildFallbackWeekly(st.usd);
+  }
+  renderAll();
+}
+
+function buildSeries(horizon, freq) {
+  const daysMap = { '6M': 183, '1Y': 365, '3Y': 1095, '5Y': 1825 };
+  const lookback = daysMap[horizon] || 1095;
+  const base = st.weeklyHistory || buildFallbackWeekly(st.usd);
+  const startMs = Date.now() - lookback * 86400000;
+  let sliced = base.filter((pt) => pt.ts >= startMs);
+  if (sliced.length < 2) sliced = base.slice();
+
+  let buys = [];
+  if (freq === 'weekly') {
+    buys = sliced.slice();
+  } else if (freq === 'biweekly') {
+    buys = sliced.filter((_, i) => i % 2 === 0);
+  } else {
+    const seen = new Set();
+    sliced.forEach((pt) => {
+      const dt = new Date(pt.ts);
+      const key = dt.getUTCFullYear() + '-' + dt.getUTCMonth();
+      if (!seen.has(key)) { seen.add(key); buys.push(pt); }
+    });
+  }
+  return buys.length >= 2 ? buys : sliced.slice(-2);
+}
+
+function renderPresets() {
+  const wrap = $('dca-presets');
+  if (!wrap) return;
+  const list = PRESETS[st.cur] || PRESETS.USD;
+  wrap.innerHTML = list.map((p) => {
+    const act = Math.abs(st.amount - p.v) < 0.01;
+    const lbl = (p.l && (p.l[curLang] || p.l.en)) || String(p.v);
+    return '<button type="button" class="tl-chip' + (act ? ' active' : '') + '" aria-pressed="' + (act ? 'true' : 'false') + '" data-preset="' + p.v + '">' + lbl + '</button>';
+  }).join('');
+  wrap.querySelectorAll('[data-preset]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const v = parseFloat(b.getAttribute('data-preset'));
+      if (v > 0) {
+        st.amount = v;
+        $('dca-amount').value = String(v);
+        renderAll();
+      }
+    });
+  });
+}
+
+function renderChart(timeline) {
+  const svg = $('dca-chart');
+  const wrap = $('dca-chart-wrap');
+  const tip = $('dca-tip');
+  if (!svg || !wrap || !timeline || timeline.length < 2) return;
+
+  const rect = wrap.getBoundingClientRect();
+  const W = Math.max(Math.round(rect.width) || 680, 260);
+  const H = W < 520 ? 210 : 240;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+  const isMobile = W < 520;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,24,39,0.07)';
+  const textColor = isDark ? '#9CA3AF' : '#6B7280';
+  const dotStroke = isDark ? '#131822' : '#FFFFFF';
+  const fontSize = isMobile ? 11 : 12;
+
+  const step = Math.max(1, Math.floor(timeline.length / 80));
+  const data = timeline.filter((_, i) => i % step === 0 || i === timeline.length - 1);
+
+  const padL = 8;
+  const padR = isMobile ? 62 : 76;
+  const padT = 16;
+  const padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const maxVal = Math.max(...data.map((d) => Math.max(d.valLocal, d.costLocal)), 1) * 1.08;
+  const pts = data.map((d, i) => ({
+    x: padL + (i / Math.max(data.length - 1, 1)) * plotW,
+    yVal: padT + (1 - d.valLocal / maxVal) * plotH,
+    yCost: padT + (1 - d.costLocal / maxVal) * plotH,
+    d,
+  }));
+
+  let valPath = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].yVal.toFixed(1);
+  let costPath = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].yCost.toFixed(1);
+  for (let i = 1; i < pts.length; i++) {
+    valPath += ' L ' + pts[i].x.toFixed(1) + ' ' + pts[i].yVal.toFixed(1);
+    costPath += ' L ' + pts[i].x.toFixed(1) + ' ' + pts[i].yCost.toFixed(1);
+  }
+  const areaPath = valPath + ' L ' + pts[pts.length - 1].x.toFixed(1) + ' ' + (H - padB) + ' L ' + pts[0].x.toFixed(1) + ' ' + (H - padB) + ' Z';
+
+  let grid = '';
+  for (let i = 0; i <= 3; i++) {
+    const y = padT + (i / 3) * plotH;
+    const v = maxVal - (i / 3) * maxVal;
+    grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridColor + '" stroke-width="1"/>';
+    grid += '<text x="' + (W - padR + 6) + '" y="' + (y + 4).toFixed(1) + '" fill="' + textColor + '" font-size="' + fontSize + '" font-family="var(--font-mono)">' + fCompact(v, st.cur) + '</text>';
+  }
+
+  let xLbls = '';
+  const maxTicks = isMobile ? 2 : 4;
+  const tickStep = Math.max(1, Math.floor((pts.length - 1) / maxTicks));
+  pts.forEach((p, i) => {
+    if (i === 0 || i === pts.length - 1 || (i % tickStep === 0 && pts.length - 1 - i >= Math.ceil(tickStep * 0.65))) {
+      const anchor = i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle');
+      const lbl = i === pts.length - 1 ? 'Now' : fmtYmd(p.d.ts).slice(0, 7);
+      xLbls += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + anchor + '" fill="' + textColor + '" font-size="' + fontSize + '" font-family="var(--font-mono)">' + lbl + '</text>';
+    }
+  });
+
+  const last = pts[pts.length - 1];
+  svg.innerHTML =
+    '<defs><linearGradient id="dcaAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0%" stop-color="#F7931A" stop-opacity="' + (isDark ? '0.26' : '0.18') + '"/>' +
+    '<stop offset="100%" stop-color="#F7931A" stop-opacity="0"/>' +
+    '</linearGradient></defs>' +
+    grid + xLbls +
+    '<path d="' + areaPath + '" fill="url(#dcaAreaGrad)"/>' +
+    '<path d="' + costPath + '" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 4"/>' +
+    '<path d="' + valPath + '" fill="none" stroke="#F7931A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<line id="dca-cross" x1="0" y1="' + padT + '" x2="0" y2="' + (H - padB) + '" stroke="#F7931A" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>' +
+    '<circle id="dca-dot-cost" cx="0" cy="0" r="3.5" fill="#64748B" stroke="' + dotStroke + '" stroke-width="1.5" opacity="0"/>' +
+    '<circle id="dca-dot-val" cx="0" cy="0" r="4.5" fill="#F7931A" stroke="' + dotStroke + '" stroke-width="2" opacity="0"/>' +
+    '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.yVal.toFixed(1) + '" r="4" fill="#F7931A" stroke="' + dotStroke + '" stroke-width="2"/>';
+
+  if (tip) tip.style.display = 'none';
+  const cross = $('dca-cross'), dv = $('dca-dot-val'), dc = $('dca-dot-cost');
+  function onMove(clientX) {
+    const box = wrap.getBoundingClientRect();
+    const relX = clientX - box.left;
+    let near = pts[0], best = Infinity;
+    pts.forEach((p) => { const d = Math.abs(p.x - relX); if (d < best) { best = d; near = p; } });
+    if (cross) { cross.setAttribute('x1', near.x); cross.setAttribute('x2', near.x); cross.setAttribute('opacity', '0.75'); }
+    if (dv) { dv.setAttribute('cx', near.x); dv.setAttribute('cy', near.yVal); dv.setAttribute('opacity', '1'); }
+    if (dc) { dc.setAttribute('cx', near.x); dc.setAttribute('cy', near.yCost); dc.setAttribute('opacity', '1'); }
+    if (tip) {
+      const roi = near.d.costLocal > 0 ? ((near.d.valLocal - near.d.costLocal) / near.d.costLocal) * 100 : 0;
+      tip.innerHTML =
+        '<div><strong>' + fmtYmd(near.d.ts) + '</strong> · BTC ' + fUsd(near.d.btcPriceUsd) + '</div>' +
+        '<div><strong>' + fCur(near.d.valLocal, st.cur, 0) + '</strong> (' + (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%)</div>' +
+        '<div>' + T('ttCost') + ': ' + fCur(near.d.costLocal, st.cur, 0) + ' · ' + near.d.cumBtc.toFixed(4) + ' BTC</div>';
+      const left = Math.min(Math.max(near.x - 75, 4), Math.max(4, W - 210));
+      tip.style.left = left + 'px';
+      tip.style.top = '8px';
+      tip.style.display = 'block';
+    }
+  }
+  function onLeave() {
+    if (cross) cross.setAttribute('opacity', '0');
+    if (dv) dv.setAttribute('opacity', '0');
+    if (dc) dc.setAttribute('opacity', '0');
+    if (tip) tip.style.display = 'none';
+  }
+  wrap.onmousemove = (e) => onMove(e.clientX);
+  wrap.onmouseleave = onLeave;
+  wrap.ontouchstart = (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); };
+  wrap.ontouchmove = (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); };
+}
+
+function renderAll() {
+  const fx = st.fx[st.cur] || 1;
+  const amtLocal = Number.isFinite(st.amount) && st.amount > 0 ? st.amount : 0;
+
+  if ($('dca-amt-cur')) $('dca-amt-cur').textContent = st.cur;
+  document.querySelectorAll('[data-cur]').forEach((b) => {
+    const a = b.getAttribute('data-cur') === st.cur;
+    b.classList.toggle('active', a);
+    b.setAttribute('aria-pressed', a ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-freq]').forEach((b) => {
+    const a = b.getAttribute('data-freq') === st.freq;
+    b.classList.toggle('active', a);
+    b.setAttribute('aria-pressed', a ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-horizon]').forEach((b) => {
+    const a = b.getAttribute('data-horizon') === st.horizon;
+    b.classList.toggle('active', a);
+    b.setAttribute('aria-pressed', a ? 'true' : 'false');
+  });
+  renderPresets();
+
+  const buyPoints = buildSeries(st.horizon, st.freq);
+  if (!buyPoints || buyPoints.length < 2 || amtLocal <= 0) return;
+
+  const amtUsd = amtLocal / fx;
+  let totalBtc = 0;
+  let totalCostLocal = 0;
+  const timeline = buyPoints.map((pt) => {
+    totalBtc += amtUsd / pt.p;
+    totalCostLocal += amtLocal;
+    return { ts: pt.ts, btcPriceUsd: pt.p, costLocal: totalCostLocal, valLocal: totalBtc * pt.p * fx, cumBtc: totalBtc };
+  });
+
+  const liveUsd = st.usd > 0 ? st.usd : buyPoints[buyPoints.length - 1].p;
+  const finalValLocal = totalBtc * liveUsd * fx;
+  timeline[timeline.length - 1].valLocal = finalValLocal;
+  timeline[timeline.length - 1].btcPriceUsd = liveUsd;
+
+  const buysCount = buyPoints.length;
+  const profitLocal = finalValLocal - totalCostLocal;
+  const roiPct = totalCostLocal > 0 ? (profitLocal / totalCostLocal) * 100 : 0;
+  const mult = totalCostLocal > 0 ? finalValLocal / totalCostLocal : 0;
+  const avgCostUsd = totalBtc > 0 ? (totalCostLocal / fx) / totalBtc : 0;
+  const avgGapPct = avgCostUsd > 0 ? ((liveUsd - avgCostUsd) / avgCostUsd) * 100 : 0;
+  const totalSats = Math.round(totalBtc * 1e8);
+  const avgSats = Math.round(totalSats / Math.max(buysCount, 1));
+  const spanYears = Math.max((buyPoints[buyPoints.length - 1].ts - buyPoints[0].ts) / (365.25 * 86400000), 0.25);
+  const cagr = mult > 0 ? (Math.pow(mult, 1 / spanYears) - 1) * 100 : 0;
+
+  const lumpBtc = buyPoints[0].p > 0 ? (totalCostLocal / fx) / buyPoints[0].p : 0;
+  const lumpValLocal = lumpBtc * liveUsd * fx;
+  const lumpRoiPct = totalCostLocal > 0 ? ((lumpValLocal - totalCostLocal) / totalCostLocal) * 100 : 0;
+  const diffLump = finalValLocal - lumpValLocal;
+  const dcaWins = finalValLocal >= lumpValLocal;
+
+  $('kpi-invested').textContent = fCur(totalCostLocal, st.cur, 0);
+  $('kpi-buys').textContent = fmtTpl('buysFmt', { n: buysCount });
+
+  $('kpi-value').textContent = fCur(finalValLocal, st.cur, 0);
+  const pEl = $('kpi-profit');
+  pEl.textContent = fmtTpl('profitFmt', { v: (profitLocal >= 0 ? '+' : '-') + fCur(Math.abs(profitLocal), st.cur, 0) });
+  pEl.style.color = profitLocal >= 0 ? 'var(--green)' : 'var(--red)';
+
+  const rEl = $('kpi-roi');
+  rEl.textContent = (roiPct >= 0 ? '+' : '') + roiPct.toFixed(1) + '%';
+  rEl.style.color = roiPct >= 0 ? 'var(--green)' : 'var(--red)';
+  const mEl = $('kpi-mult');
+  mEl.textContent = mult.toFixed(2) + 'x';
+  mEl.className = 'pill tabular ' + (roiPct >= 0 ? 'pill-green' : 'pill-red');
+  $('kpi-cagr').textContent = fmtTpl('cagrFmt', { v: (cagr >= 0 ? '+' : '') + cagr.toFixed(1) });
+
+  $('kpi-avg-cost').textContent = fUsd(avgCostUsd);
+  const gapStr = (avgGapPct >= 0 ? '+' : '') + avgGapPct.toFixed(1) + '%';
+  $('kpi-avg-gap').textContent = fmtTpl('avgGapFmt', { v: gapStr }) + ' · ' + totalBtc.toFixed(4) + ' BTC';
+
+  $('cmp-avg-val').textContent = fUsd(avgCostUsd) + ' vs ' + fUsd(liveUsd);
+  $('cmp-avg-note').textContent = fmtTpl('cmpAvgNote', { v: gapStr });
+
+  const lEl = $('cmp-lump-val');
+  lEl.textContent = (diffLump >= 0 ? '+' : '-') + fCur(Math.abs(diffLump), st.cur, 0);
+  lEl.style.color = dcaWins ? 'var(--green)' : 'var(--btc-deep)';
+  $('cmp-lump-note').textContent = fmtTpl('cmpLumpNote', {
+    v: fCur(lumpValLocal, st.cur, 0),
+    r: (lumpRoiPct >= 0 ? '+' : '') + lumpRoiPct.toFixed(1) + '%',
+    w: dcaWins ? T('betterDca') : T('betterLump'),
+  });
+
+  $('cmp-sats-val').textContent = totalSats.toLocaleString('en-US') + ' Sats';
+  $('cmp-sats-note').textContent = fmtTpl('cmpSatsNote', { v: avgSats.toLocaleString('en-US') });
+
+  if ($('dca-range-badge')) $('dca-range-badge').textContent = fmtYmd(buyPoints[0].ts) + ' ~ ' + fmtYmd(Date.now());
+  if ($('dca-status')) {
+    const sk = st.liveMode === 'live' ? 'statusLive' : 'statusFallback';
+    $('dca-status').textContent = fmtTpl(sk, { src: st.sourceName, n: buysCount });
+  }
+
+  renderChart(timeline);
+}
+
+function applyLang(lang) {
+  if (!DD[lang]) lang = 'ko';
+  curLang = lang;
+  document.documentElement.lang = lang;
+  safeSet('sp_lang', lang);
+  syncShellNav(lang);
+  const d = DD[lang] || DD.ko;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const v = d[el.getAttribute('data-i18n')];
+    if (v != null) el.textContent = v;
+  });
+  document.title = D_TITLES[lang] || D_TITLES.ko;
+  renderAll();
+}
+
+document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => {
+  const next = b.getAttribute('data-cur');
+  if (next && next !== st.cur) {
+    st.cur = next;
+    st.amount = DEFAULT_AMT[next] || 100;
+    $('dca-amount').value = String(st.amount);
+    renderAll();
+  }
+}));
+document.querySelectorAll('[data-freq]').forEach((b) => b.addEventListener('click', () => {
+  st.freq = b.getAttribute('data-freq') || 'weekly';
+  renderAll();
+}));
+document.querySelectorAll('[data-horizon]').forEach((b) => b.addEventListener('click', () => {
+  st.horizon = b.getAttribute('data-horizon') || '3Y';
+  renderAll();
+}));
+$('dca-amount').addEventListener('input', () => {
+  const v = parseFloat($('dca-amount').value);
+  if (Number.isFinite(v) && v > 0) {
+    st.amount = v;
+    renderAll();
+  }
+});
+document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+
+const themeBtn = $('theme-toggle');
+if (themeBtn) themeBtn.addEventListener('click', () => setTimeout(renderAll, 20));
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(renderAll, 120);
+});
+
+applyLang(curLang);
+loadData();
+
+  })();
+  </script>
+</body>
+</html>

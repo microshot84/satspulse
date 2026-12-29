@@ -81,7 +81,7 @@ export const MCAP_DICT = {
     relKimp: '실시간 김치프리미엄 허브',
     relKimpD: '국내외 가격 괴리율 · Z-Score 밴드 · 환율 분석',
     relDca: '적립식(DCA) 백테스트 계산기',
-    relDcaD: '대시보드 내 적립식 분할 매수 성과 시뮬레이션',
+    relDcaD: '과거 시세 기반 분할 매수 수익률·거치식 비교',
     disc: '투자 면책 고지: 글로벌 시총 목표가 시뮬레이터는 공개 벤치마크 시가총액과 실시간 현물 시세를 활용한 단순 수학적 역산 도구입니다. 산출된 목표가는 미래 가격을 예측하거나 보장하지 않으며, 투자 권유나 재무적 조언이 아닙니다.',
   },
   en: {
@@ -150,7 +150,7 @@ export const MCAP_DICT = {
     relKimp: 'Kimchi Premium Hub',
     relKimpD: 'Live Korean spread, Z-Score band chart & FX analysis',
     relDca: 'DCA Backtest Calculator',
-    relDcaD: 'Simulate recurring Bitcoin purchases on the dashboard',
+    relDcaD: 'Simulate recurring Bitcoin buys vs lump-sum',
     disc: 'Investment Disclaimer: The Global Market Cap Target Price Simulator is a mathematical scenario tool based on public reference market caps and live spot quotes. Outputs are not price predictions or investment advice.',
   },
   ja: {
@@ -219,7 +219,7 @@ export const MCAP_DICT = {
     relKimp: 'キムチプレミアムハブ',
     relKimpD: '韓国取引所乖離率・Z-Scoreバンド・為替分析',
     relDca: '積立(DCA)バックテスト',
-    relDcaD: 'ダッシュボード内DCAシミュレーションへ移動',
+    relDcaD: '過去データで定額積立の利回り・一括比較を検証',
     disc: '投資免責事項：世界時価総額目標価格シミュレーターは公開参考時価総額と現物相場に基づく単純逆算ツールです。将来の価格を予測・保証するものではなく、投資助言ではありません。',
   },
   zh: {
@@ -288,7 +288,7 @@ export const MCAP_DICT = {
     relKimp: '实时泡菜溢价中心',
     relKimpD: '韩国交易所实时溢价 · Z-Score 区间与汇率分析',
     relDca: '定投(DCA)回测计算器',
-    relDcaD: '前往主看板体验比特币定期定额回测',
+    relDcaD: '基于历史行情模拟比特币定投收益与一次性对比',
     disc: '投资免责声明：全球市值目标价模拟器仅基于公开参考市值与实时现货行情进行数学反推演示，不构成未来价格预测或任何投资建议。',
   },
 };

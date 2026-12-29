@@ -93,7 +93,7 @@ export const SATS_DICT = {
     relKimp: '실시간 김치프리미엄 허브',
     relKimpD: '국내외 가격 괴리율 · Z-Score 밴드 · 환율 분석',
     relDca: '적립식(DCA) 백테스트 계산기',
-    relDcaD: '대시보드 내 적립식 분할 매수 성과 시뮬레이션',
+    relDcaD: '과거 시세 기반 분할 매수 수익률·거치식 비교',
     disc: '투자 면책 고지: 사토시(Sats) 변환기의 모든 환산 수치는 공개 시장 현물 시세와 환율을 바탕으로 한 정보 제공 목적의 참고 계산값이며, 거래소 수수료·슬리피지·세금은 포함되지 않습니다. 본 콘텐츠는 투자 권유가 아니며 모든 투자 판단의 책임은 이용자 본인에게 있습니다.',
   },
   en: {
@@ -174,7 +174,7 @@ export const SATS_DICT = {
     relKimp: 'Kimchi Premium Hub',
     relKimpD: 'Live Korean spread, Z-Score band chart & FX analysis',
     relDca: 'DCA Backtest Calculator',
-    relDcaD: 'Simulate recurring Bitcoin purchases on the dashboard',
+    relDcaD: 'Simulate recurring Bitcoin buys vs lump-sum',
     disc: 'Investment Disclaimer: All Sats Converter outputs are informational estimates based on public spot prices and FX rates, excluding exchange fees, slippage, and taxes. Nothing on this page is financial or investment advice.',
   },
   ja: {
@@ -255,7 +255,7 @@ export const SATS_DICT = {
     relKimp: 'キムチプレミアムハブ',
     relKimpD: '韓国取引所乖離率・Z-Scoreバンド・為替分析',
     relDca: '積立(DCA)バックテスト',
-    relDcaD: 'ダッシュボード内DCAシミュレーションへ移動',
+    relDcaD: '過去データで定額積立の利回り・一括比較を検証',
     disc: '投資免責事項：サトシ変換器の数値は公開現物相場・為替レートに基づく参考値であり、取引手数料・スリッページ・税金は含まれません。投資助言ではなく、最終判断はご自身の責任で行ってください。',
   },
   zh: {
@@ -336,7 +336,7 @@ export const SATS_DICT = {
     relKimp: '实时泡菜溢价中心',
     relKimpD: '韩国交易所实时溢价 · Z-Score 区间与汇率分析',
     relDca: '定投(DCA)回测计算器',
-    relDcaD: '前往主看板体验比特币定期定额回测',
+    relDcaD: '基于历史行情模拟比特币定投收益与一次性对比',
     disc: '投资免责声明：聪(Sats)换算器的所有结果均基于公开现货价格与汇率测算，仅供信息参考，不含交易手续费、滑点及税费。本内容不构成任何投资建议，投资风险由用户自行承担。',
   },
 };

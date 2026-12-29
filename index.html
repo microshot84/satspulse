@@ -401,6 +401,10 @@
       border: 1px solid var(--border);
     }
     .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
       padding: 5px 8px;
       border-radius: 7px;
       font-size: 12px;
@@ -1094,6 +1098,10 @@
       font-weight: 800;
       color: var(--text);
     }
+
+    .sp-tool-deep { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: flex-end; }
+    .sp-tool-deep a { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--btc-deep); transition: opacity 0.15s ease; }
+    .sp-tool-deep a:hover { opacity: 0.8; text-decoration: underline; }
 
     /* ==================== DCA BACKTEST CALCULATOR ==================== */
     .dca-card {
@@ -1956,7 +1964,7 @@
     .footer-links button:hover { color: var(--btc-deep); }
     .footer-disclaimer {
       margin: 14px 0 0;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-soft);
       line-height: 1.6;
     }
@@ -2481,12 +2489,22 @@
       border-top: 1px solid var(--border);
       background: var(--header-bg);
     }
+    .mobile-quick-nav::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      pointer-events: none;
+      background: linear-gradient(to right, transparent, var(--header-bg-solid));
+    }
     .mobile-quick-track {
       display: flex;
       align-items: center;
       gap: 6px;
       overflow-x: auto;
-      padding: 8px 14px;
+      padding: 8px 28px 8px 14px;
       scrollbar-width: none;
       -ms-overflow-style: none;
       -webkit-overflow-scrolling: touch;
@@ -2603,7 +2621,7 @@
         <a href="#overview" class="is-current" aria-current="location" data-i18n="navOverview">대시보드</a>
         <a href="./kimchi-premium/" data-i18n="navKimchi">김치프리미엄</a>
         <a href="#marketcap" data-i18n="navMarketCap">시총 순위</a>
-        <a href="#tools" data-i18n="navTools">계산기</a>
+        <a href="/tools/" data-i18n="navTools">계산기</a>
         <a href="./briefings/" data-i18n="navBriefing">브리핑</a>
         <a href="./weekly/" data-i18n="navWeekly">주간 리포트</a>
         <a href="./about/" class="nav-about-pill"><img class="brand-mini-icon brand-icon-light" src="/brand-icon-light.png" width="17" height="17" alt="" decoding="async" /><img class="brand-mini-icon brand-icon-dark" src="/brand-icon-dark.png" width="17" height="17" alt="" decoding="async" /><span data-i18n="navAbout">SatsPulse란?</span></a>
@@ -2632,7 +2650,7 @@
         <a href="#overview" class="mobile-quick-chip active" aria-current="location" data-i18n="navOverview">대시보드</a>
         <a href="./kimchi-premium/" class="mobile-quick-chip" data-i18n="navKimchi">김치프리미엄</a>
         <a href="#marketcap" class="mobile-quick-chip" data-i18n="navMarketCap">시총 순위</a>
-        <a href="#tools" class="mobile-quick-chip" data-i18n="navTools">계산기</a>
+        <a href="/tools/" class="mobile-quick-chip" data-i18n="navTools">계산기</a>
         <a href="./briefings/" class="mobile-quick-chip" data-i18n="navBriefing">브리핑</a>
         <a href="./weekly/" class="mobile-quick-chip" data-i18n="navWeekly">주간 리포트</a>
         <a href="./about/" class="mobile-quick-chip" data-i18n="navAbout">SatsPulse란?</a>
@@ -2982,6 +3000,7 @@
               <span class="sp-tool-label" data-i18n="convItemsLabel">오늘의 일상 물가 (클릭 시 자동 계산)</span>
               <div id="sp-conv-items" class="sp-tool-chips"></div>
             </div>
+            <div class="sp-tool-deep"><a href="/tools/sats/" data-i18n="toolDeepSats">Sats 단위 변환·해설 전용 페이지 →</a></div>
           </article>
 
           <!-- Tool 2: Market Cap Target Price Simulator -->
@@ -3050,6 +3069,7 @@
                 <span id="sp-sim-holding-val" class="sp-tool-holding-val tabular">--</span>
               </div>
             </div>
+            <div class="sp-tool-deep"><a href="/tools/marketcap/" data-i18n="toolDeepMcap">시총 시뮬레이터·자산별 해설 전용 페이지 →</a></div>
           </article>
 
         </div>
@@ -3186,6 +3206,7 @@
           <p class="footnote" data-i18n="dcaFootnote">
             * 바이낸스 BTC/USD 실제 과거 시세와 현재 실시간 환율을 기준으로 시뮬레이션한 참고 수치이며, 거래 수수료·슬리피지·세금 및 과거 환율 변동은 미반영되었습니다. 과거 수익률이 미래 성과를 보장하지 않습니다.
           </p>
+          <div class="sp-tool-deep"><a href="/tools/dca/" data-i18n="toolDeepDca">DCA 백테스트·조화평균 해설 전용 페이지 →</a></div>
         </article>
       </section>
 
@@ -3554,6 +3575,7 @@
         </div>
         <div class="footer-links">
           <a href="./kimchi-premium/" data-i18n="footerKimchi">김치프리미엄</a>
+          <a href="/tools/" data-i18n="navTools">계산기</a>
           <a href="./briefings/" data-i18n="footerBriefings">브리핑 아카이브</a>
           <a href="./weekly/" data-i18n="footerWeekly">주간 리포트</a>
           <a href="#guide" data-i18n="footerGuide">지표 가이드</a>
@@ -4005,7 +4027,7 @@
 
     const I18N = {
       en: {
-        navOverview: 'Dashboard', navMarketCap: 'Market Cap', navTools: 'Tools', navBriefing: 'Briefings', navEvents: 'Events & Guide', navArchive: 'Archive', navAbout: 'Why SatsPulse',
+        navOverview: 'Dashboard', navMarketCap: 'Market Cap', navTools: 'Tools', toolDeepSats: 'Open Sats Converter & Guide →', toolDeepMcap: 'Open Market Cap Simulator & Guide →', toolDeepDca: 'Open DCA Backtest & Guide →', navBriefing: 'Briefings', navEvents: 'Events & Guide', navArchive: 'Archive', navAbout: 'Why SatsPulse',
         navKimchi: 'Kimchi Premium', navWeekly: 'Weekly Reports', footerKimchi: 'Kimchi Premium',
         pageTitle: 'SatsPulse — Live Bitcoin Dashboard, Global Market Cap & 6-Hour Briefings',
         heroTitle: 'SatsPulse Bitcoin Market Pulse',
@@ -4116,7 +4138,7 @@
         }
       },
       ko: {
-        navOverview: '대시보드', navMarketCap: '시총 순위', navTools: '계산기', navBriefing: '브리핑', navEvents: '일정 · 가이드', navArchive: '뉴스 아카이브', navAbout: 'SatsPulse란?',
+        navOverview: '대시보드', navMarketCap: '시총 순위', navTools: '계산기', toolDeepSats: 'Sats 단위 변환·해설 전용 페이지 →', toolDeepMcap: '시총 시뮬레이터·자산별 해설 전용 페이지 →', toolDeepDca: 'DCA 백테스트·조화평균 해설 전용 페이지 →', navBriefing: '브리핑', navEvents: '일정 · 가이드', navArchive: '뉴스 아카이브', navAbout: 'SatsPulse란?',
         navKimchi: '김치프리미엄', navWeekly: '주간 리포트', footerKimchi: '김치프리미엄',
         pageTitle: 'SatsPulse — 실시간 비트코인 대시보드 · 김치프리미엄 · 시장 브리핑',
         heroTitle: 'SatsPulse 비트코인 마켓 펄스',
@@ -4227,7 +4249,7 @@
         }
       },
       ja: {
-        navOverview: 'ダッシュボード', navMarketCap: '時価総額', navTools: '計算ツール', navBriefing: 'ブリーフィング', navEvents: '予定・ガイド', navArchive: 'アーカイブ', navAbout: 'SatsPulseとは',
+        navOverview: 'ダッシュボード', navMarketCap: '時価総額', navTools: '計算ツール', toolDeepSats: 'Sats換算・解説専用ページへ →', toolDeepMcap: '時価総額シミュレーター専用ページへ →', toolDeepDca: 'DCAバックテスト・解説専用ページへ →', navBriefing: 'ブリーフィング', navEvents: '予定・ガイド', navArchive: 'アーカイブ', navAbout: 'SatsPulseとは',
         navKimchi: 'キムプレ', navWeekly: '週間レポート', footerKimchi: 'キムチプレミアム',
         pageTitle: 'SatsPulse — リアルタイム ビットコイン市場・円建てATH・6時間市場ブリーフィング',
         heroTitle: 'SatsPulse ビットコイン・マーケットパルス',
@@ -4338,7 +4360,7 @@
         }
       },
       zh: {
-        navOverview: '总览', navMarketCap: '市值排行', navTools: '工具', navBriefing: '市场简报', navEvents: '日程·指南', navArchive: '新闻归档', navAbout: '了解 SatsPulse',
+        navOverview: '总览', navMarketCap: '市值排行', navTools: '工具', toolDeepSats: '打开 Sats 换算与详解专页 →', toolDeepMcap: '打开市值模拟器与详解专页 →', toolDeepDca: '打开 DCA 回测与详解专页 →', navBriefing: '市场简报', navEvents: '日程·指南', navArchive: '新闻归档', navAbout: '了解 SatsPulse',
         navKimchi: '泡菜溢价', navWeekly: '每周深评', footerKimchi: '泡菜溢价',
         pageTitle: 'SatsPulse — 比特币实时看板 · 全球资产市值排行 · 6小时市场简报',
         heroTitle: 'SatsPulse 比特币市场脉搏',

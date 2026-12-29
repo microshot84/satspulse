@@ -52,13 +52,13 @@ export function renderToolMarketCapPage({ renderShell, esc, safeJsonForScript, S
         <div class="tl-chips" id="mc-quick-assets" role="group" aria-label="Benchmark Assets"></div>
       </div>
 
-      <div class="tl-input-grid" style="grid-template-columns:repeat(2,1fr);">
+      <div class="tl-input-grid is-cols-2">
         <div class="tl-field">
           <label for="mc-asset-select"><span data-i18n="allAssetLabel">${T('allAssetLabel')}</span></label>
           <select id="mc-asset-select"></select>
         </div>
         <div class="tl-field">
-          <label for="mc-custom-t"><span data-i18n="customLabel">${T('customLabel')}</span><span>$T</span></label>
+          <label for="mc-custom-t"><span data-i18n="customLabel">${T('customLabel')}</span></label>
           <input id="mc-custom-t" type="number" inputmode="decimal" min="0.1" step="0.1" value="9.10" />
         </div>
       </div>
@@ -159,7 +159,7 @@ export function renderToolMarketCapPage({ renderShell, esc, safeJsonForScript, S
         <a class="kp-link" href="/tools/"><span><span class="kp-link-t" data-i18n="relHub">${T('relHub')}</span><span class="kp-link-d" data-i18n="relHubD">${T('relHubD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/tools/sats/"><span><span class="kp-link-t" data-i18n="relSats">${T('relSats')}</span><span class="kp-link-d" data-i18n="relSatsD">${T('relSatsD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/kimchi-premium/"><span><span class="kp-link-t" data-i18n="relKimp">${T('relKimp')}</span><span class="kp-link-d" data-i18n="relKimpD">${T('relKimpD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
-        <a class="kp-link" href="/#tools"><span><span class="kp-link-t" data-i18n="relDca">${T('relDca')}</span><span class="kp-link-d" data-i18n="relDcaD">${T('relDcaD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/tools/dca/"><span><span class="kp-link-t" data-i18n="relDca">${T('relDca')}</span><span class="kp-link-d" data-i18n="relDcaD">${T('relDcaD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 

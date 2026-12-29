@@ -171,7 +171,7 @@ export function renderToolSatsPage({ renderShell, esc, safeJsonForScript, SITE_U
         <a class="kp-link" href="/tools/"><span><span class="kp-link-t" data-i18n="relHub">${T('relHub')}</span><span class="kp-link-d" data-i18n="relHubD">${T('relHubD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/tools/marketcap/"><span><span class="kp-link-t" data-i18n="relMcap">${T('relMcap')}</span><span class="kp-link-d" data-i18n="relMcapD">${T('relMcapD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/kimchi-premium/"><span><span class="kp-link-t" data-i18n="relKimp">${T('relKimp')}</span><span class="kp-link-d" data-i18n="relKimpD">${T('relKimpD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
-        <a class="kp-link" href="/#tools"><span><span class="kp-link-t" data-i18n="relDca">${T('relDca')}</span><span class="kp-link-d" data-i18n="relDcaD">${T('relDcaD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/tools/dca/"><span><span class="kp-link-t" data-i18n="relDca">${T('relDca')}</span><span class="kp-link-d" data-i18n="relDcaD">${T('relDcaD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 
