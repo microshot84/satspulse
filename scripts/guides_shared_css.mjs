@@ -225,13 +225,17 @@ export const GUIDES_SHARED_CSS = `
   .gd-filter-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     min-height: 36px; padding: 6px 14px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; color: var(--text-muted);
+    font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--text-muted);
     background: var(--bg-subtle); border: 1px solid var(--border);
     transition: all 0.15s ease;
   }
+  .gd-filter-btn > span, .gd-filter-count {
+    font-family: inherit; font-variant-numeric: tabular-nums;
+    line-height: 1; vertical-align: middle;
+  }
   .gd-filter-btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
   .gd-filter-btn.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
-  .gd-filter-count { font-family: var(--font-mono); font-size: 12px; opacity: 0.85; }
+  .gd-filter-count { font-size: 12px; opacity: 0.85; }
 
   .gd-hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
   .gd-hub-card {

@@ -432,13 +432,17 @@
   .gd-filter-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     min-height: 36px; padding: 6px 14px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; color: var(--text-muted);
+    font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--text-muted);
     background: var(--bg-subtle); border: 1px solid var(--border);
     transition: all 0.15s ease;
   }
+  .gd-filter-btn > span, .gd-filter-count {
+    font-family: inherit; font-variant-numeric: tabular-nums;
+    line-height: 1; vertical-align: middle;
+  }
   .gd-filter-btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
   .gd-filter-btn.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
-  .gd-filter-count { font-family: var(--font-mono); font-size: 12px; opacity: 0.85; }
+  .gd-filter-count { font-size: 12px; opacity: 0.85; }
 
   .gd-hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
   .gd-hub-card {
@@ -483,7 +487,6 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="/" data-shell-i18n="dashNav">대시보드</a>
-        <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
         <a href="/tools/" data-shell-i18n="tools">계산기</a>
         <a href="/briefings/" data-shell-i18n="briefings">브리핑</a>
@@ -507,7 +510,6 @@
     <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
       <div class="mobile-quick-track">
         <a href="/" class="mobile-quick-chip" data-shell-i18n="dashNav">대시보드</a>
-        <a href="/kimchi-premium/" class="mobile-quick-chip" data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
         <a href="/tools/" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
         <a href="/briefings/" class="mobile-quick-chip" data-shell-i18n="briefings">브리핑</a>

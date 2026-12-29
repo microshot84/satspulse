@@ -230,7 +230,6 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
   const resolvedOgImage = ogImage || `${SITE_URL}/og-image.png?v=2`;
   const isBriefings = String(canonicalPath || '').startsWith('/briefings/');
   const isWeekly = String(canonicalPath || '').startsWith('/weekly/');
-  const isKimchi = String(canonicalPath || '').startsWith('/kimchi-premium/');
   const isTools = String(canonicalPath || '').startsWith('/tools/');
   const isGuides = String(canonicalPath || '').startsWith('/guides/');
   const guidesActive = typeof hasGuides === 'boolean' ? hasGuides : GUIDES.length > 0;
@@ -292,7 +291,6 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="/"${isDash ? ' class="is-current"' : ''}${isDash ? ' aria-current="page"' : ''} data-shell-i18n="dashNav">대시보드</a>
-        <a href="/kimchi-premium/"${isKimchi ? ' class="is-current"' : ''}${isKimchi ? ' aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
         <a href="/tools/"${isTools ? ' class="is-current"' : ''}${isTools ? ' aria-current="page"' : ''} data-shell-i18n="tools">계산기</a>
         <a href="/briefings/"${isBriefings ? ' class="is-current"' : ''}${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
@@ -315,7 +313,6 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
     <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
       <div class="mobile-quick-track">
         <a href="/" class="mobile-quick-chip${isDash ? ' active' : ''}"${isDash ? ' aria-current="page"' : ''} data-shell-i18n="dashNav">대시보드</a>
-        <a href="/kimchi-premium/" class="mobile-quick-chip${isKimchi ? ' active' : ''}"${isKimchi ? ' aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
         <a href="/tools/" class="mobile-quick-chip${isTools ? ' active' : ''}"${isTools ? ' aria-current="page"' : ''} data-shell-i18n="tools">계산기</a>
         <a href="/briefings/" class="mobile-quick-chip${isBriefings ? ' active' : ''}"${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>

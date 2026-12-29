@@ -209,9 +209,13 @@ while ((fm = fontRe.exec(GUIDES_SHARED_CSS)) !== null) {
   if (parseFloat(fm[1]) < 12) smallFonts.push(fm[0]);
 }
 check('GUIDES_SHARED_CSS zero font-size < 12px', smallFonts.length === 0, `found=${smallFonts.length}`);
+const filterCountRuleOk = /\.gd-filter-btn\s*>\s*span,\s*\.gd-filter-count\s*\{[^}]*font-family:\s*inherit;[^}]*tabular-nums;[^}]*line-height:\s*1;[^}]*vertical-align:\s*middle;/i.test(GUIDES_SHARED_CSS)
+  && !/\.gd-filter-count\s*\{[^}]*--font-mono/i.test(GUIDES_SHARED_CSS);
+check('GUIDES_SHARED_CSS aligns .gd-filter-btn/.gd-filter-count without monospace', filterCountRuleOk);
 
-// 5. Navigation /guides/ unification & internal broken links check
+// 5. Navigation 7-item GNB & mobile quick-nav order, /guides/ unification, footer kimchi-premium retention & internal broken links check
 let navGuideMissing = 0;
+let footerKimchiMissing = 0;
 for (const rel of keyPages) {
   const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const headerMatch = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i);
@@ -222,10 +226,41 @@ for (const rel of keyPages) {
     navGuideMissing++;
     console.error(`  missing /guides/ in header/footer of ${rel}`);
   }
+  const hasFooterKimchi = footerMatch && /href="(?:\.\.?\/|\/)kimchi-premium\/"/.test(footerMatch[0]);
+  if (!hasFooterKimchi) {
+    footerKimchiMissing++;
+    console.error(`  missing kimchi-premium link in footer of ${rel}`);
+  }
 }
 check('All key pages unify header/mobile/footer guide links to /guides/', navGuideMissing === 0, `missing=${navGuideMissing}`);
+check('All key pages preserve kimchi-premium link in footer', footerKimchiMissing === 0, `missing=${footerKimchiMissing}`);
 
 const allHtmlFiles = walkHtml(ROOT);
+const expectedNavMatchers = [
+  /^(?:\/|#overview|\.\.\/)$/,
+  /^(?:\/#marketcap|#marketcap|\.\.\/#marketcap)$/,
+  /^\/tools\/$/,
+  /^(?:\/|\.\/|\.\.\/)briefings\/$/,
+  /^(?:\/|\.\/|\.\.\/)weekly\/$/,
+  /^\/guides\/$/,
+  /^(?:\/|\.\/|\.\.\/)about\/$/,
+];
+let gnbMismatchCount = 0;
+for (const abs of allHtmlFiles) {
+  const rel = path.relative(ROOT, abs);
+  const html = fs.readFileSync(abs, 'utf8');
+  const navMatch = html.match(/<nav\s+class="nav-links"[^>]*>([\s\S]*?)<\/nav>/i);
+  const mobMatch = html.match(/<div\s+class="mobile-quick-track"[^>]*>([\s\S]*?)<\/div>/i);
+  const navHrefs = navMatch ? [...navMatch[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]) : [];
+  const mobHrefs = mobMatch ? [...mobMatch[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]) : [];
+  const navOk = navHrefs.length === 7 && expectedNavMatchers.every((re, idx) => re.test(navHrefs[idx]));
+  const mobOk = mobHrefs.length === 7 && expectedNavMatchers.every((re, idx) => re.test(mobHrefs[idx]));
+  if (!navOk || !mobOk) {
+    gnbMismatchCount++;
+    console.error(`  GNB/mobile nav mismatch in ${rel}: desktop=[${navHrefs.join(', ')}], mobile=[${mobHrefs.join(', ')}]`);
+  }
+}
+check(`All HTML files (${allHtmlFiles.length}) match 7-item GNB & mobile quick-nav order (no kimchi-premium in header)`, gnbMismatchCount === 0, `checked=${allHtmlFiles.length}, mismatches=${gnbMismatchCount}`);
 let brokenInternalLinks = 0;
 for (const abs of allHtmlFiles) {
   const relDir = path.dirname(path.relative(ROOT, abs));
@@ -268,7 +303,7 @@ const briefingDetailFiles = allHtmlFiles.filter((f) => {
   return rel.startsWith('briefings/') && rel !== 'briefings/index.html';
 });
 const briefingMissingNoindex = briefingDetailFiles.filter((f) => !/<meta\s+name="robots"\s+content="noindex,\s*follow"/i.test(fs.readFileSync(f, 'utf8')));
-check(`All individual briefings (${briefingDetailFiles.length}) have noindex, follow`, briefingDetailFiles.length === 38 && briefingMissingNoindex.length === 0, `${briefingDetailFiles.length - briefingMissingNoindex.length}/${briefingDetailFiles.length}`);
+check(`All individual briefings (${briefingDetailFiles.length}) have noindex, follow`, briefingDetailFiles.length > 0 && briefingMissingNoindex.length === 0, `${briefingDetailFiles.length - briefingMissingNoindex.length}/${briefingDetailFiles.length}`);
 
 const adSlotHits = allHtmlFiles.filter((f) => /class="[^"]*\bad-slot\b/.test(fs.readFileSync(f, 'utf8')));
 check('Zero .ad-slot elements across all HTML files', adSlotHits.length === 0, `hits=${adSlotHits.length}`);

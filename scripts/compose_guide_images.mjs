@@ -5,7 +5,7 @@
  * Converts raw illustrations (assets/guides/raw/*.{png,jpg,jpeg,webp}) into
  * production 1600x900 WebP assets (assets/guides/*.webp) with:
  *   1) Bottom-right watermark area soft dark-navy radial fade masking
- *   2) Bottom-right SatsPulse dark-glass capsule BI badge (x=1358, y=818, 214x54, rx=27)
+ *   2) Bottom-right SatsPulse dark-glass capsule BI badge (x=1384, y=820, 188x52, rx=26) with official brand-icon-dark.png
  *
  * Zero repository root dependencies: `sharp` is loaded from /tmp/sp-img-tools
  * (auto-installed into /tmp/sp-img-tools if missing).
@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const TARGET_WIDTH = 1600;
 const TARGET_HEIGHT = 900;
@@ -28,6 +28,24 @@ const WEBP_QUALITY = 86;
 const WEBP_EFFORT = 5;
 const TOOLS_DIR = '/tmp/sp-img-tools';
 const SUPPORTED_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp']);
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const BRAND_ICON_PATH = path.resolve(SCRIPT_DIR, '..', 'brand-icon-dark.png');
+
+// Symmetrically fitted bottom-right BI capsule geometry:
+// [padLeft 9] + [official icon 34] + [gap 10] + [SatsPulse ~117] + [padRight 18] = 188px
+const MARGIN_RIGHT = 28;
+const MARGIN_BOTTOM = 28;
+const PILL_WIDTH = 188;
+const PILL_HEIGHT = 52;
+const PILL_RX = PILL_HEIGHT / 2;
+const PILL_X = TARGET_WIDTH - MARGIN_RIGHT - PILL_WIDTH;   // 1384
+const PILL_Y = TARGET_HEIGHT - MARGIN_BOTTOM - PILL_HEIGHT; // 820
+const ICON_SIZE = 34;
+const ICON_LEFT = PILL_X + 9;                              // 1393 (concentric with rx=26)
+const ICON_TOP = PILL_Y + Math.round((PILL_HEIGHT - ICON_SIZE) / 2); // 829
+const TEXT_X = ICON_LEFT + ICON_SIZE + 10;                 // 1437
+const TEXT_Y = PILL_Y + Math.round(PILL_HEIGHT / 2) + 8;   // 854 (visually centered)
 
 function ensureSharp() {
   const sharpPkgPath = path.join(TOOLS_DIR, 'node_modules', 'sharp', 'package.json');
@@ -57,10 +75,6 @@ export function buildBiOverlaySvg() {
       <stop offset="0%" stop-color="#131822" stop-opacity="0.92"/>
       <stop offset="100%" stop-color="#0B0E14" stop-opacity="0.95"/>
     </linearGradient>
-    <linearGradient id="pulseBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F7931A"/>
-      <stop offset="100%" stop-color="#D97706"/>
-    </linearGradient>
     <filter id="pillShadow" x="-10%" y="-20%" width="125%" height="150%">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.42"/>
     </filter>
@@ -69,25 +83,44 @@ export function buildBiOverlaySvg() {
   <!-- Watermark suppression vignette -->
   <rect x="1280" y="640" width="320" height="260" fill="url(#wmMask)"/>
 
-  <!-- SatsPulse BI Method A Capsule Badge (x=1358, y=818, 214x54, rx=27) -->
+  <!-- SatsPulse Official BI Capsule Badge (${PILL_WIDTH}x${PILL_HEIGHT}, rx=${PILL_RX}, right=${MARGIN_RIGHT}, bottom=${MARGIN_BOTTOM}) -->
   <g filter="url(#pillShadow)">
-    <rect x="1358" y="818" width="214" height="54" rx="27" fill="url(#pillBg)" stroke="rgba(247,147,26,0.35)" stroke-width="1.5"/>
-    <rect x="1369" y="828" width="34" height="34" rx="10" fill="url(#pulseBg)"/>
-    <polyline points="1374,845 1380,845 1383.5,836.5 1388.5,853.5 1392.5,841.5 1395.5,845 1398,845" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="1413" y="853" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">
+    <rect x="${PILL_X}" y="${PILL_Y}" width="${PILL_WIDTH}" height="${PILL_HEIGHT}" rx="${PILL_RX}" fill="url(#pillBg)" stroke="rgba(247,147,26,0.35)" stroke-width="1.5"/>
+    <text x="${TEXT_X}" y="${TEXT_Y}" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">
       <tspan fill="#FFFFFF">Sats</tspan><tspan fill="#F7931A">Pulse</tspan>
     </text>
   </g>
 </svg>`);
 }
 
+export async function buildOfficialBiIconBuffer(sharp) {
+  if (!fs.existsSync(BRAND_ICON_PATH)) {
+    throw new Error(`Official SatsPulse dark BI icon not found at ${BRAND_ICON_PATH}`);
+  }
+  const circleMask = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${ICON_SIZE}" height="${ICON_SIZE}" viewBox="0 0 ${ICON_SIZE} ${ICON_SIZE}">
+      <circle cx="${ICON_SIZE / 2}" cy="${ICON_SIZE / 2}" r="${ICON_SIZE / 2}" fill="#FFFFFF"/>
+    </svg>`
+  );
+  return sharp(BRAND_ICON_PATH)
+    .resize(ICON_SIZE, ICON_SIZE, { fit: 'cover', kernel: sharp.kernel.lanczos3 })
+    .ensureAlpha()
+    .composite([{ input: circleMask, blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+}
+
 export async function composeGuideImage(sharp, inputPath, outputPath) {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   const overlaySvg = buildBiOverlaySvg();
+  const brandIconBuf = await buildOfficialBiIconBuffer(sharp);
 
   await sharp(inputPath)
     .resize(TARGET_WIDTH, TARGET_HEIGHT, { fit: 'cover', position: 'centre' })
-    .composite([{ input: overlaySvg, top: 0, left: 0 }])
+    .composite([
+      { input: overlaySvg, top: 0, left: 0 },
+      { input: brandIconBuf, top: ICON_TOP, left: ICON_LEFT },
+    ])
     .webp({ quality: WEBP_QUALITY, effort: WEBP_EFFORT })
     .toFile(outputPath);
 
