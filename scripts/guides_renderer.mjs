@@ -468,7 +468,7 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
       ? `<ul class="gd-bullets">${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
       : '';
     const tHtml = sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)
-      ? `<div class="gd-table-wrap"><table class="gd-table"><thead><tr>${sec.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      ? `<div class="gd-table-wrap"><table class="gd-table"><thead><tr>${sec.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${sec.table.note ? `<p class="gd-table-note">${esc(sec.table.note)}</p>` : ''}`
       : '';
     const dHtml = sec.diagram ? renderDiagramHtml(sec.diagram, esc) : '';
     const cHtml = sec.callout

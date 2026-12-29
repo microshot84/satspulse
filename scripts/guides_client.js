@@ -292,7 +292,8 @@
                 + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
                 + '</tr></thead><tbody>'
                 + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
-                + '</tbody></table></div>';
+                + '</tbody></table></div>'
+                + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
             }
             const dHtml = sec.diagram ? gdRenderDiagram(sec.diagram) : '';
             const cHtml = sec.callout

@@ -1,8 +1,7 @@
 /**
  * SatsPulse Deep-Dive Guides Data Registry & Schema
  *
- * Guide modules (01..10 in Batches 1 & 2; expandable to 15) are imported and
- * registered in `GUIDES`.
+ * Guide modules (01..15 across Batches 1–3) are imported and registered in `GUIDES`.
  */
 import { guide01KimchiPremium } from './guide_01_kimchi_premium.mjs';
 import { guide02Satoshi } from './guide_02_satoshi.mjs';
@@ -14,6 +13,11 @@ import { guide07UpbitVsBinance } from './guide_07_upbit_vs_binance.mjs';
 import { guide08BtcDominance } from './guide_08_btc_dominance.mjs';
 import { guide09SpotBitcoinEtf } from './guide_09_spot_bitcoin_etf.mjs';
 import { guide10OnchainMetrics } from './guide_10_onchain_metrics.mjs';
+import { guide11SelfCustody } from './guide_11_self_custody.mjs';
+import { guide12GlobalSessionsCme } from './guide_12_global_sessions_cme.mjs';
+import { guide13MempoolUtxoFees } from './guide_13_mempool_utxo_fees.mjs';
+import { guide14MacroLiquidityM2 } from './guide_14_macro_liquidity_m2.mjs';
+import { guide15MddRiskRebalancing } from './guide_15_mdd_risk_rebalancing.mjs';
 
 /**
  * @typedef {'indicator' | 'strategy' | 'valuation' | 'macro' | 'security'} GuideCategoryId
@@ -216,4 +220,9 @@ export const GUIDES = [
   guide08BtcDominance,
   guide09SpotBitcoinEtf,
   guide10OnchainMetrics,
+  guide11SelfCustody,
+  guide12GlobalSessionsCme,
+  guide13MempoolUtxoFees,
+  guide14MacroLiquidityM2,
+  guide15MddRiskRebalancing,
 ];

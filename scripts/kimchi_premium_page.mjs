@@ -208,6 +208,8 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
       ${tx('h2', 'relH')}
       <div class="kp-links">
         <a class="kp-link" href="/guides/kimchi-premium-guide/"><span><span class="kp-link-t" data-i18n="relGuide">${T('relGuide')}</span><span class="kp-link-d" data-i18n="relGuideD">${T('relGuideD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/guides/crypto-trading-sessions-cme-gap/"><span><span class="kp-link-t" data-i18n="relCmeGuide">${T('relCmeGuide')}</span><span class="kp-link-d" data-i18n="relCmeGuideD">${T('relCmeGuideD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/guides/upbit-vs-binance-liquidity/"><span><span class="kp-link-t" data-i18n="relLiqGuide">${T('relLiqGuide')}</span><span class="kp-link-d" data-i18n="relLiqGuideD">${T('relLiqGuideD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/"><span><span class="kp-link-t" data-i18n="relDash">${T('relDash')}</span><span class="kp-link-d" data-i18n="relDashD">${T('relDashD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/tools/dca/"><span><span class="kp-link-t" data-i18n="relDca">${T('relDca')}</span><span class="kp-link-d" data-i18n="relDcaD">${T('relDcaD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/weekly/"><span><span class="kp-link-t" data-i18n="relWeekly">${T('relWeekly')}</span><span class="kp-link-d" data-i18n="relWeeklyD">${T('relWeeklyD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
