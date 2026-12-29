@@ -9,7 +9,6 @@ export const guide13MempoolUtxoFees = {
   updatedAt: '2026-12-29',
   readMinutes: 9,
   heroImage: '/assets/guides/guide-13-mempool-utxo-fees.webp',
-  heroImageLight: '/assets/guides/guide-13-mempool-utxo-fees-light.webp',
   relatedTool: { href: '/tools/sats/' },
   i18n: {
     ko: {

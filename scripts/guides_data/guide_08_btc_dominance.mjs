@@ -9,7 +9,7 @@ export const guide08BtcDominance = {
   updatedAt: '2026-12-29',
   readMinutes: 7,
   heroImage: '/assets/guides/guide-08-btc-dominance.webp',
-  heroImageLight: '/assets/guides/guide-08-btc-dominance-light.webp',
+  simulator: { id: 'sim-btc-dominance', afterSectionIndex: 2 },
   relatedTool: { href: '/' },
   i18n: {
     ko: {

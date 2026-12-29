@@ -9,7 +9,7 @@ export const guide09SpotBitcoinEtf = {
   updatedAt: '2026-12-29',
   readMinutes: 8,
   heroImage: '/assets/guides/guide-09-spot-bitcoin-etf.webp',
-  heroImageLight: '/assets/guides/guide-09-spot-bitcoin-etf-light.webp',
+  simulator: { id: 'sim-etf-flows', afterSectionIndex: 1 },
   relatedTool: { href: '/tools/marketcap/' },
   i18n: {
     ko: {
@@ -477,7 +477,7 @@ export const guide09SpotBitcoinEtf = {
           id: 'lag-and-basis-trade-caution',
           heading: '4. 数据滞后与 CME 基差套利错觉警示',
           paragraphs: [
-            'ETF 净流入数据在美股收盘数小时后公布，属滞后指标。此外当 CME 期货升水较高时，对冲基金通过“买现货 ETF + 空 CME 期货”套取无风险收益，该部分流入并非方向性看涨买盘。建议以 5 日及 20 日滚动累计流向结合 CME 持仓变化综合研判。',
+            'ETF 净流入数据在美股收盘数小时后公布，属滞后指标。此外当 CME 期货升水较高时，对冲基金通过“买现货 ETF + 空 CME 期货”套取基差收益，该部分流入并非方向性看涨买盘。建议以 5 日及 20 日滚动累计流向结合 CME 持仓变化综合研判。',
           ],
           callout: {
             tone: 'warn',

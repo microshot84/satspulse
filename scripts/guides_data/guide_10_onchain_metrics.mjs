@@ -9,7 +9,7 @@ export const guide10OnchainMetrics = {
   updatedAt: '2026-12-29',
   readMinutes: 8,
   heroImage: '/assets/guides/guide-10-onchain-metrics.webp',
-  heroImageLight: '/assets/guides/guide-10-onchain-metrics-light.webp',
+  simulator: { id: 'sim-onchain-mvrv', afterSectionIndex: 1 },
   relatedTool: { href: '/tools/dca/' },
   i18n: {
     ko: {

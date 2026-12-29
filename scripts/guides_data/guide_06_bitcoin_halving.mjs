@@ -9,7 +9,7 @@ export const guide06BitcoinHalving = {
   updatedAt: '2026-12-29',
   readMinutes: 8,
   heroImage: '/assets/guides/guide-06-bitcoin-halving.webp',
-  heroImageLight: '/assets/guides/guide-06-bitcoin-halving-light.webp',
+  simulator: { id: 'sim-halving', afterSectionIndex: 1 },
   relatedTool: { href: '/#events' },
   i18n: {
     ko: {
@@ -22,7 +22,7 @@ export const guide06BitcoinHalving = {
       heroCaption: '반감기는 중앙은행의 재량이 아닌 코드로 고정된 통화 정책이며, 약 4년마다 신규 비트코인 공급 속도를 정확히 절반으로 줄입니다.',
       summaryBullets: [
         '비트코인 프로토콜은 210,000블록(약 4년)마다 블록 보상을 절반으로 삭감하며(R_n = 50 ÷ 2^n), 총 발행량을 2,100만 BTC로 영구 고정합니다.',
-        '2024년 4차 반감기 이후 블록 보상은 3.125 BTC(일일 450 BTC), 연간 발행 인플레이션율은 약 0.83%로 금(약 1.6%)보다 낮아졌습니다.',
+        '2024년 4월 4차 반감기(블록 840,000) 이후 블록 보상은 3.125 BTC(일일 450 BTC), 연간 발행 인플레이션율은 약 0.83%로 금(약 1.6%)보다 낮아졌습니다.',
         '반감기 직후 즉각적인 급등보다 6~18개월에 걸쳐 누적된 공급 축소와 글로벌 거시 유동성(M2·금리)이 맞물릴 때 본격적인 추세가 형성되었습니다.',
         '2028년 5차 반감기(블록 1,050,000, 보상 1.5625 BTC) 이후에는 블록 보조금 비중이 줄어들고 온체인 거래 수수료 시장의 중요성이 커집니다.',
       ],
@@ -158,7 +158,7 @@ export const guide06BitcoinHalving = {
       heroCaption: 'The halving is a code-enforced monetary schedule that cuts new Bitcoin issuance exactly in half every 210,000 blocks (~4 years).',
       summaryBullets: [
         'Bitcoin slashes its block subsidy in half every 210,000 blocks (R_n = 50 ÷ 2^n), mathematically capping total supply at 21 million BTC.',
-        'After the 4th halving in 2024 (3.125 BTC/block, 450 BTC/day), Bitcoin’s annual issuance rate fell to ~0.83% — lower than gold’s ~1.6%.',
+        'After the 4th halving in April 2024 (block 840,000; 3.125 BTC/block, 450 BTC/day), Bitcoin’s annual issuance rate fell to ~0.83% — lower than gold’s ~1.6%.',
         'Historically, major price expansions unfolded 6–18 months post-halving as cumulative supply contraction coincided with global liquidity cycles.',
         'By the 5th halving in 2028 (block 1,050,000, 1.5625 BTC), daily issuance drops to 225 BTC and on-chain transaction fees gain strategic weight.',
       ],
@@ -291,7 +291,7 @@ export const guide06BitcoinHalving = {
       heroCaption: '半減期は中央銀行の裁量ではなくコードで固定された金融政策であり、約4年ごとに新規供給量を厳密に半減させます。',
       summaryBullets: [
         '210,000ブロック（約4年）ごとにブロック報酬が半減し（R_n = 50 ÷ 2^n）、総発行上限は2,100万BTCに永久固定されています。',
-        '2024年の第4次半減期以降、報酬は3.125 BTC（日次450 BTC）、年率インフレ率は約0.83%となり、金（約1.6%）を下回りました。',
+        '2024年4月の第4次半減期（ブロック840,000）以降、報酬は3.125 BTC（日次450 BTC）、年率インフレ率は約0.83%となり、金（約1.6%）を下回りました。',
         '過去サイクルでは半減期直後の急騰よりも、6〜18カ月かけて累積する供給縮小とマクロ流動性（M2・金利）の連動が上昇トレンドを形成しました。',
         '2028年の第5次半減期（ブロック1,050,000、報酬1.5625 BTC）以降は新規発行の比率がさらに低下し、オンチェーン手数料市場の重要性が高まります。',
       ],
@@ -423,7 +423,7 @@ export const guide06BitcoinHalving = {
       heroCaption: '减半并非央行酌情决定，而是写入共识代码的货币政策，约每四年将新增比特币供应速度精确减半。',
       summaryBullets: [
         '比特币协议每 210,000 个区块（约 4 年）将区块补贴减半（R_n = 50 ÷ 2^n），并将总供应量永久锁定在 2,100 万枚 BTC。',
-        '2024 年第 4 次减半后，区块奖励降至 3.125 BTC（日产 450 BTC），年化发行通胀率约 0.83%，首次低于黄金（约 1.6%）。',
+        '2024 年 4 月第 4 次减半（区块 840,000）后，区块奖励降至 3.125 BTC（日产 450 BTC），年化发行通胀率约 0.83%，首次低于黄金（约 1.6%）。',
         '历史上主升浪往往并非发生在减半当日，而是在 6–18 个月内随着供应缩减累积并与全球流动性（M2、利率）共振时展开。',
         '2028 年第 5 次减半（区块 1,050,000，奖励 1.5625 BTC）后日产仅 225 BTC，链上交易手续费在安全预算中的权重将持续上升。',
       ],

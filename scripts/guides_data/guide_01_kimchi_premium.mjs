@@ -9,7 +9,6 @@ export const guide01KimchiPremium = {
   updatedAt: '2026-12-29',
   readMinutes: 7,
   heroImage: '/assets/guides/guide-01-kimchi-premium.webp',
-  heroImageLight: '/assets/guides/guide-01-kimchi-premium-light.webp',
   relatedTool: { href: '/kimchi-premium/' },
   i18n: {
     ko: {
@@ -128,7 +127,7 @@ export const guide01KimchiPremium = {
           a: '현물 유동성과 국내 투자자의 실제 해외 거래소 이용 비중을 고려하면 바이낸스 BTC/USDT 기준이 가장 대중적입니다. 다만 테더(USDT) 자체가 달러 대비 소폭 프리미엄이나 디스카운트를 보일 때가 있으므로, 순수 달러 대비 괴리를 확인하려면 USD/KRW 공식 환율과 코인베이스 USD 시세를 함께 참고하는 것이 정확합니다.',
         },
         {
-          q: '역프리미엄(마이너스 김프)이 발생하면 무조건 매수 기회인가요?',
+          q: '역프리미엄(마이너스 김프)이 발생하면 항상 저점 매수 기회인가요?',
           a: '역프리미엄은 국내 가격이 해외 환산가보다 싸다는 뜻이므로 같은 원화로 더 많은 사토시(Sats)를 확보할 수 있는 유리한 조건입니다. 그러나 대형 거래소 규제 이슈나 글로벌 급락 초기에는 역프가 며칠간 더 깊어질 수도 있으므로 단발성 몰빵보다는 분할 매수 비중을 점진적으로 높이는 용도로 활용하는 것이 안전합니다.',
         },
         {

@@ -225,6 +225,107 @@
   .gd-table td { margin: 0; }
   .gd-section .pill, .card .pill, .gd-hub-card .pill { font-size: 12px; }
 
+  /* Article 2-column desktop layout + sticky TOC aside (Ticket 4E-1) */
+  .gd-layout { display: block; min-width: 0; }
+  .gd-main { min-width: 0; }
+  .gd-aside { display: none; }
+  .gd-toc-inline { display: block; }
+
+  @media (min-width: 1080px) {
+    main > .container:has(.gd-layout) { max-width: 1120px; }
+    .gd-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 236px;
+      gap: 28px;
+      align-items: start;
+    }
+    .gd-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 84px;
+      min-width: 0;
+    }
+    .gd-toc-inline { display: none; }
+  }
+
+  .gd-aside-box {
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .gd-aside-title {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .gd-aside-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .gd-aside-link {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-muted);
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .gd-aside-link:hover {
+    color: var(--btc-deep);
+    background: var(--bg-subtle);
+  }
+  .gd-aside-link.active {
+    color: var(--btc-deep);
+    background: var(--btc-tint);
+    border-left-color: var(--btc);
+    font-weight: 700;
+  }
+  .gd-aside-cta {
+    padding: 15px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--btc-tint);
+    border: 1px solid var(--btc-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gd-aside-cta-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .gd-aside-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: var(--btc);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-align: center;
+    transition: opacity 0.15s ease;
+  }
+  .gd-aside-cta-btn:hover { opacity: 0.92; color: #FFFFFF; }
+
   /* Article hero header & metadata */
   .gd-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .gd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
@@ -242,7 +343,7 @@
     margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-muted);
   }
 
-  /* Summary callout & TOC */
+  /* Summary callout & inline TOC */
   .gd-summary {
     margin-top: 18px; padding: 16px 18px; border-radius: var(--radius-md);
     background: var(--btc-tint); border: 1px solid var(--btc-border); border-left: 3px solid var(--btc);
@@ -297,17 +398,168 @@
   .gd-callout-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--text); }
   .gd-callout p { margin: 0; font-size: 14px; line-height: 1.68; color: var(--text-muted); }
 
-  /* Safe scrollable comparison table (.gd-table-wrap) */
-  .gd-table-wrap { margin-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-md); border: 1px solid var(--border); }
-  .gd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .gd-table th, .gd-table td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-  .gd-table td { white-space: pre-line; }
+  /* Comparison table: zero horizontal clipping on desktop >= 1024px, safe touch-scroll on mobile */
+  .gd-table-wrap {
+    margin-top: 14px;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+  @media (min-width: 1024px) {
+    .gd-table-wrap { overflow-x: visible; }
+  }
+  .gd-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: auto;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .gd-table th, .gd-table td {
+    padding: 11px 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .gd-table td.is-preline { white-space: pre-line; }
   .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table th {
-    font-size: 12.5px; font-weight: 700; color: var(--kp-th);
-    background: var(--bg-subtle); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--kp-th);
+    background: var(--bg-subtle);
+    letter-spacing: 0.02em;
   }
   .gd-table-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
+
+  /* Official Interactive Simulator Card (.gd-sim-card) */
+  .gd-sim-card {
+    border: 1px solid var(--btc-border);
+    background: var(--bg-card);
+  }
+  .gd-sim-head { margin-bottom: 16px; }
+  .gd-sim-title { margin: 8px 0 4px; font-size: 18px; font-weight: 800; line-height: 1.38; color: var(--text); }
+  .gd-sim-sub { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted); }
+  .gd-sim-controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+  .gd-sim-controls.is-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .gd-sim-field {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+  .gd-sim-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .gd-sim-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
+  .gd-sim-range {
+    width: 100%;
+    height: 28px;
+    accent-color: var(--btc);
+    cursor: pointer;
+    margin: 0;
+  }
+  .gd-sim-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .gd-sim-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .gd-sim-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .gd-sim-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .gd-sim-chip.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .gd-sim-output { display: flex; flex-direction: column; gap: 14px; }
+  .gd-sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .gd-sim-kpis.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gd-sim-kpi {
+    padding: 12px 13px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+  .gd-sim-kpi small {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  .gd-sim-kpi strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .gd-sim-kpi strong.is-accent { color: var(--btc-deep); }
+  .gd-sim-subbox {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+  .gd-sim-subbox-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .gd-sim-note {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--btc-tint);
+    border: 1px solid var(--btc-border);
+    border-left: 3px solid var(--btc);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .gd-sim-disc { margin: 0; font-size: 12px; color: var(--text-muted); }
 
   /* Inline diagram / chart container (.gd-diagram-box) */
   .gd-diagram-box {
@@ -353,7 +605,7 @@
   /* Diagram 3: gauge-zones (title strictly outside SVG) */
   .gd-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
   .gd-gauge-svg { width: 100%; max-width: 300px; height: auto; display: block; overflow: visible; }
-  .gd-gauge-readout { display: flex; align-items: baseline; gap: 8px; }
+  .gd-gauge-readout { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .gd-gauge-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--text); }
   .gd-gauge-label { font-size: 13px; font-weight: 700; color: var(--btc-deep); }
   .gd-gauge-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -473,7 +725,8 @@
 
   @media (max-width: 720px) {
     h1 { font-size: 22px; }
-    .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2 {
+    .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2,
+    .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4 {
       grid-template-columns: 1fr;
     }
     .gd-cta { flex-direction: column; align-items: flex-start; }
@@ -535,7 +788,7 @@
     <div class="gd-hub-grid" id="gd-hub-grid">
         <a class="gd-hub-card" href="/guides/kimchi-premium-guide/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-01-kimchi-premium.webp" data-src-dark="/assets/guides/guide-01-kimchi-premium.webp" data-src-light="/assets/guides/guide-01-kimchi-premium-light.webp" alt="한국 원화 거래소와 글로벌 달러 거래소 간 비트코인 가격 괴리율과 환율 연동을 시각화한 SatsPulse 김치프리미엄 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-01-kimchi-premium.webp" alt="한국 원화 거래소와 글로벌 달러 거래소 간 비트코인 가격 괴리율과 환율 연동을 시각화한 SatsPulse 김치프리미엄 대표 일러스트" width="800" height="450" fetchpriority="high" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -554,7 +807,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/satoshi-unit-guide/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-02-satoshi.webp" data-src-dark="/assets/guides/guide-02-satoshi.webp" data-src-light="/assets/guides/guide-02-satoshi-light.webp" alt="1 비트코인이 1억 사토시(Sats)로 분할되는 계층 구조와 소액 적립 개념을 표현한 SatsPulse 사토시 가이드 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-02-satoshi.webp" alt="1 비트코인이 1억 사토시(Sats)로 분할되는 계층 구조와 소액 적립 개념을 표현한 SatsPulse 사토시 가이드 대표 일러스트" width="800" height="450" fetchpriority="high" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -573,7 +826,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/dca-backtest-strategy/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-03-dca.webp" data-src-dark="/assets/guides/guide-03-dca.webp" data-src-light="/assets/guides/guide-03-dca-light.webp" alt="변동성 장세에서 정기 적립식(DCA) 매수가 평균 매입 단가를 낮추는 곡선을 시각화한 SatsPulse DCA 전략 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-03-dca.webp" alt="변동성 장세에서 정기 적립식(DCA) 매수가 평균 매입 단가를 낮추는 곡선을 시각화한 SatsPulse DCA 전략 대표 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -592,7 +845,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/fear-greed-index-guide/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-04-fear-greed.webp" data-src-dark="/assets/guides/guide-04-fear-greed.webp" data-src-light="/assets/guides/guide-04-fear-greed-light.webp" alt="0에서 100까지 극단적 공포와 탐욕 심리 구간을 반원형 게이지와 데이터 지표로 시각화한 SatsPulse 공포·탐욕 지수 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-04-fear-greed.webp" alt="0에서 100까지 극단적 공포와 탐욕 심리 구간을 반원형 게이지와 데이터 지표로 시각화한 SatsPulse 공포·탐욕 지수 대표 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -611,7 +864,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/bitcoin-marketcap-valuation/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-05-marketcap.webp" data-src-dark="/assets/guides/guide-05-marketcap.webp" data-src-light="/assets/guides/guide-05-marketcap-light.webp" alt="글로벌 주식, 금, 빅테크, 은과 비트코인 시가총액 계층 및 2,100만 개 공급 한도를 시각화한 SatsPulse 시가총액 밸류에이션 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-05-marketcap.webp" alt="글로벌 주식, 금, 빅테크, 은과 비트코인 시가총액 계층 및 2,100만 개 공급 한도를 시각화한 SatsPulse 시가총액 밸류에이션 대표 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -630,7 +883,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/bitcoin-halving-cycle/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-06-bitcoin-halving.webp" data-src-dark="/assets/guides/guide-06-bitcoin-halving.webp" data-src-light="/assets/guides/guide-06-bitcoin-halving-light.webp" alt="비트코인 21만 블록 반감기 주기마다 신규 발행량이 절반으로 줄어드는 공급 충격 곡선을 시각화한 SatsPulse 반감기 가이드 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-06-bitcoin-halving.webp" alt="비트코인 21만 블록 반감기 주기마다 신규 발행량이 절반으로 줄어드는 공급 충격 곡선을 시각화한 SatsPulse 반감기 가이드 대표 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -649,7 +902,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/upbit-vs-binance-liquidity/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-07-upbit-vs-binance.webp" data-src-dark="/assets/guides/guide-07-upbit-vs-binance.webp" data-src-light="/assets/guides/guide-07-upbit-vs-binance-light.webp" alt="업비트 KRW 원화 마켓과 바이낸스 글로벌 USDT 마켓의 호가 유동성, 환율 브릿지, 가격 발견 구조를 비교한 SatsPulse 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-07-upbit-vs-binance.webp" alt="업비트 KRW 원화 마켓과 바이낸스 글로벌 USDT 마켓의 호가 유동성, 환율 브릿지, 가격 발견 구조를 비교한 SatsPulse 대표 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -668,7 +921,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/btc-dominance-rotation/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-08-btc-dominance.webp" data-src-dark="/assets/guides/guide-08-btc-dominance.webp" data-src-light="/assets/guides/guide-08-btc-dominance-light.webp" alt="비트코인 도미넌스(BTC.D) 게이지와 비트코인에서 대형·중소형 알트코인으로 이어지는 자금 순환 경로를 시각화한 SatsPulse 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-08-btc-dominance.webp" alt="비트코인 도미넌스(BTC.D) 게이지와 비트코인에서 대형·중소형 알트코인으로 이어지는 자금 순환 경로를 시각화한 SatsPulse 대표 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -687,7 +940,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/us-spot-bitcoin-etf-flows/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-09-spot-bitcoin-etf.webp" data-src-dark="/assets/guides/guide-09-spot-bitcoin-etf.webp" data-src-light="/assets/guides/guide-09-spot-bitcoin-etf-light.webp" alt="미국 비트코인 현물 ETF(IBIT·FBTC)의 지정참가회사(AP)·수탁사 자금 흐름과 일일 신규 채굴량 흡수 배수를 시각화한 SatsPulse 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-09-spot-bitcoin-etf.webp" alt="미국 비트코인 현물 ETF(IBIT·FBTC)의 지정참가회사(AP)·수탁사 자금 흐름과 일일 신규 채굴량 흡수 배수를 시각화한 SatsPulse 대표 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -706,7 +959,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/bitcoin-onchain-metrics-intro/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-10-onchain-metrics.webp" data-src-dark="/assets/guides/guide-10-onchain-metrics.webp" data-src-light="/assets/guides/guide-10-onchain-metrics-light.webp" alt="비트코인 블록체인 원장 데이터에서 MVRV·NUPL 밸류에이션과 거래소 보유량 흐름을 시각화한 SatsPulse 온체인 지표 대표 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-10-onchain-metrics.webp" alt="비트코인 블록체인 원장 데이터에서 MVRV·NUPL 밸류에이션과 거래소 보유량 흐름을 시각화한 SatsPulse 온체인 지표 대표 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -725,7 +978,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/bitcoin-self-custody-guide/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-11-self-custody.webp" data-src-dark="/assets/guides/guide-11-self-custody.webp" data-src-light="/assets/guides/guide-11-self-custody-light.webp" alt="거래소 수탁 보관과 개인 하드웨어 월렛·금속 시드 백업 기반 셀프 커스터디 보안 계층을 대비해 시각화한 SatsPulse 가이드 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-11-self-custody.webp" alt="거래소 수탁 보관과 개인 하드웨어 월렛·금속 시드 백업 기반 셀프 커스터디 보안 계층을 대비해 시각화한 SatsPulse 가이드 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -744,7 +997,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/crypto-trading-sessions-cme-gap/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-12-global-sessions-cme.webp" data-src-dark="/assets/guides/guide-12-global-sessions-cme.webp" data-src-light="/assets/guides/guide-12-global-sessions-cme-light.webp" alt="아시아·유럽·미국 24시간 글로벌 크립토 거래 세션 릴레이와 주말 CME 선물 갭 구조를 시각화한 SatsPulse 가이드 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-12-global-sessions-cme.webp" alt="아시아·유럽·미국 24시간 글로벌 크립토 거래 세션 릴레이와 주말 CME 선물 갭 구조를 시각화한 SatsPulse 가이드 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -763,7 +1016,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/bitcoin-mempool-utxo-fees/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-13-mempool-utxo-fees.webp" data-src-dark="/assets/guides/guide-13-mempool-utxo-fees.webp" data-src-light="/assets/guides/guide-13-mempool-utxo-fees-light.webp" alt="비트코인 멤풀 대기열, 블록 수수료 경매 및 여러 소액 UTXO를 저수수료 시점에 하나로 통합하는 과정을 시각화한 SatsPulse 가이드 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-13-mempool-utxo-fees.webp" alt="비트코인 멤풀 대기열, 블록 수수료 경매 및 여러 소액 UTXO를 저수수료 시점에 하나로 통합하는 과정을 시각화한 SatsPulse 가이드 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -782,7 +1035,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/macro-liquidity-m2-dxy-bitcoin/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-14-macro-liquidity-m2.webp" data-src-dark="/assets/guides/guide-14-macro-liquidity-m2.webp" data-src-light="/assets/guides/guide-14-macro-liquidity-m2-light.webp" alt="미 연준 금리, 글로벌 M2 통화 유동성, 달러 인덱스(DXY)와 비트코인 가격의 시차 전이 경로를 시각화한 SatsPulse 거시경제 가이드 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-14-macro-liquidity-m2.webp" alt="미 연준 금리, 글로벌 M2 통화 유동성, 달러 인덱스(DXY)와 비트코인 가격의 시차 전이 경로를 시각화한 SatsPulse 거시경제 가이드 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -801,7 +1054,7 @@
         </a>
         <a class="gd-hub-card" href="/guides/bitcoin-mdd-risk-rebalancing/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="/assets/guides/guide-15-mdd-risk-rebalancing.webp" data-src-dark="/assets/guides/guide-15-mdd-risk-rebalancing.webp" data-src-light="/assets/guides/guide-15-mdd-risk-rebalancing-light.webp" alt="비트코인 역대 사이클 최대 낙폭(MDD) 완화 추이와 손실 비대칭성 극복을 위한 포트폴리오 리밸런싱 루프를 시각화한 SatsPulse 가이드 일러스트" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="/assets/guides/thumbs/guide-15-mdd-risk-rebalancing.webp" alt="비트코인 역대 사이클 최대 낙폭(MDD) 완화 추이와 손실 비대칭성 극복을 위한 포트폴리오 리밸런싱 루프를 시각화한 SatsPulse 가이드 일러스트" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -818,7 +1071,6 @@
             </div>
           </div>
         </a></div>
-    <script>(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t==='light'||(!t&&localStorage.getItem('sp_theme')==='light')){var imgs=document.querySelectorAll('#gd-hub-grid .gd-theme-img');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('data-src-light');if(s)imgs[i].setAttribute('src',s);}}}catch(e){}})();</script>
 
     <section class="card gd-section" id="guide-tools">
       <h2 data-gd-ui="toolsSecH">실시간 비트코인 분석 도구 바로가기</h2>
@@ -981,7 +1233,7 @@
       window.addEventListener('touchcancel', resetPtr, { passive: true });
     })();
 
-        const GD_PAYLOAD = {"mode":"hub","ui":{"ko":{"hubCrumb":"가이드","pageTitle":"비트코인 심층 가이드 아카이브 | SatsPulse","pageDesc":"김치프리미엄, 사토시 단위, 시가총액 밸류에이션, DCA 적립식 전략, 거시경제와 보안까지 데이터와 도식으로 정리한 SatsPulse 비트코인 심층 가이드 아카이브.","hubH1":"비트코인 심층 가이드 아카이브","hubSub":"지표 해석, 단위·전략, 밸류에이션·거시, 실전 보안까지 SatsPulse 실시간 도구와 바로 연결되는 심층 가이드 모음입니다.","readMinTpl":"약 {m}분 읽기","readCta":"읽기 →","emptyFilter":"선택한 카테고리에 등록된 가이드가 아직 없습니다.","toolsSecH":"실시간 비트코인 분석 도구 바로가기","toolsSecSub":"가이드에서 다룬 핵심 지표와 공식을 SatsPulse 실시간 계산기로 직접 검증해 보세요.","tool1Tag":"김프·환율","tool1T":"김치프리미엄 계산기","tool1D":"업비트·바이낸스 실시간 괴리율과 환율 반영 순차익 계산","tool2Tag":"단위 변환","tool2T":"사토시(Sats) 변환기","tool2D":"KRW·USD·JPY 법정화폐와 Sats·BTC 실시간 양방향 환산","tool3Tag":"밸류에이션","tool3T":"시총 비교 시뮬레이터","tool3D":"금·은·빅테크 대비 비트코인 목표 시가총액 및 단가 시뮬레이션","tool4Tag":"적립식 전략","tool4T":"DCA 적립식 백테스트","tool4D":"실제 역사적 시세 기반 적립식 매수 수익률·평균매수가 시뮬레이션","summaryTitle":"핵심 요약","tocTitle":"목차","pubLabel":"발행","updLabel":"업데이트","faqH":"자주 묻는 질문 (FAQ)","relH":"관련 가이드 및 도구","disc":"본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다."},"en":{"hubCrumb":"Guides","pageTitle":"Bitcoin Deep-Dive Guides Archive | SatsPulse","pageDesc":"Data-driven Bitcoin guides covering Kimchi Premium, Satoshi units, market cap valuation, DCA strategy, macroeconomics, and self-custody security.","hubH1":"Bitcoin Deep-Dive Guides","hubSub":"Structured guides on market indicators, units \u0026 strategy, valuation \u0026 macro, and practical security — linked directly to SatsPulse live tools.","readMinTpl":"{m} min read","readCta":"Read →","emptyFilter":"No guides are published in this category yet.","toolsSecH":"Open SatsPulse Live Tools","toolsSecSub":"Test the formulas and indicators covered in these guides with live market calculators.","tool1Tag":"Spread \u0026 FX","tool1T":"Kimchi Premium Calculator","tool1D":"Live Upbit vs. Binance spread and FX-adjusted arbitrage breakdown","tool2Tag":"Unit Conversion","tool2T":"Sats Converter","tool2D":"Instant two-way KRW, USD, JPY, Sats, and BTC conversion","tool3Tag":"Valuation","tool3T":"Market Cap Simulator","tool3D":"Simulate BTC price against Gold, Silver, and major global assets","tool4Tag":"DCA Strategy","tool4T":"DCA Backtest Simulator","tool4D":"Historical dollar-cost averaging return and harmonic average cost","summaryTitle":"Key Takeaways","tocTitle":"Table of Contents","pubLabel":"Published","updLabel":"Updated","faqH":"Frequently Asked Questions","relH":"Related Guides \u0026 Tools","disc":"This guide is provided for educational and informational purposes only based on public market data and economic principles. Nothing here constitutes financial or investment advice; all investment decisions remain solely your responsibility."},"ja":{"hubCrumb":"ガイド","pageTitle":"ビットコイン深掘りガイド一覧 | SatsPulse","pageDesc":"キムチプレミアム、サトシ単位、時価総額バリュエーション、DCA積立戦略、マクロ経済、セキュリティを図解とデータで解説するSatsPulseガイドアーカイブ。","hubH1":"ビットコイン深掘りガイド一覧","hubSub":"指標解釈・単位と戦略・バリュエーションとマクロ・実践セキュリティまで、SatsPulseのリアルタイム計算ツールと連動して学べます。","readMinTpl":"約{m}分","readCta":"読む →","emptyFilter":"このカテゴリにはまだガイドが登録されていません。","toolsSecH":"リアルタイム分析ツールを開く","toolsSecSub":"ガイドで解説した指標や計算式をSatsPulseのライブツールで直接検証できます。","tool1Tag":"乖離・為替","tool1T":"キムチプレミアム計算機","tool1D":"UpbitとBinanceのリアルタイム乖離率と為替反映差額を算出","tool2Tag":"単位換算","tool2T":"Sats換算ツール","tool2D":"KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算","tool3Tag":"時価総額","tool3T":"時価総額シミュレーター","tool3D":"金・銀・主要企業と比較したビットコイン目標価格シミュレーション","tool4Tag":"積立戦略","tool4T":"DCA積立バックテスト","tool4D":"過去の価格データに基づく積立投資リターン・平均取得単価検証","summaryTitle":"重要ポイント","tocTitle":"目次","pubLabel":"公開","updLabel":"更新","faqH":"よくある質問 (FAQ)","relH":"関連ガイド・ツール","disc":"本ガイドは公開市場データと経済原理に基づく情報提供・教育目的のコンテンツです。特定資産の売買推奨や投資助言ではなく、最終的な投資判断はご自身の責任で行ってください。"},"zh":{"hubCrumb":"指南","pageTitle":"比特币深度指南归档 | SatsPulse","pageDesc":"涵盖泡菜溢价、聪(Sats)单位、市值估值、定投(DCA)策略、宏观经济与安全实践的 SatsPulse 比特币深度图解指南归档。","hubH1":"比特币深度指南归档","hubSub":"从市场指标、单位策略、估值宏观到实务安全，每篇指南均与 SatsPulse 实时分析工具直接联动。","readMinTpl":"约 {m} 分钟","readCta":"阅读 →","emptyFilter":"该分类下暂无已发布的指南。","toolsSecH":"直达 SatsPulse 实时分析工具","toolsSecSub":"在实时计算器中亲手验证指南中介绍的核心公式与市场指标。","tool1Tag":"溢价与汇率","tool1T":"泡菜溢价计算器","tool1D":"实时追踪 Upbit 与 Binance 价差及汇率折算净差","tool2Tag":"单位换算","tool2T":"Sats 单位换算器","tool2D":"KRW、USD、JPY 法币与 Sats、BTC 实时双向换算","tool3Tag":"市值估值","tool3T":"市值对比模拟器","tool3D":"对标黄金、白银与全球核心资产模拟比特币目标单价","tool4Tag":"定投策略","tool4T":"DCA 定投回测","tool4D":"基于历史行情测算定期定额收益与调和平均成本","summaryTitle":"核心摘要","tocTitle":"目录","pubLabel":"发布","updLabel":"更新","faqH":"常见问题 (FAQ)","relH":"相关指南与工具","disc":"本指南基于公开市场数据与经济学原理编写，仅供信息参考与学习交流，不构成任何投资建议或收益承诺。投资决策及相应风险由用户自行承担。"}},"filters":[{"id":"all","categories":["indicator","strategy","valuation","macro","security"],"label":{"ko":"전체","en":"All","ja":"すべて","zh":"全部"}},{"id":"indicator","categories":["indicator"],"label":{"ko":"지표·심리","en":"Indicators \u0026 Sentiment","ja":"指標・心理","zh":"指标与情绪"}},{"id":"strategy","categories":["strategy"],"label":{"ko":"단위·전략","en":"Units \u0026 Strategy","ja":"単位・戦略","zh":"单位与策略"}},{"id":"valuation_macro","categories":["valuation","macro"],"label":{"ko":"밸류에이션·거시","en":"Valuation \u0026 Macro","ja":"バリュエーション・マクロ","zh":"估值与宏观"}},{"id":"security","categories":["security"],"label":{"ko":"보안·실전","en":"Security \u0026 Practice","ja":"セキュリティ・実践","zh":"安全与实务"}}],"guides":[{"id":"01","slug":"kimchi-premium-guide","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-01-kimchi-premium.webp","heroImageLight":"/assets/guides/guide-01-kimchi-premium-light.webp","i18n":{"ko":{"title":"김치프리미엄(김프) 완벽 해석 — 산출 공식·90일 밴드·환율 연동과 과열/역프 대응 전략","description":"업비트 KRW 시세와 바이낸스 USD 환산가의 괴리율 산출 원리부터 90일 밴드 5단계 구간별 대응, 원·달러 환율 착시와 차익거래 제약 구조까지 실전 데이터 관점으로 정리합니다.","categoryLabel":"지표·심리","heroAlt":"한국 원화 거래소와 글로벌 달러 거래소 간 비트코인 가격 괴리율과 환율 연동을 시각화한 SatsPulse 김치프리미엄 대표 일러스트"},"en":{"title":"Kimchi Premium Explained — Formula, 90-Day Bands, FX Effects \u0026 Overheating Strategy","description":"Learn how the Korea-vs-global Bitcoin spread is calculated, how to read 5 risk zones and 90-day bands, why arbitrage stalls, and how USD/KRW moves distort KRW returns.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration depicting Bitcoin price spread between Korean KRW exchanges and global USD markets with FX linkage"},"ja":{"title":"キムチプレミアム完全解説 — 算出式・90日バンド・為替連動と過熱/逆ブレ対応戦略","description":"UpbitのKRW価格とBinanceのUSD換算価格の乖離率の仕組みから、90日バンド・5段階ゾーン別の対応、為替錯覚、裁定取引が機能しにくい構造的要因まで実戦目線で解説します。","categoryLabel":"指標・心理","heroAlt":"韓国KRW取引所とグローバルUSD市場のビットコイン価格乖離と為替連動を示すSatsPulseキムチプレミアム代表イラスト"},"zh":{"title":"泡菜溢价深度解析 — 计算公式、90日区间、汇率联动与过热/负溢价应对策略","description":"从 Upbit 韩元价与 Binance 美元折算价的溢价计算原理，到90日区间5阶段应对规则、美元/韩元汇率错觉与套利受阻的结构性原因，全面拆解实战用法。","categoryLabel":"指标与情绪","heroAlt":"展示韩国韩元交易所与全球美元市场比特币价差及汇率联动的 SatsPulse 泡菜溢价主图"}}},{"id":"02","slug":"satoshi-unit-guide","category":"strategy","pillClass":"pill-green","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":6,"heroImage":"/assets/guides/guide-02-satoshi.webp","heroImageLight":"/assets/guides/guide-02-satoshi-light.webp","i18n":{"ko":{"title":"사토시(Sats) 단위와 단위 편향(Unit Bias) — 1 BTC = 1억 Sats 시대의 소액 적립 프레임워크","description":"1 BTC = 100,000,000 Sats 프로토콜 설계 원리부터 단위 편향 심리 극복, 스태킹 마일스톤(10만·100만·1,000만 Sats) 로드맵, 라이트닝 네트워크와 온체인 수수료(sat/vB) 실전 의미까지 정리합니다.","categoryLabel":"단위·전략","heroAlt":"1 비트코인이 1억 사토시(Sats)로 분할되는 계층 구조와 소액 적립 개념을 표현한 SatsPulse 사토시 가이드 대표 일러스트"},"en":{"title":"Satoshi (Sats) Units \u0026 Unit Bias — A Practical Stacking Framework for the 100M-Sat Era","description":"Understand how 1 BTC divides into 100,000,000 satoshis, how to overcome unit bias, how to structure 100k–10M Sat milestones, and why sat/vB fees and Lightning matter.","categoryLabel":"Units \u0026 Strategy","heroAlt":"SatsPulse illustration showing 1 Bitcoin dividing into 100 million satoshis for small-increment accumulation"},"ja":{"title":"サトシ（Sats）単位と単位バイアス — 1 BTC＝1億Sats時代の少額積立フレームワーク","description":"1 BTC＝1億Satsのプロトコル設計原理から、単位バイアスの心理克服、10万・100万・1,000万Satsの段階マイルストーン、ライトニング決済とオンチェーン手数料（sat/vB）の実務まで解説します。","categoryLabel":"単位・戦略","heroAlt":"1ビットコインが1億サトシ（Sats）へ分割される階層構造と少額積立を示すSatsPulse代表イラスト"},"zh":{"title":"聪（Sats）单位与单位偏见 — 1 BTC = 1亿 Sats 时代的小额囤币框架","description":"从 1 BTC = 1 亿 Sats 的底层协议设计，到克服单位偏见心理、10万/100万/1,000万 Sats 阶段里程碑，以及闪电网络与链上手续费（sat/vB）实战意义全面解析。","categoryLabel":"单位与策略","heroAlt":"展示 1 枚比特币拆分为 1 亿聪（Sats）的层级结构与小额定投理念的 SatsPulse 主图"}}},{"id":"03","slug":"dca-backtest-strategy","category":"strategy","pillClass":"pill-green","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-03-dca.webp","heroImageLight":"/assets/guides/guide-03-dca-light.webp","i18n":{"ko":{"title":"비트코인 적립식(DCA) vs 거치식(Lump-Sum) — 조화평균 원리와 변동성 장세 백테스트 전략","description":"정액 분할 매수가 왜 산술평균보다 낮은 조화평균 단가를 만드는지 수리적 원리부터 강세장·하락 반등장·박스권 비교표, 주기 선택·수수료·김프 회피 실전 체크리스트까지 정리합니다.","categoryLabel":"단위·전략","heroAlt":"변동성 장세에서 정기 적립식(DCA) 매수가 평균 매입 단가를 낮추는 곡선을 시각화한 SatsPulse DCA 전략 대표 일러스트"},"en":{"title":"Bitcoin DCA vs. Lump-Sum — Harmonic Mean Mechanics \u0026 Volatility Backtest Strategy","description":"Discover why fixed-amount Dollar-Cost Averaging mathematically achieves a harmonic mean cost basis, how it compares to lump-sum across market regimes, and how to optimize cadence and fees.","categoryLabel":"Units \u0026 Strategy","heroAlt":"SatsPulse illustration depicting how recurring Dollar-Cost Averaging smooths average entry price across Bitcoin volatility"},"ja":{"title":"ビットコイン積立（DCA）vs 一括投資 — 調和平均の原理と変動相場バックテスト戦略","description":"定額積立（DCA）がなぜ算術平均より低い調和平均単価を実現するのか。強気相場・急落反発・レンジ相場の比較表、買付周期・手数料・過熱回避チェックリストまで実戦解説。","categoryLabel":"単位・戦略","heroAlt":"変動相場において定期積立（DCA）が平均取得単価を低減させるメカニズムを示すSatsPulse代表イラスト"},"zh":{"title":"比特币定投（DCA）vs 单笔投入 — 调和平均原理与高波动行情回测策略","description":"深入解析定期定额（DCA）为何能在数学上获得低于算术均价的调和平均成本，对比牛市、急跌反弹与震荡市的表现，并提供周期选择、手续费与溢价过滤实战清单。","categoryLabel":"单位与策略","heroAlt":"展示高波动行情下定期定额（DCA）平滑持仓均价曲线的 SatsPulse 定投策略主图"}}},{"id":"04","slug":"fear-greed-index-guide","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-04-fear-greed.webp","heroImageLight":"/assets/guides/guide-04-fear-greed-light.webp","i18n":{"ko":{"title":"크립토 공포·탐욕 지수 산출 원리와 역발상 분할 매수·익절 활용법","description":"0~100 크립토 공포·탐욕 지수의 6대 구성 가중치(변동성·모멘텀·소셜·설문·도미넌스·트렌드)부터 5단계 심리 구간별 대응, 극단적 공포의 함정과 거시 지표 병행 분석법까지 정리합니다.","categoryLabel":"지표·심리","heroAlt":"0에서 100까지 극단적 공포와 탐욕 심리 구간을 반원형 게이지와 데이터 지표로 시각화한 SatsPulse 공포·탐욕 지수 대표 일러스트"},"en":{"title":"Crypto Fear \u0026 Greed Index — Methodology, 6 Weights \u0026 Contrarian Execution Guide","description":"Break down the 6 weighted inputs behind the 0–100 Crypto Fear \u0026 Greed Index, master the 5 sentiment regimes, avoid the prolonged-fear trap, and cross-check with macro signals.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration visualizing the 0 to 100 Crypto Fear and Greed sentiment gauge and market psychology zones"},"ja":{"title":"暗号資産 恐怖・強欲指数の算出原理と逆張り分割買付・利確活用法","description":"0〜100の恐怖・強欲指数を構成する6大ウェイト（ボラティリティ・モメンタム・SNS・アンケート・ドミナンス・検索トレンド）から5段階ゾーン対応、極端な恐怖の罠とマクロ併用分析まで解説します。","categoryLabel":"指標・心理","heroAlt":"0から100までの極端な恐怖と強欲ゾーンを半円ゲージで視覚化したSatsPulse恐怖・強欲指数代表イラスト"},"zh":{"title":"加密恐惧与贪婪指数原理解析 — 六大权重与逆向分批买卖实战法","description":"全面拆解 0~100 恐惧与贪婪指数的六大加权因子（波动率、动量成交量、社交、调查、市占率、搜索趋势），掌握五阶段情绪应对、极端恐惧陷阱与宏观交叉验证框架。","categoryLabel":"指标与情绪","heroAlt":"以半圆仪表盘展示 0 至 100 极端恐惧与贪婪情绪区间的 SatsPulse 主图"}}},{"id":"05","slug":"bitcoin-marketcap-valuation","category":"valuation","pillClass":"pill-blue","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-05-marketcap.webp","heroImageLight":"/assets/guides/guide-05-marketcap-light.webp","i18n":{"ko":{"title":"비트코인 시가총액 vs 금·빅테크 — 유통량 기준 목표가 산출과 자금 유입 승수 효과","description":"예상 1 BTC 가격 = 목표 시가총액 ÷ 유통량 밸류에이션 공식부터 글로벌 주식·금·빅테크·은 대비 시총 계층 비교, 2,100만 BTC 공급 구조, 자금 유입 승수 효과와 현물 ETF 역할까지 정리합니다.","categoryLabel":"밸류에이션","heroAlt":"글로벌 주식, 금, 빅테크, 은과 비트코인 시가총액 계층 및 2,100만 개 공급 한도를 시각화한 SatsPulse 시가총액 밸류에이션 대표 일러스트"},"en":{"title":"Bitcoin Market Cap vs. Gold \u0026 Big Tech — Supply Targets \u0026 Capital Inflow Multiplier","description":"Calculate realistic Bitcoin price targets from circulating supply, compare BTC against Global Equities, Gold, Big Tech, and Silver, and understand the 21M supply float and ETF inflow multiplier.","categoryLabel":"Valuation","heroAlt":"SatsPulse illustration comparing Bitcoin market cap against Global Equities, Gold, Big Tech, and Silver alongside the 21M supply cap"},"ja":{"title":"ビットコイン時価総額 vs 金・ビッグテック — 流通量基準の目標価格と資金流入乗数効果","description":"「予想1 BTC価格＝目標時価総額÷流通量」の算出式から、世界株式・金・ビッグテック・銀との時価総額階層比較、2,100万BTC供給構造、資金流入乗数効果と現物ETFの役割まで解説します。","categoryLabel":"バリュエーション","heroAlt":"世界株式・金・ビッグテック・銀とビットコインの時価総額階層および2,100万枚供給上限を示すSatsPulse代表イラスト"},"zh":{"title":"比特币市值 vs 黄金与科技巨头 — 流通量目标单价公式与资金流入乘数效应","description":"从“预期 1 BTC 价格 = 目标市值 ÷ 流通量”核心公式出发，对比全球股市、黄金、科技巨头与白银的市值层级，拆解 2,100 万 BTC 供给结构及现货 ETF 资金乘数效应。","categoryLabel":"估值分析","heroAlt":"对比全球股市、黄金、科技巨头、白银与比特币市值层级及 2,100 万供给上限的 SatsPulse 主图"}}},{"id":"06","slug":"bitcoin-halving-cycle","category":"valuation","pillClass":"pill-blue","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":8,"heroImage":"/assets/guides/guide-06-bitcoin-halving.webp","heroImageLight":"/assets/guides/guide-06-bitcoin-halving-light.webp","i18n":{"ko":{"title":"비트코인 반감기(Halving) 4년 사이클과 공급 충격 메커니즘","description":"21만 블록마다 블록 보상이 절반으로 줄어드는 비트코인 반감기 공식(R_n = 50 / 2^n)부터 1~5차 공급 축소 단계, 금·은·법정화폐 대비 연간 인플레이션율, 채굴자 매도 압력과 2028년 수수료 시장 전환까지 심층 정리합니다.","categoryLabel":"밸류에이션","heroAlt":"비트코인 21만 블록 반감기 주기마다 신규 발행량이 절반으로 줄어드는 공급 충격 곡선을 시각화한 SatsPulse 반감기 가이드 대표 일러스트"},"en":{"title":"Bitcoin Halving 4-Year Cycle \u0026 Supply Shock Mechanics Explained","description":"Understand the Bitcoin halving formula (R_n = 50 / 2^n), supply reduction milestones from 2012 to 2028, annual inflation vs. gold and fiat M2, miner sell pressure, and the long-term transition to a fee-driven security model.","categoryLabel":"Valuation","heroAlt":"SatsPulse illustration depicting Bitcoin 210,000-block halving supply step-downs and programmed scarcity curve"},"ja":{"title":"ビットコイン半減期(Halving)の4年サイクルと供給ショックの仕組み","description":"21万ブロックごとに報酬が半減する計算式(R_n = 50 / 2^n)から1〜5次半減期の供給推移、金・銀・法定通貨M2とのインフレ率比較、マイナー売り圧力の変化と2028年の手数料市場移行まで体系的に解説します。","categoryLabel":"バリュエーション","heroAlt":"ビットコインの21万ブロックごとの半減期とプログラムされた希少性曲線を表現したSatsPulse半減期ガイド代表イラスト"},"zh":{"title":"比特币减半(Halving)四年周期与供应冲击机制深度解析","description":"从每21万区块奖励减半公式(R_n = 50 / 2^n)出发，系统梳理第1至第5次减半供应缩减、对比黄金白银与法币M2的年化通胀率、矿工抛压结构以及2028年向手续费市场过渡的长期逻辑。","categoryLabel":"估值分析","heroAlt":"展示比特币每21万区块减半周期与程序化稀缺供应曲线的 SatsPulse 减半指南主插画"}}},{"id":"07","slug":"upbit-vs-binance-liquidity","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-07-upbit-vs-binance.webp","heroImageLight":"/assets/guides/guide-07-upbit-vs-binance-light.webp","i18n":{"ko":{"title":"업비트 vs 바이낸스 가격 구조 — 원·달러 환율과 거래소 유동성 차이","description":"국내 최대 원화 거래소 업비트와 글로벌 최대 유동성 허브 바이낸스의 기축 통화·호가 깊이·슬리피지·원·달러 환율 연동 구조를 해부하고, 실질 매수 단가 공식과 분할 체결 실전 전략을 정리합니다.","categoryLabel":"지표·심리","heroAlt":"업비트 KRW 원화 마켓과 바이낸스 글로벌 USDT 마켓의 호가 유동성, 환율 브릿지, 가격 발견 구조를 비교한 SatsPulse 대표 일러스트"},"en":{"title":"Upbit vs. Binance Price Structure — USD/KRW FX \u0026 Exchange Liquidity","description":"Compare Upbit KRW and Binance USDT across base currencies, order-book depth, slippage, and USD/KRW FX linkage—plus the all-in KRW execution formula and split-order tactics.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration comparing Upbit KRW spot books and Binance global USDT liquidity bridged by USD/KRW FX"},"ja":{"title":"Upbit vs Binance 価格構造 — USD/KRW為替と取引所流動性の違い","description":"韓国最大級のKRW取引所Upbitと世界最大のUSDT流動性ハブBinanceの基軸通貨・板の厚み・スリッページ・為替連動構造を比較し、実質取得単価の計算式と分割指値戦略を解説します。","categoryLabel":"指標・心理","heroAlt":"Upbit KRW現物市場とBinanceグローバルUSDT市場の板流動性および為替ブリッジを比較したSatsPulse代表イラスト"},"zh":{"title":"Upbit vs Binance 价格结构 — 韩元汇率与交易所流动性差异解析","description":"深度拆解韩国最大韩元交易所 Upbit 与全球最大流动性枢纽 Binance 在计价货币、盘口深度、滑点与 USD/KRW 汇率联动上的结构差异，并提供实际买入成本公式与分批限价策略。","categoryLabel":"指标与情绪","heroAlt":"对比 Upbit KRW 现货盘口与 Binance 全球 USDT 流动性及汇率桥梁结构的 SatsPulse 代表插画"}}},{"id":"08","slug":"btc-dominance-rotation","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-08-btc-dominance.webp","heroImageLight":"/assets/guides/guide-08-btc-dominance-light.webp","i18n":{"ko":{"title":"비트코인 도미넌스(BTC.D)와 알트코인 자금 순환(로테이션) 해석법","description":"BTC.D = (BTC 시총 ÷ 전체 크립토 시총) × 100 공식부터 도미넌스 4단계 구간, 자금 순환 4국면, BTC 가격 × BTC.D 4분면 시나리오 매트릭스, 스테이블코인 시총 왜곡 함정과 포트폴리오 리밸런싱 원칙까지 정리합니다.","categoryLabel":"지표·심리","heroAlt":"비트코인 도미넌스(BTC.D) 게이지와 비트코인에서 대형·중소형 알트코인으로 이어지는 자금 순환 경로를 시각화한 SatsPulse 대표 일러스트"},"en":{"title":"Bitcoin Dominance (BTC.D) \u0026 Altcoin Capital Rotation Explained","description":"Master the BTC.D formula, 4 dominance zones, the 4-phase capital rotation cycle, the BTC price × BTC.D 4-quadrant matrix, stablecoin denominator traps, and disciplined portfolio rebalancing.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration of Bitcoin Dominance gauge and capital rotation flow from BTC into large and small altcoins"},"ja":{"title":"ビットコインドミナンス(BTC.D)とアルトコイン資金循環の読み方","description":"BTC.D計算式から4段階の市場レンジ、資金ローテーション4局面、BTC価格×BTC.Dの4象限マトリクス、ステーブルコイン時価総額による錯覚とリバランス原則まで体系的に解説します。","categoryLabel":"指標・心理","heroAlt":"ビットコインドミナンスのゲージとBTCから大型・中小型アルトコインへの資金循環を描いたSatsPulse代表イラスト"},"zh":{"title":"比特币市占率(BTC.D)与山寨币资金轮动(Rotation)解读指南","description":"从 BTC.D 计算公式出发，系统拆解 4 阶段市占率区间、资金轮动 4 阶段、BTC 价格×BTC.D 四象限矩阵、稳定币市值分母陷阱及投资组合再平衡纪律。","categoryLabel":"指标与情绪","heroAlt":"展示比特币市占率(BTC.D)仪表盘及资金从 BTC 向大盘与中小盘山寨币轮动路径的 SatsPulse 插画"}}},{"id":"09","slug":"us-spot-bitcoin-etf-flows","category":"valuation","pillClass":"pill-blue","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":8,"heroImage":"/assets/guides/guide-09-spot-bitcoin-etf.webp","heroImageLight":"/assets/guides/guide-09-spot-bitcoin-etf-light.webp","i18n":{"ko":{"title":"미국 비트코인 현물 ETF 자금 흐름(IBIT·FBTC)과 기관 수급 읽는 법","description":"일일 신규 채굴량 450 BTC 대비 현물 ETF 수급 흡수 배수 공식부터 지정참가회사(AP) 현금 설정·수탁 매수 메커니즘, IBIT·FBTC·BITB·ARKB·GBTC 5대 ETF 비교표, 가격 시차와 베이시스 트레이드 착시 주의점까지 정리합니다.","categoryLabel":"밸류에이션","heroAlt":"미국 비트코인 현물 ETF(IBIT·FBTC)의 지정참가회사(AP)·수탁사 자금 흐름과 일일 신규 채굴량 흡수 배수를 시각화한 SatsPulse 대표 일러스트"},"en":{"title":"US Spot Bitcoin ETF Flows (IBIT, FBTC) \u0026 Institutional Demand Guide","description":"Learn how US Spot Bitcoin ETF net inflows absorb multiples of the 450 BTC daily mining supply, how AP cash creation and custody work, compare IBIT/FBTC/BITB/ARKB/GBTC, and avoid data-lag and basis-trade illusions.","categoryLabel":"Valuation","heroAlt":"SatsPulse illustration of US Spot Bitcoin ETF institutional inflows (IBIT, FBTC) vs. daily 450 BTC mining supply"},"ja":{"title":"米国ビットコイン現物ETF資金フロー(IBIT・FBTC)と機関需給の読み方","description":"日次新規採掘量450 BTCに対する現物ETF吸収倍率の計算式、指定参加者(AP)・現金設定・カストディ保管の4段階、IBIT・FBTC等5大ETF比較、データ時差とベーシストレードの注意点まで解説します。","categoryLabel":"バリュエーション","heroAlt":"米国ビットコイン現物ETF（IBIT・FBTC）の機関資金流入と日次450 BTC採掘量の吸収倍率を描いたSatsPulse代表イラスト"},"zh":{"title":"美国比特币现货 ETF 资金流向(IBIT·FBTC)与机构供需解读","description":"从日均 450 BTC 新增产出与现货 ETF 吸收倍数公式出发，拆解授权参与者(AP)现金申购与托管机制、IBIT/FBTC/BITB/ARKB/GBTC 五大 ETF 对比、数据滞后及基差套利误判警示。","categoryLabel":"估值分析","heroAlt":"展示美国比特币现货 ETF（IBIT、FBTC）机构资金流入与日均 450 BTC 挖矿产出吸收倍数的 SatsPulse 插画"}}},{"id":"10","slug":"bitcoin-onchain-metrics-intro","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":8,"heroImage":"/assets/guides/guide-10-onchain-metrics.webp","heroImageLight":"/assets/guides/guide-10-onchain-metrics-light.webp","i18n":{"ko":{"title":"비트코인 온체인 핵심 지표(MVRV · NUPL · 거래소 보유량) 실전 입문","description":"실현 시가총액(Realized Cap) 원리를 바탕으로 MVRV·NUPL·거래소 보유량 3대 온체인 지표의 공식, 구간별 밸류에이션 게이지, 조합 판독법, 현물 ETF 수탁 지갑 오독 방지법과 장기 분할 매수·익절 체크리스트까지 정리합니다.","categoryLabel":"지표·심리","heroAlt":"비트코인 블록체인 원장 데이터에서 MVRV·NUPL 밸류에이션과 거래소 보유량 흐름을 시각화한 SatsPulse 온체인 지표 대표 일러스트"},"en":{"title":"Bitcoin On-Chain Core Metrics (MVRV · NUPL · Exchange Reserve) Intro","description":"Learn how Realized Cap powers MVRV and NUPL valuation gauges, how to combine them with Exchange Reserves, how to avoid ETF custodian wallet misreads, and how to build a cycle-aware DCA checklist.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration visualizing Bitcoin on-chain UTXO data, MVRV and NUPL valuation bands, and exchange reserve flows"},"ja":{"title":"ビットコイン・オンチェーン指標(MVRV・NUPL・取引所残高)実践入門","description":"実現時価総額(Realized Cap)の原理からMVRV・NUPL・取引所残高の計算式、過熱/割安ゲージ、3指標の組み合わせ判読法、現物ETFカストディ移動の誤読防止と長期積立チェックリストまで解説します。","categoryLabel":"指標・心理","heroAlt":"ビットコインのオンチェーンUTXOデータからMVRV・NUPLバリュエーションと取引所残高の流れを可視化したSatsPulse代表イラスト"},"zh":{"title":"比特币链上核心指标(MVRV · NUPL · 交易所余额)实战入门","description":"从已实现市值(Realized Cap)原理出发，系统讲解 MVRV、NUPL 与交易所余额三大链上指标公式、估值仪表盘、组合判读法、现货 ETF 托管地址误读防范及长期定投止盈清单。","categoryLabel":"指标与情绪","heroAlt":"展示比特币链上 UTXO 数据、MVRV 与 NUPL 估值区间及交易所余额流向的 SatsPulse 代表插画"}}},{"id":"11","slug":"bitcoin-self-custody-guide","category":"security","pillClass":"pill-gray","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":9,"heroImage":"/assets/guides/guide-11-self-custody.webp","heroImageLight":"/assets/guides/guide-11-self-custody-light.webp","i18n":{"ko":{"title":"비트코인 셀프 커스터디(개인 지갑) vs 거래소 보관 — 시드 구문·하드웨어 월렛 보안 원칙","description":"BIP-39 니모닉과 BIP-32/84 키 파생 구조부터 거래소·핫월렛·하드웨어 콜드월렛·멀티시그 4단계 보안 계층, 금속 시드 백업·패스프레이즈·소액 테스트 출금·피싱 차단 수칙, 트래블룰과 상속 설계까지 실전 중심으로 정리합니다.","categoryLabel":"보안·실전","heroAlt":"거래소 수탁 보관과 개인 하드웨어 월렛·금속 시드 백업 기반 셀프 커스터디 보안 계층을 대비해 시각화한 SatsPulse 가이드 일러스트"},"en":{"title":"Bitcoin Self-Custody vs. Exchange Storage — Seed Phrases \u0026 Hardware Wallet Security","description":"Master BIP-39/32/84 HD key derivation, the four-tier custody ladder (Exchange, Hot Wallet, Hardware Cold Wallet, Multisig), steel seed backups, passphrases, anti-phishing rules, and inheritance planning.","categoryLabel":"Security \u0026 Practice","heroAlt":"SatsPulse illustration contrasting centralized exchange custody with hardware wallet and steel seed self-custody security tiers"},"ja":{"title":"ビットコインのセルフカストディ(自己保管) vs 取引所保管 — シードフレーズ・ハードウェアウォレット保安原則","description":"BIP-39/32/84のHD鍵派生構造から取引所・ホット・ハードウェア・マルチシグの4段階セキュリティ階層、金属シードバックアップ・パスフレーズ・フィッシング対策・相続設計まで実践解説。","categoryLabel":"セキュリティ・実践","heroAlt":"取引所保管とハードウェアウォレット・金属シードによるセルフカストディのセキュリティ階層を比較したSatsPulseイラスト"},"zh":{"title":"比特币自托管(个人钱包) vs 交易所托管 — 助记词与硬件钱包安全原则","description":"系统解析 BIP-39/32/84 HD 密钥派生原理、交易所/热钱包/硬件冷钱包/多签四级安全架构、金属助记词备份、Passphrase 隐藏钱包、防钓鱼规范及家族继承规划。","categoryLabel":"安全与实务","heroAlt":"对比中心化交易所托管与硬件钱包、金属助记词自托管四级安全架构的 SatsPulse 指南插图"}}},{"id":"12","slug":"crypto-trading-sessions-cme-gap","category":"security","pillClass":"pill-gray","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":8,"heroImage":"/assets/guides/guide-12-global-sessions-cme.webp","heroImageLight":"/assets/guides/guide-12-global-sessions-cme-light.webp","i18n":{"ko":{"title":"24시간 글로벌 크립토 세션별 변동성 특징 — 아시아·유럽·미국 장 \u0026 CME 갭 실전 해석","description":"아시아(09:00)·유럽(16:00)·미국/뉴욕(22:30 KST)·주말 얇은 호가창 4단계 릴레이 구조부터 글로벌 24시간 거래량 비중 분포, CPI·FOMC·ETF 결제 시간대 슬리피지 특징, CME 선물 주말 갭 발생 원리와 \"갭 메우기\" 통계의 함정까지 실전 중심으로 정리합니다.","categoryLabel":"보안·실전","heroAlt":"아시아·유럽·미국 24시간 글로벌 크립토 거래 세션 릴레이와 주말 CME 선물 갭 구조를 시각화한 SatsPulse 가이드 일러스트"},"en":{"title":"24/7 Global Crypto Trading Sessions \u0026 CME Gap Practical Guide","description":"Understand the Asia, Europe, US/New York, and thin weekend liquidity relay, 24-hour session volume share, CPI/FOMC/ETF settlement slippage, and the statistical reality behind CME Bitcoin futures weekend gaps.","categoryLabel":"Security \u0026 Practice","heroAlt":"SatsPulse illustration mapping 24-hour Asia, Europe, and US crypto trading sessions alongside weekend CME futures gap formation"},"ja":{"title":"24時間グローバル暗号資産セッション別ボラティリティ特徴 — アジア・欧州・米国時間とCMEギャップ実践解説","description":"アジア(09:00)・欧州(16:00)・米国(22:30 JST/KST)・週末の薄い板の4段階リレー構造、24時間取引量比率、CPI/FOMC/ETF決済時のスリッページ、CME先物週末ギャップの仕組みと「窓埋め」統計の罠を実践解説。","categoryLabel":"セキュリティ・実践","heroAlt":"アジア・欧州・米国の24時間暗号資産セッションリレーと週末CME先物ギャップを可視化したSatsPulseイラスト"},"zh":{"title":"24小时全球加密交易时段波动特征 — 亚欧美盘接力与 CME 缺口实战解读","description":"深度解析亚盘、欧盘、美盘与周末薄盘四阶段流动性接力、全球 24 小时成交量占比分布、CPI/FOMC/ETF 结算滑点特征，以及 CME 比特币期货周末缺口形成机理与“必补缺口”统计陷阱。","categoryLabel":"安全与实务","heroAlt":"展示亚欧美 24 小时全球加密交易时段接力与周末 CME 期货缺口结构的 SatsPulse 指南插图"}}},{"id":"13","slug":"bitcoin-mempool-utxo-fees","category":"security","pillClass":"pill-gray","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":9,"heroImage":"/assets/guides/guide-13-mempool-utxo-fees.webp","heroImageLight":"/assets/guides/guide-13-mempool-utxo-fees-light.webp","i18n":{"ko":{"title":"비트코인 온체인 수수료(sat/vB)·멤풀·UTXO 통합 관리 실전 가이드","description":"비트코인 온체인 수수료 공식(vB × sat/vB)과 멤풀 경매 원리, Legacy·SegWit·Taproot 주소 형식별 입력 크기 절감률, UTXO 개수×수수료율 비용 매트릭스, 더스트(Dust) 예방·RBF/CPFP 긴급 처리·주말 저혼잡 UTXO 통합 3원칙까지 실전 중심으로 정리합니다.","categoryLabel":"보안·실전","heroAlt":"비트코인 멤풀 대기열, 블록 수수료 경매 및 여러 소액 UTXO를 저수수료 시점에 하나로 통합하는 과정을 시각화한 SatsPulse 가이드 일러스트"},"en":{"title":"Bitcoin On-Chain Fees (sat/vB), Mempool \u0026 UTXO Consolidation Guide","description":"Learn the Bitcoin fee formula (vB × sat/vB), mempool block space auctions, Native SegWit vs. Taproot vByte savings, the UTXO count × fee-rate cost matrix, dust prevention, RBF/CPFP fee bumping, and weekend UTXO consolidation best practices.","categoryLabel":"Security \u0026 Practice","heroAlt":"SatsPulse illustration explaining Bitcoin mempool fee auctions and consolidating fragmented UTXOs during low-fee windows"},"ja":{"title":"ビットコインオンチェーン手数料(sat/vB)・メンプール・UTXO統合管理実践ガイド","description":"手数料公式(vB×sat/vB)とメンプール競売、Legacy/SegWit/Taprootの入力サイズ削減率、UTXO数×手数料率コストマトリクス、ダスト防止・RBF/CPFP対処・週末低混雑統合3原則を実践解説。","categoryLabel":"セキュリティ・実践","heroAlt":"ビットコインのメンプール待機列と低手数料帯でのUTXO統合プロセスを図解したSatsPulseイラスト"},"zh":{"title":"比特币链上手续费(sat/vB)、内存池与 UTXO 合并管理实战指南","description":"系统讲解比特币链上手续费公式(vB × sat/vB)、内存池区块空间竞价、Legacy/SegWit/Taproot 地址输入体积节省率、UTXO 数量×费率成本矩阵，以及防粉尘(Dust)、RBF/CPFP 加速与周末低拥堵合并三原则。","categoryLabel":"安全与实务","heroAlt":"演示比特币内存池排队竞价及在低费率时段将零散 UTXO 合并为单一输出的 SatsPulse 指南插图"}}},{"id":"14","slug":"macro-liquidity-m2-dxy-bitcoin","category":"macro","pillClass":"pill-blue","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":9,"heroImage":"/assets/guides/guide-14-macro-liquidity-m2.webp","heroImageLight":"/assets/guides/guide-14-macro-liquidity-m2-light.webp","i18n":{"ko":{"title":"미 연준 금리·글로벌 유동성(M2)·달러 인덱스(DXY)와 비트코인 상관관계","description":"실질 금리 공식(명목 10년물 − 기대 인플레이션)부터 연준 QT/QE·글로벌 M2 유동성·DXY가 약 8~12주 시차를 두고 비트코인에 전이되는 경로, 거시 국면별 자산군(BTC·금·나스닥·미국채·현금) 민감도 비교, 4대 거시 지표 매트릭스와 CPI/FOMC 단기 노이즈 구분법까지 심층 정리합니다.","categoryLabel":"거시경제","heroAlt":"미 연준 금리, 글로벌 M2 통화 유동성, 달러 인덱스(DXY)와 비트코인 가격의 시차 전이 경로를 시각화한 SatsPulse 거시경제 가이드 일러스트"},"en":{"title":"Fed Rates, Global Liquidity (M2), DXY \u0026 Bitcoin Correlation Explained","description":"Understand the Real Yield formula (10Y Nominal − 10Y BEI), how Fed QT/QE, Global M2, and DXY transmit to Bitcoin with an ~8–12 week lag, cross-asset liquidity sensitivity, and how to separate CPI/FOMC noise from macro liquidity trends.","categoryLabel":"Macroeconomics","heroAlt":"SatsPulse macro guide illustration showing the transmission path from Fed rates, Global M2 liquidity, and DXY to Bitcoin"},"ja":{"title":"米FRB金利・グローバル流動性(M2)・ドル指数(DXY)とビットコインの相関関係","description":"実質金利公式(名目10年債−期待インフレ)からFRBのQT/QE・グローバルM2・DXYが約8〜12週遅れでビットコインへ波及する経路、資産別感応度、4大指標マトリクスとCPI/FOMC短期ノイズの見分け方を解説。","categoryLabel":"マクロ経済","heroAlt":"米FRB金利・グローバルM2流動性・ドル指数(DXY)からビットコインへの波及経路を図解したSatsPulseイラスト"},"zh":{"title":"美联储利率、全球流动性(M2)、美元指数(DXY)与比特币相关性解析","description":"从实际利率公式(名义10年期美债 − 预期通胀)出发，解析美联储 QT/QE、全球 M2 与 DXY 经约 8~12 周传导至比特币的路径、大类资产流动性敏感度对比、四大宏观指标矩阵，以及区分 CPI/FOMC 短期噪音与中长期趋势的方法。","categoryLabel":"宏观经济","heroAlt":"展示美联储利率、全球 M2 流动性与美元指数(DXY)向比特币传导路径的 SatsPulse 宏观指南插图"}}},{"id":"15","slug":"bitcoin-mdd-risk-rebalancing","category":"strategy","pillClass":"pill-green","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":9,"heroImage":"/assets/guides/guide-15-mdd-risk-rebalancing.webp","heroImageLight":"/assets/guides/guide-15-mdd-risk-rebalancing-light.webp","i18n":{"ko":{"title":"비트코인 역대 사이클 최대 낙폭(MDD)과 장기 보유자 리스크 관리·리밸런싱 전략","description":"최대 낙폭(MDD)과 손실 비대칭성 원금 회복 공식부터 2011~현재 역대 사이클 MDD 완화 추이, 하락폭별 원금 회복 필요 수익률표, 포트폴리오 BTC 비중별(5%·10%·20%·50%) 정기형 vs 밴드형 리밸런싱 방어 효과, 레버리지 청산 리스크와 현금 비중 운용 원칙까지 실전 중심으로 정리합니다.","categoryLabel":"단위·전략","heroAlt":"비트코인 역대 사이클 최대 낙폭(MDD) 완화 추이와 손실 비대칭성 극복을 위한 포트폴리오 리밸런싱 루프를 시각화한 SatsPulse 가이드 일러스트"},"en":{"title":"Bitcoin Historical Cycle MDD, Risk Management \u0026 Portfolio Rebalancing Strategy","description":"Master Maximum Drawdown (MDD) and loss asymmetry math, Bitcoin cycle drawdown compression from 2011 to today, calendar vs. threshold rebalancing across 5%–50% BTC allocations, and why avoiding leverage preserves long-term compounding.","categoryLabel":"Units \u0026 Strategy","heroAlt":"SatsPulse strategy guide illustrating Bitcoin historical cycle MDD moderation and a disciplined four-step rebalancing loop"},"ja":{"title":"ビットコイン歴代サイクル最大ドローダウン(MDD)と長期保有者のリスク管理・リバランス戦略","description":"最大ドローダウン(MDD)と損失非対称性の元本回復公式、2011年〜現在のMDD緩和推移、BTC比率別(5%・10%・20%・50%)の定期型vsバンド型リバランス比較、レバレッジ清算回避と現金余力原則を徹底解説。","categoryLabel":"単位・戦略","heroAlt":"ビットコイン歴代サイクル最大ドローダウン(MDD)緩和推移とポートフォリオリバランス循環を図解したSatsPulseイラスト"},"zh":{"title":"比特币历代周期最大回撤(MDD)与长期持有者风控、再平衡策略","description":"深入解析最大回撤(MDD)与亏损不对称回本公式、2011年至今历代周期 MDD 缓和趋势、不同 BTC 仓位(5%/10%/20%/50%)的定期 vs 阈值再平衡防御对比，以及杜绝杠杆强平与现金缓冲管理原则。","categoryLabel":"单位与策略","heroAlt":"展示比特币历代周期最大回撤(MDD)缓和趋势与四步投资组合再平衡闭环的 SatsPulse 指南插图"}}}]};
+        const GD_PAYLOAD = {"mode":"hub","ui":{"ko":{"hubCrumb":"가이드","pageTitle":"비트코인 심층 가이드 아카이브 | SatsPulse","pageDesc":"김치프리미엄, 사토시 단위, 시가총액 밸류에이션, DCA 적립식 전략, 거시경제와 보안까지 데이터와 도식으로 정리한 SatsPulse 비트코인 심층 가이드 아카이브.","hubH1":"비트코인 심층 가이드 아카이브","hubSub":"지표 해석, 단위·전략, 밸류에이션·거시, 실전 보안까지 SatsPulse 실시간 도구와 바로 연결되는 심층 가이드 모음입니다.","readMinTpl":"약 {m}분 읽기","readCta":"읽기 →","emptyFilter":"선택한 카테고리에 등록된 가이드가 아직 없습니다.","toolsSecH":"실시간 비트코인 분석 도구 바로가기","toolsSecSub":"가이드에서 다룬 핵심 지표와 공식을 SatsPulse 실시간 계산기로 직접 검증해 보세요.","tool1Tag":"김프·환율","tool1T":"김치프리미엄 계산기","tool1D":"업비트·바이낸스 실시간 괴리율과 환율 반영 순차익 계산","tool2Tag":"단위 변환","tool2T":"사토시(Sats) 변환기","tool2D":"KRW·USD·JPY 법정화폐와 Sats·BTC 실시간 양방향 환산","tool3Tag":"밸류에이션","tool3T":"시총 비교 시뮬레이터","tool3D":"금·은·빅테크 대비 비트코인 목표 시가총액 및 단가 시뮬레이션","tool4Tag":"적립식 전략","tool4T":"DCA 적립식 백테스트","tool4D":"실제 역사적 시세 기반 적립식 매수 수익률·평균매수가 시뮬레이션","summaryTitle":"핵심 요약","tocTitle":"목차","pubLabel":"발행","updLabel":"업데이트","faqH":"자주 묻는 질문 (FAQ)","relH":"관련 가이드 및 도구","disc":"본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다."},"en":{"hubCrumb":"Guides","pageTitle":"Bitcoin Deep-Dive Guides Archive | SatsPulse","pageDesc":"Data-driven Bitcoin guides covering Kimchi Premium, Satoshi units, market cap valuation, DCA strategy, macroeconomics, and self-custody security.","hubH1":"Bitcoin Deep-Dive Guides","hubSub":"Structured guides on market indicators, units \u0026 strategy, valuation \u0026 macro, and practical security — linked directly to SatsPulse live tools.","readMinTpl":"{m} min read","readCta":"Read →","emptyFilter":"No guides are published in this category yet.","toolsSecH":"Open SatsPulse Live Tools","toolsSecSub":"Test the formulas and indicators covered in these guides with live market calculators.","tool1Tag":"Spread \u0026 FX","tool1T":"Kimchi Premium Calculator","tool1D":"Live Upbit vs. Binance spread and FX-adjusted arbitrage breakdown","tool2Tag":"Unit Conversion","tool2T":"Sats Converter","tool2D":"Instant two-way KRW, USD, JPY, Sats, and BTC conversion","tool3Tag":"Valuation","tool3T":"Market Cap Simulator","tool3D":"Simulate BTC price against Gold, Silver, and major global assets","tool4Tag":"DCA Strategy","tool4T":"DCA Backtest Simulator","tool4D":"Historical dollar-cost averaging return and harmonic average cost","summaryTitle":"Key Takeaways","tocTitle":"Table of Contents","pubLabel":"Published","updLabel":"Updated","faqH":"Frequently Asked Questions","relH":"Related Guides \u0026 Tools","disc":"This guide is provided for educational and informational purposes only based on public market data and economic principles. Nothing here constitutes financial or investment advice; all investment decisions remain solely your responsibility."},"ja":{"hubCrumb":"ガイド","pageTitle":"ビットコイン深掘りガイド一覧 | SatsPulse","pageDesc":"キムチプレミアム、サトシ単位、時価総額バリュエーション、DCA積立戦略、マクロ経済、セキュリティを図解とデータで解説するSatsPulseガイドアーカイブ。","hubH1":"ビットコイン深掘りガイド一覧","hubSub":"指標解釈・単位と戦略・バリュエーションとマクロ・実践セキュリティまで、SatsPulseのリアルタイム計算ツールと連動して学べます。","readMinTpl":"約{m}分","readCta":"読む →","emptyFilter":"このカテゴリにはまだガイドが登録されていません。","toolsSecH":"リアルタイム分析ツールを開く","toolsSecSub":"ガイドで解説した指標や計算式をSatsPulseのライブツールで直接検証できます。","tool1Tag":"乖離・為替","tool1T":"キムチプレミアム計算機","tool1D":"UpbitとBinanceのリアルタイム乖離率と為替反映差額を算出","tool2Tag":"単位換算","tool2T":"Sats換算ツール","tool2D":"KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算","tool3Tag":"時価総額","tool3T":"時価総額シミュレーター","tool3D":"金・銀・主要企業と比較したビットコイン目標価格シミュレーション","tool4Tag":"積立戦略","tool4T":"DCA積立バックテスト","tool4D":"過去の価格データに基づく積立投資リターン・平均取得単価検証","summaryTitle":"重要ポイント","tocTitle":"目次","pubLabel":"公開","updLabel":"更新","faqH":"よくある質問 (FAQ)","relH":"関連ガイド・ツール","disc":"本ガイドは公開市場データと経済原理に基づく情報提供・教育目的のコンテンツです。特定資産の売買推奨や投資助言ではなく、最終的な投資判断はご自身の責任で行ってください。"},"zh":{"hubCrumb":"指南","pageTitle":"比特币深度指南归档 | SatsPulse","pageDesc":"涵盖泡菜溢价、聪(Sats)单位、市值估值、定投(DCA)策略、宏观经济与安全实践的 SatsPulse 比特币深度图解指南归档。","hubH1":"比特币深度指南归档","hubSub":"从市场指标、单位策略、估值宏观到实务安全，每篇指南均与 SatsPulse 实时分析工具直接联动。","readMinTpl":"约 {m} 分钟","readCta":"阅读 →","emptyFilter":"该分类下暂无已发布的指南。","toolsSecH":"直达 SatsPulse 实时分析工具","toolsSecSub":"在实时计算器中亲手验证指南中介绍的核心公式与市场指标。","tool1Tag":"溢价与汇率","tool1T":"泡菜溢价计算器","tool1D":"实时追踪 Upbit 与 Binance 价差及汇率折算净差","tool2Tag":"单位换算","tool2T":"Sats 单位换算器","tool2D":"KRW、USD、JPY 法币与 Sats、BTC 实时双向换算","tool3Tag":"市值估值","tool3T":"市值对比模拟器","tool3D":"对标黄金、白银与全球核心资产模拟比特币目标单价","tool4Tag":"定投策略","tool4T":"DCA 定投回测","tool4D":"基于历史行情测算定期定额收益与调和平均成本","summaryTitle":"核心摘要","tocTitle":"目录","pubLabel":"发布","updLabel":"更新","faqH":"常见问题 (FAQ)","relH":"相关指南与工具","disc":"本指南基于公开市场数据与经济学原理编写，仅供信息参考与学习交流，不构成任何投资建议或收益承诺。投资决策及相应风险由用户自行承担。"}},"filters":[{"id":"all","categories":["indicator","strategy","valuation","macro","security"],"label":{"ko":"전체","en":"All","ja":"すべて","zh":"全部"}},{"id":"indicator","categories":["indicator"],"label":{"ko":"지표·심리","en":"Indicators \u0026 Sentiment","ja":"指標・心理","zh":"指标与情绪"}},{"id":"strategy","categories":["strategy"],"label":{"ko":"단위·전략","en":"Units \u0026 Strategy","ja":"単位・戦略","zh":"单位与策略"}},{"id":"valuation_macro","categories":["valuation","macro"],"label":{"ko":"밸류에이션·거시","en":"Valuation \u0026 Macro","ja":"バリュエーション・マクロ","zh":"估值与宏观"}},{"id":"security","categories":["security"],"label":{"ko":"보안·실전","en":"Security \u0026 Practice","ja":"セキュリティ・実践","zh":"安全与实务"}}],"guides":[{"id":"01","slug":"kimchi-premium-guide","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-01-kimchi-premium.webp","thumbImage":"/assets/guides/thumbs/guide-01-kimchi-premium.webp","i18n":{"ko":{"title":"김치프리미엄(김프) 완벽 해석 — 산출 공식·90일 밴드·환율 연동과 과열/역프 대응 전략","description":"업비트 KRW 시세와 바이낸스 USD 환산가의 괴리율 산출 원리부터 90일 밴드 5단계 구간별 대응, 원·달러 환율 착시와 차익거래 제약 구조까지 실전 데이터 관점으로 정리합니다.","categoryLabel":"지표·심리","heroAlt":"한국 원화 거래소와 글로벌 달러 거래소 간 비트코인 가격 괴리율과 환율 연동을 시각화한 SatsPulse 김치프리미엄 대표 일러스트"},"en":{"title":"Kimchi Premium Explained — Formula, 90-Day Bands, FX Effects \u0026 Overheating Strategy","description":"Learn how the Korea-vs-global Bitcoin spread is calculated, how to read 5 risk zones and 90-day bands, why arbitrage stalls, and how USD/KRW moves distort KRW returns.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration depicting Bitcoin price spread between Korean KRW exchanges and global USD markets with FX linkage"},"ja":{"title":"キムチプレミアム完全解説 — 算出式・90日バンド・為替連動と過熱/逆ブレ対応戦略","description":"UpbitのKRW価格とBinanceのUSD換算価格の乖離率の仕組みから、90日バンド・5段階ゾーン別の対応、為替錯覚、裁定取引が機能しにくい構造的要因まで実戦目線で解説します。","categoryLabel":"指標・心理","heroAlt":"韓国KRW取引所とグローバルUSD市場のビットコイン価格乖離と為替連動を示すSatsPulseキムチプレミアム代表イラスト"},"zh":{"title":"泡菜溢价深度解析 — 计算公式、90日区间、汇率联动与过热/负溢价应对策略","description":"从 Upbit 韩元价与 Binance 美元折算价的溢价计算原理，到90日区间5阶段应对规则、美元/韩元汇率错觉与套利受阻的结构性原因，全面拆解实战用法。","categoryLabel":"指标与情绪","heroAlt":"展示韩国韩元交易所与全球美元市场比特币价差及汇率联动的 SatsPulse 泡菜溢价主图"}}},{"id":"02","slug":"satoshi-unit-guide","category":"strategy","pillClass":"pill-green","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":6,"heroImage":"/assets/guides/guide-02-satoshi.webp","thumbImage":"/assets/guides/thumbs/guide-02-satoshi.webp","i18n":{"ko":{"title":"사토시(Sats) 단위와 단위 편향(Unit Bias) — 1 BTC = 1억 Sats 시대의 소액 적립 프레임워크","description":"1 BTC = 100,000,000 Sats 프로토콜 설계 원리부터 단위 편향 심리 극복, 스태킹 마일스톤(10만·100만·1,000만 Sats) 로드맵, 라이트닝 네트워크와 온체인 수수료(sat/vB) 실전 의미까지 정리합니다.","categoryLabel":"단위·전략","heroAlt":"1 비트코인이 1억 사토시(Sats)로 분할되는 계층 구조와 소액 적립 개념을 표현한 SatsPulse 사토시 가이드 대표 일러스트"},"en":{"title":"Satoshi (Sats) Units \u0026 Unit Bias — A Practical Stacking Framework for the 100M-Sat Era","description":"Understand how 1 BTC divides into 100,000,000 satoshis, how to overcome unit bias, how to structure 100k–10M Sat milestones, and why sat/vB fees and Lightning matter.","categoryLabel":"Units \u0026 Strategy","heroAlt":"SatsPulse illustration showing 1 Bitcoin dividing into 100 million satoshis for small-increment accumulation"},"ja":{"title":"サトシ（Sats）単位と単位バイアス — 1 BTC＝1億Sats時代の少額積立フレームワーク","description":"1 BTC＝1億Satsのプロトコル設計原理から、単位バイアスの心理克服、10万・100万・1,000万Satsの段階マイルストーン、ライトニング決済とオンチェーン手数料（sat/vB）の実務まで解説します。","categoryLabel":"単位・戦略","heroAlt":"1ビットコインが1億サトシ（Sats）へ分割される階層構造と少額積立を示すSatsPulse代表イラスト"},"zh":{"title":"聪（Sats）单位与单位偏见 — 1 BTC = 1亿 Sats 时代的小额囤币框架","description":"从 1 BTC = 1 亿 Sats 的底层协议设计，到克服单位偏见心理、10万/100万/1,000万 Sats 阶段里程碑，以及闪电网络与链上手续费（sat/vB）实战意义全面解析。","categoryLabel":"单位与策略","heroAlt":"展示 1 枚比特币拆分为 1 亿聪（Sats）的层级结构与小额定投理念的 SatsPulse 主图"}}},{"id":"03","slug":"dca-backtest-strategy","category":"strategy","pillClass":"pill-green","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-03-dca.webp","thumbImage":"/assets/guides/thumbs/guide-03-dca.webp","i18n":{"ko":{"title":"비트코인 적립식(DCA) vs 거치식(Lump-Sum) — 조화평균 원리와 변동성 장세 백테스트 전략","description":"정액 분할 매수가 왜 산술평균보다 낮은 조화평균 단가를 만드는지 수리적 원리부터 강세장·하락 반등장·박스권 비교표, 주기 선택·수수료·김프 회피 실전 체크리스트까지 정리합니다.","categoryLabel":"단위·전략","heroAlt":"변동성 장세에서 정기 적립식(DCA) 매수가 평균 매입 단가를 낮추는 곡선을 시각화한 SatsPulse DCA 전략 대표 일러스트"},"en":{"title":"Bitcoin DCA vs. Lump-Sum — Harmonic Mean Mechanics \u0026 Volatility Backtest Strategy","description":"Discover why fixed-amount Dollar-Cost Averaging mathematically achieves a harmonic mean cost basis, how it compares to lump-sum across market regimes, and how to optimize cadence and fees.","categoryLabel":"Units \u0026 Strategy","heroAlt":"SatsPulse illustration depicting how recurring Dollar-Cost Averaging smooths average entry price across Bitcoin volatility"},"ja":{"title":"ビットコイン積立（DCA）vs 一括投資 — 調和平均の原理と変動相場バックテスト戦略","description":"定額積立（DCA）がなぜ算術平均より低い調和平均単価を実現するのか。強気相場・急落反発・レンジ相場の比較表、買付周期・手数料・過熱回避チェックリストまで実戦解説。","categoryLabel":"単位・戦略","heroAlt":"変動相場において定期積立（DCA）が平均取得単価を低減させるメカニズムを示すSatsPulse代表イラスト"},"zh":{"title":"比特币定投（DCA）vs 单笔投入 — 调和平均原理与高波动行情回测策略","description":"深入解析定期定额（DCA）为何能在数学上获得低于算术均价的调和平均成本，对比牛市、急跌反弹与震荡市的表现，并提供周期选择、手续费与溢价过滤实战清单。","categoryLabel":"单位与策略","heroAlt":"展示高波动行情下定期定额（DCA）平滑持仓均价曲线的 SatsPulse 定投策略主图"}}},{"id":"04","slug":"fear-greed-index-guide","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-04-fear-greed.webp","thumbImage":"/assets/guides/thumbs/guide-04-fear-greed.webp","i18n":{"ko":{"title":"크립토 공포·탐욕 지수 산출 원리와 역발상 분할 매수·익절 활용법","description":"0~100 크립토 공포·탐욕 지수의 6대 구성 가중치(변동성·모멘텀·소셜·설문·도미넌스·트렌드)부터 5단계 심리 구간별 대응, 극단적 공포의 함정과 거시 지표 병행 분석법까지 정리합니다.","categoryLabel":"지표·심리","heroAlt":"0에서 100까지 극단적 공포와 탐욕 심리 구간을 반원형 게이지와 데이터 지표로 시각화한 SatsPulse 공포·탐욕 지수 대표 일러스트"},"en":{"title":"Crypto Fear \u0026 Greed Index — Methodology, 6 Weights \u0026 Contrarian Execution Guide","description":"Break down the 6 weighted inputs behind the 0–100 Crypto Fear \u0026 Greed Index, master the 5 sentiment regimes, avoid the prolonged-fear trap, and cross-check with macro signals.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration visualizing the 0 to 100 Crypto Fear and Greed sentiment gauge and market psychology zones"},"ja":{"title":"暗号資産 恐怖・強欲指数の算出原理と逆張り分割買付・利確活用法","description":"0〜100の恐怖・強欲指数を構成する6大ウェイト（ボラティリティ・モメンタム・SNS・アンケート・ドミナンス・検索トレンド）から5段階ゾーン対応、極端な恐怖の罠とマクロ併用分析まで解説します。","categoryLabel":"指標・心理","heroAlt":"0から100までの極端な恐怖と強欲ゾーンを半円ゲージで視覚化したSatsPulse恐怖・強欲指数代表イラスト"},"zh":{"title":"加密恐惧与贪婪指数原理解析 — 六大权重与逆向分批买卖实战法","description":"全面拆解 0~100 恐惧与贪婪指数的六大加权因子（波动率、动量成交量、社交、调查、市占率、搜索趋势），掌握五阶段情绪应对、极端恐惧陷阱与宏观交叉验证框架。","categoryLabel":"指标与情绪","heroAlt":"以半圆仪表盘展示 0 至 100 极端恐惧与贪婪情绪区间的 SatsPulse 主图"}}},{"id":"05","slug":"bitcoin-marketcap-valuation","category":"valuation","pillClass":"pill-blue","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-05-marketcap.webp","thumbImage":"/assets/guides/thumbs/guide-05-marketcap.webp","i18n":{"ko":{"title":"비트코인 시가총액 vs 금·빅테크 — 유통량 기준 목표가 산출과 자금 유입 승수 효과","description":"예상 1 BTC 가격 = 목표 시가총액 ÷ 유통량 밸류에이션 공식부터 글로벌 주식·금·빅테크·은 대비 시총 계층 비교, 2,100만 BTC 공급 구조, 자금 유입 승수 효과와 현물 ETF 역할까지 정리합니다.","categoryLabel":"밸류에이션","heroAlt":"글로벌 주식, 금, 빅테크, 은과 비트코인 시가총액 계층 및 2,100만 개 공급 한도를 시각화한 SatsPulse 시가총액 밸류에이션 대표 일러스트"},"en":{"title":"Bitcoin Market Cap vs. Gold \u0026 Big Tech — Supply Targets \u0026 Capital Inflow Multiplier","description":"Calculate realistic Bitcoin price targets from circulating supply, compare BTC against Global Equities, Gold, Big Tech, and Silver, and understand the 21M supply float and ETF inflow multiplier.","categoryLabel":"Valuation","heroAlt":"SatsPulse illustration comparing Bitcoin market cap against Global Equities, Gold, Big Tech, and Silver alongside the 21M supply cap"},"ja":{"title":"ビットコイン時価総額 vs 金・ビッグテック — 流通量基準の目標価格と資金流入乗数効果","description":"「予想1 BTC価格＝目標時価総額÷流通量」の算出式から、世界株式・金・ビッグテック・銀との時価総額階層比較、2,100万BTC供給構造、資金流入乗数効果と現物ETFの役割まで解説します。","categoryLabel":"バリュエーション","heroAlt":"世界株式・金・ビッグテック・銀とビットコインの時価総額階層および2,100万枚供給上限を示すSatsPulse代表イラスト"},"zh":{"title":"比特币市值 vs 黄金与科技巨头 — 流通量目标单价公式与资金流入乘数效应","description":"从“预期 1 BTC 价格 = 目标市值 ÷ 流通量”核心公式出发，对比全球股市、黄金、科技巨头与白银的市值层级，拆解 2,100 万 BTC 供给结构及现货 ETF 资金乘数效应。","categoryLabel":"估值分析","heroAlt":"对比全球股市、黄金、科技巨头、白银与比特币市值层级及 2,100 万供给上限的 SatsPulse 主图"}}},{"id":"06","slug":"bitcoin-halving-cycle","category":"valuation","pillClass":"pill-blue","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":8,"heroImage":"/assets/guides/guide-06-bitcoin-halving.webp","thumbImage":"/assets/guides/thumbs/guide-06-bitcoin-halving.webp","i18n":{"ko":{"title":"비트코인 반감기(Halving) 4년 사이클과 공급 충격 메커니즘","description":"21만 블록마다 블록 보상이 절반으로 줄어드는 비트코인 반감기 공식(R_n = 50 / 2^n)부터 1~5차 공급 축소 단계, 금·은·법정화폐 대비 연간 인플레이션율, 채굴자 매도 압력과 2028년 수수료 시장 전환까지 심층 정리합니다.","categoryLabel":"밸류에이션","heroAlt":"비트코인 21만 블록 반감기 주기마다 신규 발행량이 절반으로 줄어드는 공급 충격 곡선을 시각화한 SatsPulse 반감기 가이드 대표 일러스트"},"en":{"title":"Bitcoin Halving 4-Year Cycle \u0026 Supply Shock Mechanics Explained","description":"Understand the Bitcoin halving formula (R_n = 50 / 2^n), supply reduction milestones from 2012 to 2028, annual inflation vs. gold and fiat M2, miner sell pressure, and the long-term transition to a fee-driven security model.","categoryLabel":"Valuation","heroAlt":"SatsPulse illustration depicting Bitcoin 210,000-block halving supply step-downs and programmed scarcity curve"},"ja":{"title":"ビットコイン半減期(Halving)の4年サイクルと供給ショックの仕組み","description":"21万ブロックごとに報酬が半減する計算式(R_n = 50 / 2^n)から1〜5次半減期の供給推移、金・銀・法定通貨M2とのインフレ率比較、マイナー売り圧力の変化と2028年の手数料市場移行まで体系的に解説します。","categoryLabel":"バリュエーション","heroAlt":"ビットコインの21万ブロックごとの半減期とプログラムされた希少性曲線を表現したSatsPulse半減期ガイド代表イラスト"},"zh":{"title":"比特币减半(Halving)四年周期与供应冲击机制深度解析","description":"从每21万区块奖励减半公式(R_n = 50 / 2^n)出发，系统梳理第1至第5次减半供应缩减、对比黄金白银与法币M2的年化通胀率、矿工抛压结构以及2028年向手续费市场过渡的长期逻辑。","categoryLabel":"估值分析","heroAlt":"展示比特币每21万区块减半周期与程序化稀缺供应曲线的 SatsPulse 减半指南主插画"}}},{"id":"07","slug":"upbit-vs-binance-liquidity","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-07-upbit-vs-binance.webp","thumbImage":"/assets/guides/thumbs/guide-07-upbit-vs-binance.webp","i18n":{"ko":{"title":"업비트 vs 바이낸스 가격 구조 — 원·달러 환율과 거래소 유동성 차이","description":"국내 최대 원화 거래소 업비트와 글로벌 최대 유동성 허브 바이낸스의 기축 통화·호가 깊이·슬리피지·원·달러 환율 연동 구조를 해부하고, 실질 매수 단가 공식과 분할 체결 실전 전략을 정리합니다.","categoryLabel":"지표·심리","heroAlt":"업비트 KRW 원화 마켓과 바이낸스 글로벌 USDT 마켓의 호가 유동성, 환율 브릿지, 가격 발견 구조를 비교한 SatsPulse 대표 일러스트"},"en":{"title":"Upbit vs. Binance Price Structure — USD/KRW FX \u0026 Exchange Liquidity","description":"Compare Upbit KRW and Binance USDT across base currencies, order-book depth, slippage, and USD/KRW FX linkage—plus the all-in KRW execution formula and split-order tactics.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration comparing Upbit KRW spot books and Binance global USDT liquidity bridged by USD/KRW FX"},"ja":{"title":"Upbit vs Binance 価格構造 — USD/KRW為替と取引所流動性の違い","description":"韓国最大級のKRW取引所Upbitと世界最大のUSDT流動性ハブBinanceの基軸通貨・板の厚み・スリッページ・為替連動構造を比較し、実質取得単価の計算式と分割指値戦略を解説します。","categoryLabel":"指標・心理","heroAlt":"Upbit KRW現物市場とBinanceグローバルUSDT市場の板流動性および為替ブリッジを比較したSatsPulse代表イラスト"},"zh":{"title":"Upbit vs Binance 价格结构 — 韩元汇率与交易所流动性差异解析","description":"深度拆解韩国最大韩元交易所 Upbit 与全球最大流动性枢纽 Binance 在计价货币、盘口深度、滑点与 USD/KRW 汇率联动上的结构差异，并提供实际买入成本公式与分批限价策略。","categoryLabel":"指标与情绪","heroAlt":"对比 Upbit KRW 现货盘口与 Binance 全球 USDT 流动性及汇率桥梁结构的 SatsPulse 代表插画"}}},{"id":"08","slug":"btc-dominance-rotation","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":7,"heroImage":"/assets/guides/guide-08-btc-dominance.webp","thumbImage":"/assets/guides/thumbs/guide-08-btc-dominance.webp","i18n":{"ko":{"title":"비트코인 도미넌스(BTC.D)와 알트코인 자금 순환(로테이션) 해석법","description":"BTC.D = (BTC 시총 ÷ 전체 크립토 시총) × 100 공식부터 도미넌스 4단계 구간, 자금 순환 4국면, BTC 가격 × BTC.D 4분면 시나리오 매트릭스, 스테이블코인 시총 왜곡 함정과 포트폴리오 리밸런싱 원칙까지 정리합니다.","categoryLabel":"지표·심리","heroAlt":"비트코인 도미넌스(BTC.D) 게이지와 비트코인에서 대형·중소형 알트코인으로 이어지는 자금 순환 경로를 시각화한 SatsPulse 대표 일러스트"},"en":{"title":"Bitcoin Dominance (BTC.D) \u0026 Altcoin Capital Rotation Explained","description":"Master the BTC.D formula, 4 dominance zones, the 4-phase capital rotation cycle, the BTC price × BTC.D 4-quadrant matrix, stablecoin denominator traps, and disciplined portfolio rebalancing.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration of Bitcoin Dominance gauge and capital rotation flow from BTC into large and small altcoins"},"ja":{"title":"ビットコインドミナンス(BTC.D)とアルトコイン資金循環の読み方","description":"BTC.D計算式から4段階の市場レンジ、資金ローテーション4局面、BTC価格×BTC.Dの4象限マトリクス、ステーブルコイン時価総額による錯覚とリバランス原則まで体系的に解説します。","categoryLabel":"指標・心理","heroAlt":"ビットコインドミナンスのゲージとBTCから大型・中小型アルトコインへの資金循環を描いたSatsPulse代表イラスト"},"zh":{"title":"比特币市占率(BTC.D)与山寨币资金轮动(Rotation)解读指南","description":"从 BTC.D 计算公式出发，系统拆解 4 阶段市占率区间、资金轮动 4 阶段、BTC 价格×BTC.D 四象限矩阵、稳定币市值分母陷阱及投资组合再平衡纪律。","categoryLabel":"指标与情绪","heroAlt":"展示比特币市占率(BTC.D)仪表盘及资金从 BTC 向大盘与中小盘山寨币轮动路径的 SatsPulse 插画"}}},{"id":"09","slug":"us-spot-bitcoin-etf-flows","category":"valuation","pillClass":"pill-blue","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":8,"heroImage":"/assets/guides/guide-09-spot-bitcoin-etf.webp","thumbImage":"/assets/guides/thumbs/guide-09-spot-bitcoin-etf.webp","i18n":{"ko":{"title":"미국 비트코인 현물 ETF 자금 흐름(IBIT·FBTC)과 기관 수급 읽는 법","description":"일일 신규 채굴량 450 BTC 대비 현물 ETF 수급 흡수 배수 공식부터 지정참가회사(AP) 현금 설정·수탁 매수 메커니즘, IBIT·FBTC·BITB·ARKB·GBTC 5대 ETF 비교표, 가격 시차와 베이시스 트레이드 착시 주의점까지 정리합니다.","categoryLabel":"밸류에이션","heroAlt":"미국 비트코인 현물 ETF(IBIT·FBTC)의 지정참가회사(AP)·수탁사 자금 흐름과 일일 신규 채굴량 흡수 배수를 시각화한 SatsPulse 대표 일러스트"},"en":{"title":"US Spot Bitcoin ETF Flows (IBIT, FBTC) \u0026 Institutional Demand Guide","description":"Learn how US Spot Bitcoin ETF net inflows absorb multiples of the 450 BTC daily mining supply, how AP cash creation and custody work, compare IBIT/FBTC/BITB/ARKB/GBTC, and avoid data-lag and basis-trade illusions.","categoryLabel":"Valuation","heroAlt":"SatsPulse illustration of US Spot Bitcoin ETF institutional inflows (IBIT, FBTC) vs. daily 450 BTC mining supply"},"ja":{"title":"米国ビットコイン現物ETF資金フロー(IBIT・FBTC)と機関需給の読み方","description":"日次新規採掘量450 BTCに対する現物ETF吸収倍率の計算式、指定参加者(AP)・現金設定・カストディ保管の4段階、IBIT・FBTC等5大ETF比較、データ時差とベーシストレードの注意点まで解説します。","categoryLabel":"バリュエーション","heroAlt":"米国ビットコイン現物ETF（IBIT・FBTC）の機関資金流入と日次450 BTC採掘量の吸収倍率を描いたSatsPulse代表イラスト"},"zh":{"title":"美国比特币现货 ETF 资金流向(IBIT·FBTC)与机构供需解读","description":"从日均 450 BTC 新增产出与现货 ETF 吸收倍数公式出发，拆解授权参与者(AP)现金申购与托管机制、IBIT/FBTC/BITB/ARKB/GBTC 五大 ETF 对比、数据滞后及基差套利误判警示。","categoryLabel":"估值分析","heroAlt":"展示美国比特币现货 ETF（IBIT、FBTC）机构资金流入与日均 450 BTC 挖矿产出吸收倍数的 SatsPulse 插画"}}},{"id":"10","slug":"bitcoin-onchain-metrics-intro","category":"indicator","pillClass":"pill-orange","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":8,"heroImage":"/assets/guides/guide-10-onchain-metrics.webp","thumbImage":"/assets/guides/thumbs/guide-10-onchain-metrics.webp","i18n":{"ko":{"title":"비트코인 온체인 핵심 지표(MVRV · NUPL · 거래소 보유량) 실전 입문","description":"실현 시가총액(Realized Cap) 원리를 바탕으로 MVRV·NUPL·거래소 보유량 3대 온체인 지표의 공식, 구간별 밸류에이션 게이지, 조합 판독법, 현물 ETF 수탁 지갑 오독 방지법과 장기 분할 매수·익절 체크리스트까지 정리합니다.","categoryLabel":"지표·심리","heroAlt":"비트코인 블록체인 원장 데이터에서 MVRV·NUPL 밸류에이션과 거래소 보유량 흐름을 시각화한 SatsPulse 온체인 지표 대표 일러스트"},"en":{"title":"Bitcoin On-Chain Core Metrics (MVRV · NUPL · Exchange Reserve) Intro","description":"Learn how Realized Cap powers MVRV and NUPL valuation gauges, how to combine them with Exchange Reserves, how to avoid ETF custodian wallet misreads, and how to build a cycle-aware DCA checklist.","categoryLabel":"Indicators \u0026 Sentiment","heroAlt":"SatsPulse illustration visualizing Bitcoin on-chain UTXO data, MVRV and NUPL valuation bands, and exchange reserve flows"},"ja":{"title":"ビットコイン・オンチェーン指標(MVRV・NUPL・取引所残高)実践入門","description":"実現時価総額(Realized Cap)の原理からMVRV・NUPL・取引所残高の計算式、過熱/割安ゲージ、3指標の組み合わせ判読法、現物ETFカストディ移動の誤読防止と長期積立チェックリストまで解説します。","categoryLabel":"指標・心理","heroAlt":"ビットコインのオンチェーンUTXOデータからMVRV・NUPLバリュエーションと取引所残高の流れを可視化したSatsPulse代表イラスト"},"zh":{"title":"比特币链上核心指标(MVRV · NUPL · 交易所余额)实战入门","description":"从已实现市值(Realized Cap)原理出发，系统讲解 MVRV、NUPL 与交易所余额三大链上指标公式、估值仪表盘、组合判读法、现货 ETF 托管地址误读防范及长期定投止盈清单。","categoryLabel":"指标与情绪","heroAlt":"展示比特币链上 UTXO 数据、MVRV 与 NUPL 估值区间及交易所余额流向的 SatsPulse 代表插画"}}},{"id":"11","slug":"bitcoin-self-custody-guide","category":"security","pillClass":"pill-gray","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":9,"heroImage":"/assets/guides/guide-11-self-custody.webp","thumbImage":"/assets/guides/thumbs/guide-11-self-custody.webp","i18n":{"ko":{"title":"비트코인 셀프 커스터디(개인 지갑) vs 거래소 보관 — 시드 구문·하드웨어 월렛 보안 원칙","description":"BIP-39 니모닉과 BIP-32/84 키 파생 구조부터 거래소·핫월렛·하드웨어 콜드월렛·멀티시그 4단계 보안 계층, 금속 시드 백업·패스프레이즈·소액 테스트 출금·피싱 차단 수칙, 트래블룰과 상속 설계까지 실전 중심으로 정리합니다.","categoryLabel":"보안·실전","heroAlt":"거래소 수탁 보관과 개인 하드웨어 월렛·금속 시드 백업 기반 셀프 커스터디 보안 계층을 대비해 시각화한 SatsPulse 가이드 일러스트"},"en":{"title":"Bitcoin Self-Custody vs. Exchange Storage — Seed Phrases \u0026 Hardware Wallet Security","description":"Master BIP-39/32/84 HD key derivation, the four-tier custody ladder (Exchange, Hot Wallet, Hardware Cold Wallet, Multisig), steel seed backups, passphrases, anti-phishing rules, and inheritance planning.","categoryLabel":"Security \u0026 Practice","heroAlt":"SatsPulse illustration contrasting centralized exchange custody with hardware wallet and steel seed self-custody security tiers"},"ja":{"title":"ビットコインのセルフカストディ(自己保管) vs 取引所保管 — シードフレーズ・ハードウェアウォレット保安原則","description":"BIP-39/32/84のHD鍵派生構造から取引所・ホット・ハードウェア・マルチシグの4段階セキュリティ階層、金属シードバックアップ・パスフレーズ・フィッシング対策・相続設計まで実践解説。","categoryLabel":"セキュリティ・実践","heroAlt":"取引所保管とハードウェアウォレット・金属シードによるセルフカストディのセキュリティ階層を比較したSatsPulseイラスト"},"zh":{"title":"比特币自托管(个人钱包) vs 交易所托管 — 助记词与硬件钱包安全原则","description":"系统解析 BIP-39/32/84 HD 密钥派生原理、交易所/热钱包/硬件冷钱包/多签四级安全架构、金属助记词备份、Passphrase 隐藏钱包、防钓鱼规范及家族继承规划。","categoryLabel":"安全与实务","heroAlt":"对比中心化交易所托管与硬件钱包、金属助记词自托管四级安全架构的 SatsPulse 指南插图"}}},{"id":"12","slug":"crypto-trading-sessions-cme-gap","category":"security","pillClass":"pill-gray","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":8,"heroImage":"/assets/guides/guide-12-global-sessions-cme.webp","thumbImage":"/assets/guides/thumbs/guide-12-global-sessions-cme.webp","i18n":{"ko":{"title":"24시간 글로벌 크립토 세션별 변동성 특징 — 아시아·유럽·미국 장 \u0026 CME 갭 실전 해석","description":"아시아(09:00)·유럽(16:00)·미국/뉴욕(22:30 KST)·주말 얇은 호가창 4단계 릴레이 구조부터 글로벌 24시간 거래량 비중 분포, CPI·FOMC·ETF 결제 시간대 슬리피지 특징, CME 선물 주말 갭 발생 원리와 \"갭 메우기\" 통계의 함정까지 실전 중심으로 정리합니다.","categoryLabel":"보안·실전","heroAlt":"아시아·유럽·미국 24시간 글로벌 크립토 거래 세션 릴레이와 주말 CME 선물 갭 구조를 시각화한 SatsPulse 가이드 일러스트"},"en":{"title":"24/7 Global Crypto Trading Sessions \u0026 CME Gap Practical Guide","description":"Understand the Asia, Europe, US/New York, and thin weekend liquidity relay, 24-hour session volume share, CPI/FOMC/ETF settlement slippage, and the statistical reality behind CME Bitcoin futures weekend gaps.","categoryLabel":"Security \u0026 Practice","heroAlt":"SatsPulse illustration mapping 24-hour Asia, Europe, and US crypto trading sessions alongside weekend CME futures gap formation"},"ja":{"title":"24時間グローバル暗号資産セッション別ボラティリティ特徴 — アジア・欧州・米国時間とCMEギャップ実践解説","description":"アジア(09:00)・欧州(16:00)・米国(22:30 JST/KST)・週末の薄い板の4段階リレー構造、24時間取引量比率、CPI/FOMC/ETF決済時のスリッページ、CME先物週末ギャップの仕組みと「窓埋め」統計の罠を実践解説。","categoryLabel":"セキュリティ・実践","heroAlt":"アジア・欧州・米国の24時間暗号資産セッションリレーと週末CME先物ギャップを可視化したSatsPulseイラスト"},"zh":{"title":"24小时全球加密交易时段波动特征 — 亚欧美盘接力与 CME 缺口实战解读","description":"深度解析亚盘、欧盘、美盘与周末薄盘四阶段流动性接力、全球 24 小时成交量占比分布、CPI/FOMC/ETF 结算滑点特征，以及 CME 比特币期货周末缺口形成机理与“必补缺口”统计陷阱。","categoryLabel":"安全与实务","heroAlt":"展示亚欧美 24 小时全球加密交易时段接力与周末 CME 期货缺口结构的 SatsPulse 指南插图"}}},{"id":"13","slug":"bitcoin-mempool-utxo-fees","category":"security","pillClass":"pill-gray","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":9,"heroImage":"/assets/guides/guide-13-mempool-utxo-fees.webp","thumbImage":"/assets/guides/thumbs/guide-13-mempool-utxo-fees.webp","i18n":{"ko":{"title":"비트코인 온체인 수수료(sat/vB)·멤풀·UTXO 통합 관리 실전 가이드","description":"비트코인 온체인 수수료 공식(vB × sat/vB)과 멤풀 경매 원리, Legacy·SegWit·Taproot 주소 형식별 입력 크기 절감률, UTXO 개수×수수료율 비용 매트릭스, 더스트(Dust) 예방·RBF/CPFP 긴급 처리·주말 저혼잡 UTXO 통합 3원칙까지 실전 중심으로 정리합니다.","categoryLabel":"보안·실전","heroAlt":"비트코인 멤풀 대기열, 블록 수수료 경매 및 여러 소액 UTXO를 저수수료 시점에 하나로 통합하는 과정을 시각화한 SatsPulse 가이드 일러스트"},"en":{"title":"Bitcoin On-Chain Fees (sat/vB), Mempool \u0026 UTXO Consolidation Guide","description":"Learn the Bitcoin fee formula (vB × sat/vB), mempool block space auctions, Native SegWit vs. Taproot vByte savings, the UTXO count × fee-rate cost matrix, dust prevention, RBF/CPFP fee bumping, and weekend UTXO consolidation best practices.","categoryLabel":"Security \u0026 Practice","heroAlt":"SatsPulse illustration explaining Bitcoin mempool fee auctions and consolidating fragmented UTXOs during low-fee windows"},"ja":{"title":"ビットコインオンチェーン手数料(sat/vB)・メンプール・UTXO統合管理実践ガイド","description":"手数料公式(vB×sat/vB)とメンプール競売、Legacy/SegWit/Taprootの入力サイズ削減率、UTXO数×手数料率コストマトリクス、ダスト防止・RBF/CPFP対処・週末低混雑統合3原則を実践解説。","categoryLabel":"セキュリティ・実践","heroAlt":"ビットコインのメンプール待機列と低手数料帯でのUTXO統合プロセスを図解したSatsPulseイラスト"},"zh":{"title":"比特币链上手续费(sat/vB)、内存池与 UTXO 合并管理实战指南","description":"系统讲解比特币链上手续费公式(vB × sat/vB)、内存池区块空间竞价、Legacy/SegWit/Taproot 地址输入体积节省率、UTXO 数量×费率成本矩阵，以及防粉尘(Dust)、RBF/CPFP 加速与周末低拥堵合并三原则。","categoryLabel":"安全与实务","heroAlt":"演示比特币内存池排队竞价及在低费率时段将零散 UTXO 合并为单一输出的 SatsPulse 指南插图"}}},{"id":"14","slug":"macro-liquidity-m2-dxy-bitcoin","category":"macro","pillClass":"pill-blue","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":9,"heroImage":"/assets/guides/guide-14-macro-liquidity-m2.webp","thumbImage":"/assets/guides/thumbs/guide-14-macro-liquidity-m2.webp","i18n":{"ko":{"title":"미 연준 금리·글로벌 유동성(M2)·달러 인덱스(DXY)와 비트코인 상관관계","description":"실질 금리 공식(명목 10년물 − 기대 인플레이션)부터 연준 QT/QE·글로벌 M2 유동성·DXY가 약 8~12주 시차를 두고 비트코인에 전이되는 경로, 거시 국면별 자산군(BTC·금·나스닥·미국채·현금) 민감도 비교, 4대 거시 지표 매트릭스와 CPI/FOMC 단기 노이즈 구분법까지 심층 정리합니다.","categoryLabel":"거시경제","heroAlt":"미 연준 금리, 글로벌 M2 통화 유동성, 달러 인덱스(DXY)와 비트코인 가격의 시차 전이 경로를 시각화한 SatsPulse 거시경제 가이드 일러스트"},"en":{"title":"Fed Rates, Global Liquidity (M2), DXY \u0026 Bitcoin Correlation Explained","description":"Understand the Real Yield formula (10Y Nominal − 10Y BEI), how Fed QT/QE, Global M2, and DXY transmit to Bitcoin with an ~8–12 week lag, cross-asset liquidity sensitivity, and how to separate CPI/FOMC noise from macro liquidity trends.","categoryLabel":"Macroeconomics","heroAlt":"SatsPulse macro guide illustration showing the transmission path from Fed rates, Global M2 liquidity, and DXY to Bitcoin"},"ja":{"title":"米FRB金利・グローバル流動性(M2)・ドル指数(DXY)とビットコインの相関関係","description":"実質金利公式(名目10年債−期待インフレ)からFRBのQT/QE・グローバルM2・DXYが約8〜12週遅れでビットコインへ波及する経路、資産別感応度、4大指標マトリクスとCPI/FOMC短期ノイズの見分け方を解説。","categoryLabel":"マクロ経済","heroAlt":"米FRB金利・グローバルM2流動性・ドル指数(DXY)からビットコインへの波及経路を図解したSatsPulseイラスト"},"zh":{"title":"美联储利率、全球流动性(M2)、美元指数(DXY)与比特币相关性解析","description":"从实际利率公式(名义10年期美债 − 预期通胀)出发，解析美联储 QT/QE、全球 M2 与 DXY 经约 8~12 周传导至比特币的路径、大类资产流动性敏感度对比、四大宏观指标矩阵，以及区分 CPI/FOMC 短期噪音与中长期趋势的方法。","categoryLabel":"宏观经济","heroAlt":"展示美联储利率、全球 M2 流动性与美元指数(DXY)向比特币传导路径的 SatsPulse 宏观指南插图"}}},{"id":"15","slug":"bitcoin-mdd-risk-rebalancing","category":"strategy","pillClass":"pill-green","publishedAt":"2026-12-29","updatedAt":"2026-12-29","readMinutes":9,"heroImage":"/assets/guides/guide-15-mdd-risk-rebalancing.webp","thumbImage":"/assets/guides/thumbs/guide-15-mdd-risk-rebalancing.webp","i18n":{"ko":{"title":"비트코인 역대 사이클 최대 낙폭(MDD)과 장기 보유자 리스크 관리·리밸런싱 전략","description":"최대 낙폭(MDD)과 손실 비대칭성 원금 회복 공식부터 2011~현재 역대 사이클 MDD 완화 추이, 하락폭별 원금 회복 필요 수익률표, 포트폴리오 BTC 비중별(5%·10%·20%·50%) 정기형 vs 밴드형 리밸런싱 방어 효과, 레버리지 청산 리스크와 현금 비중 운용 원칙까지 실전 중심으로 정리합니다.","categoryLabel":"단위·전략","heroAlt":"비트코인 역대 사이클 최대 낙폭(MDD) 완화 추이와 손실 비대칭성 극복을 위한 포트폴리오 리밸런싱 루프를 시각화한 SatsPulse 가이드 일러스트"},"en":{"title":"Bitcoin Historical Cycle MDD, Risk Management \u0026 Portfolio Rebalancing Strategy","description":"Master Maximum Drawdown (MDD) and loss asymmetry math, Bitcoin cycle drawdown compression from 2011 to today, calendar vs. threshold rebalancing across 5%–50% BTC allocations, and why avoiding leverage preserves long-term compounding.","categoryLabel":"Units \u0026 Strategy","heroAlt":"SatsPulse strategy guide illustrating Bitcoin historical cycle MDD moderation and a disciplined four-step rebalancing loop"},"ja":{"title":"ビットコイン歴代サイクル最大ドローダウン(MDD)と長期保有者のリスク管理・リバランス戦略","description":"最大ドローダウン(MDD)と損失非対称性の元本回復公式、2011年〜現在のMDD緩和推移、BTC比率別(5%・10%・20%・50%)の定期型vsバンド型リバランス比較、レバレッジ清算回避と現金余力原則を徹底解説。","categoryLabel":"単位・戦略","heroAlt":"ビットコイン歴代サイクル最大ドローダウン(MDD)緩和推移とポートフォリオリバランス循環を図解したSatsPulseイラスト"},"zh":{"title":"比特币历代周期最大回撤(MDD)与长期持有者风控、再平衡策略","description":"深入解析最大回撤(MDD)与亏损不对称回本公式、2011年至今历代周期 MDD 缓和趋势、不同 BTC 仓位(5%/10%/20%/50%)的定期 vs 阈值再平衡防御对比，以及杜绝杠杆强平与现金缓冲管理原则。","categoryLabel":"单位与策略","heroAlt":"展示比特币历代周期最大回撤(MDD)缓和趋势与四步投资组合再平衡闭环的 SatsPulse 指南插图"}}}]};
 
     function gdEsc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
@@ -994,49 +1246,6 @@
       if (!Number.isFinite(v)) return min;
       return Math.max(min, Math.min(max, v));
     }
-
-    function gdGetTheme() {
-      const attr = document.documentElement.getAttribute('data-theme');
-      if (attr === 'light' || attr === 'dark') return attr;
-      try {
-        return localStorage.getItem('sp_theme') === 'light' ? 'light' : 'dark';
-      } catch (e) {
-        return 'light';
-      }
-    }
-
-    function syncGuideThemeImages() {
-      const isLight = gdGetTheme() === 'light';
-      document.querySelectorAll('.gd-theme-img').forEach((img) => {
-        const target = isLight
-          ? (img.getAttribute('data-src-light') || img.getAttribute('data-src-dark'))
-          : (img.getAttribute('data-src-dark') || img.getAttribute('data-src-light'));
-        if (target && img.getAttribute('src') !== target) {
-          img.setAttribute('src', target);
-        }
-      });
-    }
-
-    (function bindGuideThemeSync() {
-      syncGuideThemeImages();
-      if (typeof MutationObserver !== 'undefined') {
-        const obs = new MutationObserver((muts) => {
-          for (let i = 0; i < muts.length; i++) {
-            if (muts[i].attributeName === 'data-theme') {
-              syncGuideThemeImages();
-              break;
-            }
-          }
-        });
-        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      }
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-          setTimeout(syncGuideThemeImages, 0);
-        });
-      }
-    })();
 
     function gdRenderDiagram(diagram) {
       if (!diagram || !diagram.type) return '';
@@ -1159,15 +1368,13 @@
           grid.innerHTML = '<div class="gd-empty">' + gdEsc(ui.emptyFilter || '') + '</div>';
           return;
         }
-        const isLight = gdGetTheme() === 'light';
-        grid.innerHTML = items.map((g) => {
+        grid.innerHTML = items.map((g, idx) => {
           const loc = (g.i18n && (g.i18n[lang] || g.i18n.ko)) || {};
           const readText = (ui.readMinTpl || '{m} min').replace('{m}', String(g.readMinutes || 5));
-          const darkSrc = g.heroImage;
-          const lightSrc = g.heroImageLight || g.heroImage;
-          const activeSrc = isLight ? lightSrc : darkSrc;
+          const thumbSrc = g.thumbImage || g.heroImage;
+          const loadAttr = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
           return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/">'
-            + '<div class="gd-hub-thumb"><img class="gd-theme-img" src="' + gdEsc(activeSrc) + '" data-src-dark="' + gdEsc(darkSrc) + '" data-src-light="' + gdEsc(lightSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
+            + '<div class="gd-hub-thumb"><img src="' + gdEsc(thumbSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="800" height="450" ' + loadAttr + ' decoding="async" /></div>'
             + '<div class="gd-hub-body"><div>'
             + '<div class="gd-hub-meta"><span class="pill ' + gdEsc(g.pillClass || 'pill-orange') + '">' + gdEsc(loc.categoryLabel || '') + '</span>'
             + '<span class="gd-hub-read">' + gdEsc(readText) + '</span></div>'
@@ -1178,7 +1385,6 @@
             + '<span class="gd-card-cta">' + gdEsc(ui.readCta || '읽기 →') + '</span>'
             + '</div></div></a>';
         }).join('');
-        syncGuideThemeImages();
       }
 
       function applyGuideHubLang(lang) {
@@ -1203,6 +1409,42 @@
       });
       applyGuideHubLang(curLang);
     } else if (GD_PAYLOAD.mode === 'article') {
+      let tocObserver = null;
+
+      function setActiveTocLink(id) {
+        if (!id) return;
+        document.querySelectorAll('#gd-aside-toc-list .gd-aside-link').forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('data-toc-id') === id);
+        });
+      }
+
+      function initTocObserver() {
+        if (tocObserver) {
+          tocObserver.disconnect();
+          tocObserver = null;
+        }
+        if (typeof IntersectionObserver === 'undefined') return;
+        const targets = [];
+        document.querySelectorAll('#gd-sections > section[id], #faq').forEach((el) => {
+          if (el.id && el.id !== 'gd-simulator') targets.push(el);
+        });
+        if (!targets.length) return;
+        tocObserver = new IntersectionObserver((entries) => {
+          let best = null;
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              if (!best || entries[i].boundingClientRect.top < best.boundingClientRect.top) {
+                best = entries[i];
+              }
+            }
+          }
+          if (best && best.target && best.target.id) {
+            setActiveTocLink(best.target.id);
+          }
+        }, { rootMargin: '-88px 0px -55% 0px', threshold: 0.05 });
+        targets.forEach((el) => tocObserver.observe(el));
+      }
+
       function applyGuideArticleLang(lang) {
         const i18nMap = GD_PAYLOAD.i18n || {};
         if (!i18nMap[lang]) lang = 'ko';
@@ -1252,6 +1494,15 @@
           )).join('');
         }
 
+        const asideToc = document.getElementById('gd-aside-toc-list');
+        if (asideToc && Array.isArray(loc.sections)) {
+          asideToc.innerHTML = loc.sections.map((s, idx) => (
+            '<li><a class="gd-aside-link' + (idx === 0 ? ' active' : '') + '" href="#' + gdEsc(s.id) + '" data-toc-id="' + gdEsc(s.id) + '">' + gdEsc(s.heading) + '</a></li>'
+          )).join('') + (Array.isArray(loc.faqs) && loc.faqs.length
+            ? '<li><a class="gd-aside-link" href="#faq" data-toc-id="faq">' + gdEsc(ui.faqH || 'FAQ') + '</a></li>'
+            : '');
+        }
+
         if (loc.formula) {
           setText('gd-formula-label', loc.formula.label);
           setText('gd-formula-expr', loc.formula.expr);
@@ -1262,9 +1513,10 @@
           }
         }
 
+        const simCfg = GD_PAYLOAD.simulator || null;
         const secWrap = document.getElementById('gd-sections');
         if (secWrap && Array.isArray(loc.sections)) {
-          secWrap.innerHTML = loc.sections.map((sec) => {
+          secWrap.innerHTML = loc.sections.map((sec, idx) => {
             const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdEsc(p) + '</p>').join('');
             const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
               ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('') + '</ul>'
@@ -1274,7 +1526,7 @@
               tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
                 + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
                 + '</tr></thead><tbody>'
-                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
+                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td' + (String(c).indexOf('\n') !== -1 ? ' class="is-preline"' : '') + '>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
                 + '</tbody></table></div>'
                 + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
             }
@@ -1284,15 +1536,25 @@
                 + '<div class="gd-callout-title">' + gdEsc(sec.callout.title) + '</div>'
                 + '<p>' + gdEsc(sec.callout.body) + '</p></div>'
               : '';
-            return '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
+            const secHtml = '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
               + '<h2>' + gdEsc(sec.heading) + '</h2>' + pHtml + bHtml + tHtml + dHtml + cHtml + '</section>';
+            const simHtml = simCfg && simCfg.id && simCfg.afterSectionIndex === idx
+              ? '<section class="card gd-section gd-sim-card" id="gd-simulator" data-sim-id="' + gdEsc(simCfg.id) + '" style="scroll-margin-top:84px;"></section>'
+              : '';
+            return secHtml + simHtml;
           }).join('');
+        }
+
+        if (simCfg && simCfg.id && window.SatsPulseGuideSims && typeof window.SatsPulseGuideSims.mountAll === 'function') {
+          window.SatsPulseGuideSims.mountAll(lang);
         }
 
         if (loc.cta) {
           setText('gd-cta-title', loc.cta.title);
           setText('gd-cta-desc', loc.cta.desc);
           setText('gd-cta-btn', loc.cta.btnLabel);
+          setText('gd-aside-cta-title', loc.cta.title);
+          setText('gd-aside-cta-btn', loc.cta.btnLabel);
         }
 
         const faqWrap = document.getElementById('gd-faq-list');
@@ -1315,6 +1577,8 @@
             + '<span class="kp-link-arrow" aria-hidden="true">→</span></a>'
           )).join('');
         }
+
+        initTocObserver();
       }
 
       document.querySelectorAll('.lang-btn').forEach((b) => {

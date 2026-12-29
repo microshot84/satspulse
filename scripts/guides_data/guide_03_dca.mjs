@@ -9,7 +9,6 @@ export const guide03Dca = {
   updatedAt: '2026-12-29',
   readMinutes: 7,
   heroImage: '/assets/guides/guide-03-dca.webp',
-  heroImageLight: '/assets/guides/guide-03-dca-light.webp',
   relatedTool: { href: '/tools/dca/' },
   i18n: {
     ko: {

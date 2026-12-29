@@ -9,7 +9,6 @@ export const guide12GlobalSessionsCme = {
   updatedAt: '2026-12-29',
   readMinutes: 8,
   heroImage: '/assets/guides/guide-12-global-sessions-cme.webp',
-  heroImageLight: '/assets/guides/guide-12-global-sessions-cme-light.webp',
   relatedTool: { href: '/kimchi-premium/' },
   i18n: {
     ko: {

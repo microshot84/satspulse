@@ -31,6 +31,44 @@ function clamp(n, min, max) {
   return Math.max(min, Math.min(max, v));
 }
 
+function toThumbPath(heroImage) {
+  const base = path.posix.basename(String(heroImage || ''));
+  return base ? `/assets/guides/thumbs/${base}` : String(heroImage || '');
+}
+
+const SIM_SSR_META = {
+  'sim-fear-greed': {
+    badge: '공식 시뮬레이터',
+    title: '공포·탐욕 역발상 분할 진단기',
+    sub: '지수 구간에 따른 역발상 분할 적립 배수와 조정 적립액을 즉시 시뮬레이션합니다.',
+  },
+  'sim-halving': {
+    badge: '공식 시뮬레이터',
+    title: '반감기 공급 충격 & 연간 발행 인플레이션 시뮬레이터',
+    sub: '반감기 시대별 블록 보상·일일 채굴 규모·연간 인플레이션율(vs 금 ~1.7%)을 비교합니다.',
+  },
+  'sim-exchange-cost': {
+    badge: '공식 시뮬레이터',
+    title: '업비트 vs 바이낸스 실질 매수 단가·괴리 계산기',
+    sub: '글로벌 시세·환율·김치프리미엄·매수 금액에 따른 수수료·슬리피지 반영 실질 단가와 확보 Sats 차이를 계산합니다.',
+  },
+  'sim-btc-dominance': {
+    badge: '공식 시뮬레이터',
+    title: 'BTC.D 자금 순환 국면 시뮬레이터',
+    sub: 'BTC 가격 추세·도미넌스·스테이블코인(8.5%) 보정 여부에 따른 크립토 자금 로테이션 국면을 진단합니다.',
+  },
+  'sim-etf-flows': {
+    badge: '공식 시뮬레이터',
+    title: '미국 현물 ETF 기관 수급 흡수 배수 시뮬레이터',
+    sub: '일일 ETF 순유입·BTC 시세·CME 베이시스 트레이드 헤지 비중을 반영해 일일 신규 채굴량(450 BTC) 대비 실질 흡수 배수를 산출합니다.',
+  },
+  'sim-onchain-mvrv': {
+    badge: '공식 시뮬레이터',
+    title: '온체인 MVRV · NUPL · 거래소 유출입 시뮬레이터',
+    sub: '현물 시세와 실현 가격(Realized Price), 30일 거래소 순유출입 및 ETF 수탁 지갑 보정을 결합해 밸류에이션 국면을 판독합니다.',
+  },
+};
+
 export const GUIDE_UI_DICT = {
   ko: {
     hubCrumb: '가이드',
@@ -248,9 +286,24 @@ export function renderDiagramHtml(diagram, esc = defaultEsc) {
   return `<div class="gd-diagram-box">${headHtml}${inner}${capHtml}</div>`;
 }
 
-function loadClientScript(payload, safeJsonForScript) {
+function renderSimulatorSsrHtml(simCfg, esc = defaultEsc) {
+  if (!simCfg || !simCfg.id) return '';
+  const meta = SIM_SSR_META[simCfg.id] || { badge: '공식 시뮬레이터', title: '인터랙티브 시뮬레이터', sub: '' };
+  return `<section class="card gd-section gd-sim-card" id="gd-simulator" data-sim-id="${esc(simCfg.id)}" style="scroll-margin-top:84px;">
+      <div class="gd-sim-head">
+        <span class="pill pill-orange">${esc(meta.badge)}</span>
+        <h2 class="gd-sim-title">${esc(meta.title)}</h2>
+        <p class="gd-sim-sub">${esc(meta.sub)}</p>
+      </div>
+    </section>`;
+}
+
+function loadClientScript(payload, safeJsonForScript, includeSimulators = false) {
   const tpl = fs.readFileSync(path.join(HERE, 'guides_client.js'), 'utf8');
-  return tpl.replace('__GUIDES_PAYLOAD__', () => safeJsonForScript(payload));
+  const clientCode = tpl.replace('__GUIDES_PAYLOAD__', () => safeJsonForScript(payload));
+  if (!includeSimulators) return clientCode;
+  const simCode = fs.readFileSync(path.join(HERE, 'guides_simulators.js'), 'utf8');
+  return `${simCode}\n${clientCode}`;
 }
 
 export function renderGuidesHubPage(guides, opts = {}) {
@@ -279,15 +332,16 @@ export function renderGuidesHubPage(guides, opts = {}) {
   }).join('');
 
   const cardsHtml = list.length
-    ? list.map((g) => {
+    ? list.map((g, idx) => {
       const loc = g.i18n?.ko || {};
       const catMeta = GUIDE_CATEGORIES[g.category] || { pillClass: 'pill-orange' };
       const readText = ko.readMinTpl.replace('{m}', String(g.readMinutes || 5));
-      const lightImg = g.heroImageLight || g.heroImage;
+      const thumbImg = toThumbPath(g.heroImage);
+      const loadingAttr = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
       return `
         <a class="gd-hub-card" href="/guides/${esc(g.slug)}/">
           <div class="gd-hub-thumb">
-            <img class="gd-theme-img" src="${esc(g.heroImage)}" data-src-dark="${esc(g.heroImage)}" data-src-light="${esc(lightImg)}" alt="${esc(loc.heroAlt || loc.title || '')}" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="${esc(thumbImg)}" alt="${esc(loc.heroAlt || loc.title || '')}" width="800" height="450" ${loadingAttr} decoding="async" />
           </div>
           <div class="gd-hub-body">
             <div>
@@ -317,7 +371,6 @@ export function renderGuidesHubPage(guides, opts = {}) {
     </div>
 
     <div class="gd-hub-grid" id="gd-hub-grid">${cardsHtml}</div>
-    <script>(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t==='light'||(!t&&localStorage.getItem('sp_theme')==='light')){var imgs=document.querySelectorAll('#gd-hub-grid .gd-theme-img');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('data-src-light');if(s)imgs[i].setAttribute('src',s);}}}catch(e){}})();</script>
 
     <section class="card gd-section" id="guide-tools">
       <h2 data-gd-ui="toolsSecH">${esc(ko.toolsSecH)}</h2>
@@ -386,7 +439,7 @@ export function renderGuidesHubPage(guides, opts = {}) {
       updatedAt: g.updatedAt,
       readMinutes: g.readMinutes,
       heroImage: g.heroImage,
-      heroImageLight: g.heroImageLight || g.heroImage,
+      thumbImage: toThumbPath(g.heroImage),
       i18n: compactI18n,
     };
   });
@@ -396,7 +449,7 @@ export function renderGuidesHubPage(guides, opts = {}) {
     ui: GUIDE_UI_DICT,
     filters: GUIDE_HUB_FILTERS,
     guides: compactGuides,
-  }, safeJsonForScript);
+  }, safeJsonForScript, false);
 
   const html = renderShell({
     title: ko.pageTitle,
@@ -439,6 +492,7 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
   const ogImage = `${SITE_URL}${guide.heroImage}`;
   const pageTitle = `${ko.title} | SatsPulse`;
   const readText = uiKo.readMinTpl.replace('{m}', String(guide.readMinutes || 5));
+  const simCfg = guide.simulator && guide.simulator.id ? guide.simulator : null;
 
   const summaryHtml = Array.isArray(ko.summaryBullets) && ko.summaryBullets.length
     ? `<div class="gd-summary">
@@ -447,11 +501,29 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
       </div>`
     : '';
 
-  const tocHtml = Array.isArray(ko.sections) && ko.sections.length
-    ? `<nav class="gd-toc" aria-label="Table of Contents">
+  const inlineTocHtml = Array.isArray(ko.sections) && ko.sections.length
+    ? `<nav class="gd-toc gd-toc-inline" aria-label="Table of Contents">
         <div class="gd-toc-title" data-gd-ui="tocTitle">${esc(uiKo.tocTitle)}</div>
         <ol class="gd-toc-list" id="gd-toc-list">${ko.sections.map((s) => `<li><a class="gd-toc-link" href="#${esc(s.id)}">${esc(s.heading)}</a></li>`).join('')}</ol>
       </nav>`
+    : '';
+
+  const asideTocHtml = Array.isArray(ko.sections) && ko.sections.length
+    ? `<nav class="gd-aside-box" aria-label="Table of Contents">
+        <div class="gd-aside-title" data-gd-ui="tocTitle">${esc(uiKo.tocTitle)}</div>
+        <ol class="gd-aside-list" id="gd-aside-toc-list">
+          ${ko.sections.map((s, idx) => `<li><a class="gd-aside-link${idx === 0 ? ' active' : ''}" href="#${esc(s.id)}" data-toc-id="${esc(s.id)}">${esc(s.heading)}</a></li>`).join('')}
+          ${Array.isArray(ko.faqs) && ko.faqs.length ? `<li><a class="gd-aside-link" href="#faq" data-toc-id="faq" data-gd-ui="faqH">${esc(uiKo.faqH)}</a></li>` : ''}
+        </ol>
+      </nav>`
+    : '';
+
+  const ctaHref = guide.relatedTool?.href || '/tools/';
+  const asideCtaHtml = ko.cta
+    ? `<div class="gd-aside-cta">
+        <div class="gd-aside-cta-title" id="gd-aside-cta-title">${esc(ko.cta.title)}</div>
+        <a class="gd-aside-cta-btn" id="gd-aside-cta-btn" href="${esc(ctaHref)}">${esc(ko.cta.btnLabel)}</a>
+      </div>`
     : '';
 
   const formulaHtml = ko.formula
@@ -462,13 +534,13 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
       </div>`
     : '';
 
-  const sectionsHtml = (ko.sections || []).map((sec) => {
+  const sectionsHtml = (ko.sections || []).map((sec, idx) => {
     const pHtml = (sec.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('');
     const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
       ? `<ul class="gd-bullets">${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
       : '';
     const tHtml = sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)
-      ? `<div class="gd-table-wrap"><table class="gd-table"><thead><tr>${sec.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${sec.table.note ? `<p class="gd-table-note">${esc(sec.table.note)}</p>` : ''}`
+      ? `<div class="gd-table-wrap"><table class="gd-table"><thead><tr>${sec.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td${String(c).includes('\n') ? ' class="is-preline"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${sec.table.note ? `<p class="gd-table-note">${esc(sec.table.note)}</p>` : ''}`
       : '';
     const dHtml = sec.diagram ? renderDiagramHtml(sec.diagram, esc) : '';
     const cHtml = sec.callout
@@ -477,13 +549,14 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
           <p>${esc(sec.callout.body)}</p>
         </div>`
       : '';
-    return `<section class="card gd-section" id="${esc(sec.id)}" style="scroll-margin-top:84px;">
+    const secBlock = `<section class="card gd-section" id="${esc(sec.id)}" style="scroll-margin-top:84px;">
       <h2>${esc(sec.heading)}</h2>
       ${pHtml}${bHtml}${tHtml}${dHtml}${cHtml}
     </section>`;
+    const simBlock = simCfg && simCfg.afterSectionIndex === idx ? renderSimulatorSsrHtml(simCfg, esc) : '';
+    return secBlock + simBlock;
   }).join('');
 
-  const ctaHref = guide.relatedTool?.href || '/tools/';
   const ctaHtml = ko.cta
     ? `<aside class="gd-cta">
         <div class="gd-cta-text">
@@ -536,41 +609,49 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
       <span id="gd-crumb-current">${esc(ko.shortTitle || ko.title)}</span>
     </nav>
 
-    <article class="card">
-      <div class="gd-eyebrow">
-        <span class="pill ${esc(catMeta.pillClass)}" id="gd-cat-pill">${esc(ko.categoryLabel)}</span>
-        <span class="pill pill-gray" id="gd-eyebrow">${esc(ko.eyebrow)}</span>
-      </div>
-      <h1 id="gd-h1" style="margin:0 0 8px;">${esc(ko.title)}</h1>
-      <p class="subtitle" id="gd-sub" style="margin:0;">${esc(ko.description)}</p>
-      <div class="gd-meta">
-        <span><span data-gd-ui="pubLabel">${esc(uiKo.pubLabel)}</span> <time datetime="${esc(guide.publishedAt)}">${esc(guide.publishedAt)}</time></span>
-        <span class="gd-meta-dot" aria-hidden="true">·</span>
-        <span><span data-gd-ui="updLabel">${esc(uiKo.updLabel)}</span> <time datetime="${esc(guide.updatedAt || guide.publishedAt)}">${esc(guide.updatedAt || guide.publishedAt)}</time></span>
-        <span class="gd-meta-dot" aria-hidden="true">·</span>
-        <span id="gd-read-time">${esc(readText)}</span>
-      </div>
+    <div class="gd-layout">
+      <div class="gd-main">
+        <article class="card">
+          <div class="gd-eyebrow">
+            <span class="pill ${esc(catMeta.pillClass)}" id="gd-cat-pill">${esc(ko.categoryLabel)}</span>
+            <span class="pill pill-gray" id="gd-eyebrow">${esc(ko.eyebrow)}</span>
+          </div>
+          <h1 id="gd-h1" style="margin:0 0 8px;">${esc(ko.title)}</h1>
+          <p class="subtitle" id="gd-sub" style="margin:0;">${esc(ko.description)}</p>
+          <div class="gd-meta">
+            <span><span data-gd-ui="pubLabel">${esc(uiKo.pubLabel)}</span> <time datetime="${esc(guide.publishedAt)}">${esc(guide.publishedAt)}</time></span>
+            <span class="gd-meta-dot" aria-hidden="true">·</span>
+            <span><span data-gd-ui="updLabel">${esc(uiKo.updLabel)}</span> <time datetime="${esc(guide.updatedAt || guide.publishedAt)}">${esc(guide.updatedAt || guide.publishedAt)}</time></span>
+            <span class="gd-meta-dot" aria-hidden="true">·</span>
+            <span id="gd-read-time">${esc(readText)}</span>
+          </div>
 
-      <figure class="gd-hero-fig">
-        <div class="gd-hero-frame">
-          <img id="gd-hero-img" class="gd-theme-img" src="${esc(guide.heroImage)}" data-src-dark="${esc(guide.heroImage)}" data-src-light="${esc(guide.heroImageLight || guide.heroImage)}" alt="${esc(ko.heroAlt || ko.title)}" width="1600" height="900" fetchpriority="high" decoding="async" />
+          <figure class="gd-hero-fig">
+            <div class="gd-hero-frame">
+              <img id="gd-hero-img" src="${esc(guide.heroImage)}" alt="${esc(ko.heroAlt || ko.title)}" width="1600" height="900" fetchpriority="high" decoding="async" />
+            </div>
+            <figcaption id="gd-hero-cap">${esc(ko.heroCaption)}</figcaption>
+          </figure>
+
+          ${summaryHtml}
+          ${inlineTocHtml}
+          ${formulaHtml}
+        </article>
+
+        <div id="gd-sections">${sectionsHtml}</div>
+        ${ctaHtml}
+        ${faqsHtml}
+        ${relatedHtml}
+
+        <div class="kp-disc-box" role="note">
+          <p data-gd-ui="disc">${esc(uiKo.disc)}</p>
         </div>
-        <figcaption id="gd-hero-cap">${esc(ko.heroCaption)}</figcaption>
-      </figure>
-      <script>(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t==='light'||(!t&&localStorage.getItem('sp_theme')==='light')){var el=document.getElementById('gd-hero-img');var s=el&&el.getAttribute('data-src-light');if(s)el.setAttribute('src',s);}}catch(e){}})();</script>
+      </div>
 
-      ${summaryHtml}
-      ${tocHtml}
-      ${formulaHtml}
-    </article>
-
-    <div id="gd-sections">${sectionsHtml}</div>
-    ${ctaHtml}
-    ${faqsHtml}
-    ${relatedHtml}
-
-    <div class="kp-disc-box" role="note">
-      <p data-gd-ui="disc">${esc(uiKo.disc)}</p>
+      <aside class="gd-aside" aria-label="On this page">
+        ${asideTocHtml}
+        ${asideCtaHtml}
+      </aside>
     </div>
   `;
 
@@ -620,9 +701,10 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
     mode: 'article',
     slug: guide.slug,
     readMinutes: guide.readMinutes,
+    simulator: simCfg,
     ui: GUIDE_UI_DICT,
     i18n: guide.i18n,
-  }, safeJsonForScript);
+  }, safeJsonForScript, Boolean(simCfg));
 
   const html = renderShell({
     title: pageTitle,

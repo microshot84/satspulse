@@ -9,7 +9,6 @@ export const guide05MarketCap = {
   updatedAt: '2026-12-29',
   readMinutes: 7,
   heroImage: '/assets/guides/guide-05-marketcap.webp',
-  heroImageLight: '/assets/guides/guide-05-marketcap-light.webp',
   relatedTool: { href: '/tools/marketcap/' },
   i18n: {
     ko: {

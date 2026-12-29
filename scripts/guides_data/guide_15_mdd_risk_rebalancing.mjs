@@ -9,7 +9,6 @@ export const guide15MddRiskRebalancing = {
   updatedAt: '2026-12-29',
   readMinutes: 9,
   heroImage: '/assets/guides/guide-15-mdd-risk-rebalancing.webp',
-  heroImageLight: '/assets/guides/guide-15-mdd-risk-rebalancing-light.webp',
   relatedTool: { href: '/tools/dca/' },
   i18n: {
     ko: {
