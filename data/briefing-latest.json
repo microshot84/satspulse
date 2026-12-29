@@ -1,40 +1,46 @@
 {
-  "updatedAt": "2026-12-29T06:11:38.885Z",
-  "totalCount": 43,
+  "updatedAt": "2026-12-29T11:30:39.756Z",
+  "totalCount": 44,
   "briefing": {
-    "id": "2026-12-29-1511",
-    "slug": "2026-12-29-1511",
-    "permalink": "/briefings/2026-12-29-1511/",
-    "publishedAt": "2026-12-29T06:11:38.885Z",
+    "id": "2026-12-29-2030",
+    "slug": "2026-12-29-2030",
+    "permalink": "/briefings/2026-12-29-2030/",
+    "publishedAt": "2026-12-29T11:30:39.756Z",
     "date": "2026-12-29",
-    "timeKst": "15:11 KST",
+    "timeKst": "20:30 KST",
     "session": {
-      "en": "Europe Open Briefing",
-      "ko": "유럽장 개장 브리핑",
-      "ja": "欧州市場オープン速報",
-      "zh": "欧盘开盘简报"
+      "en": "US Pre-Market Briefing",
+      "ko": "미국장 개장 전 브리핑",
+      "ja": "米国市場プレ速報",
+      "zh": "美股盘前简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 49008,
-      "change24h": 1.32,
-      "low24h": 47676,
+      "priceUsd": 48314,
+      "change24h": -0.09,
+      "low24h": 48096,
       "high24h": 49300,
       "fngVal": 12,
       "fngClass": "Extreme Fear"
     },
     "keyLevels": {
       "resistance2": 49300,
-      "resistance1": 49008,
-      "support1": 47676,
-      "support2": 47000
+      "resistance1": 48800,
+      "support1": 48096,
+      "support2": 47500
     },
     "sources": [
       {
         "source": "CoinDesk",
-        "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
-        "url": "https://www.coindesk.com/markets/2026/12/29/zcash-jumps-5-as-bitcoin-ether-and-sol-climb-with-asian-chip-stocks",
-        "category": "macro"
+        "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
+        "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
+        "category": "btc"
+      },
+      {
+        "source": "Cointelegraph",
+        "title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
+        "url": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "category": "etf"
       },
       {
         "source": "Decrypt",
@@ -55,12 +61,6 @@
         "category": "macro"
       },
       {
-        "source": "CoinDesk",
-        "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
-        "url": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
-        "category": "btc"
-      },
-      {
         "source": "Decrypt",
         "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
         "url": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash",
@@ -69,64 +69,64 @@
     ],
     "content": {
       "ko": {
-        "title": "비트코인 4만9천달러 복귀 및 인플레이션 압박 속 시장 브리핑",
-        "summary": "비트코인이 47,676달러 저점을 찍은 후 49,008달러 선으로 반등했으나, 극심한 공포 단계와 거시경제적 불확실성이 지속되고 있습니다. 미 연준 선호 인플레이션 지표의 상승과 Mt. Gox의 16억 6천만 달러 물량 이동이 시장에 부담을 주고 있습니다.",
+        "title": "비트코인 4만 8천 달러 위태…거시 악재와 자금 유출 심화",
+        "summary": "비트코인이 48,314달러 선에 머물며 극심한 공포(12/100) 진입 및 온체인 실현 시가총액 감소를 겪고 있습니다. 미 국채 10년물 금리 상승과 글로벌 인플레이션 압력이 매수세를 제한하고 있습니다.",
         "analysis": {
-          "keyEvents": "비트코인은 최근 48,000달러 하회 이후 24시간 동안 1.32% 상승한 49,008달러를 기록하고 있습니다. Mt. Gox 지갑에서 16억 6천만 달러 상당의 BTC가 이동하여 대규모 매도 압력 우려가 커졌으나, 아시아 반도체주 상승과 함께 소폭 반등했습니다.",
-          "macroLink": "미 연준이 주시하는 핵심 인플레이션 지표가 3년 만에 최고치를 기록하며 금리 인하 기대감을 위축시켰습니다. 이에 트럼프는 연준을 비판하며 금리 인하를 요구하고 있으나, 일본의 금리 인상과 중국의 장기 채권 수익률 하락 등 글로벌 거시 악재가 위험 자산에 상방 압력을 제한하고 있습니다.",
-          "watchPoints": "단기적으로는 24시간 고점인 49,300달러 돌파 여부가 핵심 저항선으로 작용할 것입니다. 하방으로는 최근 저점인 47,676달러가 깨질 경우 추가적인 투매가 발생할 위험이 있으므로 Mt. Gox 관련 온체인 물량 이동을 주시해야 합니다."
+          "keyEvents": "비트코인은 24시간 동안 $48,096~$49,300 구간에서 움직이며 -0.09% 세를 나타내고 있으며, 마운트곡스 지갑에서 16억 6천만 달러 규모의 BTC가 이동하고 실현 시가총액이 6.6% 감소하는 등 거대한 자금 유출이 확인되었습니다. 미 국채 10년물 금리가 2001년 이후 처음으로 연말 5% 이상을 기록할 가능성이 커지면서 시장 심리는 극도의 공포(12/100) 수준으로 하락했습니다.",
+          "macroLink": "미국 근원 인플레이션이 3년 만에 최고치를 기록하고 미 10년물 국채 금리가 5% 상단을 위협하면서 금리 인하 기대감이 크게 후퇴했습니다. 일본의 31년 만에 최고 금리 인상과 글로벌 통화 긴축 기조, USDT 도미넌스의 최고치 경신은 위험 자산 전반에서 법정화폐 안전 자산으로의 자금 이탈을 단적으로 보여줍니다.",
+          "watchPoints": "향후 6~24시간 동안 24시간 저점인 $48,096 라인의 사수 여부가 핵심 support 지점이 될 것입니다. 이 하단선이 무너질 경우 $47,500 진입 가능성을 열어두어야 하며, 상단으로는 $48,800 및 $49,300 저항선 탈환 여부를 주시해야 합니다."
         },
         "highlights": [
-          "비트코인 $49,008 거래 중, 공포·탐욕 지수 12 (극심한 공포)",
-          "Mt. Gox 지갑에서 $16.6억 규모 BTC 이동 발생",
-          "미 연준 선호 핵심 인플레이션 지표 3년 만에 최고치 기록"
+          "마운트곡스 $1.66B BTC 이동 및 온체인 실현 시총 6.6% 감소",
+          "미 10년물 국채 금리 5% 돌파 가능성 및 3년래 최고 수준의 근원 인플레이션",
+          "암호화폐 공포·탐욕 지수 12 (극단적 공포) 진입"
         ],
-        "outlook": "공포·탐욕 지수가 12로 극심한 공포 상태를 나타내는 가운데, 인플레이션 반등과 거시적 악재로 인해 단기적으로 하방 변동성이 우세할 수 있습니다."
+        "outlook": "거시경제적 인플레이션 압력과 글로벌 통화 정책의 긴축 기조가 지속됨에 따라 단기적으로 하방 압력이 우세한 흐름이 이어질 수 있습니다. 주요 저항선을 상향 돌파하기 전까지는 매수세 회복이 제한적일 것으로 전망됩니다."
       },
       "en": {
-        "title": "Bitcoin Rebounds to $49K Amid Inflation Surge and Mt. Gox Transfers",
-        "summary": "Bitcoin trades at $49,008 following a recovery from 24-hour lows of $47,676, despite sustained Extreme Fear in the market. Accelerating core inflation and $1.66 billion in Mt. Gox transfers continue to weigh on broader sentiment.",
+        "title": "Bitcoin Struggles Near $48K Amid Capital Outflows and Macro Headwinds",
+        "summary": "Bitcoin trades at $48,314 under extreme fear (12/100) as realized cap falls 6.6% and structural outflows accelerate. Surging U.S. 10-year Treasury yields and sticky inflation continue to weigh heavily on risk assets.",
         "analysis": {
-          "keyEvents": "Bitcoin recovered 1.32% to trade at $49,008 after dipping below $48,000. On-chain alerts highlighted a massive transfer of $1.66 billion in BTC from Mt. Gox wallets, nearly emptying its remaining reserve.",
-          "macroLink": "The Fed's preferred core inflation measure accelerated to a three-year high, creating strong headwinds for rate-cut expectations. Coupled with Japan raising interest rates to 31-year highs and China facing stagnant yields, global liquidity conditions remain highly constrained.",
-          "watchPoints": "Immediate resistance sits at the 24-hour high of $49,300. On the downside, the local support level at $47,676 must hold over the next 6-24 hours to prevent a deeper correction toward the $47,000 psychological barrier."
+          "keyEvents": "Bitcoin traded in a tight 24-hour range of $48,096 to $49,300, lingering at $48,314 (-0.09%). Capital outflows reached record pace with realized market cap contracting by 6.6%, alongside $1.66 billion in BTC moved by Mt. Gox wallets. This combination pushed market sentiment into Extreme Fear at 12/100.",
+          "macroLink": "Macro conditions remain severely restrictive as U.S. core inflation accelerated to a 3-year high, pushing the 10-year Treasury yield toward a year-end close above 5% for the first time since 2001. Coupled with Japan raising interest rates to a 31-year high, global liquidity tightening is driving capital into stablecoin (USDT) holdings over risk assets.",
+          "watchPoints": "Over the next 6 to 24 hours, traders must monitor immediate support at the 24-hour low of $48,096. A breakdown below this level risks testing $47,500, while recovery attempts face overhead resistance at $48,800 and $49,300."
         },
         "highlights": [
-          "BTC trades at $49,008 with Fear & Greed Index at 12 (Extreme Fear)",
-          "Mt. Gox moves $1.66 billion worth of Bitcoin in major wallet activity",
-          "US Core inflation hits 3-year high, complicating Fed interest rate path"
+          "Mt. Gox wallet transfers $1.66B BTC; realized cap drops 6.6%",
+          "US 10-year yield threatens year-end finish above 5% on 3-year high core inflation",
+          "Crypto Fear & Greed Index plunges to 12 (Extreme Fear)"
         ],
-        "outlook": "With macroeconomic inflation pressures rising alongside potential supply overhangs from defunct exchanges, crypto markets remain exposed to downside risk in the short term."
+        "outlook": "Sustained sticky inflation figures and hawkish central bank policies present ongoing macro headwinds for digital assets. Price action is likely to remain muted or biased downward until key resistance levels are reclaimed."
       },
       "ja": {
-        "title": "ビットコイン49,000ドル回復とインフレ懸念の中の市場ブリーフィング",
-        "summary": "ビットコインは24時間安値47,676ドルから49,008ドルへと反発しましたが、市場は極度の恐怖状態にあります。米インフレ指標の加速とMt. Goxによる16.6億ドルの送金が上値を抑えています。",
+        "title": "ビットコイン4.8万ドル台で伸び悩み、マクロ懸念と資金流出が圧迫",
+        "summary": "ビットコインは48,314ドル付近で推移し、極度の恐怖（12/100）が続いています。米10年債利回りの上昇とマウントゴックスの送金移動に伴い、資本流出が加速しています。",
         "analysis": {
-          "keyEvents": "ビットコインは一時48,000ドルを下回った後、1.32%上昇して49,008ドルで推移しています。Mt. Goxのウォレットから16億6,000万ドル相当のBTCが移動し、供給圧惑への警戒が高まりました。",
-          "macroLink": "FRBが重視するコアインフレ指標が3年ぶりの高水準に加速し、利下げ観測が後退しました。日銀による31年ぶりの高水準への利上げや中国の債券利回り低下も重なり、グローバルなリスク資産への資金流入が制限されています。",
-          "watchPoints": "今後の6〜24時間では、直近高値である49,300ドルのレジスタンス突破が課題となります。下値では47,676ドルのサポートを維持できるかが重要です。"
+          "keyEvents": "ビットコインは24時間レンジ（$48,096〜$49,300）の中で$48,314（-0.09%）と横ばい推移を見せています。マウントゴックスのアドレスから16.6億ドル相当のBTCが移動され、実現時価総額が6.6%減少するなど、オンチェーン上の資本流出が顕著です。",
+          "macroLink": "米コアインフレ率が3年ぶりの高水準に達し、米10年債利回りが2001年以来となる5%超えでの年末越えを示唆する中、リスク資産からの資金引き揚げが進んでいます。日本銀行の31年ぶり金利引き上げもグローバル流動性の縮小に拍車をかけています。",
+          "watchPoints": "今後6〜24時間は、24時間安値の$48,096のサポートが維持できるかが焦点となります。ここを割り込んだ場合は$47,500までの下落リスクに警戒が必要であり、戻り試しの局面では$48,800および$49,300が上値を抑える抵抗線となります。"
         },
         "highlights": [
-          "BTCは49,008ドルで推移、恐怖＆強欲指数は12（極度の恐怖）",
-          "Mt. Goxウォレットから16.6億ドル相当のBTCが移動",
-          "米コアインフレ率が3年ぶりの高水準を記録"
+          "マウントゴックスから16.6億ドルのBTC移動、実現時価総額6.6%減少",
+          "米10年債利回りが5%超過の可能性、インフレ再燃で金利高止まり",
+          "暗号資産の恐怖・強欲指数は12（極度の恐怖）を記録"
         ],
-        "outlook": "マクロ経済のインフレ圧力と潜在的な売り圧力が存在する中で、短期的には下値リスクに警戒が必要です。"
+        "outlook": "マクロ経済における金利高止まりとグローバルな金融引き締め圧力が重荷となり、短期的には下値を探る展開が想定されます。主要抵抗線を回復しない限り、力強い上昇トレンドへの転換は難しい見通しです。"
       },
       "zh": {
-        "title": "比特币重返4.9万美元 通胀飙升与清算转移引发市场简报",
-        "summary": "比特币从24小时低点47,676美元反弹至49,008美元，但市场仍处于极度恐惧状态。美联储偏好的通胀指标升至三年高位，加上Mt. Gox转移16.6亿美元比特币，对反弹构成压制。",
+        "title": "比特币4.8万美元关口企稳困难 宏观高利率与资金外流双重压制",
+        "summary": "比特币暂报48,314美元，极度恐惧指数跌至12/100。受美债收益率逼近5%及Mt. Gox巨额转移影响，暗流资金外流加剧。",
         "analysis": {
-          "keyEvents": "比特币在跌破48,000美元后反弹1.32%，目前报49,008美元。Mt. Gox钱包近期转移了价值16.6亿美元的比特币，使其储备几乎清空，引发了市场对潜在抛压的担忧。",
-          "macroLink": "美联储偏好的核心通胀指标创下三年新高，削弱了降息预期。加上日本央行加息至31年新高以及中国长期国债收益率走低，宏观流动性环境对风险资产持续施压。",
-          "watchPoints": "未来6至24小时内，需重点关注24小时高点49,300美元的阻力强度。若再次下探，需密切监控47,676美元支撑位是否有效。"
+          "keyEvents": "比特币过去24小时在$48,096至$49,300区间震荡，暂报$48,314（-0.09%）。Mt. Gox地址转移了价值16.6亿美元的BTC，且已实现市值下降6.6%，链上资本呈现创纪录外流，推动恐慌与贪婪指数降至极度恐惧（12/100）。",
+          "macroLink": "美国核心通胀率创三年新高，推动10年期美债收益率有望自2001年以来首次在年底站上5%。加之日本央行加息至31年新高，全球流动性收紧，使得资金加速从高风险资产流向USDT等避险工具。",
+          "watchPoints": "未来6至24小时内，重点关注24小时低点$48,096的支撑力度。若跌破该位置，可能进一步探底至$47,500；反弹阻力位则集中在$48,800和$49,300。"
         },
         "highlights": [
-          "比特币报49,008美元，恐慌与贪婪指数为12（极度恐慌）",
-          "Mt. Gox转移16.6亿美元比特币，钱包几乎清空",
-          "美国核心通胀率创三年新高，加剧美联储政策不确定性"
+          "Mt. Gox转移16.6亿美元BTC，已实现市值缩水6.6%",
+          "美核心通胀创3年新高，10年期美债收益率挑战5%",
+          "加密市场恐慌与贪婪指数降至12（极度恐惧）"
         ],
-        "outlook": "在宏观通胀压力抬头及破产交易所潜在抛盘的双重影响下，加密市场短期内仍面临一定的下行风险。"
+        "outlook": "鉴于宏观通胀压力顽固以及多国央行保持紧缩姿态，短期内数字资产市场仍将面临下行压力。在有效突破关键阻力位前，整体走势预计维持偏弱震荡。"
       }
     }
   }

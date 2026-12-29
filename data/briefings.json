@@ -1,6 +1,135 @@
 {
-  "updatedAt": "2026-12-29T06:11:38.885Z",
+  "updatedAt": "2026-12-29T11:30:39.756Z",
   "briefings": [
+    {
+      "id": "2026-12-29-2030",
+      "slug": "2026-12-29-2030",
+      "permalink": "/briefings/2026-12-29-2030/",
+      "publishedAt": "2026-12-29T11:30:39.756Z",
+      "date": "2026-12-29",
+      "timeKst": "20:30 KST",
+      "session": {
+        "en": "US Pre-Market Briefing",
+        "ko": "미국장 개장 전 브리핑",
+        "ja": "米国市場プレ速報",
+        "zh": "美股盘前简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 48314,
+        "change24h": -0.09,
+        "low24h": 48096,
+        "high24h": 49300,
+        "fngVal": 12,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 49300,
+        "resistance1": 48800,
+        "support1": 48096,
+        "support2": 47500
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
+          "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
+          "category": "btc"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
+          "url": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "category": "etf"
+        },
+        {
+          "source": "Decrypt",
+          "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
+          "url": "https://decrypt.co/385682/trump-drops-bombs-cuba-bitcoin-drops-below",
+          "category": "btc"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Finance",
+          "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+          "category": "macro"
+        },
+        {
+          "source": "Decrypt",
+          "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+          "url": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash",
+          "category": "btc"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 8천 달러 위태…거시 악재와 자금 유출 심화",
+          "summary": "비트코인이 48,314달러 선에 머물며 극심한 공포(12/100) 진입 및 온체인 실현 시가총액 감소를 겪고 있습니다. 미 국채 10년물 금리 상승과 글로벌 인플레이션 압력이 매수세를 제한하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 24시간 동안 $48,096~$49,300 구간에서 움직이며 -0.09% 세를 나타내고 있으며, 마운트곡스 지갑에서 16억 6천만 달러 규모의 BTC가 이동하고 실현 시가총액이 6.6% 감소하는 등 거대한 자금 유출이 확인되었습니다. 미 국채 10년물 금리가 2001년 이후 처음으로 연말 5% 이상을 기록할 가능성이 커지면서 시장 심리는 극도의 공포(12/100) 수준으로 하락했습니다.",
+            "macroLink": "미국 근원 인플레이션이 3년 만에 최고치를 기록하고 미 10년물 국채 금리가 5% 상단을 위협하면서 금리 인하 기대감이 크게 후퇴했습니다. 일본의 31년 만에 최고 금리 인상과 글로벌 통화 긴축 기조, USDT 도미넌스의 최고치 경신은 위험 자산 전반에서 법정화폐 안전 자산으로의 자금 이탈을 단적으로 보여줍니다.",
+            "watchPoints": "향후 6~24시간 동안 24시간 저점인 $48,096 라인의 사수 여부가 핵심 support 지점이 될 것입니다. 이 하단선이 무너질 경우 $47,500 진입 가능성을 열어두어야 하며, 상단으로는 $48,800 및 $49,300 저항선 탈환 여부를 주시해야 합니다."
+          },
+          "highlights": [
+            "마운트곡스 $1.66B BTC 이동 및 온체인 실현 시총 6.6% 감소",
+            "미 10년물 국채 금리 5% 돌파 가능성 및 3년래 최고 수준의 근원 인플레이션",
+            "암호화폐 공포·탐욕 지수 12 (극단적 공포) 진입"
+          ],
+          "outlook": "거시경제적 인플레이션 압력과 글로벌 통화 정책의 긴축 기조가 지속됨에 따라 단기적으로 하방 압력이 우세한 흐름이 이어질 수 있습니다. 주요 저항선을 상향 돌파하기 전까지는 매수세 회복이 제한적일 것으로 전망됩니다."
+        },
+        "en": {
+          "title": "Bitcoin Struggles Near $48K Amid Capital Outflows and Macro Headwinds",
+          "summary": "Bitcoin trades at $48,314 under extreme fear (12/100) as realized cap falls 6.6% and structural outflows accelerate. Surging U.S. 10-year Treasury yields and sticky inflation continue to weigh heavily on risk assets.",
+          "analysis": {
+            "keyEvents": "Bitcoin traded in a tight 24-hour range of $48,096 to $49,300, lingering at $48,314 (-0.09%). Capital outflows reached record pace with realized market cap contracting by 6.6%, alongside $1.66 billion in BTC moved by Mt. Gox wallets. This combination pushed market sentiment into Extreme Fear at 12/100.",
+            "macroLink": "Macro conditions remain severely restrictive as U.S. core inflation accelerated to a 3-year high, pushing the 10-year Treasury yield toward a year-end close above 5% for the first time since 2001. Coupled with Japan raising interest rates to a 31-year high, global liquidity tightening is driving capital into stablecoin (USDT) holdings over risk assets.",
+            "watchPoints": "Over the next 6 to 24 hours, traders must monitor immediate support at the 24-hour low of $48,096. A breakdown below this level risks testing $47,500, while recovery attempts face overhead resistance at $48,800 and $49,300."
+          },
+          "highlights": [
+            "Mt. Gox wallet transfers $1.66B BTC; realized cap drops 6.6%",
+            "US 10-year yield threatens year-end finish above 5% on 3-year high core inflation",
+            "Crypto Fear & Greed Index plunges to 12 (Extreme Fear)"
+          ],
+          "outlook": "Sustained sticky inflation figures and hawkish central bank policies present ongoing macro headwinds for digital assets. Price action is likely to remain muted or biased downward until key resistance levels are reclaimed."
+        },
+        "ja": {
+          "title": "ビットコイン4.8万ドル台で伸び悩み、マクロ懸念と資金流出が圧迫",
+          "summary": "ビットコインは48,314ドル付近で推移し、極度の恐怖（12/100）が続いています。米10年債利回りの上昇とマウントゴックスの送金移動に伴い、資本流出が加速しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは24時間レンジ（$48,096〜$49,300）の中で$48,314（-0.09%）と横ばい推移を見せています。マウントゴックスのアドレスから16.6億ドル相当のBTCが移動され、実現時価総額が6.6%減少するなど、オンチェーン上の資本流出が顕著です。",
+            "macroLink": "米コアインフレ率が3年ぶりの高水準に達し、米10年債利回りが2001年以来となる5%超えでの年末越えを示唆する中、リスク資産からの資金引き揚げが進んでいます。日本銀行の31年ぶり金利引き上げもグローバル流動性の縮小に拍車をかけています。",
+            "watchPoints": "今後6〜24時間は、24時間安値の$48,096のサポートが維持できるかが焦点となります。ここを割り込んだ場合は$47,500までの下落リスクに警戒が必要であり、戻り試しの局面では$48,800および$49,300が上値を抑える抵抗線となります。"
+          },
+          "highlights": [
+            "マウントゴックスから16.6億ドルのBTC移動、実現時価総額6.6%減少",
+            "米10年債利回りが5%超過の可能性、インフレ再燃で金利高止まり",
+            "暗号資産の恐怖・強欲指数は12（極度の恐怖）を記録"
+          ],
+          "outlook": "マクロ経済における金利高止まりとグローバルな金融引き締め圧力が重荷となり、短期的には下値を探る展開が想定されます。主要抵抗線を回復しない限り、力強い上昇トレンドへの転換は難しい見通しです。"
+        },
+        "zh": {
+          "title": "比特币4.8万美元关口企稳困难 宏观高利率与资金外流双重压制",
+          "summary": "比特币暂报48,314美元，极度恐惧指数跌至12/100。受美债收益率逼近5%及Mt. Gox巨额转移影响，暗流资金外流加剧。",
+          "analysis": {
+            "keyEvents": "比特币过去24小时在$48,096至$49,300区间震荡，暂报$48,314（-0.09%）。Mt. Gox地址转移了价值16.6亿美元的BTC，且已实现市值下降6.6%，链上资本呈现创纪录外流，推动恐慌与贪婪指数降至极度恐惧（12/100）。",
+            "macroLink": "美国核心通胀率创三年新高，推动10年期美债收益率有望自2001年以来首次在年底站上5%。加之日本央行加息至31年新高，全球流动性收紧，使得资金加速从高风险资产流向USDT等避险工具。",
+            "watchPoints": "未来6至24小时内，重点关注24小时低点$48,096的支撑力度。若跌破该位置，可能进一步探底至$47,500；反弹阻力位则集中在$48,800和$49,300。"
+          },
+          "highlights": [
+            "Mt. Gox转移16.6亿美元BTC，已实现市值缩水6.6%",
+            "美核心通胀创3年新高，10年期美债收益率挑战5%",
+            "加密市场恐慌与贪婪指数降至12（极度恐惧）"
+          ],
+          "outlook": "鉴于宏观通胀压力顽固以及多国央行保持紧缩姿态，短期内数字资产市场仍将面临下行压力。在有效突破关键阻力位前，整体走势预计维持偏弱震荡。"
+        }
+      }
+    },
     {
       "id": "2026-12-29-1511",
       "slug": "2026-12-29-1511",
