@@ -4,6 +4,7 @@ const D_TITLES = __DCA_TITLES__;
 const $ = (id) => document.getElementById(id);
 
 const CUR_SYM = { KRW: '₩', USD: '$', JPY: '¥' };
+const LANG_DEFAULT_CUR = { ko: 'KRW', en: 'USD', ja: 'JPY', zh: 'USD' };
 const DEFAULT_AMT = { KRW: 100000, USD: 100, JPY: 10000 };
 const PRESETS = {
   KRW: [
@@ -64,6 +65,7 @@ const st = {
   amount: 100000,
   freq: 'weekly',
   horizon: '3Y',
+  lastLang: null,
 };
 
 function T(k) { const d = DD[curLang] || DD.ko; return d[k] != null ? d[k] : (DD.ko[k] || ''); }
@@ -442,12 +444,20 @@ function renderAll() {
   mEl.className = 'pill tabular ' + (roiPct >= 0 ? 'pill-green' : 'pill-red');
   $('kpi-cagr').textContent = fmtTpl('cagrFmt', { v: (cagr >= 0 ? '+' : '') + cagr.toFixed(1) });
 
-  $('kpi-avg-cost').textContent = fUsd(avgCostUsd);
+  const avgCostLocal = avgCostUsd * fx;
+  const liveLocal = liveUsd * fx;
   const gapStr = (avgGapPct >= 0 ? '+' : '') + avgGapPct.toFixed(1) + '%';
-  $('kpi-avg-gap').textContent = fmtTpl('avgGapFmt', { v: gapStr }) + ' · ' + totalBtc.toFixed(4) + ' BTC';
-
-  $('cmp-avg-val').textContent = fUsd(avgCostUsd) + ' vs ' + fUsd(liveUsd);
-  $('cmp-avg-note').textContent = fmtTpl('cmpAvgNote', { v: gapStr });
+  if (st.cur === 'USD') {
+    $('kpi-avg-cost').textContent = fUsd(avgCostUsd);
+    $('kpi-avg-gap').textContent = fmtTpl('avgGapFmt', { v: gapStr }) + ' · ' + totalBtc.toFixed(4) + ' BTC';
+    $('cmp-avg-val').textContent = fUsd(avgCostUsd) + ' vs ' + fUsd(liveUsd);
+    $('cmp-avg-note').textContent = fmtTpl('cmpAvgNote', { v: gapStr });
+  } else {
+    $('kpi-avg-cost').textContent = fCur(avgCostLocal, st.cur, 0);
+    $('kpi-avg-gap').textContent = '(' + fUsd(avgCostUsd) + ') · ' + fmtTpl('avgGapFmt', { v: gapStr }) + ' · ' + totalBtc.toFixed(4) + ' BTC';
+    $('cmp-avg-val').textContent = fCur(avgCostLocal, st.cur, 0) + ' vs ' + fCur(liveLocal, st.cur, 0);
+    $('cmp-avg-note').textContent = '(' + fUsd(avgCostUsd) + ' vs ' + fUsd(liveUsd) + ') · ' + fmtTpl('cmpAvgNote', { v: gapStr });
+  }
 
   const lEl = $('cmp-lump-val');
   lEl.textContent = (diffLump >= 0 ? '+' : '-') + fCur(Math.abs(diffLump), st.cur, 0);
@@ -476,6 +486,13 @@ function applyLang(lang) {
   document.documentElement.lang = lang;
   safeSet('sp_lang', lang);
   syncShellNav(lang);
+  if (st.lastLang !== lang) {
+    st.lastLang = lang;
+    const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
+    st.cur = nextCur;
+    st.amount = DEFAULT_AMT[nextCur] || 100;
+    if ($('dca-amount')) $('dca-amount').value = String(st.amount);
+  }
   const d = DD[lang] || DD.ko;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const v = d[el.getAttribute('data-i18n')];
