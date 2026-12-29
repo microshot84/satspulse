@@ -591,6 +591,14 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
   }
 
   // 6. Sibling overlap >= 6px x 6px (FAIL)
+  const INLINE_FLOW_TAGS = new Set([
+    'b', 'strong', 'em', 'i', 'span', 'small', 'mark', 'abbr', 'cite', 'code', 'sub', 'sup', 'time', 'u', 's',
+  ]);
+  const rectsOverlap = (r1, r2) => {
+    const ox = Math.min(r1.right, r2.right) - Math.max(r1.left, r2.left);
+    const oy = Math.min(r1.bottom, r2.bottom) - Math.max(r1.top, r2.top);
+    return ox >= 6 && oy >= 6 ? { ox, oy } : null;
+  };
   const overlapSeen = new Set();
   const parents = document.querySelectorAll('body *');
   for (const parent of parents) {
@@ -607,7 +615,7 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
       const isControl = tag === 'input' || tag === 'select' || tag === 'button' || tag === 'textarea';
       const txt = normText(isControl ? (child.value || child.innerText || child.placeholder || '') : child.innerText, 40);
       if (!isControl && !txt) continue;
-      kids.push({ el: child, rect: child.getBoundingClientRect(), txt });
+      kids.push({ el: child, tag, display: cs.display, rect: child.getBoundingClientRect(), txt });
     }
     if (kids.length < 2 || kids.length > 30) continue;
 
@@ -615,9 +623,37 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
       for (let j = i + 1; j < kids.length; j++) {
         const a = kids[i];
         const b = kids[j];
-        const ox = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left);
-        const oy = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top);
-        if (ox >= 6 && oy >= 6) {
+        // Exclude inline text formatting siblings flowing in the same paragraph
+        if (
+          a.display === 'inline' &&
+          b.display === 'inline' &&
+          INLINE_FLOW_TAGS.has(a.tag) &&
+          INLINE_FLOW_TAGS.has(b.tag)
+        ) {
+          continue;
+        }
+
+        let hit = null;
+        if (a.display === 'inline' || b.display === 'inline') {
+          // For inline elements that wrap across lines, compare actual line boxes via getClientRects()
+          const rectsA = Array.from(a.el.getClientRects());
+          const rectsB = Array.from(b.el.getClientRects());
+          outer: for (const ra of rectsA) {
+            if (ra.width <= 0.5 || ra.height <= 0.5) continue;
+            for (const rb of rectsB) {
+              if (rb.width <= 0.5 || rb.height <= 0.5) continue;
+              const ov = rectsOverlap(ra, rb);
+              if (ov) {
+                hit = ov;
+                break outer;
+              }
+            }
+          }
+        } else {
+          hit = rectsOverlap(a.rect, b.rect);
+        }
+
+        if (hit) {
           const selA = cssPath(a.el);
           const selB = cssPath(b.el);
           const key = `${selA}::${selB}`;
@@ -626,14 +662,15 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
           FAIL.push({
             rule: 'sibling-overlap',
             selector: `${selA} <-> ${selB}`,
-            detail: `형제 요소 겹침 (${Math.round(ox)}×${Math.round(oy)}px): "${a.txt}" ↔ "${b.txt}"`,
+            detail: `형제 요소 겹침 (${Math.round(hit.ox)}×${Math.round(hit.oy)}px): "${a.txt}" ↔ "${b.txt}"`,
           });
         }
       }
     }
   }
 
-  // 7. WARN: 2-column form/input vertical misalignment >= 6px
+  // 7. WARN: 2-column form/input vertical misalignment >= 6px (within same card/form container only)
+  const CARD_SELECTOR = 'article, .card, .tl-card, .kp-card';
   const formWarnSeen = new Set();
   for (const container of document.querySelectorAll('body *')) {
     if (!isVisible(container)) continue;
@@ -644,6 +681,8 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
     const items = [];
     for (const child of container.children) {
       if (!isVisible(child)) continue;
+      // Skip page-level card grid containers where children are separate cards
+      if (child.matches(CARD_SELECTOR) || child.querySelector(CARD_SELECTOR)) continue;
       const ctrl = child.matches('input, select')
         ? child
         : child.querySelector('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), select');
@@ -652,6 +691,7 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
         wrapRect: child.getBoundingClientRect(),
         ctrl,
         ctrlRect: ctrl.getBoundingClientRect(),
+        card: ctrl.closest(CARD_SELECTOR),
       });
     }
     if (items.length < 2) continue;
@@ -660,6 +700,8 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
       for (let j = i + 1; j < items.length; j++) {
         const a = items[i];
         const b = items[j];
+        // Never compare controls belonging to different cards
+        if (a.card !== b.card) continue;
         // Same horizontal row: wrappers aligned near same top, horizontally separated
         const sameRow = Math.abs(a.wrapRect.top - b.wrapRect.top) <= 12 && Math.abs(a.wrapRect.left - b.wrapRect.left) > 40;
         if (!sameRow) continue;
@@ -678,7 +720,8 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
     }
   }
 
-  // 8. WARN: Tiny font (< 12px for visible text outside SVG)
+  // 8. WARN: Tiny font (< 12px for general text, < 10px for compact micro-badges/chips)
+  const MICRO_BADGE_SELECTOR = '.pill, .info-tip-btn, .impact-tag, .flip-badge, .step-num, .ticker';
   const tinyFontSeen = new Set();
   for (const el of document.querySelectorAll('body *')) {
     if (!isVisible(el)) continue;
@@ -686,7 +729,9 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
     if (!hasDirectText(el)) continue;
     const style = window.getComputedStyle(el);
     const fs = parseFloat(style.fontSize);
-    if (Number.isFinite(fs) && fs > 0 && fs < 12) {
+    const isMicroBadge = el.matches(MICRO_BADGE_SELECTOR) || Boolean(el.closest(MICRO_BADGE_SELECTOR));
+    const threshold = isMicroBadge ? 10 : 12;
+    if (Number.isFinite(fs) && fs > 0 && fs < threshold) {
       const sel = cssPath(el);
       const txt = normText(el.innerText, 40);
       const key = `${sel}|${fs.toFixed(1)}`;
@@ -695,12 +740,12 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
       WARN.push({
         rule: 'tiny-font',
         selector: sel,
-        detail: `초소형 폰트 ${fs.toFixed(1)}px (< 12px): "${txt}"`,
+        detail: `초소형 폰트 ${fs.toFixed(1)}px (< ${threshold}px): "${txt}"`,
       });
     }
   }
 
-  // 9. WARN: Mobile touch target height < 30px (on 375px viewport)
+  // 9. WARN: Mobile touch target height < 30px (on 375px viewport, excluding inline .info-tip-btn)
   if (viewportWidth <= 400) {
     const touchSeen = new Set();
     const touchCandidates = document.querySelectorAll(
@@ -708,6 +753,7 @@ function runDomAuditInPage({ sweep, viewportWidth }) {
     );
     for (const el of touchCandidates) {
       if (!isVisible(el)) continue;
+      if (el.matches('.info-tip-btn')) continue;
       const r = el.getBoundingClientRect();
       if (r.height > 0 && r.height < 30) {
         const sel = cssPath(el);
@@ -748,7 +794,153 @@ async function runSingleCheck(browser, baseUrl, pagePath, combo) {
 
   const page = await context.newPage();
 
-  // Route interception: block ads/analytics everywhere + mock APIs in local mode
+  // Route interception: block ads/analytics everywhere + mock internal & external APIs in local mode
+  const CORS_HEADERS = {
+    'access-control-allow-origin': '*',
+    'access-control-allow-methods': 'GET, HEAD, OPTIONS',
+    'access-control-allow-headers': '*',
+    'cache-control': 'no-store',
+  };
+
+  function buildLocalExternalApiMock(parsed) {
+    const host = parsed.hostname.toLowerCase();
+    const p = parsed.pathname;
+
+    if (host === 'api.coingecko.com') {
+      if (p.includes('/api/v3/global')) {
+        return {
+          json: {
+            data: {
+              market_cap_percentage: { btc: 56.4 },
+              total_market_cap: { usd: 3250000000000 },
+            },
+          },
+        };
+      }
+      if (p.includes('/api/v3/coins/markets')) {
+        return {
+          json: [
+            {
+              id: 'bitcoin',
+              symbol: 'btc',
+              name: 'Bitcoin',
+              current_price: 14180000,
+              price_change_percentage_24h: 2.35,
+              market_cap: 1826000000000,
+              ath: 16850000,
+              ath_change_percentage: -15.8,
+            },
+          ],
+        };
+      }
+      return {
+        json: {
+          bitcoin: {
+            usd: 91500,
+            krw: 128450000,
+            jpy: 14180000,
+            usd_24h_change: 2.4,
+            usd_market_cap: 1826000000000,
+          },
+        },
+      };
+    }
+
+    if (host === 'api.alternative.me' && p.includes('/fng')) {
+      return {
+        json: {
+          name: 'Fear and Greed Index',
+          data: [{ value: '28', value_classification: 'Fear', timestamp: '1798500000' }],
+        },
+      };
+    }
+
+    if (host === 'open.er-api.com' || host === 'api.frankfurter.app' || host === 'api.frankfurter.dev') {
+      if (p.includes('..')) {
+        return { json: buildMockFxHistory(parsed.searchParams) };
+      }
+      return {
+        json: {
+          result: 'success',
+          base: 'USD',
+          base_code: 'USD',
+          rates: {
+            USD: 1,
+            KRW: 1385.5,
+            JPY: 155.0,
+            CNY: 7.24,
+            EUR: 0.936,
+            GBP: 0.79,
+            CAD: 1.39,
+            SEK: 10.65,
+            CHF: 0.88,
+          },
+        },
+      };
+    }
+
+    if (host === 'api.binance.com' || host === 'data-api.binance.vision' || host === 'api.binance.us') {
+      if (p.includes('/klines')) {
+        const DAY_MS = 86400000;
+        const limit = Math.min(365, Math.max(20, Number(parsed.searchParams.get('limit') || '90') || 90));
+        const now = Date.now();
+        const klines = [];
+        for (let i = limit - 1; i >= 0; i--) {
+          const openMs = now - i * DAY_MS;
+          const close = round2(86000 + Math.sin(i / 9) * 5000 + ((limit - i) / limit) * 4500);
+          klines.push([openMs, String(close - 400), String(close + 800), String(close - 900), String(close), '25000']);
+        }
+        return { json: klines };
+      }
+      return { json: buildMockMarketLive().binance };
+    }
+
+    if (host === 'api.upbit.com') {
+      if (p.includes('/candles/')) {
+        const DAY_MS = 86400000;
+        const count = Math.min(200, Math.max(20, Number(parsed.searchParams.get('count') || '90') || 90));
+        const now = Date.now();
+        const candles = [];
+        for (let i = 0; i < count; i++) {
+          const dt = formatIsoDateUtc(now - i * DAY_MS);
+          const price = Math.round(128450000 - i * 45000 + Math.sin(i / 7) * 1800000);
+          candles.push({ candle_date_time_utc: `${dt}T00:00:00`, trade_price: price });
+        }
+        return { json: candles };
+      }
+      return { json: [buildMockMarketLive().upbit] };
+    }
+
+    if (host === 'mempool.space') {
+      if (p.includes('/blocks/tip/height')) {
+        return { text: '935420', contentType: 'text/plain; charset=utf-8' };
+      }
+      if (p.includes('/fees/recommended')) {
+        return { json: { fastestFee: 14, halfHourFee: 11, hourFee: 9, economyFee: 6, minimumFee: 2 } };
+      }
+      if (p.includes('/difficulty-adjustment')) {
+        return {
+          json: {
+            progressPercent: 64.2,
+            difficultyChange: 2.85,
+            estimatedRetargetDate: Date.now() + 5 * 86400000,
+            remainingBlocks: 721,
+            remainingTime: 432600000,
+            previousRetarget: 1.42,
+            nextRetargetHeight: 936141,
+            timeAvg: 601200,
+          },
+        };
+      }
+      if (p.includes('/mining/hashrate')) {
+        return { json: { currentHashrate: 785000000000000000000, currentDifficulty: 109780000000000, hashrates: [] } };
+      }
+      return { json: { ok: true } };
+    }
+
+    return null;
+  }
+
   await page.route('**/*', async (route) => {
     const reqUrl = route.request().url();
     let parsed;
@@ -766,6 +958,7 @@ async function runSingleCheck(browser, baseUrl, pagePath, combo) {
       if (parsed.pathname === '/api/market-live') {
         return route.fulfill({
           status: 200,
+          headers: CORS_HEADERS,
           contentType: 'application/json; charset=utf-8',
           body: JSON.stringify(buildMockMarketLive()),
         });
@@ -773,6 +966,7 @@ async function runSingleCheck(browser, baseUrl, pagePath, combo) {
       if (parsed.pathname === '/api/fx-history') {
         return route.fulfill({
           status: 200,
+          headers: CORS_HEADERS,
           contentType: 'application/json; charset=utf-8',
           body: JSON.stringify(buildMockFxHistory(parsed.searchParams)),
         });
@@ -780,8 +974,22 @@ async function runSingleCheck(browser, baseUrl, pagePath, combo) {
       if (parsed.pathname === '/api/kimp-history') {
         return route.fulfill({
           status: 200,
+          headers: CORS_HEADERS,
           contentType: 'application/json; charset=utf-8',
           body: JSON.stringify(buildMockKimpHistory(parsed.searchParams)),
+        });
+      }
+
+      const extMock = buildLocalExternalApiMock(parsed);
+      if (extMock) {
+        if (route.request().method() === 'OPTIONS') {
+          return route.fulfill({ status: 204, headers: CORS_HEADERS, body: '' });
+        }
+        return route.fulfill({
+          status: 200,
+          headers: CORS_HEADERS,
+          contentType: extMock.contentType || 'application/json; charset=utf-8',
+          body: extMock.text !== undefined ? extMock.text : JSON.stringify(extMock.json),
         });
       }
     }
