@@ -45,7 +45,7 @@ export const guide05MarketCap = {
             items: [
               { label: '글로벌 상장 주식 전체 (Global Equities)', value: '~$120T', badge: '글로벌 주식', pct: 100, colorClass: 'sem-equities' },
               { label: '금 (Gold · 추정 채굴 총량 기준)', value: '~$20T', badge: '가치저장 1위', pct: 74, colorClass: 'sem-gold' },
-              { label: '글로벌 빅테크 1위 (Top Big Tech)', value: '~$3.5T', badge: '단일 기업', pct: 48, colorClass: 'sem-stock' },
+              { label: '글로벌 빅테크 1위 (Top Big Tech)', value: '~$3.5T', badge: '단일 기업', pct: 48, colorClass: 'sem-purple' },
               { label: '비트코인 (Bitcoin · 2,100만 한도)', value: '~$1.9T', badge: '디지털 금', pct: 39, colorClass: 'sem-btc' },
               { label: '은 (Silver · 산업·귀금속)', value: '~$1.8T', badge: '귀금속 2위', pct: 37, colorClass: 'sem-silver' },
             ],
@@ -75,8 +75,8 @@ export const guide05MarketCap = {
             subtitle: '활성 유통·거래소·ETF 보유분 vs 분실 추정 및 장기 미이동 vs 미채굴 잔량',
             segments: [
               { label: '활성 유통·장기 보유 (Active & HODL)', value: '~77.5% (~1,628만)', pct: 77.5, colorClass: 'sem-btc' },
-              { label: '분실 추정·영구 휴면 (Est. Lost)', value: '~17.0% (~357만)', pct: 17.0, colorClass: 'sem-silver' },
-              { label: '미채굴 잔여 물량 (Unmined ~2140)', value: '~5.5% (~115만)', pct: 5.5, colorClass: 'sem-gold' },
+              { label: '분실 추정·영구 휴면 (Est. Lost)', value: '~17.0% (~357만)', pct: 17.0, colorClass: 'sem-slate' },
+              { label: '미채굴 잔여 물량 (Unmined ~2140)', value: '~5.5% (~115만)', pct: 5.5, colorClass: 'sem-cyan' },
             ],
             caption: '※ 분실 추정 물량은 초기 7년 이상 미이동 코인 등을 기반으로 한 온체인 추정치이며 확정 수치는 아닙니다.',
           },
@@ -173,7 +173,7 @@ export const guide05MarketCap = {
             items: [
               { label: 'Global Public Equities', value: '~$120T', badge: 'Equities', pct: 100, colorClass: 'sem-equities' },
               { label: 'Gold (Estimated Above-Ground Stock)', value: '~$20T', badge: '#1 Store of Value', pct: 74, colorClass: 'sem-gold' },
-              { label: 'Top Global Big Tech Leader', value: '~$3.5T', badge: 'Single Equity', pct: 48, colorClass: 'sem-stock' },
+              { label: 'Top Global Big Tech Leader', value: '~$3.5T', badge: 'Single Equity', pct: 48, colorClass: 'sem-purple' },
               { label: 'Bitcoin (21M Hard Cap)', value: '~$1.9T', badge: 'Digital Gold', pct: 39, colorClass: 'sem-btc' },
               { label: 'Silver (Precious & Industrial)', value: '~$1.8T', badge: 'Precious Metal', pct: 37, colorClass: 'sem-silver' },
             ],
@@ -203,8 +203,8 @@ export const guide05MarketCap = {
             subtitle: 'Active & long-term held supply vs. estimated lost coins vs. remaining unmined issuance',
             segments: [
               { label: 'Active & Long-Term Held (HODL)', value: '~77.5% (~16.28M)', pct: 77.5, colorClass: 'sem-btc' },
-              { label: 'Estimated Lost / Dormant', value: '~17.0% (~3.57M)', pct: 17.0, colorClass: 'sem-silver' },
-              { label: 'Unmined Remaining (~2140)', value: '~5.5% (~1.15M)', pct: 5.5, colorClass: 'sem-gold' },
+              { label: 'Estimated Lost / Dormant', value: '~17.0% (~3.57M)', pct: 17.0, colorClass: 'sem-slate' },
+              { label: 'Unmined Remaining (~2140)', value: '~5.5% (~1.15M)', pct: 5.5, colorClass: 'sem-cyan' },
             ],
             caption: 'Lost-coin estimates derive from long-dormant UTXO heuristics and represent approximations rather than exact counts.',
           },
@@ -300,7 +300,7 @@ export const guide05MarketCap = {
             items: [
               { label: '世界株式全体 (Global Equities)', value: '~$120T', badge: '世界株式', pct: 100, colorClass: 'sem-equities' },
               { label: '金 (Gold・地上在庫推定)', value: '~$20T', badge: '価値保存1位', pct: 74, colorClass: 'sem-gold' },
-              { label: '世界ビッグテック首位 (Top Big Tech)', value: '~$3.5T', badge: '単独企業', pct: 48, colorClass: 'sem-stock' },
+              { label: '世界ビッグテック首位 (Top Big Tech)', value: '~$3.5T', badge: '単独企業', pct: 48, colorClass: 'sem-purple' },
               { label: 'ビットコイン (Bitcoin・2,100万上限)', value: '~$1.9T', badge: 'デジタル金', pct: 39, colorClass: 'sem-btc' },
               { label: '銀 (Silver・貴金属・産業)', value: '~$1.8T', badge: '貴金属2位', pct: 37, colorClass: 'sem-silver' },
             ],
@@ -329,8 +329,8 @@ export const guide05MarketCap = {
             subtitle: '流通・長期保有 vs 紛失推定・永久休眠 vs 未採掘残量',
             segments: [
               { label: '活性流通・長期保有 (Active & HODL)', value: '~77.5% (~1,628万)', pct: 77.5, colorClass: 'sem-btc' },
-              { label: '紛失推定・長期休眠 (Est. Lost)', value: '~17.0% (~357万)', pct: 17.0, colorClass: 'sem-silver' },
-              { label: '未採掘残量 (~2140年)', value: '~5.5% (~115万)', pct: 5.5, colorClass: 'sem-gold' },
+              { label: '紛失推定・長期休眠 (Est. Lost)', value: '~17.0% (~357万)', pct: 17.0, colorClass: 'sem-slate' },
+              { label: '未採掘残量 (~2140年)', value: '~5.5% (~115万)', pct: 5.5, colorClass: 'sem-cyan' },
             ],
             caption: '※紛失推定量はオンチェーン休眠データに基づく概算であり確定値ではありません。',
           },
@@ -425,7 +425,7 @@ export const guide05MarketCap = {
             items: [
               { label: '全球上市股票总市值 (Global Equities)', value: '~$120T', badge: '全球股市', pct: 100, colorClass: 'sem-equities' },
               { label: '黄金 (Gold · 地面存量估算)', value: '~$20T', badge: '储值榜首', pct: 74, colorClass: 'sem-gold' },
-              { label: '全球科技巨头榜首 (Top Big Tech)', value: '~$3.5T', badge: '单一企业', pct: 48, colorClass: 'sem-stock' },
+              { label: '全球科技巨头榜首 (Top Big Tech)', value: '~$3.5T', badge: '单一企业', pct: 48, colorClass: 'sem-purple' },
               { label: '比特币 (Bitcoin · 2,100万上限)', value: '~$1.9T', badge: '数字黄金', pct: 39, colorClass: 'sem-btc' },
               { label: '白银 (Silver · 贵金属/工业)', value: '~$1.8T', badge: '贵金属次席', pct: 37, colorClass: 'sem-silver' },
             ],
@@ -455,8 +455,8 @@ export const guide05MarketCap = {
             subtitle: '活跃流通与长期持币 vs 永久丢失估算 vs 未来待挖余量',
             segments: [
               { label: '活跃流通与长期持币 (Active & HODL)', value: '~77.5% (~1,628万)', pct: 77.5, colorClass: 'sem-btc' },
-              { label: '永久丢失与早期休眠估算 (Est. Lost)', value: '~17.0% (~357万)', pct: 17.0, colorClass: 'sem-silver' },
-              { label: '未挖出剩余产量 (~2140年)', value: '~5.5% (~115万)', pct: 5.5, colorClass: 'sem-gold' },
+              { label: '永久丢失与早期休眠估算 (Est. Lost)', value: '~17.0% (~357万)', pct: 17.0, colorClass: 'sem-slate' },
+              { label: '未挖出剩余产量 (~2140年)', value: '~5.5% (~115万)', pct: 5.5, colorClass: 'sem-cyan' },
             ],
             caption: '※ 丢失估算基于长期休眠 UTXO 链上统计模型，属参考近似值。',
           },

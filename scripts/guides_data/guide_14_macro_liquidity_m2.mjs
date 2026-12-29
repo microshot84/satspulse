@@ -9,6 +9,7 @@ export const guide14MacroLiquidityM2 = {
   updatedAt: '2026-12-29',
   readMinutes: 9,
   heroImage: '/assets/guides/guide-14-macro-liquidity-m2.webp',
+  simulator: { id: 'sim-macro-liquidity', afterSectionIndex: 1 },
   relatedTool: { href: '/tools/marketcap/' },
   i18n: {
     ko: {

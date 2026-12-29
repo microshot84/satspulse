@@ -208,10 +208,14 @@ export const GUIDES_SHARED_CSS = `
     min-width: 0;
     table-layout: auto;
     border-collapse: collapse;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 13.5px;
   }
   .gd-table th, .gd-table td {
     padding: 11px 12px;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 13.5px;
     line-height: 1.5;
     text-align: left;
@@ -221,7 +225,12 @@ export const GUIDES_SHARED_CSS = `
     overflow-wrap: anywhere;
     white-space: normal;
   }
-  .gd-table td.is-preline { white-space: pre-line; }
+  .gd-table th.is-preline, .gd-table td.is-preline { white-space: pre-line; }
+  .gd-table th.is-nowrap, .gd-table td.is-nowrap {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
   .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table th {
     font-size: 12.5px;
@@ -260,7 +269,7 @@ export const GUIDES_SHARED_CSS = `
     font-weight: 700;
     color: var(--text);
   }
-  .gd-sim-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
+  .gd-sim-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
   .gd-sim-range {
     width: 100%;
     height: 28px;
@@ -276,7 +285,8 @@ export const GUIDES_SHARED_CSS = `
     border: 1px solid var(--border);
     background: var(--bg-card);
     color: var(--text);
-    font-family: var(--font-mono);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 14px;
     font-weight: 700;
   }
@@ -291,6 +301,8 @@ export const GUIDES_SHARED_CSS = `
     border: 1px solid var(--border);
     background: var(--bg-card);
     color: var(--text-muted);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
@@ -298,6 +310,71 @@ export const GUIDES_SHARED_CSS = `
   }
   .gd-sim-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
   .gd-sim-chip.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .gd-sim-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .gd-sim-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .gd-sim-check:hover { border-color: var(--btc-border); }
+  .gd-sim-check.active { border-color: #10B981; background: rgba(16, 185, 129, 0.12); color: var(--text); }
+  .gd-sim-check-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .gd-sim-check.active .gd-sim-check-box { background: #10B981; border-color: #10B981; color: #FFFFFF; }
+  .gd-sim-divider {
+    margin: 18px 0 14px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+  }
+  .gd-sim-part-title {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .gd-sim-timeline-wrap { position: relative; margin-top: 6px; }
+  .gd-sim-timeline-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .gd-sim-timeline-pin {
+    position: absolute;
+    top: -3px;
+    width: 4px;
+    height: 28px;
+    border-radius: 2px;
+    background: var(--text);
+    box-shadow: 0 0 0 2px var(--bg-card);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
   .gd-sim-output { display: flex; flex-direction: column; gap: 14px; }
   .gd-sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .gd-sim-kpis.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -318,7 +395,8 @@ export const GUIDES_SHARED_CSS = `
   .gd-sim-kpi strong {
     display: block;
     margin-top: 4px;
-    font-family: var(--font-mono);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 14.5px;
     font-weight: 800;
     line-height: 1.35;
@@ -326,6 +404,8 @@ export const GUIDES_SHARED_CSS = `
     overflow-wrap: anywhere;
   }
   .gd-sim-kpi strong.is-accent { color: var(--btc-deep); }
+  .gd-sim-kpi strong.is-danger { color: #EF4444; }
+  .gd-sim-kpi strong.is-safe { color: #10B981; }
   .gd-sim-subbox {
     padding: 14px 16px;
     border-radius: var(--radius-md);
@@ -364,21 +444,28 @@ export const GUIDES_SHARED_CSS = `
   .gd-diagram-sub { margin: 0; font-size: 12.5px; color: var(--text-muted); }
   .gd-diagram-caption { margin: 12px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 
-  /* SatsPulse semantic asset colors */
-  .sem-btc { background: linear-gradient(90deg, #F7931A, #FBBF24); }
-  .sem-gold { background: linear-gradient(90deg, #D97706, #FACC15); }
-  .sem-silver { background: linear-gradient(90deg, #94A3B8, #E2E8F0); box-shadow: inset 0 0 0 1px rgba(100, 116, 139, 0.45); }
-  .sem-copper { background: linear-gradient(90deg, #B45309, #EA580C); }
-  .sem-stock { background: linear-gradient(90deg, #059669, #34D399); }
-  .sem-equities { background: linear-gradient(90deg, #2563EB, #60A5FA); }
-  .sem-bonds { background: linear-gradient(90deg, #7C3AED, #A78BFA); }
+  /* SatsPulse semantic color palette (distinct high-contrast hues) */
+  .sem-red { background: linear-gradient(90deg, #DC2626, #EF4444); }
+  .sem-rose { background: linear-gradient(90deg, #E11D48, #F43F5E); }
+  .sem-orange { background: linear-gradient(90deg, #EA580C, #F97316); }
+  .sem-btc { background: linear-gradient(90deg, #EA580C, #F7931A); }
+  .sem-amber { background: linear-gradient(90deg, #D97706, #F59E0B); }
+  .sem-gold { background: linear-gradient(90deg, #CA8A04, #EAB308); }
+  .sem-green { background: linear-gradient(90deg, #16A34A, #22C55E); }
+  .sem-emerald, .sem-stock { background: linear-gradient(90deg, #059669, #10B981); }
+  .sem-cyan { background: linear-gradient(90deg, #0891B2, #06B6D4); }
+  .sem-blue, .sem-equities { background: linear-gradient(90deg, #2563EB, #3B82F6); }
+  .sem-purple, .sem-bonds { background: linear-gradient(90deg, #7C3AED, #8B5CF6); }
+  .sem-slate { background: linear-gradient(90deg, #475569, #64748B); }
+  .sem-silver { background: linear-gradient(90deg, #94A3B8, #CBD5E1); box-shadow: inset 0 0 0 1px rgba(100, 116, 139, 0.45); }
+  .sem-copper { background: linear-gradient(90deg, #9A3412, #C2410C); }
 
   /* Diagram 1: semantic-bars */
   .gd-bars { display: flex; flex-direction: column; gap: 11px; }
   .gd-bar-row { display: flex; flex-direction: column; gap: 5px; }
   .gd-bar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--text); }
-  .gd-bar-meta { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
-  .gd-bar-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+  .gd-bar-meta { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--text-muted); }
+  .gd-bar-badge { padding: 2px 8px; border-radius: 999px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
   .gd-bar-track { height: 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); overflow: hidden; }
   .gd-bar-fill { height: 100%; border-radius: 999px; min-width: 4px; transition: width 0.25s ease; }
 
@@ -393,25 +480,28 @@ export const GUIDES_SHARED_CSS = `
   .gd-legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text); }
   .gd-legend-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
   .gd-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
-  .gd-legend-val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+  .gd-legend-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
 
   /* Diagram 3: gauge-zones (title strictly outside SVG) */
   .gd-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
   .gd-gauge-svg { width: 100%; max-width: 300px; height: auto; display: block; overflow: visible; }
   .gd-gauge-readout { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .gd-gauge-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--text); }
+  .gd-gauge-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 800; color: var(--text); }
   .gd-gauge-label { font-size: 13px; font-weight: 700; color: var(--btc-deep); }
   .gd-gauge-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gd-gauge-zones.is-count-5 .gd-zone-card:last-child { grid-column: 1 / -1; }
   .gd-zone-card {
     padding: 12px 14px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
     border-left: 3px solid var(--btc);
   }
-  .gd-zone-card.is-red { border-left-color: var(--red); }
-  .gd-zone-card.is-orange { border-left-color: var(--btc); }
-  .gd-zone-card.is-blue { border-left-color: var(--blue); }
-  .gd-zone-card.is-green { border-left-color: var(--green); }
+  .gd-zone-card.is-red { border-left-color: #EF4444; }
+  .gd-zone-card.is-orange { border-left-color: #F97316; }
+  .gd-zone-card.is-amber { border-left-color: #EAB308; }
+  .gd-zone-card.is-blue { border-left-color: #3B82F6; }
+  .gd-zone-card.is-green { border-left-color: #22C55E; }
+  .gd-zone-card.is-emerald { border-left-color: #10B981; }
   .gd-zone-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--text); }
-  .gd-zone-range { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .gd-zone-range { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
   .gd-zone-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
 
   /* Diagram 4: step-cards (3-4 column comparison/flow grid) */
@@ -424,10 +514,11 @@ export const GUIDES_SHARED_CSS = `
   }
   .gd-step-badge {
     display: inline-flex; align-self: flex-start; padding: 2px 8px; border-radius: 999px;
+    font-family: inherit; font-variant-numeric: tabular-nums;
     font-size: 12px; font-weight: 800; background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border);
   }
   .gd-step-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); }
-  .gd-step-val { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--btc-deep); }
+  .gd-step-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 800; color: var(--btc-deep); }
   .gd-step-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
 
   /* Related tool CTA banner */
@@ -502,7 +593,7 @@ export const GUIDES_SHARED_CSS = `
   .gd-hub-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .gd-hub-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px 18px; }
   .gd-hub-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .gd-hub-read { font-size: 12px; font-weight: 600; color: var(--text-muted); font-family: var(--font-mono); }
+  .gd-hub-read { font-size: 12px; font-weight: 600; color: var(--text-muted); font-family: inherit; font-variant-numeric: tabular-nums; }
   .gd-hub-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }
   .gd-hub-desc {
     margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted);
@@ -512,16 +603,17 @@ export const GUIDES_SHARED_CSS = `
     padding-top: 10px; border-top: 1px solid var(--border-soft);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .gd-hub-date { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+  .gd-hub-date { font-size: 12px; color: var(--text-muted); font-family: inherit; font-variant-numeric: tabular-nums; }
   .gd-card-cta { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: var(--btc-deep); }
   .gd-empty { margin-top: 18px; padding: 28px 18px; text-align: center; font-size: 14px; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); }
 
   @media (max-width: 720px) {
     h1 { font-size: 22px; }
     .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2,
-    .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4 {
+    .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4, .gd-sim-checks {
       grid-template-columns: 1fr;
     }
+    .gd-gauge-zones.is-count-5 .gd-zone-card:last-child { grid-column: auto; }
     .gd-cta { flex-direction: column; align-items: flex-start; }
   }
 `;

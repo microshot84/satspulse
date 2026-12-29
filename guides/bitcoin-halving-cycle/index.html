@@ -416,10 +416,14 @@
     min-width: 0;
     table-layout: auto;
     border-collapse: collapse;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 13.5px;
   }
   .gd-table th, .gd-table td {
     padding: 11px 12px;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 13.5px;
     line-height: 1.5;
     text-align: left;
@@ -429,7 +433,12 @@
     overflow-wrap: anywhere;
     white-space: normal;
   }
-  .gd-table td.is-preline { white-space: pre-line; }
+  .gd-table th.is-preline, .gd-table td.is-preline { white-space: pre-line; }
+  .gd-table th.is-nowrap, .gd-table td.is-nowrap {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
   .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table th {
     font-size: 12.5px;
@@ -468,7 +477,7 @@
     font-weight: 700;
     color: var(--text);
   }
-  .gd-sim-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
+  .gd-sim-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
   .gd-sim-range {
     width: 100%;
     height: 28px;
@@ -484,7 +493,8 @@
     border: 1px solid var(--border);
     background: var(--bg-card);
     color: var(--text);
-    font-family: var(--font-mono);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 14px;
     font-weight: 700;
   }
@@ -499,6 +509,8 @@
     border: 1px solid var(--border);
     background: var(--bg-card);
     color: var(--text-muted);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
@@ -506,6 +518,71 @@
   }
   .gd-sim-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
   .gd-sim-chip.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .gd-sim-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .gd-sim-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .gd-sim-check:hover { border-color: var(--btc-border); }
+  .gd-sim-check.active { border-color: #10B981; background: rgba(16, 185, 129, 0.12); color: var(--text); }
+  .gd-sim-check-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .gd-sim-check.active .gd-sim-check-box { background: #10B981; border-color: #10B981; color: #FFFFFF; }
+  .gd-sim-divider {
+    margin: 18px 0 14px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+  }
+  .gd-sim-part-title {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .gd-sim-timeline-wrap { position: relative; margin-top: 6px; }
+  .gd-sim-timeline-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .gd-sim-timeline-pin {
+    position: absolute;
+    top: -3px;
+    width: 4px;
+    height: 28px;
+    border-radius: 2px;
+    background: var(--text);
+    box-shadow: 0 0 0 2px var(--bg-card);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
   .gd-sim-output { display: flex; flex-direction: column; gap: 14px; }
   .gd-sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .gd-sim-kpis.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -526,7 +603,8 @@
   .gd-sim-kpi strong {
     display: block;
     margin-top: 4px;
-    font-family: var(--font-mono);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 14.5px;
     font-weight: 800;
     line-height: 1.35;
@@ -534,6 +612,8 @@
     overflow-wrap: anywhere;
   }
   .gd-sim-kpi strong.is-accent { color: var(--btc-deep); }
+  .gd-sim-kpi strong.is-danger { color: #EF4444; }
+  .gd-sim-kpi strong.is-safe { color: #10B981; }
   .gd-sim-subbox {
     padding: 14px 16px;
     border-radius: var(--radius-md);
@@ -572,21 +652,28 @@
   .gd-diagram-sub { margin: 0; font-size: 12.5px; color: var(--text-muted); }
   .gd-diagram-caption { margin: 12px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 
-  /* SatsPulse semantic asset colors */
-  .sem-btc { background: linear-gradient(90deg, #F7931A, #FBBF24); }
-  .sem-gold { background: linear-gradient(90deg, #D97706, #FACC15); }
-  .sem-silver { background: linear-gradient(90deg, #94A3B8, #E2E8F0); box-shadow: inset 0 0 0 1px rgba(100, 116, 139, 0.45); }
-  .sem-copper { background: linear-gradient(90deg, #B45309, #EA580C); }
-  .sem-stock { background: linear-gradient(90deg, #059669, #34D399); }
-  .sem-equities { background: linear-gradient(90deg, #2563EB, #60A5FA); }
-  .sem-bonds { background: linear-gradient(90deg, #7C3AED, #A78BFA); }
+  /* SatsPulse semantic color palette (distinct high-contrast hues) */
+  .sem-red { background: linear-gradient(90deg, #DC2626, #EF4444); }
+  .sem-rose { background: linear-gradient(90deg, #E11D48, #F43F5E); }
+  .sem-orange { background: linear-gradient(90deg, #EA580C, #F97316); }
+  .sem-btc { background: linear-gradient(90deg, #EA580C, #F7931A); }
+  .sem-amber { background: linear-gradient(90deg, #D97706, #F59E0B); }
+  .sem-gold { background: linear-gradient(90deg, #CA8A04, #EAB308); }
+  .sem-green { background: linear-gradient(90deg, #16A34A, #22C55E); }
+  .sem-emerald, .sem-stock { background: linear-gradient(90deg, #059669, #10B981); }
+  .sem-cyan { background: linear-gradient(90deg, #0891B2, #06B6D4); }
+  .sem-blue, .sem-equities { background: linear-gradient(90deg, #2563EB, #3B82F6); }
+  .sem-purple, .sem-bonds { background: linear-gradient(90deg, #7C3AED, #8B5CF6); }
+  .sem-slate { background: linear-gradient(90deg, #475569, #64748B); }
+  .sem-silver { background: linear-gradient(90deg, #94A3B8, #CBD5E1); box-shadow: inset 0 0 0 1px rgba(100, 116, 139, 0.45); }
+  .sem-copper { background: linear-gradient(90deg, #9A3412, #C2410C); }
 
   /* Diagram 1: semantic-bars */
   .gd-bars { display: flex; flex-direction: column; gap: 11px; }
   .gd-bar-row { display: flex; flex-direction: column; gap: 5px; }
   .gd-bar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--text); }
-  .gd-bar-meta { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
-  .gd-bar-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+  .gd-bar-meta { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--text-muted); }
+  .gd-bar-badge { padding: 2px 8px; border-radius: 999px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
   .gd-bar-track { height: 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); overflow: hidden; }
   .gd-bar-fill { height: 100%; border-radius: 999px; min-width: 4px; transition: width 0.25s ease; }
 
@@ -601,25 +688,28 @@
   .gd-legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text); }
   .gd-legend-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
   .gd-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
-  .gd-legend-val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+  .gd-legend-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
 
   /* Diagram 3: gauge-zones (title strictly outside SVG) */
   .gd-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
   .gd-gauge-svg { width: 100%; max-width: 300px; height: auto; display: block; overflow: visible; }
   .gd-gauge-readout { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .gd-gauge-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--text); }
+  .gd-gauge-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 800; color: var(--text); }
   .gd-gauge-label { font-size: 13px; font-weight: 700; color: var(--btc-deep); }
   .gd-gauge-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gd-gauge-zones.is-count-5 .gd-zone-card:last-child { grid-column: 1 / -1; }
   .gd-zone-card {
     padding: 12px 14px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
     border-left: 3px solid var(--btc);
   }
-  .gd-zone-card.is-red { border-left-color: var(--red); }
-  .gd-zone-card.is-orange { border-left-color: var(--btc); }
-  .gd-zone-card.is-blue { border-left-color: var(--blue); }
-  .gd-zone-card.is-green { border-left-color: var(--green); }
+  .gd-zone-card.is-red { border-left-color: #EF4444; }
+  .gd-zone-card.is-orange { border-left-color: #F97316; }
+  .gd-zone-card.is-amber { border-left-color: #EAB308; }
+  .gd-zone-card.is-blue { border-left-color: #3B82F6; }
+  .gd-zone-card.is-green { border-left-color: #22C55E; }
+  .gd-zone-card.is-emerald { border-left-color: #10B981; }
   .gd-zone-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--text); }
-  .gd-zone-range { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .gd-zone-range { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
   .gd-zone-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
 
   /* Diagram 4: step-cards (3-4 column comparison/flow grid) */
@@ -632,10 +722,11 @@
   }
   .gd-step-badge {
     display: inline-flex; align-self: flex-start; padding: 2px 8px; border-radius: 999px;
+    font-family: inherit; font-variant-numeric: tabular-nums;
     font-size: 12px; font-weight: 800; background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border);
   }
   .gd-step-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); }
-  .gd-step-val { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--btc-deep); }
+  .gd-step-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 800; color: var(--btc-deep); }
   .gd-step-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
 
   /* Related tool CTA banner */
@@ -710,7 +801,7 @@
   .gd-hub-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .gd-hub-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px 18px; }
   .gd-hub-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .gd-hub-read { font-size: 12px; font-weight: 600; color: var(--text-muted); font-family: var(--font-mono); }
+  .gd-hub-read { font-size: 12px; font-weight: 600; color: var(--text-muted); font-family: inherit; font-variant-numeric: tabular-nums; }
   .gd-hub-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }
   .gd-hub-desc {
     margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted);
@@ -720,16 +811,17 @@
     padding-top: 10px; border-top: 1px solid var(--border-soft);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .gd-hub-date { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+  .gd-hub-date { font-size: 12px; color: var(--text-muted); font-family: inherit; font-variant-numeric: tabular-nums; }
   .gd-card-cta { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: var(--btc-deep); }
   .gd-empty { margin-top: 18px; padding: 28px 18px; text-align: center; font-size: 14px; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); }
 
   @media (max-width: 720px) {
     h1 { font-size: 22px; }
     .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2,
-    .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4 {
+    .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4, .gd-sim-checks {
       grid-template-columns: 1fr;
     }
+    .gd-gauge-zones.is-count-5 .gd-zone-card:last-child { grid-column: auto; }
     .gd-cta { flex-direction: column; align-items: flex-start; }
   }
 </style>
@@ -869,7 +961,7 @@
               <span>연 ~6.5% ~ 8.0%</span>
             </span>
           </div>
-          <div class="gd-bar-track"><div class="gd-bar-fill sem-bonds" style="width:100%;"></div></div>
+          <div class="gd-bar-track"><div class="gd-bar-fill sem-rose" style="width:100%;"></div></div>
         </div>
         <div class="gd-bar-row">
           <div class="gd-bar-head">
@@ -909,7 +1001,7 @@
               <span>연 ~0.41%</span>
             </span>
           </div>
-          <div class="gd-bar-track"><div class="gd-bar-fill sem-btc" style="width:6%;"></div></div>
+          <div class="gd-bar-track"><div class="gd-bar-fill sem-emerald" style="width:6%;"></div></div>
         </div></div><p class="gd-diagram-caption">※ 법정화폐 M2는 미국·유로존 등 주요 중앙은행 장기 추세 범위, 금·은은 세계금협회(WGC)·실버인스티튜트 추산 기준입니다.</p></div>
     </section><section class="card gd-section gd-sim-card" id="gd-simulator" data-sim-id="sim-halving" style="scroll-margin-top:84px;">
       <div class="gd-sim-head">
@@ -919,7 +1011,7 @@
       </div>
     </section><section class="card gd-section" id="historical-cycles-miner-pressure" style="scroll-margin-top:84px;">
       <h2>3. 역대 1~4차 반감기 비교와 채굴자 매도 압력 구조</h2>
-      <p>반감기가 시장 수급에 영향을 미치는 직접 경로는 채굴자(Miner)의 구조적 매도 물량 감소입니다. 채굴 기업은 전기요금, 데이터센터 임차료, 차세대 ASIC 장비 상각비를 법정화폐로 지불해야 하므로 신규 채굴한 비트코인의 상당 부분을 시장에 매도하는 필연적 매도 주체(Natural Seller)입니다.</p><p>반감기 직전에는 비효율적 구형 장비를 운영하는 채굴자의 수익성이 급감하면서 보유 물량을 미리 처분하는 채굴자 항복(Miner Capitulation) 구간이 단기 변동성을 유발하기도 합니다. 그러나 구조조정이 마무리되고 일일 신규 공급이 절반으로 줄어든 상태가 수개월 누적되면, 거래소 유동성 대비 매도 압력이 뚜렷하게 약화됩니다.</p><p>다만 1~4차 반감기를 거치며 비트코인 시가총액이 수조 달러 규모로 커졌기 때문에, 각 사이클의 수익률 배수는 점진적으로 완만해지는 수익률 체감(Diminishing Returns) 현상이 동반되었습니다. 과거의 수십 배 상승률을 기계적으로 대입하는 오류를 피해야 합니다.</p><div class="gd-table-wrap"><table class="gd-table"><thead><tr><th>회차 (시점)</th><th>블록 보상 변화</th><th>일일 신규 발행</th><th>채굴자 매도 압력 특징</th><th>사이클 핵심 동력</th></tr></thead><tbody><tr><td>1차 (2012.11)</td><td>50 → 25 BTC</td><td>7,200 → 3,600 BTC</td><td>초기 GPU/ASIC 전환기, 소규모 개인 채굴 중심</td><td>초기 인지도 확산 및 글로벌 거래소 태동</td></tr><tr><td>2차 (2016.07)</td><td>25 → 12.5 BTC</td><td>3,600 → 1,800 BTC</td><td>전문 채굴장 등장, 반감기 전후 단기 조정 후 랠리</td><td>개인 투자자 대중화 및 글로벌 현물 거래량 폭증</td></tr><tr><td>3차 (2020.05)</td><td>12.5 → 6.25 BTC</td><td>1,800 → 900 BTC</td><td>대형 상장 채굴사 부상, 보유(HODL) 전략 병행</td><td>글로벌 양적완화(M2 급증) + 기업 재무 자산 편입</td></tr><tr><td>4차 (2024.04)</td><td>6.25 → 3.125 BTC</td><td>900 → 450 BTC</td><td>일일 공급 450 BTC 축소, 해시레이트 효율 경쟁 심화</td><td>미국 현물 ETF 자금 유입 + 반감기 전 사상최고가 선반영</td></tr></tbody></table></div><div class="gd-callout">
+      <p>반감기가 시장 수급에 영향을 미치는 직접 경로는 채굴자(Miner)의 구조적 매도 물량 감소입니다. 채굴 기업은 전기요금, 데이터센터 임차료, 차세대 ASIC 장비 상각비를 법정화폐로 지불해야 하므로 신규 채굴한 비트코인의 상당 부분을 시장에 매도하는 필연적 매도 주체(Natural Seller)입니다.</p><p>반감기 직전에는 비효율적 구형 장비를 운영하는 채굴자의 수익성이 급감하면서 보유 물량을 미리 처분하는 채굴자 항복(Miner Capitulation) 구간이 단기 변동성을 유발하기도 합니다. 그러나 구조조정이 마무리되고 일일 신규 공급이 절반으로 줄어든 상태가 수개월 누적되면, 거래소 유동성 대비 매도 압력이 뚜렷하게 약화됩니다.</p><p>다만 1~4차 반감기를 거치며 비트코인 시가총액이 수조 달러 규모로 커졌기 때문에, 각 사이클의 수익률 배수는 점진적으로 완만해지는 수익률 체감(Diminishing Returns) 현상이 동반되었습니다. 과거의 수십 배 상승률을 기계적으로 대입하는 오류를 피해야 합니다.</p><div class="gd-table-wrap"><table class="gd-table"><thead><tr><th class="is-nowrap">회차 (시점)</th><th>블록 보상 변화</th><th>일일 신규 발행</th><th>채굴자 매도 압력 특징</th><th>사이클 핵심 동력</th></tr></thead><tbody><tr><td class="is-nowrap">1차 (2012.11)</td><td>50 → 25 BTC</td><td>7,200 → 3,600 BTC</td><td>초기 GPU/ASIC 전환기, 소규모 개인 채굴 중심</td><td>초기 인지도 확산 및 글로벌 거래소 태동</td></tr><tr><td class="is-nowrap">2차 (2016.07)</td><td>25 → 12.5 BTC</td><td>3,600 → 1,800 BTC</td><td>전문 채굴장 등장, 반감기 전후 단기 조정 후 랠리</td><td>개인 투자자 대중화 및 글로벌 현물 거래량 폭증</td></tr><tr><td class="is-nowrap">3차 (2020.05)</td><td>12.5 → 6.25 BTC</td><td>1,800 → 900 BTC</td><td>대형 상장 채굴사 부상, 보유(HODL) 전략 병행</td><td>글로벌 양적완화(M2 급증) + 기업 재무 자산 편입</td></tr><tr><td class="is-nowrap">4차 (2024.04)</td><td>6.25 → 3.125 BTC</td><td>900 → 450 BTC</td><td>일일 공급 450 BTC 축소, 해시레이트 효율 경쟁 심화</td><td>미국 현물 ETF 자금 유입 + 반감기 전 사상최고가 선반영</td></tr></tbody></table></div><div class="gd-callout">
           <div class="gd-callout-title">4차 반감기의 구조적 변화: 현물 ETF 선반영</div>
           <p>과거 1~3차 사이클에서는 반감기 이후에야 전고점을 돌파했지만, 2024년 4차 반감기에는 미국 현물 ETF 승인 자금이 선제 유입되며 반감기 이전에 사상 최고가를 경신했습니다. 공급 축소와 기관 수요가 결합할 때 사이클 리듬이 변형될 수 있음을 보여줍니다.</p>
         </div>
@@ -1160,7 +1252,7 @@
       window.addEventListener('touchcancel', resetPtr, { passive: true });
     })();
 
-        /* SatsPulse Official Guide Interactive Simulator Engine (Ticket 4E-1: 6 Simulators, 4 Languages) */
+        /* SatsPulse Official Guide Interactive Simulator Engine (Ticket 4E-2: 11 Simulators, 4 Languages) */
     (function () {
       const SIM_STATE = {};
       let activeLang = 'ko';
@@ -1190,6 +1282,14 @@
         return sign + fmtNum(n, dec) + (suffix || '');
       }
 
+      function fmtFiatFromUsd(usd, lang, dec) {
+        const v = Number(usd) || 0;
+        if (lang === 'ko') return '₩' + fmtNum(Math.round(v * 1440), 0);
+        if (lang === 'ja') return '¥' + fmtNum(Math.round(v * 155), 0);
+        if (lang === 'zh') return 'CN¥' + fmtNum(dec ? v * 7.25 : Math.round(v * 7.25), dec ? 1 : 0);
+        return '$' + fmtNum(v, dec || 0);
+      }
+
       function renderGaugeSvg(pct, gradId, ariaLabel, accentHex) {
         const val = simClamp(pct, 0, 100);
         const theta = Math.PI * (1 - val / 100);
@@ -1200,10 +1300,11 @@
         const dotFill = accentHex || '#F7931A';
         return '<svg class="gd-gauge-svg gd-sim-gauge-svg" viewBox="0 0 240 130" role="img" aria-label="' + simEsc(ariaLabel) + '">'
           + '<defs><linearGradient id="' + simEsc(gradId) + '" x1="0%" y1="0%" x2="100%" y2="0%">'
-          + '<stop offset="0%" stop-color="#E11D48"/>'
-          + '<stop offset="35%" stop-color="#F7931A"/>'
-          + '<stop offset="68%" stop-color="#0284C7"/>'
-          + '<stop offset="100%" stop-color="#059669"/>'
+          + '<stop offset="0%" stop-color="#EF4444"/>'
+          + '<stop offset="25%" stop-color="#F97316"/>'
+          + '<stop offset="50%" stop-color="#EAB308"/>'
+          + '<stop offset="75%" stop-color="#22C55E"/>'
+          + '<stop offset="100%" stop-color="#10B981"/>'
           + '</linearGradient></defs>'
           + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>'
           + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="url(#' + simEsc(gradId) + ')" stroke-width="14" stroke-linecap="round" opacity="0.92"/>'
@@ -1236,7 +1337,7 @@
             zones: [
               { max: 24, name: '극단적 공포', tone: 'pill-red', mult: 1.5, action: '1.5x 분할 확대', note: '투매·비관론 극대화 구간입니다. 단발 몰빵 대신 3~5회 분할로 기준 적립액의 1.5배를 점진 배분하는 역발상 전략을 검토할 수 있습니다.' },
               { max: 44, name: '공포', tone: 'pill-orange', mult: 1.25, action: '1.25x 분할 우대', note: '보수적 관망세가 우세한 구간입니다. 정기 DCA에 25% 여유분을 더해 평균매수단가를 완만히 낮추는 전략이 유효합니다.' },
-              { max: 55, name: '중립', tone: 'pill-blue', mult: 1.0, action: '1.0x 정액 유지', note: '시장 심리가 균형 상태입니다. 감정 개입 없이 사전에 정한 기준 적립액(1.0x)을 기계적으로 유지하는 구간입니다.' },
+              { max: 54, name: '중립', tone: 'pill-blue', mult: 1.0, action: '1.0x 정액 유지', note: '시장 심리가 균형 상태입니다. 감정 개입 없이 사전에 정한 기준 적립액(1.0x)을 기계적으로 유지하는 구간입니다.' },
               { max: 74, name: '탐욕', tone: 'pill-green', mult: 0.75, action: '0.75x 속도 조절', note: '낙관론과 추격 매수가 늘어나는 구간입니다. 적립 비중을 0.75배로 낮추고 잔여 현금은 조정 대기 자금으로 유보하세요.' },
               { max: 100, name: '극단적 탐욕', tone: 'pill-red', mult: 0.5, action: '0.5x · 분할 리밸런싱 점검', note: '단기 과열 및 FOMO 경계 구간입니다. 신규 적립을 0.5배로 축소하고 목표 비중 초과분의 분할 리밸런싱을 점검하세요.' },
             ],
@@ -1263,7 +1364,7 @@
             zones: [
               { max: 24, name: 'Extreme Fear', tone: 'pill-red', mult: 1.5, action: '1.5x Staged Scale-Up', note: 'Peak pessimism regime. Instead of lump-sum catching, splitting 1.5x of base allocation across 3–5 tranches helps manage falling-knife risk.' },
               { max: 44, name: 'Fear', tone: 'pill-orange', mult: 1.25, action: '1.25x Moderate Tilt', note: 'Cautious sentiment prevails. Adding +25% to scheduled DCA gradually improves long-term average cost.' },
-              { max: 55, name: 'Neutral', tone: 'pill-blue', mult: 1.0, action: '1.0x Baseline DCA', note: 'Balanced sentiment regime. Maintain your systematic 1.0x baseline schedule without discretionary tilt.' },
+              { max: 54, name: 'Neutral', tone: 'pill-blue', mult: 1.0, action: '1.0x Baseline DCA', note: 'Balanced sentiment regime. Maintain your systematic 1.0x baseline schedule without discretionary tilt.' },
               { max: 74, name: 'Greed', tone: 'pill-green', mult: 0.75, action: '0.75x Pace Control', note: 'Momentum chasing rises. Dialing DCA back to 0.75x preserves dry powder for inevitable volatility pullbacks.' },
               { max: 100, name: 'Extreme Greed', tone: 'pill-red', mult: 0.5, action: '0.5x · Rebalance Check', note: 'Overheated FOMO zone. Trim new buys to 0.5x and review target-weight rebalancing if BTC exceeds your cap.' },
             ],
@@ -1290,7 +1391,7 @@
             zones: [
               { max: 24, name: '極度の恐怖', tone: 'pill-red', mult: 1.5, action: '1.5x 分割拡大', note: '悲観が極まる局面です。一括購入を避け、基準額の1.5倍を3〜5回に分けて段階的に配分する逆張り設計が有効です。' },
               { max: 44, name: '恐怖', tone: 'pill-orange', mult: 1.25, action: '1.25x 緩やか増額', note: '慎重姿勢が優勢な局面です。定期積立に25%上乗せすることで平均取得単価を抑えやすくなります。' },
-              { max: 55, name: '中立', tone: 'pill-blue', mult: 1.0, action: '1.0x 基準維持', note: '市場心理が均衡しています。感情を排し、事前の基準額（1.0x）を淡々と継続する局面です。' },
+              { max: 54, name: '中立', tone: 'pill-blue', mult: 1.0, action: '1.0x 基準維持', note: '市場心理が均衡しています。感情を排し、事前の基準額（1.0x）を淡々と継続する局面です。' },
               { max: 74, name: '強欲', tone: 'pill-green', mult: 0.75, action: '0.75x ペース抑制', note: '楽観と追随買いが増える局面です。積立を0.75倍に抑え、余剰資金を押し目待機枠として温存します。' },
               { max: 100, name: '極度の強欲', tone: 'pill-red', mult: 0.5, action: '0.5x・リバランス点検', note: '過熱とFOMO警戒ゾーンです。新規積立を0.5倍に縮小し、目標比率を超えた分の分割リバランスを点検しましょう。' },
             ],
@@ -1317,7 +1418,7 @@
             zones: [
               { max: 24, name: '极度恐惧', tone: 'pill-red', mult: 1.5, action: '1.5x 分批放大', note: '市场处于极度悲观区。避免单笔抄底，可将基准额的 1.5 倍拆分为 3–5 笔逐步分摊。' },
               { max: 44, name: '恐惧', tone: 'pill-orange', mult: 1.25, action: '1.25x 适度加码', note: '谨慎观望占主导。在常规定投基础上增加 25%，有助于平滑长期持仓成本。' },
-              { max: 55, name: '中性', tone: 'pill-blue', mult: 1.0, action: '1.0x 基准执行', note: '多空情绪均衡。按既定纪律保持 1.0 倍基准定投，无需额外情绪干预。' },
+              { max: 54, name: '中性', tone: 'pill-blue', mult: 1.0, action: '1.0x 基准执行', note: '多空情绪均衡。按既定纪律保持 1.0 倍基准定投，无需额外情绪干预。' },
               { max: 74, name: '贪婪', tone: 'pill-green', mult: 0.75, action: '0.75x 控速蓄水', note: '追涨情绪升温。将定投降至 0.75 倍，把剩余预算留作回调缓冲现金。' },
               { max: 100, name: '极度贪婪', tone: 'pill-red', mult: 0.5, action: '0.5x · 核查再平衡', note: '短期过热与 FOMO 警戒区。将新增定投压缩至 0.5 倍，并核查超配仓位的分批再平衡。' },
             ],
@@ -1771,6 +1872,729 @@
             ],
           },
         },
+
+        'sim-self-custody': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '셀프 커스터디 보안 진단 & 권장 분산 비중 시뮬레이터',
+            sub: '보유 평가액·거래 빈도·보안 위생 4항목을 기반으로 보안 준비도 점수와 거래소·핫월렛·콜드월렛 100% 권장 분산 비중을 산출합니다.',
+            lblValue: '보유 BTC 평가액 (현지 통화 환산)',
+            lblFreq: '거래·출금 빈도',
+            freqs: [
+              { id: 'long', label: '장기 보유 (HODL)' },
+              { id: 'monthly', label: '월간 적립 (DCA)' },
+              { id: 'active', label: '빈번 거래 (주간+)' },
+            ],
+            lblHygiene: '보안 위생 체크 (4항목)',
+            checks: [
+              { id: 'tfa', label: '하드웨어 OTP / 2FA 적용' },
+              { id: 'metal', label: '방화·방수 금속 시드 백업' },
+              { id: 'test', label: '소액 테스트 출금 완료' },
+              { id: 'phish', label: '피싱 차단·기기 액정 주소 대조' },
+            ],
+            kpiScore: '보안 준비도 점수',
+            kpiTier: '권장 보안 등급',
+            kpiCold: '콜드월렛 권장 비중',
+            barTitle: '권장 보관 계층 분산 비중 (합계 100%)',
+            segCex: '거래소 (CEX)',
+            segHot: '모바일·PC 핫월렛',
+            segCold: '하드웨어 콜드월렛',
+            tiers: [
+              { max: 35, name: '취약 · 수탁 의존 주의', tone: 'pill-red', advice: '보안 위생 점검 항목이 부족합니다. 거래소 2FA와 출금 화이트리스트를 즉시 설정하고, 소액 테스트 출금으로 개인 지갑 복구 연습을 시작하세요.' },
+              { max: 65, name: '기초 자가보관 단계', tone: 'pill-orange', advice: '기본 위생은 갖추었으나 장기 핵심 물량 보호가 더 필요합니다. 0.01 BTC 이상 누적 시 오픈소스 하드웨어 월렛과 금속 시드 각인을 도입하세요.' },
+              { max: 85, name: '표준 콜드월렛 보안', tone: 'pill-blue', advice: '장기 보유자 표준에 도달했습니다. 거래소 잔고는 단기 매매·적립 대기분만 유지하고, 연 1회 시드 백업 보관 상태와 상속 안내를 점검하세요.' },
+              { max: 100, name: '기관급 분산 보안', tone: 'pill-green', advice: '최상위 셀프 커스터디 규율을 유지 중입니다. 고액 자산 구간에서는 패스프레이즈 분리 보관 또는 2-of-3 멀티시그와 출력 디스크립터 백업을 검토하세요.' },
+            ],
+            scoreSuffix: '점',
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'Self-Custody Security Diagnostic & Allocation Planner',
+            sub: 'Score your custody readiness across portfolio size, trading cadence, and 4 hygiene checks to generate a 100% Exchange / Hot / Cold split.',
+            lblValue: 'Estimated BTC Holdings (USD)',
+            lblFreq: 'Trading / Withdrawal Cadence',
+            freqs: [
+              { id: 'long', label: 'Long-Term HODL' },
+              { id: 'monthly', label: 'Monthly DCA' },
+              { id: 'active', label: 'Active Trading' },
+            ],
+            lblHygiene: 'Security Hygiene Checklist (4 Items)',
+            checks: [
+              { id: 'tfa', label: 'Hardware OTP / 2FA Enabled' },
+              { id: 'metal', label: 'Fireproof Metal Seed Backup' },
+              { id: 'test', label: 'Small Test Withdrawal Verified' },
+              { id: 'phish', label: 'Anti-Phishing & On-Device Verify' },
+            ],
+            kpiScore: 'Security Readiness Score',
+            kpiTier: 'Recommended Security Tier',
+            kpiCold: 'Target Cold Wallet Share',
+            barTitle: 'Recommended Custody Split (Total 100%)',
+            segCex: 'Exchange (CEX)',
+            segHot: 'Hot Wallet',
+            segCold: 'Hardware Cold Wallet',
+            tiers: [
+              { max: 35, name: 'Exposed · High CEX Reliance', tone: 'pill-red', advice: 'Critical hygiene gaps remain. Enable hardware 2FA and withdrawal whitelists immediately, then practice a small test transfer.' },
+              { max: 65, name: 'Basic Self-Custody', tone: 'pill-orange', advice: 'Good foundational habits, but core holdings need stronger isolation. Move accumulated 0.01+ BTC tranches to a hardware wallet with metal backup.' },
+              { max: 85, name: 'Standard Cold-Wallet Tier', tone: 'pill-blue', advice: 'Meets long-term holder standards. Keep only liquid/DCA balances on exchanges and audit physical seed backups and inheritance notes annually.' },
+              { max: 100, name: 'Institutional-Grade Custody', tone: 'pill-green', advice: 'Top-tier operational security. For larger balances, consider a separate passphrase or 2-of-3 multisig with backed-up output descriptors.' },
+            ],
+            scoreSuffix: ' / 100',
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: 'セルフカストディ保安診断＆推奨分散比率シミュレーター',
+            sub: '保有評価額・取引頻度・セキュリティ衛生4項目から準備度スコアと取引所・ホット・コールド100%推奨分散比率を算出します。',
+            lblValue: 'BTC保有評価額 (円換算)',
+            lblFreq: '取引・出金頻度',
+            freqs: [
+              { id: 'long', label: '長期保有 (HODL)' },
+              { id: 'monthly', label: '月次積立 (DCA)' },
+              { id: 'active', label: '頻繁売買 (週次+)' },
+            ],
+            lblHygiene: 'セキュリティ衛生チェック (4項目)',
+            checks: [
+              { id: 'tfa', label: 'ハードウェアOTP / 2FA設定' },
+              { id: 'metal', label: '耐火・防水メタルシード保管' },
+              { id: 'test', label: '少額テスト出金を実施済み' },
+              { id: 'phish', label: 'フィッシング対策・本体画面照合' },
+            ],
+            kpiScore: 'セキュリティ準備度',
+            kpiTier: '推奨セキュリティ等級',
+            kpiCold: 'コールド推奨比率',
+            barTitle: '推奨保管レイヤー分散比率 (合計 100%)',
+            segCex: '取引所 (CEX)',
+            segHot: 'ホットウォレット',
+            segCold: 'ハードウェア・コールド',
+            tiers: [
+              { max: 35, name: '脆弱・取引所依存注意', tone: 'pill-red', advice: '基本対策が不足しています。取引所2FAと出金アドレス制限を直ちに設定し、少額テスト送金から自己管理の練習を始めましょう。' },
+              { max: 65, name: '基礎セルフカストディ', tone: 'pill-orange', advice: '基礎衛生は整っていますが長期資産の隔離強化が推奨されます。0.01 BTC以上貯まった段階でハードウェアウォレットと金属刻印を導入しましょう。' },
+              { max: 85, name: '標準コールドウォレット水準', tone: 'pill-blue', advice: '長期保有者の標準基準を満たしています。取引所残高は短期待機分に抑え、年1回バックアップ状態と相続手順を点検してください。' },
+              { max: 100, name: '機関級の分散セキュリティ', tone: 'pill-green', advice: '最高水準の管理規律です。高額帯ではパスフレーズ分離保管や2-of-3マルチシグとデスクリプタ控えの併用を検討してください。' },
+            ],
+            scoreSuffix: '点',
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '自托管安全诊断与推荐分散比例模拟器',
+            sub: '综合持仓估值、交易频率与 4 项安全卫生检查，计算安全就绪评分及交易所/热钱包/冷钱包 100% 推荐分散比例。',
+            lblValue: '持仓 BTC 估值 (CN¥ 折算)',
+            lblFreq: '交易 / 提币频率',
+            freqs: [
+              { id: 'long', label: '长期屯币 (HODL)' },
+              { id: 'monthly', label: '月度定投 (DCA)' },
+              { id: 'active', label: '高频交易 (周度+)' },
+            ],
+            lblHygiene: '安全卫生自查 (4 项)',
+            checks: [
+              { id: 'tfa', label: '已启用硬件 OTP / 2FA' },
+              { id: 'metal', label: '防火防水金属助记词备份' },
+              { id: 'test', label: '已完成小额测试提币' },
+              { id: 'phish', label: '防钓鱼与硬件屏幕核对地址' },
+            ],
+            kpiScore: '安全就绪评分',
+            kpiTier: '推荐安全等级',
+            kpiCold: '冷钱包推荐占比',
+            barTitle: '推荐托管分层比例 (合计 100%)',
+            segCex: '中心化交易所 (CEX)',
+            segHot: '热钱包 (Hot)',
+            segCold: '硬件冷钱包 (Cold)',
+            tiers: [
+              { max: 35, name: '薄弱 · 高度依赖交易所', tone: 'pill-red', advice: '基础安全项缺失较多。请立即开启硬件 2FA 与提币白名单，并用小额测试转账演练助记词恢复流程。' },
+              { max: 65, name: '基础自托管阶段', tone: 'pill-orange', advice: '具备基本安全意识，但核心长期仓位仍需更强离线隔离。累积至 0.01 BTC 以上建议转入开源硬件钱包并搭配金属板备份。' },
+              { max: 85, name: '标准冷钱包安全级', tone: 'pill-blue', advice: '达到长期持币者标准。交易所仅保留短期交易/定投待提余额，并每年核查一次金属备份与家人继承指引。' },
+              { max: 100, name: '机构级分散托管', tone: 'pill-green', advice: '安全纪律处于顶尖水平。大额持仓可进一步结合独立密语（Passphrase）或 2-of-3 多签及输出描述符备份。' },
+            ],
+            scoreSuffix: '分',
+          },
+        },
+
+        'sim-sessions-cme': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '24시간 글로벌 세션 탐색기 & CME 주말 갭 계산기',
+            sub: 'KST·UTC·EST 실시간 활성 세션 유동성과 금요일 CME 종가 대비 월요일 시가 갭 크기·등급을 즉시 계산합니다.',
+            partATitle: 'Part A · 24시간 글로벌 세션 탐색기',
+            lblHour: '현재 시각 선택 (KST)',
+            presets: [
+              { val: 9, label: '서울 09:00' },
+              { val: 16, label: '런던 16:00' },
+              { val: 22.5, label: '뉴욕 22:30' },
+              { val: 5, label: 'ETF 마감 05:00' },
+            ],
+            kpiKst: '서울 (KST · UTC+9)',
+            kpiUtc: '국제표준 (UTC)',
+            kpiEst: '뉴욕 (EST · UTC-5)',
+            barTitle: '24시간 글로벌 유동성 타임라인 (KST 00:00 → 24:00)',
+            segUsAm: '미국 야간/마감 (00~06)',
+            segGap: '일봉 전환 (06~09)',
+            segAsia: '아시아 (09~16)',
+            segEu: '유럽 (16~22.5)',
+            segUsPm: '뉴욕 개장 (22.5~24)',
+            sessions: {
+              asia: { name: '아시아 세션 (서울·도쿄)', tone: 'pill-green', note: 'UTC 00:00(09:00 KST) 일봉 마감 직후 방향성이 확인되며 한국 원화 수급과 김치프리미엄 변동이 활발한 시간대입니다.' },
+              europe: { name: '유럽 세션 (런던 데스크)', tone: 'pill-blue', note: '유럽 기관 데스크와 ETP 마켓메이커가 합류해 아시아 장 단기 과열·과매도를 조정하고 미국 장 흐름을 선반영합니다.' },
+              overlap: { name: '유럽·미국 교차 피크 (최대 유동성)', tone: 'pill-orange', note: '하루 중 호가창이 가장 두껍고 스프레드가 좁은 핵심 구간입니다. 미국 증시 개장·거시 지표 발표로 변동성도 극대화됩니다.' },
+              usClose: { name: '미국 오후·현물 ETF 마감 (BRRNY)', tone: 'pill-orange', note: '미국 현물 ETF 기준가 산출 및 AP 설정·환매 헤지가 집중되는 시간대로, 장 마감 직전 굵은 체결 파동이 자주 발생합니다.' },
+              quiet: { name: '미국 마감 후 전환 구간 (저유동성)', tone: 'pill-gray', note: '미국 기관 마감 후 아시아 개장 전 유동성이 일시적으로 얇아지는 구간입니다. 대량 시장가 주문을 피하고 지정가를 권장합니다.' },
+            },
+            partBTitle: 'Part B · CME 비트코인 선물 주말 갭 계산기',
+            lblFri: '금요일 CME 선물 종가 (USD)',
+            lblMon: '월요일 CME 선물 시가 (USD)',
+            kpiDir: '갭 방향',
+            kpiSize: '갭 크기 ($ / %)',
+            kpiGrade: '갭 등급',
+            dirUp: '상승 갭 (Up Gap)',
+            dirDown: '하락 갭 (Down Gap)',
+            dirFlat: '갭 없음 (중립)',
+            gradeSmall: '미세 갭 (<1.0%)',
+            gradeMid: '표준 갭 (1.0~3.0%)',
+            gradeBig: '대형 이탈 갭 (>3.0%)',
+            cmeNoteSmall: '주말 변동폭이 1% 미만으로 작아 월요일 개장 직후 일반 호가 변동 범위 안에서 자연스럽게 흡수될 가능성이 높습니다.',
+            cmeNoteMid: '전형적인 주말 유동성 공백 갭입니다. 횡보장에서는 단기 되돌림 참조선으로 쓰이지만, 단독 역추세 레버리지 진입은 금물입니다.',
+            cmeNoteBig: '3%를 초과하는 대형 갭입니다. 강한 호재·악재에 동반된 이탈 갭(Breakaway Gap)은 수개월간 메워지지 않을 수 있으므로 기계적 역베팅에 각별히 주의하세요.',
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: '24/7 Global Session Explorer & CME Weekend Gap Calculator',
+            sub: 'Inspect live KST/UTC/EST liquidity regimes across the 24-hour clock and quantify Monday CME futures gap size and risk tier.',
+            partATitle: 'Part A · 24-Hour Global Session Explorer',
+            lblHour: 'Select Time of Day (KST)',
+            presets: [
+              { val: 9, label: 'Seoul 09:00' },
+              { val: 16, label: 'London 16:00' },
+              { val: 22.5, label: 'New York 22:30' },
+              { val: 5, label: 'ETF Close 05:00' },
+            ],
+            kpiKst: 'Seoul (KST · UTC+9)',
+            kpiUtc: 'Global (UTC)',
+            kpiEst: 'New York (EST · UTC-5)',
+            barTitle: '24-Hour Global Liquidity Timeline (KST 00:00 → 24:00)',
+            segUsAm: 'US Late/Close (00–06)',
+            segGap: 'Transition (06–09)',
+            segAsia: 'Asia (09–16)',
+            segEu: 'Europe (16–22.5)',
+            segUsPm: 'NY Open (22.5–24)',
+            sessions: {
+              asia: { name: 'Asia Session (Seoul · Tokyo)', tone: 'pill-green', note: 'Follows the 00:00 UTC daily candle close; KRW retail flows, Kimchi Premium shifts, and regional altcoin moves stand out.' },
+              europe: { name: 'Europe Session (London Desk)', tone: 'pill-blue', note: 'European desks and ETP market makers deepen liquidity, often mean-reverting Asia swings ahead of US positioning.' },
+              overlap: { name: 'EU / US Peak Overlap (Deepest Books)', tone: 'pill-orange', note: 'Deepest global order books and tightest spreads of the day, paired with peak macro-release and equity-open volatility.' },
+              usClose: { name: 'US Afternoon & Spot ETF Cutoff', tone: 'pill-orange', note: 'Spot ETF reference-rate (BRRNY) pricing and AP creation/redemption hedging frequently produce sharp closing bursts.' },
+              quiet: { name: 'Post-US Close Transition (Thinner)', tone: 'pill-gray', note: 'Liquidity temporarily thins between US close and Asia open; prefer limit orders over large market sweeps.' },
+            },
+            partBTitle: 'Part B · CME Bitcoin Futures Weekend Gap Calculator',
+            lblFri: 'Friday CME Futures Close (USD)',
+            lblMon: 'Monday CME Futures Open (USD)',
+            kpiDir: 'Gap Direction',
+            kpiSize: 'Gap Size ($ / %)',
+            kpiGrade: 'Gap Classification',
+            dirUp: 'Upward Gap',
+            dirDown: 'Downward Gap',
+            dirFlat: 'No Gap (Flat)',
+            gradeSmall: 'Minor Gap (<1.0%)',
+            gradeMid: 'Standard Gap (1.0–3.0%)',
+            gradeBig: 'Large Breakaway Gap (>3.0%)',
+            cmeNoteSmall: 'Sub-1% weekend move typically falls within normal Monday opening noise and tends to absorb quickly.',
+            cmeNoteMid: 'Standard weekend liquidity gap. Useful as a reference support/resistance zone in ranges, but avoid blind counter-trend leverage.',
+            cmeNoteBig: 'Large >3% gap. Breakaway gaps driven by major catalysts can stay unfilled for months—never short or long blindly expecting an instant fill.',
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: '24時間グローバルセッション探索＆CME週末窓計算機',
+            sub: 'KST/JST・UTC・ESTの活性セッション流動性と、CME金曜終値・月曜始値のギャップ規模と等級を即時試算します。',
+            partATitle: 'Part A · 24時間グローバルセッション探索',
+            lblHour: '現在時刻を選択 (KST/JST)',
+            presets: [
+              { val: 9, label: '東京/ソウル 09:00' },
+              { val: 16, label: 'ロンドン 16:00' },
+              { val: 22.5, label: 'NY 22:30' },
+              { val: 5, label: 'ETF締切 05:00' },
+            ],
+            kpiKst: 'ソウル/東京 (UTC+9)',
+            kpiUtc: '協定世界時 (UTC)',
+            kpiEst: 'ニューヨーク (EST)',
+            barTitle: '24時間グローバル流動性タイムライン (00:00 → 24:00)',
+            segUsAm: '米国後半 (00〜06)',
+            segGap: '転換帯 (06〜09)',
+            segAsia: 'アジア (09〜16)',
+            segEu: '欧州 (16〜22.5)',
+            segUsPm: 'NY開場 (22.5〜24)',
+            sessions: {
+              asia: { name: 'アジアセッション (東京・ソウル)', tone: 'pill-green', note: 'UTC 00:00の日足確定直後に方向性を確認。韓国ウォン需給やキムチプレミアム変動が目立つ時間帯です。' },
+              europe: { name: '欧州セッション (ロンドン)', tone: 'pill-blue', note: '欧州機関デスクとETPマーケットメイカーが合流し、アジア時間の偏りを調整しながら米国時間を先読みします。' },
+              overlap: { name: '欧米重複ピーク (最大流動性)', tone: 'pill-orange', note: '1日で最も板が厚くスプレッドが狭い時間帯です。米経済指標と株開場により最大ボラティリティが発生します。' },
+              usClose: { name: '米国後半・現物ETF決済帯', tone: 'pill-orange', note: '米国現物ETF基準価格算出とAPヘッジが集中し、引け前にまとまった約定波が出やすい時間帯です。' },
+              quiet: { name: '米国終了後の転換帯 (薄板)', tone: 'pill-gray', note: '米国引けからアジア本格始動まで一時的に流動性が薄くなります。大口成行を避け指値執行が有利です。' },
+            },
+            partBTitle: 'Part B · CMEビットコイン先物 週末ギャップ計算機',
+            lblFri: '金曜 CME先物終値 (USD)',
+            lblMon: '月曜 CME先物始値 (USD)',
+            kpiDir: 'ギャップ方向',
+            kpiSize: 'ギャップ幅 ($ / %)',
+            kpiGrade: 'ギャップ等級',
+            dirUp: '上窓 (上昇ギャップ)',
+            dirDown: '下窓 (下落ギャップ)',
+            dirFlat: 'ギャップなし',
+            gradeSmall: '微小ギャップ (<1.0%)',
+            gradeMid: '標準ギャップ (1.0〜3.0%)',
+            gradeBig: '大型ブレイク窓 (>3.0%)',
+            cmeNoteSmall: '1%未満の小幅な窓であり、月曜寄付き直後の通常変動範囲で吸収されやすい水準です。',
+            cmeNoteMid: '典型的な週末流動性ギャップです。レンジ相場では目安となりますが、単独の逆張りレバレッジは禁物です。',
+            cmeNoteBig: '3%超の大型ギャップです。強い材料を伴うブレイクアウェイ窓は数か月埋まらないこともあるため、機械的な窓埋め狙いは極めて危険です。',
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '24小时全球时段探索器 & CME 周末缺口计算器',
+            sub: '同步换算 KST/UTC/EST 活跃交易时段流动性，并即时测算周五 CME 收盘价与周一开盘价的跳空缺口规模与风险等级。',
+            partATitle: 'Part A · 24 小时全球交易时段探索',
+            lblHour: '选择时间 (KST / UTC+9)',
+            presets: [
+              { val: 9, label: '首尔 09:00' },
+              { val: 16, label: '伦敦 16:00' },
+              { val: 22.5, label: '纽约 22:30' },
+              { val: 5, label: 'ETF 收盘 05:00' },
+            ],
+            kpiKst: '首尔 (KST · UTC+9)',
+            kpiUtc: '世界标准时 (UTC)',
+            kpiEst: '纽约 (EST · UTC-5)',
+            barTitle: '24 小时全球流动性时间轴 (KST 00:00 → 24:00)',
+            segUsAm: '美盘后段 (00–06)',
+            segGap: '切换窗口 (06–09)',
+            segAsia: '亚洲盘 (09–16)',
+            segEu: '欧洲盘 (16–22.5)',
+            segUsPm: '纽约开盘 (22.5–24)',
+            sessions: {
+              asia: { name: '亚洲时段 (首尔·东京)', tone: 'pill-green', note: '紧接 UTC 00:00 日线收盘，亚洲散户资金与韩国泡菜溢价波动最为活跃。' },
+              europe: { name: '欧洲时段 (伦敦机构桌)', tone: 'pill-blue', note: '欧洲做市商与 ETP 机构入场，常对亚盘过度波动进行修正并提前定价美盘预期。' },
+              overlap: { name: '欧美重叠峰值 (最大流动性)', tone: 'pill-orange', note: '全天盘口最深、点差最窄的核心时段，叠加美股开盘与宏观数据发布，波动率同步达到峰值。' },
+              usClose: { name: '美盘尾盘与现货 ETF 结算', tone: 'pill-orange', note: '美国现货 ETF 基准价定价与做市商对冲集中，收盘前后常出现集中成交脉冲。' },
+              quiet: { name: '美盘收盘后过渡时段 (流动性较薄)', tone: 'pill-gray', note: '美盘结束至亚盘全面启动前盘口暂时变薄，建议避免大额市价单并改用限价单。' },
+            },
+            partBTitle: 'Part B · CME 比特币期货周末缺口计算器',
+            lblFri: '周五 CME 期货收盘价 (USD)',
+            lblMon: '周一 CME 期货开盘价 (USD)',
+            kpiDir: '缺口方向',
+            kpiSize: '缺口幅度 ($ / %)',
+            kpiGrade: '缺口分级',
+            dirUp: '向上跳空缺口',
+            dirDown: '向下跳空缺口',
+            dirFlat: '无缺口 (平开)',
+            gradeSmall: '微小缺口 (<1.0%)',
+            gradeMid: '标准缺口 (1.0–3.0%)',
+            gradeBig: '大型突破缺口 (>3.0%)',
+            cmeNoteSmall: '幅度小于 1% 的微小缺口通常会在周一开盘后的常规波动中自然消化。',
+            cmeNoteMid: '典型的周末流动性断层缺口，在震荡市可作支撑/阻力参考，但切忌仅凭缺口盲目逆势加杠杆。',
+            cmeNoteBig: '超过 3% 的大型缺口往往伴随重大催化事件，突破型缺口可能数月不补，机械逆向押注补缺风险极高。',
+          },
+        },
+
+        'sim-mempool-utxo': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '온체인 수수료(sat/vB)·UTXO 통합 절감 시뮬레이터',
+            sub: '주소 형식·UTXO 개수·수수료율에 따른 트랜잭션 크기(vB)와 100 sat/vB 급등기 직송금 대비 5 sat/vB 사전 통합 절감액을 계산합니다.',
+            lblAddr: '비트코인 주소 형식',
+            addrs: [
+              { id: 'legacy', label: 'Legacy 1...', inVb: 148, outVb: 34, ovh: 10 },
+              { id: 'nested', label: 'Nested 3...', inVb: 91, outVb: 32, ovh: 10.5 },
+              { id: 'segwit', label: 'Native SegWit bc1q', inVb: 68, outVb: 31, ovh: 10.5 },
+              { id: 'taproot', label: 'Taproot bc1p', inVb: 57.5, outVb: 43, ovh: 10.5 },
+            ],
+            lblInputs: '입력 UTXO 개수',
+            lblOutputs: '출력(Output) 개수',
+            out1: '1개 (UTXO 통합·전액)',
+            out2: '2개 (송금 + 잔돈)',
+            lblRate: '수수료율 (sat/vB)',
+            ratePresets: [
+              { val: 5, label: '저혼잡 5' },
+              { val: 20, label: '보통 20' },
+              { val: 80, label: '혼잡 80' },
+              { val: 150, label: '급등 150' },
+            ],
+            lblPrice: 'BTC 시세 가정 (USD)',
+            kpiVb: '예상 트랜잭션 크기',
+            kpiSats: '총 온체인 수수료',
+            kpiFiat: '현지 통화 환산 비용',
+            kpiSave: '5 sat/vB 사전 통합 시 절감액',
+            barTitle: '트랜잭션 데이터(vB) 구성 비중 (100%)',
+            segIn: '입력 UTXO 데이터',
+            segOut: '출력(Output)',
+            segOvh: '헤더 오버헤드',
+            cmpTitle: '100 sat/vB 급등기 직송금 vs 5 sat/vB 사전 통합(+단일 송금) 비용 비교',
+            cmpDirect: '급등기(100 sat/vB) 그대로 직송금',
+            cmpConsol: '저혼잡기(5 sat/vB) 사전 통합 후 100 sat/vB 단일 송금',
+            noteSaved: '사전 통합 절감 효과: 멤풀이 한산한 5 sat/vB 구간에 미리 UTXO를 하나로 합쳐두면, 추후 100 sat/vB 급등기에 송금할 때 총 수수료의 {pct}%를 절감할 수 있습니다.',
+            noteSingle: '현재 단일 UTXO(1개) 구성으로 이미 최적화되어 있습니다. 거래소 출금 시 최소 0.01 BTC 단위로 모아 깔끔한 UTXO를 유지하세요.',
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'On-Chain Fee (sat/vB) & UTXO Consolidation Savings Simulator',
+            sub: 'Calculate transaction virtual size (vB), total sats/fiat fee by address type, and savings from pre-consolidating at 5 sat/vB before a 100 sat/vB spike.',
+            lblAddr: 'Bitcoin Address Format',
+            addrs: [
+              { id: 'legacy', label: 'Legacy 1...', inVb: 148, outVb: 34, ovh: 10 },
+              { id: 'nested', label: 'Nested 3...', inVb: 91, outVb: 32, ovh: 10.5 },
+              { id: 'segwit', label: 'Native SegWit bc1q', inVb: 68, outVb: 31, ovh: 10.5 },
+              { id: 'taproot', label: 'Taproot bc1p', inVb: 57.5, outVb: 43, ovh: 10.5 },
+            ],
+            lblInputs: 'Input UTXO Count',
+            lblOutputs: 'Output Count',
+            out1: '1 Output (Consolidation)',
+            out2: '2 Outputs (Spend + Change)',
+            lblRate: 'Fee Rate (sat/vB)',
+            ratePresets: [
+              { val: 5, label: 'Quiet 5' },
+              { val: 20, label: 'Normal 20' },
+              { val: 80, label: 'Busy 80' },
+              { val: 150, label: 'Spike 150' },
+            ],
+            lblPrice: 'Assumed BTC Price (USD)',
+            kpiVb: 'Estimated Size (vB)',
+            kpiSats: 'Total Fee (sats)',
+            kpiFiat: 'Estimated Fiat Cost',
+            kpiSave: '5 sat/vB Pre-Consolidation Savings',
+            barTitle: 'Transaction Weight Breakdown (100% vB)',
+            segIn: 'Input UTXOs',
+            segOut: 'Outputs',
+            segOvh: 'Tx Overhead',
+            cmpTitle: '100 sat/vB Spike Direct Spend vs. 5 sat/vB Pre-Consolidate (+1-Input Spend)',
+            cmpDirect: 'Direct spend during 100 sat/vB spike',
+            cmpConsol: 'Pre-consolidate at 5 sat/vB + single spend at 100 sat/vB',
+            noteSaved: 'Consolidation edge: Pre-merging UTXOs during a quiet 5 sat/vB weekend saves roughly {pct}% of total fees when you later spend during a 100 sat/vB fee spike.',
+            noteSingle: 'Your 1-UTXO setup is already compact. Continue withdrawing in >= 0.01 BTC chunks to prevent future UTXO dust.',
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: 'オンチェーン手数料(sat/vB)・UTXO統合節減シミュレーター',
+            sub: 'アドレス形式・UTXO数・手数料率からサイズ(vB)と費用を算出し、100 sat/vB急騰時の直接送金 vs 5 sat/vB事前統合の節減額を比較します。',
+            lblAddr: 'ビットコイン・アドレス形式',
+            addrs: [
+              { id: 'legacy', label: 'Legacy 1...', inVb: 148, outVb: 34, ovh: 10 },
+              { id: 'nested', label: 'Nested 3...', inVb: 91, outVb: 32, ovh: 10.5 },
+              { id: 'segwit', label: 'Native SegWit bc1q', inVb: 68, outVb: 31, ovh: 10.5 },
+              { id: 'taproot', label: 'Taproot bc1p', inVb: 57.5, outVb: 43, ovh: 10.5 },
+            ],
+            lblInputs: '入力UTXO数',
+            lblOutputs: '出力(Output)数',
+            out1: '1件 (UTXO統合・全額)',
+            out2: '2件 (送金＋お釣り)',
+            lblRate: '手数料率 (sat/vB)',
+            ratePresets: [
+              { val: 5, label: '閑散 5' },
+              { val: 20, label: '通常 20' },
+              { val: 80, label: '混雑 80' },
+              { val: 150, label: '急騰 150' },
+            ],
+            lblPrice: 'BTC価格の前提 (USD)',
+            kpiVb: '推定トランザクションサイズ',
+            kpiSats: '総手数料 (sats)',
+            kpiFiat: '円換算コスト',
+            kpiSave: '5 sat/vB事前統合の節減額',
+            barTitle: 'トランザクションデータ(vB)内訳 (100%)',
+            segIn: '入力UTXOデータ',
+            segOut: '出力(Output)',
+            segOvh: 'ヘッダ・オーバーヘッド',
+            cmpTitle: '100 sat/vB急騰時直接送金 vs 5 sat/vB事前統合(+単一送金) 比較',
+            cmpDirect: '急騰時(100 sat/vB)にそのまま直接送金',
+            cmpConsol: '閑散時(5 sat/vB)事前統合＋100 sat/vB単一送金',
+            noteSaved: '事前統合の節減効果：閑散な5 sat/vB時間帯にUTXOをまとめておくことで、将来の100 sat/vB急騰時送金コストを約{pct}%削減できます。',
+            noteSingle: '現在は単一UTXO（1個）で既に最適化されています。取引所からの出金は0.01 BTC以上を目安にまとめましょう。',
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '链上手续费 (sat/vB) 与 UTXO 归集省费模拟器',
+            sub: '按地址格式、输入 UTXO 数量与费率实时测算交易体积 (vB) 和法币费用，并对比 100 sat/vB 拥堵直发与 5 sat/vB 提前归集省费效果。',
+            lblAddr: '比特币地址格式',
+            addrs: [
+              { id: 'legacy', label: 'Legacy 1...', inVb: 148, outVb: 34, ovh: 10 },
+              { id: 'nested', label: 'Nested 3...', inVb: 91, outVb: 32, ovh: 10.5 },
+              { id: 'segwit', label: 'Native SegWit bc1q', inVb: 68, outVb: 31, ovh: 10.5 },
+              { id: 'taproot', label: 'Taproot bc1p', inVb: 57.5, outVb: 43, ovh: 10.5 },
+            ],
+            lblInputs: '输入 UTXO 数量',
+            lblOutputs: '输出 (Output) 数量',
+            out1: '1 个输出 (归集/全额)',
+            out2: '2 个输出 (转账+找零)',
+            lblRate: '费率 (sat/vB)',
+            ratePresets: [
+              { val: 5, label: '空闲 5' },
+              { val: 20, label: '常规 20' },
+              { val: 80, label: '拥堵 80' },
+              { val: 150, label: '飙升 150' },
+            ],
+            lblPrice: '假设 BTC 价格 (USD)',
+            kpiVb: '预计交易体积',
+            kpiSats: '链上总手续费',
+            kpiFiat: '折合人民币 (CN¥)',
+            kpiSave: '5 sat/vB 提前归集可省',
+            barTitle: '交易虚拟字节 (vB) 占比结构 (100%)',
+            segIn: '输入 UTXO 数据',
+            segOut: '输出 (Output)',
+            segOvh: '交易头部开销',
+            cmpTitle: '100 sat/vB 拥堵直发 vs 5 sat/vB 提前归集 (+单输入转账) 成本对比',
+            cmpDirect: '高拥堵期 (100 sat/vB) 直接多输入发送',
+            cmpConsol: '空闲期 (5 sat/vB) 提前归集 + 100 sat/vB 单输入发送',
+            noteSaved: '提前归集省费显著：在内存池空闲的 5 sat/vB 时段将零碎 UTXO 合并为一个，未来在 100 sat/vB 高峰转账可节省约 {pct}% 的总手续费。',
+            noteSingle: '当前仅 1 个 UTXO，交易体积已处于最优水平；建议日后从交易所提币保持单笔不低于 0.01 BTC 以防粉尘堆积。',
+          },
+        },
+
+        'sim-macro-liquidity': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '실질 금리·글로벌 M2·DXY 거시 유동성 국면 시뮬레이터',
+            sub: '미 국채 10년물·기대 인플레이션(BEI)·글로벌 M2 YoY·DXY를 결합해 실질 금리와 8~12주 시차 거시 유동성 스코어를 진단합니다.',
+            lblPresets: '거시 시나리오 프리셋',
+            presets: [
+              { id: 'easing', label: '완화·확장기', nom: 3.6, bei: 2.4, m2: 9.5, dxy: 96.5 },
+              { id: 'tight', label: '고금리 긴축', nom: 5.2, bei: 2.1, m2: -1.5, dxy: 109.5 },
+              { id: 'stag', label: '스태그플레이션', nom: 4.8, bei: 3.4, m2: 2.0, dxy: 105.0 },
+              { id: 'neutral', label: '중립 균형', nom: 4.2, bei: 2.3, m2: 5.0, dxy: 103.0 },
+            ],
+            lblNom: '미 국채 10년물 명목금리 (%)',
+            lblBei: '기대 인플레이션 10Y BEI (%)',
+            lblM2: '글로벌 M2 전년 대비 YoY (%)',
+            lblDxy: '달러 인덱스 (DXY)',
+            kpiReal: '실질 금리 (명목 − BEI)',
+            kpiScore: '거시 유동성 스코어',
+            kpiRegime: '8~12주 시차 국면',
+            barTitle: '거시 유동성 순풍 vs 역풍 요인 균형 (100%)',
+            segTail: '유동성 순풍 요인',
+            segHead: '긴축·역풍 요인',
+            regimes: [
+              { max: 34, name: '유동성 긴축 · 역풍 우세', tone: 'pill-red', desc: '높은 실질 금리·강달러·M2 둔화가 겹친 역풍 국면입니다. 레버리지를 엄격히 배제하고 현금 완충력과 보수적 분할 적립(DCA)을 유지하세요.' },
+              { max: 54, name: '혼조 · 중립 탐색 국면', tone: 'pill-orange', desc: '유동성 순풍과 긴축 압력이 엇갈리는 박스권 환경입니다. 단기 CPI·FOMC 발표 노이즈보다 3개월 실질 금리와 M2 추세 전환을 확인하세요.' },
+              { max: 74, name: '완화 전환 · 순풍 확대', tone: 'pill-blue', desc: '글로벌 M2 반등과 실질 금리 안정이 맞물리는 건설적 환경입니다. 약 8~12주 시차를 두고 비트코인 등 유동성 민감 자산에 우호적 흐름이 확산되기 쉽습니다.' },
+              { max: 100, name: '강한 유동성 확장기', tone: 'pill-green', desc: '저실질금리·약달러·강한 글로벌 M2 확장이 동조하는 최상위 순풍 국면입니다. 추세 보유를 유지하되 과열 구간에서는 목표 비중 리밸런싱 규칙을 점검하세요.' },
+            ],
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'Real Yield, Global M2 & DXY Macro Liquidity Simulator',
+            sub: 'Combine 10Y Treasury yield, 10Y BEI inflation expectations, Global M2 YoY, and DXY to score the 8–12 week lagged liquidity regime.',
+            lblPresets: 'Macro Scenario Presets',
+            presets: [
+              { id: 'easing', label: 'Easing / Expansion', nom: 3.6, bei: 2.4, m2: 9.5, dxy: 96.5 },
+              { id: 'tight', label: 'Tightening / High Rates', nom: 5.2, bei: 2.1, m2: -1.5, dxy: 109.5 },
+              { id: 'stag', label: 'Stagflation Mix', nom: 4.8, bei: 3.4, m2: 2.0, dxy: 105.0 },
+              { id: 'neutral', label: 'Neutral Balance', nom: 4.2, bei: 2.3, m2: 5.0, dxy: 103.0 },
+            ],
+            lblNom: 'US 10Y Nominal Yield (%)',
+            lblBei: '10Y Breakeven Inflation BEI (%)',
+            lblM2: 'Global M2 YoY Growth (%)',
+            lblDxy: 'US Dollar Index (DXY)',
+            kpiReal: 'Real Yield (Nominal − BEI)',
+            kpiScore: 'Macro Liquidity Score',
+            kpiRegime: '8–12 Week Lag Regime',
+            barTitle: 'Macro Tailwind vs. Headwind Balance (100%)',
+            segTail: 'Liquidity Tailwinds',
+            segHead: 'Tightening Headwinds',
+            regimes: [
+              { max: 34, name: 'Tightening · Headwind Regime', tone: 'pill-red', desc: 'Elevated real yields, strong DXY, and sluggish M2 create macro headwinds. Avoid leverage and rely on cash buffers and steady DCA.' },
+              { max: 54, name: 'Mixed · Neutral Range', tone: 'pill-orange', desc: 'Cross-currents dominate. Filter out 1-day CPI/FOMC whipsaws and track 3-month trends in real yields and Global M2.' },
+              { max: 74, name: 'Constructive · Tailwind Building', tone: 'pill-blue', desc: 'Rebounding Global M2 and easing real yields build supportive conditions that historically transmit to Bitcoin over ~8–12 weeks.' },
+              { max: 100, name: 'Strong Liquidity Expansion', tone: 'pill-green', desc: 'Low real yields, soft DXY, and strong M2 expansion align. Maintain core exposure while enforcing target-weight rebalancing in euphoria.' },
+            ],
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: '実質金利・世界M2・DXY マクロ流動性局面シミュレーター',
+            sub: '米10年債利回り・期待インフレ(BEI)・世界M2前年比・DXYから実質金利と8〜12週ラグのマクロ流動性スコアを診断します。',
+            lblPresets: 'マクロ・シナリオプリセット',
+            presets: [
+              { id: 'easing', label: '緩和・拡大期', nom: 3.6, bei: 2.4, m2: 9.5, dxy: 96.5 },
+              { id: 'tight', label: '高金利・引締め', nom: 5.2, bei: 2.1, m2: -1.5, dxy: 109.5 },
+              { id: 'stag', label: 'スタグフレーション', nom: 4.8, bei: 3.4, m2: 2.0, dxy: 105.0 },
+              { id: 'neutral', label: '中立バランス', nom: 4.2, bei: 2.3, m2: 5.0, dxy: 103.0 },
+            ],
+            lblNom: '米10年国債 名目利回り (%)',
+            lblBei: '期待インフレ率 10Y BEI (%)',
+            lblM2: '世界M2 前年比 YoY (%)',
+            lblDxy: '米ドル指数 (DXY)',
+            kpiReal: '実質金利 (名目 − BEI)',
+            kpiScore: 'マクロ流動性スコア',
+            kpiRegime: '8〜12週ラグ局面診断',
+            barTitle: 'マクロ追い風 vs 逆風バランス (100%)',
+            segTail: '流動性の追い風',
+            segHead: '引締め・逆風要因',
+            regimes: [
+              { max: 34, name: '流動性引締め・逆風優勢', tone: 'pill-red', desc: '高実質金利・ドル高・M2減速が重なる逆風環境です。レバレッジを排し、現金余力と慎重なDCA継続を優先しましょう。' },
+              { max: 54, name: '中立・混在レンジ局面', tone: 'pill-orange', desc: '追い風と逆風が交錯しています。CPI・FOMC当日のノイズより3か月推移の実質金利とM2方向性を確認しましょう。' },
+              { max: 74, name: '緩和転換・追い風拡大', tone: 'pill-blue', desc: '世界M2反発と実質金利低下が噛み合い始め、約8〜12週の時間差でビットコインへ好影響が波及しやすい環境です。' },
+              { max: 100, name: '強い流動性拡大フェーズ', tone: 'pill-green', desc: '低実質金利・ドル安・M2拡大が同調する最上位の追い風局面です。コア保有を維持しつつ過熱帯のリバランス規律を確認してください。' },
+            ],
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '实际利率 · 全球 M2 · DXY 宏观流动性模拟器',
+            sub: '结合美债 10 年期名义收益率、10Y BEI 通胀预期、全球 M2 同比增速与美元指数，评估 8–12 周滞后周期下的宏观流动性状态。',
+            lblPresets: '宏观情景预设',
+            presets: [
+              { id: 'easing', label: '宽松扩张期', nom: 3.6, bei: 2.4, m2: 9.5, dxy: 96.5 },
+              { id: 'tight', label: '高利率紧缩', nom: 5.2, bei: 2.1, m2: -1.5, dxy: 109.5 },
+              { id: 'stag', label: '滞胀组合', nom: 4.8, bei: 3.4, m2: 2.0, dxy: 105.0 },
+              { id: 'neutral', label: '中性均衡', nom: 4.2, bei: 2.3, m2: 5.0, dxy: 103.0 },
+            ],
+            lblNom: '美债 10 年期名义收益率 (%)',
+            lblBei: '10 年期通胀预期 BEI (%)',
+            lblM2: '全球 M2 同比增速 YoY (%)',
+            lblDxy: '美元指数 (DXY)',
+            kpiReal: '实际利率 (名义 − BEI)',
+            kpiScore: '宏观流动性评分',
+            kpiRegime: '8–12 周滞后周期判读',
+            barTitle: '宏观顺风 vs 逆风因子占比 (100%)',
+            segTail: '流动性顺风因子',
+            segHead: '紧缩逆风因子',
+            regimes: [
+              { max: 34, name: '流动性紧缩 · 逆风主导', tone: 'pill-red', desc: '高实际利率、强美元与 M2 放缓形成共振逆风。宜严禁杠杆，保持现金缓冲并坚持稳健定投。' },
+              { max: 54, name: '多空交织 · 中性震荡', tone: 'pill-orange', desc: '宏观顺逆风拉锯。过滤单日 CPI/FOMC 噪音，重点跟踪 3 个月实际利率与全球 M2 趋势拐点。' },
+              { max: 74, name: '边际转松 · 顺风累积', tone: 'pill-blue', desc: '全球 M2 回升叠加实际利率企稳，历史上常在约 8–12 周滞后期后逐步利好比特币等高弹性资产。' },
+              { max: 100, name: '强流动性扩张顺风期', tone: 'pill-green', desc: '低实际利率、弱美元与强 M2 扩张全面共振。保持核心仓位的同时，需留意过热区的目标仓位再平衡。' },
+            ],
+          },
+        },
+
+        'sim-mdd-rebalancing': {
+          ko: {
+            badge: '공식 시뮬레이터',
+            title: '손실 비대칭성·레버리지 청산 & 포트폴리오 리밸런싱 시뮬레이터',
+            sub: '하락폭·레버리지 배수에 따른 청산 위험과 원금 회복 필요 수익률, 목표 BTC 비중별 포트폴리오 MDD 방어 효과를 시뮬레이션합니다.',
+            partATitle: 'Part A · 손실 비대칭성 & 레버리지 청산 진단',
+            lblDd: '비트코인 하락폭 (MDD)',
+            lblCap: '투자 원금',
+            lblLev: '레버리지 배수',
+            levs: [
+              { val: 1, label: '1x 현물' },
+              { val: 2, label: '2x' },
+              { val: 3, label: '3x' },
+              { val: 5, label: '5x' },
+            ],
+            kpiRem: '하락 후 잔여 평가액',
+            kpiStatus: '강제 청산 판정',
+            kpiRec: '원금 회복 필요 수익률',
+            stSpot: '현물 생존 (청산 없음)',
+            stWarn: '고위험 마진 손실 구간',
+            stLiq: '강제 청산 (−100% 퇴출)',
+            recLiq: '회복 불가 (원금 소멸)',
+            partBTitle: 'Part B · 포트폴리오 BTC 비중 & 리밸런싱 방어 시뮬레이터',
+            lblWeight: '포트폴리오 내 목표 BTC 비중',
+            lblMethod: '리밸런싱 방식',
+            mCal: '정기형 (분기/반기)',
+            mBand: '밴드형 (±5%p 이탈)',
+            barTitle: 'BTC 단독 MDD vs 전체 포트폴리오 합산 MDD 방어 비교',
+            barBtc: 'BTC 단독 투자 시 낙폭',
+            barPort: '목표 비중 포트폴리오 합산 낙폭',
+            kpiPortDd: '포트폴리오 합산 MDD',
+            kpiAfterW: '급락 후 BTC 실제 비중',
+            kpiRebalBuy: '목표 비중 복원 저가 매수 규모',
+            noteLiq: '경고: {lev}x 레버리지는 -{liqPt}% 하락만으로 원금이 전액 청산됩니다. 비트코인은 강세장 중간에도 -25~-35% 조정이 빈번하므로 장기 자산은 반드시 1x 현물로 운용하세요.',
+            noteRebal: '{method} 규칙 적용 시 BTC가 -{dd}% 하락해도 전체 포트폴리오 충격은 -{portDd}%로 방어됩니다. 하락으로 비중이 {afterW}%까지 낮아지면 현금 완충 자산에서 {buyAmt}을 투입해 저가 리밸런싱 매수를 실행할 수 있습니다.',
+          },
+          en: {
+            badge: 'Interactive Simulator',
+            title: 'Loss Asymmetry, Leverage Liquidation & Rebalancing Defense Simulator',
+            sub: 'Simulate drawdown recovery math, leverage liquidation thresholds, and how target BTC weights with rebalancing cushion total portfolio MDD.',
+            partATitle: 'Part A · Loss Asymmetry & Leverage Liquidation Check',
+            lblDd: 'Bitcoin Drawdown (MDD)',
+            lblCap: 'Initial Capital',
+            lblLev: 'Leverage Multiple',
+            levs: [
+              { val: 1, label: '1x Spot' },
+              { val: 2, label: '2x' },
+              { val: 3, label: '3x' },
+              { val: 5, label: '5x' },
+            ],
+            kpiRem: 'Remaining Equity',
+            kpiStatus: 'Liquidation Status',
+            kpiRec: 'Gain Needed to Break Even',
+            stSpot: 'Spot Intact (No Liquidation)',
+            stWarn: 'Severe Margin Drawdown',
+            stLiq: 'Liquidated (−100% Wipeout)',
+            recLiq: 'Unrecoverable (Liquidated)',
+            partBTitle: 'Part B · Portfolio BTC Weight & Rebalancing MDD Defense',
+            lblWeight: 'Target BTC Portfolio Weight',
+            lblMethod: 'Rebalancing Method',
+            mCal: 'Calendar (Quarterly)',
+            mBand: 'Threshold Band (±5%p)',
+            barTitle: 'Standalone BTC MDD vs. Total Portfolio MDD Defense',
+            barBtc: 'Standalone 100% BTC Drawdown',
+            barPort: 'Target-Weight Portfolio Drawdown',
+            kpiPortDd: 'Total Portfolio MDD',
+            kpiAfterW: 'Post-Drop BTC Weight',
+            kpiRebalBuy: 'Dip-Buy Rebalance Ticket',
+            noteLiq: 'Warning: {lev}x leverage faces total wipeout near a -{liqPt}% drop. Because -25% to -35% mid-cycle pullbacks are routine in Bitcoin, core holdings belong strictly in 1x spot.',
+            noteRebal: 'With {method}, a -{dd}% BTC crash translates into just -{portDd}% at the total portfolio level. As BTC shrinks to {afterW}%, deploying {buyAmt} from cash buffers restores your target weight at depressed prices.',
+          },
+          ja: {
+            badge: '公式シミュレーター',
+            title: '損失非対称性・レバレッジ清算＆リバランス防御シミュレーター',
+            sub: '下落率とレバレッジ倍率による清算判定・元本回復必要率、目標BTC比率別のポートフォリオMDD防御効果を試算します。',
+            partATitle: 'Part A · 損失の非対称性＆レバレッジ清算診断',
+            lblDd: 'ビットコイン下落幅 (MDD)',
+            lblCap: '投資元本',
+            lblLev: 'レバレッジ倍率',
+            levs: [
+              { val: 1, label: '1x 現物' },
+              { val: 2, label: '2x' },
+              { val: 3, label: '3x' },
+              { val: 5, label: '5x' },
+            ],
+            kpiRem: '下落後の残存評価額',
+            kpiStatus: '強制清算判定',
+            kpiRec: '元本回復に必要な上昇率',
+            stSpot: '現物生存（清算なし）',
+            stWarn: '高リスク・マージン損失帯',
+            stLiq: '強制清算（−100% 退場）',
+            recLiq: '回復不能（元本消滅）',
+            partBTitle: 'Part B · 目標BTC比率＆リバランスMDD防御',
+            lblWeight: 'ポートフォリオ目標BTC比率',
+            lblMethod: 'リバランス方式',
+            mCal: '定期型（四半期/半年）',
+            mBand: 'バンド型（±5%p逸脱）',
+            barTitle: 'BTC単独MDD vs ポートフォリオ合算MDD防御比較',
+            barBtc: 'BTC単独100%時の下落幅',
+            barPort: '目標比率ポートフォリオ合算下落幅',
+            kpiPortDd: 'ポートフォリオ合算MDD',
+            kpiAfterW: '急落後のBTC実比率',
+            kpiRebalBuy: '比率復元リバランス買付額',
+            noteLiq: '警告：{lev}xレバレッジは-{liqPt}%の下落だけで元本が強制清算されます。強気相場でも-25〜-35%調整が頻発するため、長期資産は必ず1x現物で保有しましょう。',
+            noteRebal: '{method}運用ならBTCが-{dd}%急落しても全体衝撃は-{portDd}%に抑えられます。比率が{afterW}%へ下がった局面で現金緩衝枠から{buyAmt}を押し目買いして比率を復元できます。',
+          },
+          zh: {
+            badge: '官方模拟器',
+            title: '亏损不对称性 · 杠杆爆仓与组合再平衡防御模拟器',
+            sub: '测算跌幅与杠杆倍数下的爆仓判定和回本所需涨幅，并对比目标 BTC 仓位与再平衡规则对总组合 MDD 的防御效果。',
+            partATitle: 'Part A · 亏损不对称性与杠杆爆仓诊断',
+            lblDd: '比特币回撤幅度 (MDD)',
+            lblCap: '投入本金 (CN¥)',
+            lblLev: '杠杆倍数',
+            levs: [
+              { val: 1, label: '1x 现货' },
+              { val: 2, label: '2x' },
+              { val: 3, label: '3x' },
+              { val: 5, label: '5x' },
+            ],
+            kpiRem: '回撤后剩余净值',
+            kpiStatus: '强平爆仓判定',
+            kpiRec: '回本所需涨幅',
+            stSpot: '现货存活（无爆仓）',
+            stWarn: '高危保证金深度回撤',
+            stLiq: '强制平仓（−100% 出局）',
+            recLiq: '无法回本（本金归零）',
+            partBTitle: 'Part B · 组合目标 BTC 占比与再平衡防御',
+            lblWeight: '组合目标 BTC 占比',
+            lblMethod: '再平衡方式',
+            mCal: '定期型（季度/半年度）',
+            mBand: '区间型（±5%p 偏离触发）',
+            barTitle: 'BTC 单独 MDD vs 总组合合算 MDD 防御对比',
+            barBtc: '100% BTC 满仓回撤',
+            barPort: '目标占比组合总回撤',
+            kpiPortDd: '组合总回撤 (MDD)',
+            kpiAfterW: '暴跌后 BTC 实际占比',
+            kpiRebalBuy: '低位再平衡补仓规模',
+            noteLiq: '警示：{lev}x 杠杆仅需下跌 -{liqPt}% 即触发爆仓清零。比特币牛市中途常现 -25%~-35% 回调，长期核心仓位务必采用 1x 无杠杆现货。',
+            noteRebal: '在 {method} 规则下，即便 BTC 下跌 -{dd}%，组合总回撤仍被控制在 -{portDd}%。当 BTC 占比降至 {afterW}% 时，可从现金缓冲仓调拨 {buyAmt} 进行低位补仓复原目标比例。',
+          },
+        },
       };
 
       function getDefaultState(simId, lang) {
@@ -1783,6 +2607,11 @@
         if (simId === 'sim-btc-dominance') return { trend: 'up', btcd: 58, adjStable: true };
         if (simId === 'sim-etf-flows') return { flowM: 350, price: 95000, basisPct: 20 };
         if (simId === 'sim-onchain-mvrv') return { spot: 95000, realized: 42000, netflow: -25000, etfFilter: true };
+        if (simId === 'sim-self-custody') return { usdVal: 35000, freq: 'monthly', checks: { tfa: true, metal: true, test: true, phish: false } };
+        if (simId === 'sim-sessions-cme') return { hourKst: 22.5, friClose: 95000, monOpen: 97500 };
+        if (simId === 'sim-mempool-utxo') return { addr: 'segwit', inputs: 10, outputs: 1, rate: 20, price: 95000 };
+        if (simId === 'sim-macro-liquidity') return { nom: 4.2, bei: 2.3, m2: 5.0, dxy: 103.0 };
+        if (simId === 'sim-mdd-rebalancing') return { dd: 50, capUsd: 10000, lev: 1, weight: 10, method: 'band' };
         return {};
       }
 
@@ -1964,7 +2793,7 @@
           + '  <div class="gd-sim-kpis is-4">'
           + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiUpbit) + '</small><strong class="is-accent">₩' + fmtNum(Math.round(upbitEffKrw), 0) + '</strong></div>'
           + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiGlobal) + '</small><strong>₩' + fmtNum(Math.round(globalEffKrw), 0) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSpread) + '</small><strong>' + fmtSigned(diffPct, 2, '%') + ' (' + fmtSigned(Math.round(diffKrw / 10000), 0, '만₩') + ')</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSpread) + '</small><strong>' + fmtSigned(diffPct, 2, '%') + ' (' + (diffKrw >= 0 ? '+₩' : '-₩') + fmtNum(Math.abs(Math.round(diffKrw)), 0) + ')</strong></div>'
           + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSats) + '</small><strong>' + fmtSigned(satsDiff, 0, ' Sats') + '</strong></div>'
           + '  </div>'
           + '  <div class="gd-sim-note">' + simEsc(stratText) + '</div>'
@@ -2216,6 +3045,599 @@
         });
       }
 
+      function renderSimSelfCustody(el, lang) {
+        const t = SIM_I18N['sim-self-custody'][lang] || SIM_I18N['sim-self-custody'].ko;
+        const st = getState('sim-self-custody', lang);
+        const usdVal = simClamp(st.usdVal, 1000, 500000);
+        const checks = st.checks || { tfa: true, metal: true, test: true, phish: false };
+        let checkedCnt = 0;
+        t.checks.forEach(function (c) { if (checks[c.id]) checkedCnt++; });
+
+        const cadencePts = st.freq === 'long' ? 18 : (st.freq === 'monthly' ? 14 : 8);
+        const bonusPts = (usdVal >= 20000 && checks.metal && checks.phish) ? 10 : (checks.tfa ? 6 : 0);
+        const score = simClamp(checkedCnt * 18 + cadencePts + bonusPts, 0, 100);
+        const tier = t.tiers.find(function (z) { return score <= z.max; }) || t.tiers[t.tiers.length - 1];
+
+        let cex = 45, hot = 35, cold = 20;
+        if (usdVal >= 100000) { cex = 5; hot = 5; cold = 90; }
+        else if (usdVal >= 25000) { cex = 10; hot = 10; cold = 80; }
+        else if (usdVal >= 5000) { cex = 20; hot = 20; cold = 60; }
+
+        if (st.freq === 'active') {
+          const shift = Math.min(cold, 20);
+          cex += Math.round(shift * 0.75);
+          hot += shift - Math.round(shift * 0.75);
+          cold -= shift;
+        } else if (st.freq === 'long') {
+          const cDrop = Math.min(cex - 5, 5);
+          const hDrop = Math.min(hot - 5, 5);
+          cex -= Math.max(0, cDrop);
+          hot -= Math.max(0, hDrop);
+          cold = 100 - cex - hot;
+        }
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-sc-val">' + simEsc(t.lblValue) + '</label><strong class="gd-sim-val">' + simEsc(fmtFiatFromUsd(usdVal, lang, false)) + '</strong></div>'
+          + '    <input id="sim-sc-val" class="gd-sim-range" type="range" min="1000" max="500000" step="1000" value="' + usdVal + '" />'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblFreq) + '</span></div>'
+          + '    <div class="gd-sim-presets">' + t.freqs.map(function (f) {
+            return '<button type="button" class="gd-sim-chip' + (st.freq === f.id ? ' active' : '') + '" data-sc-freq="' + simEsc(f.id) + '">' + simEsc(f.label) + '</button>';
+          }).join('') + '</div>'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblHygiene) + '</span><strong class="gd-sim-val">' + checkedCnt + ' / 4</strong></div>'
+          + '    <div class="gd-sim-checks">' + t.checks.map(function (c) {
+            const on = Boolean(checks[c.id]);
+            return '<button type="button" class="gd-sim-check' + (on ? ' active' : '') + '" data-sc-chk="' + simEsc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+              + '<span class="gd-sim-check-box" aria-hidden="true">' + (on ? '✓' : '') + '</span>'
+              + '<span>' + simEsc(c.label) + '</span></button>';
+          }).join('') + '</div>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-gauge-wrap">'
+          +      renderGaugeSvg(score, 'sim-sc-grad', t.title + ': ' + score, '#10B981')
+          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + score + simEsc(t.scoreSuffix) + '</span><span class="pill ' + simEsc(tier.tone) + '">' + simEsc(tier.name) + '</span></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-kpis">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiScore) + '</small><strong class="is-accent">' + score + simEsc(t.scoreSuffix) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiTier) + '</small><strong>' + simEsc(tier.name) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiCold) + '</small><strong class="is-safe">' + cold + '%</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+          + '      <div class="gd-stack-seg sem-red" style="width:' + cex + '%;"></div>'
+          + '      <div class="gd-stack-seg sem-blue" style="width:' + hot + '%;"></div>'
+          + '      <div class="gd-stack-seg sem-emerald" style="width:' + cold + '%;"></div>'
+          + '    </div>'
+          + '    <div class="gd-stack-legend">'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-red"></span><span>' + simEsc(t.segCex) + '</span></span><span class="gd-legend-val">' + cex + '%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segHot) + '</span></span><span class="gd-legend-val">' + hot + '%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segCold) + '</span></span><span class="gd-legend-val">' + cold + '%</span></div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(tier.advice) + '</div>'
+          + '</div>';
+
+        const vEl = el.querySelector('#sim-sc-val');
+        if (vEl) vEl.addEventListener('input', function () {
+          st.usdVal = Number(vEl.value);
+          renderSimSelfCustody(el, lang);
+        });
+        el.querySelectorAll('[data-sc-freq]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.freq = btn.getAttribute('data-sc-freq');
+            renderSimSelfCustody(el, lang);
+          });
+        });
+        el.querySelectorAll('[data-sc-chk]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-sc-chk');
+            st.checks[id] = !st.checks[id];
+            renderSimSelfCustody(el, lang);
+          });
+        });
+      }
+
+      function fmtClock(h) {
+        const norm = ((h % 24) + 24) % 24;
+        const hh = Math.floor(norm);
+        const mm = Math.round((norm - hh) * 60);
+        return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+      }
+
+      function renderSimSessionsCme(el, lang) {
+        const t = SIM_I18N['sim-sessions-cme'][lang] || SIM_I18N['sim-sessions-cme'].ko;
+        const st = getState('sim-sessions-cme', lang);
+        const hKst = simClamp(st.hourKst, 0, 23.5);
+        const hUtc = (hKst - 9 + 24) % 24;
+        const hEst = (hKst - 14 + 24) % 24;
+
+        let sess;
+        if (hKst >= 9 && hKst < 16) sess = t.sessions.asia;
+        else if (hKst >= 16 && hKst < 22.5) sess = t.sessions.europe;
+        else if (hKst >= 22.5 || hKst < 2) sess = t.sessions.overlap;
+        else if (hKst >= 2 && hKst < 6) sess = t.sessions.usClose;
+        else sess = t.sessions.quiet;
+
+        const pinPct = ((hKst / 24) * 100).toFixed(1);
+
+        const fri = simClamp(st.friClose, 50000, 150000);
+        const mon = simClamp(st.monOpen, 50000, 150000);
+        const gapUsd = mon - fri;
+        const gapPct = (gapUsd / fri) * 100;
+        const absPct = Math.abs(gapPct);
+
+        const dirLabel = gapUsd > 0 ? t.dirUp : (gapUsd < 0 ? t.dirDown : t.dirFlat);
+        const dirTone = gapUsd > 0 ? 'is-safe' : (gapUsd < 0 ? 'is-danger' : '');
+        let gradeLabel = t.gradeSmall;
+        let cmeNote = t.cmeNoteSmall;
+        if (absPct > 3.0) { gradeLabel = t.gradeBig; cmeNote = t.cmeNoteBig; }
+        else if (absPct >= 1.0) { gradeLabel = t.gradeMid; cmeNote = t.cmeNoteMid; }
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<h3 class="gd-sim-part-title">' + simEsc(t.partATitle) + '</h3>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><label for="sim-ses-hr">' + simEsc(t.lblHour) + '</label><strong class="gd-sim-val">' + fmtClock(hKst) + ' KST</strong></div>'
+          + '    <input id="sim-ses-hr" class="gd-sim-range" type="range" min="0" max="23.5" step="0.5" value="' + hKst + '" />'
+          + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
+            return '<button type="button" class="gd-sim-chip' + (Math.abs(hKst - p.val) < 0.01 ? ' active' : '') + '" data-ses-hr="' + p.val + '">' + simEsc(p.label) + '</button>';
+          }).join('') + '</div>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-sim-kpis">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiKst) + '</small><strong class="is-accent">' + fmtClock(hKst) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiUtc) + '</small><strong>' + fmtClock(hUtc) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiEst) + '</small><strong>' + fmtClock(hEst) + '</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong><span class="pill ' + simEsc(sess.tone) + '">' + simEsc(sess.name) + '</span></div>'
+          + '    <div class="gd-sim-timeline-wrap">'
+          + '      <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+          + '        <div class="gd-stack-seg sem-purple" style="width:25%;"></div>'
+          + '        <div class="gd-stack-seg sem-slate" style="width:12.5%;"></div>'
+          + '        <div class="gd-stack-seg sem-emerald" style="width:29.2%;"></div>'
+          + '        <div class="gd-stack-seg sem-blue" style="width:27.1%;"></div>'
+          + '        <div class="gd-stack-seg sem-btc" style="width:6.2%;"></div>'
+          + '      </div>'
+          + '      <div class="gd-sim-timeline-pin" style="left:' + pinPct + '%;"></div>'
+          + '      <div class="gd-sim-timeline-ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
+          + '    </div>'
+          + '    <div class="gd-stack-legend">'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segAsia) + '</span></span><span class="gd-legend-val">21%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segEu) + '</span></span><span class="gd-legend-val">24%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segUsPm) + '</span></span><span class="gd-legend-val">Peak</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-purple"></span><span>' + simEsc(t.segUsAm) + '</span></span><span class="gd-legend-val">44% US</span></div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(sess.note) + '</div>'
+          + '</div>'
+          + '<div class="gd-sim-divider">'
+          + '  <h3 class="gd-sim-part-title">' + simEsc(t.partBTitle) + '</h3>'
+          + '  <div class="gd-sim-controls is-2col">'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-cme-fri">' + simEsc(t.lblFri) + '</label><strong class="gd-sim-val">$' + fmtNum(fri, 0) + '</strong></div>'
+          + '      <input id="sim-cme-fri" class="gd-sim-range" type="range" min="50000" max="150000" step="500" value="' + fri + '" />'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-cme-mon">' + simEsc(t.lblMon) + '</label><strong class="gd-sim-val">$' + fmtNum(mon, 0) + '</strong></div>'
+          + '      <input id="sim-cme-mon" class="gd-sim-range" type="range" min="50000" max="150000" step="500" value="' + mon + '" />'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-output">'
+          + '    <div class="gd-sim-kpis">'
+          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDir) + '</small><strong class="' + dirTone + '">' + simEsc(dirLabel) + '</strong></div>'
+          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSize) + '</small><strong class="is-accent">' + (gapUsd >= 0 ? '+$' : '-$') + fmtNum(Math.abs(gapUsd), 0) + ' (' + fmtSigned(gapPct, 2, '%') + ')</strong></div>'
+          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiGrade) + '</small><strong>' + simEsc(gradeLabel) + '</strong></div>'
+          + '    </div>'
+          + '    <div class="gd-sim-note">' + simEsc(cmeNote) + '</div>'
+          + '  </div>'
+          + '</div>';
+
+        const hEl = el.querySelector('#sim-ses-hr');
+        if (hEl) hEl.addEventListener('input', function () {
+          st.hourKst = Number(hEl.value);
+          renderSimSessionsCme(el, lang);
+        });
+        el.querySelectorAll('[data-ses-hr]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.hourKst = Number(btn.getAttribute('data-ses-hr'));
+            renderSimSessionsCme(el, lang);
+          });
+        });
+        const fEl = el.querySelector('#sim-cme-fri');
+        if (fEl) fEl.addEventListener('input', function () {
+          st.friClose = Number(fEl.value);
+          renderSimSessionsCme(el, lang);
+        });
+        const mEl = el.querySelector('#sim-cme-mon');
+        if (mEl) mEl.addEventListener('input', function () {
+          st.monOpen = Number(mEl.value);
+          renderSimSessionsCme(el, lang);
+        });
+      }
+
+      function renderSimMempoolUtxo(el, lang) {
+        const t = SIM_I18N['sim-mempool-utxo'][lang] || SIM_I18N['sim-mempool-utxo'].ko;
+        const st = getState('sim-mempool-utxo', lang);
+        const addrObj = t.addrs.find(function (a) { return a.id === st.addr; }) || t.addrs[2];
+        const inputs = simClamp(st.inputs, 1, 50);
+        const outputs = st.outputs === 2 ? 2 : 1;
+        const rate = simClamp(st.rate, 1, 150);
+        const price = simClamp(st.price, 50000, 200000);
+
+        const inVb = inputs * addrObj.inVb;
+        const outVb = outputs * addrObj.outVb;
+        const ovhVb = addrObj.ovh;
+        const totalVb = Math.round(inVb + outVb + ovhVb);
+        const feeSats = Math.round(totalVb * rate);
+        const feeUsd = (feeSats / 1e8) * price;
+
+        const inPct = (inVb / (inVb + outVb + ovhVb)) * 100;
+        const outPct = (outVb / (inVb + outVb + ovhVb)) * 100;
+        const ovhPct = Math.max(0, 100 - inPct - outPct);
+
+        // Compare 100 sat/vB direct vs 5 sat/vB pre-consolidation + 100 sat/vB single spend
+        const direct100Sats = totalVb * 100;
+        let consolTotalSats = direct100Sats;
+        if (inputs > 1) {
+          const consolVb = Math.round(inputs * addrObj.inVb + addrObj.outVb + addrObj.ovh);
+          const singleVb = Math.round(addrObj.inVb + outputs * addrObj.outVb + addrObj.ovh);
+          consolTotalSats = consolVb * 5 + singleVb * 100;
+        }
+        const savedSats = Math.max(0, direct100Sats - consolTotalSats);
+        const savedPct = direct100Sats > 0 ? Math.round((savedSats / direct100Sats) * 100) : 0;
+        const savedUsd = (savedSats / 1e8) * price;
+        const consolBarW = direct100Sats > 0 ? simClamp((consolTotalSats / direct100Sats) * 100, 6, 100) : 100;
+        const noteMsg = inputs > 1 ? t.noteSaved.replace('{pct}', String(savedPct)) : t.noteSingle;
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblAddr) + '</span><strong class="gd-sim-val">' + addrObj.inVb + ' vB / in</strong></div>'
+          + '    <div class="gd-sim-presets">' + t.addrs.map(function (a) {
+            return '<button type="button" class="gd-sim-chip' + (a.id === addrObj.id ? ' active' : '') + '" data-utxo-addr="' + simEsc(a.id) + '">' + simEsc(a.label) + '</button>';
+          }).join('') + '</div>'
+          + '  </div>'
+          + '  <div class="gd-sim-controls is-2col">'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-utxo-in">' + simEsc(t.lblInputs) + '</label><strong class="gd-sim-val">' + inputs + ' UTXOs</strong></div>'
+          + '      <input id="sim-utxo-in" class="gd-sim-range" type="range" min="1" max="50" step="1" value="' + inputs + '" />'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblOutputs) + '</span></div>'
+          + '      <div class="gd-sim-presets">'
+          + '        <button type="button" class="gd-sim-chip' + (outputs === 1 ? ' active' : '') + '" data-utxo-out="1">' + simEsc(t.out1) + '</button>'
+          + '        <button type="button" class="gd-sim-chip' + (outputs === 2 ? ' active' : '') + '" data-utxo-out="2">' + simEsc(t.out2) + '</button>'
+          + '      </div>'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-utxo-rate">' + simEsc(t.lblRate) + '</label><strong class="gd-sim-val">' + rate + ' sat/vB</strong></div>'
+          + '      <input id="sim-utxo-rate" class="gd-sim-range" type="range" min="1" max="150" step="1" value="' + rate + '" />'
+          + '      <div class="gd-sim-presets">' + t.ratePresets.map(function (p) {
+            return '<button type="button" class="gd-sim-chip' + (rate === p.val ? ' active' : '') + '" data-utxo-rate="' + p.val + '">' + simEsc(p.label) + '</button>';
+          }).join('') + '</div>'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-utxo-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val">$' + fmtNum(price, 0) + '</strong></div>'
+          + '      <input id="sim-utxo-price" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + price + '" />'
+          + '    </div>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-sim-kpis is-4">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiVb) + '</small><strong class="is-accent">' + fmtNum(totalVb, 0) + ' vB</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSats) + '</small><strong>' + fmtNum(feeSats, 0) + ' sats</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiFiat) + '</small><strong>' + simEsc(fmtFiatFromUsd(feeUsd, lang, 2)) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSave) + '</small><strong class="is-safe">' + fmtNum(savedSats, 0) + ' sats (' + simEsc(fmtFiatFromUsd(savedUsd, lang, 1)) + ')</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+          + '      <div class="gd-stack-seg sem-btc" style="width:' + inPct.toFixed(1) + '%;"></div>'
+          + '      <div class="gd-stack-seg sem-blue" style="width:' + outPct.toFixed(1) + '%;"></div>'
+          + '      <div class="gd-stack-seg sem-slate" style="width:' + ovhPct.toFixed(1) + '%;"></div>'
+          + '    </div>'
+          + '    <div class="gd-stack-legend">'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segIn) + '</span></span><span class="gd-legend-val">' + fmtNum(inVb, 1) + ' vB (' + fmtNum(inPct, 0) + '%)</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segOut) + '</span></span><span class="gd-legend-val">' + fmtNum(outVb, 0) + ' vB (' + fmtNum(outPct, 0) + '%)</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-slate"></span><span>' + simEsc(t.segOvh) + '</span></span><span class="gd-legend-val">' + fmtNum(ovhVb, 1) + ' vB</span></div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.cmpTitle) + '</strong><span class="pill pill-green">-' + savedPct + '%</span></div>'
+          + '    <div class="gd-bars">'
+          + '      <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.cmpDirect) + '</span><span class="gd-bar-meta">' + fmtNum(direct100Sats, 0) + ' sats (' + simEsc(fmtFiatFromUsd((direct100Sats / 1e8) * price, lang, 1)) + ')</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-red" style="width:100%;"></div></div></div>'
+          + '      <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.cmpConsol) + '</span><span class="gd-bar-meta">' + fmtNum(consolTotalSats, 0) + ' sats (' + simEsc(fmtFiatFromUsd((consolTotalSats / 1e8) * price, lang, 1)) + ')</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-emerald" style="width:' + consolBarW.toFixed(1) + '%;"></div></div></div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(noteMsg) + '</div>'
+          + '</div>';
+
+        el.querySelectorAll('[data-utxo-addr]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.addr = btn.getAttribute('data-utxo-addr');
+            renderSimMempoolUtxo(el, lang);
+          });
+        });
+        el.querySelectorAll('[data-utxo-out]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.outputs = Number(btn.getAttribute('data-utxo-out'));
+            renderSimMempoolUtxo(el, lang);
+          });
+        });
+        el.querySelectorAll('[data-utxo-rate]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.rate = Number(btn.getAttribute('data-utxo-rate'));
+            renderSimMempoolUtxo(el, lang);
+          });
+        });
+        const bindR = function (id, key) {
+          const inp = el.querySelector(id);
+          if (inp) inp.addEventListener('input', function () {
+            st[key] = Number(inp.value);
+            renderSimMempoolUtxo(el, lang);
+          });
+        };
+        bindR('#sim-utxo-in', 'inputs');
+        bindR('#sim-utxo-rate', 'rate');
+        bindR('#sim-utxo-price', 'price');
+      }
+
+      function renderSimMacroLiquidity(el, lang) {
+        const t = SIM_I18N['sim-macro-liquidity'][lang] || SIM_I18N['sim-macro-liquidity'].ko;
+        const st = getState('sim-macro-liquidity', lang);
+        const nom = simClamp(st.nom, 2.0, 6.5);
+        const bei = simClamp(st.bei, 1.5, 4.0);
+        const m2 = simClamp(st.m2, -4.0, 14.0);
+        const dxy = simClamp(st.dxy, 90, 115);
+
+        const realYield = nom - bei;
+        const sReal = simClamp(((3.5 - realYield) / 3.5) * 35, 0, 35);
+        const sM2 = simClamp(((m2 + 4.0) / 18.0) * 40, 0, 40);
+        const sDxy = simClamp(((115 - dxy) / 25.0) * 25, 0, 25);
+        const score = Math.round(simClamp(sReal + sM2 + sDxy, 0, 100));
+        const headPct = 100 - score;
+        const regime = t.regimes.find(function (r) { return score <= r.max; }) || t.regimes[t.regimes.length - 1];
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblPresets) + '</span></div>'
+          + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
+            const act = Math.abs(nom - p.nom) < 0.05 && Math.abs(bei - p.bei) < 0.05 && Math.abs(m2 - p.m2) < 0.1 && Math.abs(dxy - p.dxy) < 0.1;
+            return '<button type="button" class="gd-sim-chip' + (act ? ' active' : '') + '" data-mac-pre="' + simEsc(p.id) + '">' + simEsc(p.label) + '</button>';
+          }).join('') + '</div>'
+          + '  </div>'
+          + '  <div class="gd-sim-controls is-2col">'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-mac-nom">' + simEsc(t.lblNom) + '</label><strong class="gd-sim-val">' + fmtNum(nom, 1) + '%</strong></div>'
+          + '      <input id="sim-mac-nom" class="gd-sim-range" type="range" min="2.0" max="6.5" step="0.1" value="' + nom + '" />'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-mac-bei">' + simEsc(t.lblBei) + '</label><strong class="gd-sim-val">' + fmtNum(bei, 1) + '%</strong></div>'
+          + '      <input id="sim-mac-bei" class="gd-sim-range" type="range" min="1.5" max="4.0" step="0.1" value="' + bei + '" />'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-mac-m2">' + simEsc(t.lblM2) + '</label><strong class="gd-sim-val">' + fmtSigned(m2, 1, '%') + '</strong></div>'
+          + '      <input id="sim-mac-m2" class="gd-sim-range" type="range" min="-4" max="14" step="0.5" value="' + m2 + '" />'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-mac-dxy">' + simEsc(t.lblDxy) + '</label><strong class="gd-sim-val">' + fmtNum(dxy, 1) + '</strong></div>'
+          + '      <input id="sim-mac-dxy" class="gd-sim-range" type="range" min="90" max="115" step="0.5" value="' + dxy + '" />'
+          + '    </div>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-gauge-wrap">'
+          +      renderGaugeSvg(score, 'sim-mac-grad', t.title + ': ' + score, '#10B981')
+          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + score + ' / 100</span><span class="pill ' + simEsc(regime.tone) + '">' + simEsc(regime.name) + '</span></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-kpis">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiReal) + '</small><strong class="' + (realYield <= 1.2 ? 'is-safe' : (realYield >= 2.2 ? 'is-danger' : 'is-accent')) + '">' + fmtSigned(realYield, 2, '%') + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiScore) + '</small><strong class="is-accent">' + score + ' / 100</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRegime) + '</small><strong>' + simEsc(regime.name) + '</strong></div>'
+          + '  </div>'
+          + '  <div class="gd-sim-subbox">'
+          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+          + '      <div class="gd-stack-seg sem-emerald" style="width:' + score + '%;"></div>'
+          + '      <div class="gd-stack-seg sem-red" style="width:' + headPct + '%;"></div>'
+          + '    </div>'
+          + '    <div class="gd-stack-legend">'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segTail) + '</span></span><span class="gd-legend-val">' + score + '%</span></div>'
+          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-red"></span><span>' + simEsc(t.segHead) + '</span></span><span class="gd-legend-val">' + headPct + '%</span></div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-note">' + simEsc(regime.desc) + '</div>'
+          + '</div>';
+
+        el.querySelectorAll('[data-mac-pre]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const pid = btn.getAttribute('data-mac-pre');
+            const p = t.presets.find(function (x) { return x.id === pid; });
+            if (p) {
+              st.nom = p.nom; st.bei = p.bei; st.m2 = p.m2; st.dxy = p.dxy;
+              renderSimMacroLiquidity(el, lang);
+            }
+          });
+        });
+        const bindR = function (id, key) {
+          const inp = el.querySelector(id);
+          if (inp) inp.addEventListener('input', function () {
+            st[key] = Number(inp.value);
+            renderSimMacroLiquidity(el, lang);
+          });
+        };
+        bindR('#sim-mac-nom', 'nom');
+        bindR('#sim-mac-bei', 'bei');
+        bindR('#sim-mac-m2', 'm2');
+        bindR('#sim-mac-dxy', 'dxy');
+      }
+
+      function renderSimMddRebalancing(el, lang) {
+        const t = SIM_I18N['sim-mdd-rebalancing'][lang] || SIM_I18N['sim-mdd-rebalancing'].ko;
+        const st = getState('sim-mdd-rebalancing', lang);
+        const dd = simClamp(st.dd, 10, 85);
+        const capUsd = simClamp(st.capUsd, 1000, 200000);
+        const lev = [1, 2, 3, 5].indexOf(st.lev) !== -1 ? st.lev : 1;
+        const weight = [5, 10, 20, 50].indexOf(st.weight) !== -1 ? st.weight : 10;
+        const method = st.method === 'cal' ? 'cal' : 'band';
+
+        const effLoss = lev === 1 ? dd : Math.min(100, dd * lev);
+        const isLiq = lev > 1 && dd * lev >= 100;
+        const remUsd = isLiq ? 0 : capUsd * (1 - effLoss / 100);
+        const recPct = isLiq ? null : ((effLoss / 100) / (1 - effLoss / 100)) * 100;
+
+        let stLabel = t.stSpot;
+        let stTone = 'is-safe';
+        if (isLiq) { stLabel = t.stLiq; stTone = 'is-danger'; }
+        else if (lev > 1) { stLabel = t.stWarn; stTone = 'is-accent'; }
+
+        // Part B: Portfolio defense & dip-buy rebalancing calculation (1x spot)
+        const portDd = (weight / 100) * dd;
+        const btcPost = capUsd * (weight / 100) * (1 - dd / 100);
+        const cashPost = capUsd * (1 - weight / 100);
+        const totalPost = btcPost + cashPost;
+        const afterW = totalPost > 0 ? (btcPost / totalPost) * 100 : 0;
+        const targetBtcPost = totalPost * (weight / 100);
+        const rebalBuyUsd = Math.max(0, targetBtcPost - btcPost);
+
+        const btcBarW = simClamp((dd / 85) * 100, 8, 100);
+        const portBarW = simClamp((portDd / 85) * 100, 4, 100);
+        const methodLabel = method === 'cal' ? t.mCal : t.mBand;
+        const noteText = isLiq
+          ? t.noteLiq.replace('{lev}', String(lev)).replace('{liqPt}', fmtNum(100 / lev, 0))
+          : t.noteRebal
+              .replace('{method}', methodLabel)
+              .replace('{dd}', String(dd))
+              .replace('{portDd}', fmtNum(portDd, 1))
+              .replace('{afterW}', fmtNum(afterW, 1))
+              .replace('{buyAmt}', fmtFiatFromUsd(rebalBuyUsd, lang, false));
+
+        el.innerHTML = ''
+          + '<div class="gd-sim-head">'
+          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+          + '</div>'
+          + '<h3 class="gd-sim-part-title">' + simEsc(t.partATitle) + '</h3>'
+          + '<div class="gd-sim-controls">'
+          + '  <div class="gd-sim-controls is-2col">'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-mdd-dd">' + simEsc(t.lblDd) + '</label><strong class="gd-sim-val">-' + dd + '%</strong></div>'
+          + '      <input id="sim-mdd-dd" class="gd-sim-range" type="range" min="10" max="85" step="5" value="' + dd + '" />'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><label for="sim-mdd-cap">' + simEsc(t.lblCap) + '</label><strong class="gd-sim-val">' + simEsc(fmtFiatFromUsd(capUsd, lang, false)) + '</strong></div>'
+          + '      <input id="sim-mdd-cap" class="gd-sim-range" type="range" min="1000" max="200000" step="1000" value="' + capUsd + '" />'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-field">'
+          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblLev) + '</span><strong class="gd-sim-val">' + lev + 'x</strong></div>'
+          + '    <div class="gd-sim-presets">' + t.levs.map(function (lv) {
+            return '<button type="button" class="gd-sim-chip' + (lev === lv.val ? ' active' : '') + '" data-mdd-lev="' + lv.val + '">' + simEsc(lv.label) + '</button>';
+          }).join('') + '</div>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-output">'
+          + '  <div class="gd-sim-kpis">'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRem) + '</small><strong class="' + (isLiq ? 'is-danger' : 'is-accent') + '">' + simEsc(fmtFiatFromUsd(remUsd, lang, false)) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiStatus) + '</small><strong class="' + stTone + '">' + simEsc(stLabel) + '</strong></div>'
+          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRec) + '</small><strong class="' + (isLiq ? 'is-danger' : '') + '">' + (isLiq ? simEsc(t.recLiq) : '+' + fmtNum(recPct, 1) + '%') + '</strong></div>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="gd-sim-divider">'
+          + '  <h3 class="gd-sim-part-title">' + simEsc(t.partBTitle) + '</h3>'
+          + '  <div class="gd-sim-controls is-2col">'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblWeight) + '</span><strong class="gd-sim-val">' + weight + '%</strong></div>'
+          + '      <div class="gd-sim-presets">' + [5, 10, 20, 50].map(function (w) {
+            return '<button type="button" class="gd-sim-chip' + (weight === w ? ' active' : '') + '" data-mdd-w="' + w + '">' + w + '%</button>';
+          }).join('') + '</div>'
+          + '    </div>'
+          + '    <div class="gd-sim-field">'
+          + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblMethod) + '</span></div>'
+          + '      <div class="gd-sim-presets">'
+          + '        <button type="button" class="gd-sim-chip' + (method === 'cal' ? ' active' : '') + '" data-mdd-m="cal">' + simEsc(t.mCal) + '</button>'
+          + '        <button type="button" class="gd-sim-chip' + (method === 'band' ? ' active' : '') + '" data-mdd-m="band">' + simEsc(t.mBand) + '</button>'
+          + '      </div>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="gd-sim-output">'
+          + '    <div class="gd-sim-subbox">'
+          + '      <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+          + '      <div class="gd-bars">'
+          + '        <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barBtc) + '</span><span class="gd-bar-meta">-' + dd + '%</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-red" style="width:' + btcBarW.toFixed(1) + '%;"></div></div></div>'
+          + '        <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barPort) + ' (' + weight + '% BTC)</span><span class="gd-bar-meta">-' + fmtNum(portDd, 1) + '%</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-emerald" style="width:' + portBarW.toFixed(1) + '%;"></div></div></div>'
+          + '      </div>'
+          + '    </div>'
+          + '    <div class="gd-sim-kpis">'
+          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiPortDd) + '</small><strong class="is-safe">-' + fmtNum(portDd, 1) + '%</strong></div>'
+          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiAfterW) + '</small><strong>' + fmtNum(afterW, 1) + '%</strong></div>'
+          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRebalBuy) + '</small><strong class="is-accent">' + simEsc(fmtFiatFromUsd(rebalBuyUsd, lang, false)) + '</strong></div>'
+          + '    </div>'
+          + '    <div class="gd-sim-note">' + simEsc(noteText) + '</div>'
+          + '  </div>'
+          + '</div>';
+
+        const ddEl = el.querySelector('#sim-mdd-dd');
+        if (ddEl) ddEl.addEventListener('input', function () {
+          st.dd = Number(ddEl.value);
+          renderSimMddRebalancing(el, lang);
+        });
+        const capEl = el.querySelector('#sim-mdd-cap');
+        if (capEl) capEl.addEventListener('input', function () {
+          st.capUsd = Number(capEl.value);
+          renderSimMddRebalancing(el, lang);
+        });
+        el.querySelectorAll('[data-mdd-lev]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.lev = Number(btn.getAttribute('data-mdd-lev'));
+            renderSimMddRebalancing(el, lang);
+          });
+        });
+        el.querySelectorAll('[data-mdd-w]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.weight = Number(btn.getAttribute('data-mdd-w'));
+            renderSimMddRebalancing(el, lang);
+          });
+        });
+        el.querySelectorAll('[data-mdd-m]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.method = btn.getAttribute('data-mdd-m');
+            renderSimMddRebalancing(el, lang);
+          });
+        });
+      }
+
       const RENDERERS = {
         'sim-fear-greed': renderSimFearGreed,
         'sim-halving': renderSimHalving,
@@ -2223,6 +3645,11 @@
         'sim-btc-dominance': renderSimBtcDominance,
         'sim-etf-flows': renderSimEtfFlows,
         'sim-onchain-mvrv': renderSimOnchainMvrv,
+        'sim-self-custody': renderSimSelfCustody,
+        'sim-sessions-cme': renderSimSessionsCme,
+        'sim-mempool-utxo': renderSimMempoolUtxo,
+        'sim-macro-liquidity': renderSimMacroLiquidity,
+        'sim-mdd-rebalancing': renderSimMddRebalancing,
       };
 
       function mountAll(lang) {
@@ -2240,7 +3667,7 @@
       };
     })();
 
-    const GD_PAYLOAD = {"mode":"article","slug":"bitcoin-halving-cycle","readMinutes":8,"simulator":{"id":"sim-halving","afterSectionIndex":1},"ui":{"ko":{"hubCrumb":"가이드","pageTitle":"비트코인 심층 가이드 아카이브 | SatsPulse","pageDesc":"김치프리미엄, 사토시 단위, 시가총액 밸류에이션, DCA 적립식 전략, 거시경제와 보안까지 데이터와 도식으로 정리한 SatsPulse 비트코인 심층 가이드 아카이브.","hubH1":"비트코인 심층 가이드 아카이브","hubSub":"지표 해석, 단위·전략, 밸류에이션·거시, 실전 보안까지 SatsPulse 실시간 도구와 바로 연결되는 심층 가이드 모음입니다.","readMinTpl":"약 {m}분 읽기","readCta":"읽기 →","emptyFilter":"선택한 카테고리에 등록된 가이드가 아직 없습니다.","toolsSecH":"실시간 비트코인 분석 도구 바로가기","toolsSecSub":"가이드에서 다룬 핵심 지표와 공식을 SatsPulse 실시간 계산기로 직접 검증해 보세요.","tool1Tag":"김프·환율","tool1T":"김치프리미엄 계산기","tool1D":"업비트·바이낸스 실시간 괴리율과 환율 반영 순차익 계산","tool2Tag":"단위 변환","tool2T":"사토시(Sats) 변환기","tool2D":"KRW·USD·JPY 법정화폐와 Sats·BTC 실시간 양방향 환산","tool3Tag":"밸류에이션","tool3T":"시총 비교 시뮬레이터","tool3D":"금·은·빅테크 대비 비트코인 목표 시가총액 및 단가 시뮬레이션","tool4Tag":"적립식 전략","tool4T":"DCA 적립식 백테스트","tool4D":"실제 역사적 시세 기반 적립식 매수 수익률·평균매수가 시뮬레이션","summaryTitle":"핵심 요약","tocTitle":"목차","pubLabel":"발행","updLabel":"업데이트","faqH":"자주 묻는 질문 (FAQ)","relH":"관련 가이드 및 도구","disc":"본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다."},"en":{"hubCrumb":"Guides","pageTitle":"Bitcoin Deep-Dive Guides Archive | SatsPulse","pageDesc":"Data-driven Bitcoin guides covering Kimchi Premium, Satoshi units, market cap valuation, DCA strategy, macroeconomics, and self-custody security.","hubH1":"Bitcoin Deep-Dive Guides","hubSub":"Structured guides on market indicators, units \u0026 strategy, valuation \u0026 macro, and practical security — linked directly to SatsPulse live tools.","readMinTpl":"{m} min read","readCta":"Read →","emptyFilter":"No guides are published in this category yet.","toolsSecH":"Open SatsPulse Live Tools","toolsSecSub":"Test the formulas and indicators covered in these guides with live market calculators.","tool1Tag":"Spread \u0026 FX","tool1T":"Kimchi Premium Calculator","tool1D":"Live Upbit vs. Binance spread and FX-adjusted arbitrage breakdown","tool2Tag":"Unit Conversion","tool2T":"Sats Converter","tool2D":"Instant two-way KRW, USD, JPY, Sats, and BTC conversion","tool3Tag":"Valuation","tool3T":"Market Cap Simulator","tool3D":"Simulate BTC price against Gold, Silver, and major global assets","tool4Tag":"DCA Strategy","tool4T":"DCA Backtest Simulator","tool4D":"Historical dollar-cost averaging return and harmonic average cost","summaryTitle":"Key Takeaways","tocTitle":"Table of Contents","pubLabel":"Published","updLabel":"Updated","faqH":"Frequently Asked Questions","relH":"Related Guides \u0026 Tools","disc":"This guide is provided for educational and informational purposes only based on public market data and economic principles. Nothing here constitutes financial or investment advice; all investment decisions remain solely your responsibility."},"ja":{"hubCrumb":"ガイド","pageTitle":"ビットコイン深掘りガイド一覧 | SatsPulse","pageDesc":"キムチプレミアム、サトシ単位、時価総額バリュエーション、DCA積立戦略、マクロ経済、セキュリティを図解とデータで解説するSatsPulseガイドアーカイブ。","hubH1":"ビットコイン深掘りガイド一覧","hubSub":"指標解釈・単位と戦略・バリュエーションとマクロ・実践セキュリティまで、SatsPulseのリアルタイム計算ツールと連動して学べます。","readMinTpl":"約{m}分","readCta":"読む →","emptyFilter":"このカテゴリにはまだガイドが登録されていません。","toolsSecH":"リアルタイム分析ツールを開く","toolsSecSub":"ガイドで解説した指標や計算式をSatsPulseのライブツールで直接検証できます。","tool1Tag":"乖離・為替","tool1T":"キムチプレミアム計算機","tool1D":"UpbitとBinanceのリアルタイム乖離率と為替反映差額を算出","tool2Tag":"単位換算","tool2T":"Sats換算ツール","tool2D":"KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算","tool3Tag":"時価総額","tool3T":"時価総額シミュレーター","tool3D":"金・銀・主要企業と比較したビットコイン目標価格シミュレーション","tool4Tag":"積立戦略","tool4T":"DCA積立バックテスト","tool4D":"過去の価格データに基づく積立投資リターン・平均取得単価検証","summaryTitle":"重要ポイント","tocTitle":"目次","pubLabel":"公開","updLabel":"更新","faqH":"よくある質問 (FAQ)","relH":"関連ガイド・ツール","disc":"本ガイドは公開市場データと経済原理に基づく情報提供・教育目的のコンテンツです。特定資産の売買推奨や投資助言ではなく、最終的な投資判断はご自身の責任で行ってください。"},"zh":{"hubCrumb":"指南","pageTitle":"比特币深度指南归档 | SatsPulse","pageDesc":"涵盖泡菜溢价、聪(Sats)单位、市值估值、定投(DCA)策略、宏观经济与安全实践的 SatsPulse 比特币深度图解指南归档。","hubH1":"比特币深度指南归档","hubSub":"从市场指标、单位策略、估值宏观到实务安全，每篇指南均与 SatsPulse 实时分析工具直接联动。","readMinTpl":"约 {m} 分钟","readCta":"阅读 →","emptyFilter":"该分类下暂无已发布的指南。","toolsSecH":"直达 SatsPulse 实时分析工具","toolsSecSub":"在实时计算器中亲手验证指南中介绍的核心公式与市场指标。","tool1Tag":"溢价与汇率","tool1T":"泡菜溢价计算器","tool1D":"实时追踪 Upbit 与 Binance 价差及汇率折算净差","tool2Tag":"单位换算","tool2T":"Sats 单位换算器","tool2D":"KRW、USD、JPY 法币与 Sats、BTC 实时双向换算","tool3Tag":"市值估值","tool3T":"市值对比模拟器","tool3D":"对标黄金、白银与全球核心资产模拟比特币目标单价","tool4Tag":"定投策略","tool4T":"DCA 定投回测","tool4D":"基于历史行情测算定期定额收益与调和平均成本","summaryTitle":"核心摘要","tocTitle":"目录","pubLabel":"发布","updLabel":"更新","faqH":"常见问题 (FAQ)","relH":"相关指南与工具","disc":"本指南基于公开市场数据与经济学原理编写，仅供信息参考与学习交流，不构成任何投资建议或收益承诺。投资决策及相应风险由用户自行承担。"}},"i18n":{"ko":{"title":"비트코인 반감기(Halving) 4년 사이클과 공급 충격 메커니즘","shortTitle":"비트코인 반감기와 공급 충격","description":"21만 블록마다 블록 보상이 절반으로 줄어드는 비트코인 반감기 공식(R_n = 50 / 2^n)부터 1~5차 공급 축소 단계, 금·은·법정화폐 대비 연간 인플레이션율, 채굴자 매도 압력과 2028년 수수료 시장 전환까지 심층 정리합니다.","categoryLabel":"밸류에이션","eyebrow":"SatsPulse 심층 가이드 #06","heroAlt":"비트코인 21만 블록 반감기 주기마다 신규 발행량이 절반으로 줄어드는 공급 충격 곡선을 시각화한 SatsPulse 반감기 가이드 대표 일러스트","heroCaption":"반감기는 중앙은행의 재량이 아닌 코드로 고정된 통화 정책이며, 약 4년마다 신규 비트코인 공급 속도를 정확히 절반으로 줄입니다.","summaryBullets":["비트코인 프로토콜은 210,000블록(약 4년)마다 블록 보상을 절반으로 삭감하며(R_n = 50 ÷ 2^n), 총 발행량을 2,100만 BTC로 영구 고정합니다.","2024년 4월 4차 반감기(블록 840,000) 이후 블록 보상은 3.125 BTC(일일 450 BTC), 연간 발행 인플레이션율은 약 0.83%로 금(약 1.6%)보다 낮아졌습니다.","반감기 직후 즉각적인 급등보다 6~18개월에 걸쳐 누적된 공급 축소와 글로벌 거시 유동성(M2·금리)이 맞물릴 때 본격적인 추세가 형성되었습니다.","2028년 5차 반감기(블록 1,050,000, 보상 1.5625 BTC) 이후에는 블록 보조금 비중이 줄어들고 온체인 거래 수수료 시장의 중요성이 커집니다."],"formula":{"label":"반감기 블록 보상 및 연간 발행 인플레이션 공식","expr":"블록 보상 R_n = 50 ÷ 2^n BTC  |  연간 인플레이션율(%) = (연간 신규 발행량 ÷ 현재 유통량) × 100","note":"4차 반감기(n=4): R_4 = 3.125 BTC · 일일 450 BTC · 연간 약 164,250 BTC → 유통량 ~1,996만 BTC 기준 연 0.82~0.85%"},"sections":[{"id":"halving-protocol-mechanics","heading":"1. 반감기의 프로토콜 원리와 절대적 희소성 설계","paragraphs":["비트코인 반감기(Halving)는 작업증명(PoW) 채굴자가 새로운 블록을 생성할 때 받는 블록 보조금(Block Subsidy)이 정확히 210,000블록마다 절반으로 줄어드는 통화 발행 규칙입니다. 비트코인 네트워크의 난이도 조정 알고리즘은 평균 블록 생성 간격을 약 10분으로 유지하므로, 210,000블록은 시간으로 환산하면 약 4년(1,458일 내외)에 해당합니다.","전통 법정화폐는 경기 침체나 재정 적자가 발생하면 중앙은행이 금리 인하와 양적완화(QE)를 통해 통화 공급을 탄력적으로 늘릴 수 있습니다. 심지어 실물 금(Gold) 역시 가격이 급등하면 과거에는 채산성이 없던 심해·저품위 광산 개발이 재개되면서 공급이 일정 부분 늘어나는 공급 탄력성(Supply Elasticity)을 지닙니다.","반면 비트코인은 가격이 2배, 10배 올라도 난이도 조정(2,016블록마다 재계산) 덕분에 하루 발행량과 2,100만 BTC 상한이 단 1사토시도 늘어나지 않습니다. 수요가 증가할 때 공급이 반응하지 못하는 완전 비탄력적 공급 구조가 바로 반감기 공급 충격(Supply Shock)의 이론적 토대입니다."],"bullets":["기하급수적 수렴: 210,000 × (50 + 25 + 12.5 + 6.25 + …)의 무한등비급수 합은 정확히 21,000,000 BTC에 수렴하며, 2140년경 마지막 사토시가 발행됩니다.","초기 발행 집중: 전체 2,100만 BTC 중 이미 95% 이상(약 1,996만 BTC 이상)이 채굴되었으며, 남은 100여 년 동안 발행될 물량은 5% 미만에 불과합니다."],"diagram":{"type":"step-cards","title":"1차~5차 비트코인 반감기 공급 축소 단계 (2012~2028)","subtitle":"210,000블록마다 절반으로 감소하는 블록 보상과 일일 신규 발행량","cols":4,"steps":[{"badge":"1차 · 2012.11","title":"블록 210,000","value":"50 → 25 BTC","desc":"일일 발행량 7,200→3,600 BTC. 초기 얼리어답터 중심 시장에서 첫 1,000달러 돌파 사이클을 열었습니다."},{"badge":"2차 · 2016.07","title":"블록 420,000","value":"25 → 12.5 BTC","desc":"일일 발행량 3,600→1,800 BTC. 글로벌 개인 거래소 확장과 함께 2017년 말 약 2만 달러 정점을 기록했습니다."},{"badge":"3차 · 2020.05","title":"블록 630,000","value":"12.5 → 6.25 BTC","desc":"일일 발행량 1,800→900 BTC. 팬데믹 유동성 확대와 상장사 재무 편입이 맞물리며 6.9만 달러에 도달했습니다."},{"badge":"4~5차 · 2024~2028","title":"블록 84만 → 105만","value":"3.125 → 1.5625 BTC","desc":"일일 발행량 450 BTC에서 2028년 225 BTC로 축소. 금보다 낮은 연 0.4~0.8%대 초저인플레이션 시대에 진입합니다."}],"caption":"※ 5차 반감기(블록 1,050,000) 예정 시점은 평균 블록 생성 속도에 따라 2028년 3~4월경으로 추정됩니다."}},{"id":"inflation-comparison-hard-assets","heading":"2. 법정화폐·금·은 대비 비트코인 연간 공급 증가율 비교","paragraphs":["자산의 장기 구매력 보존 능력을 평가할 때 핵심적으로 보는 지표가 연간 공급 증가율(발행 인플레이션율)과 스톡투플로우(Stock-to-Flow, 기존 재고 ÷ 연간 신규 공급) 비율입니다. 기존 재고 대비 신규 공급이 적을수록 희소성 방어력이 강해집니다.","2024년 4월 4차 반감기 이후 비트코인의 연간 신규 발행량은 약 164,250 BTC로 줄어들면서 연간 공급 증가율이 약 0.83% 수준으로 떨어졌습니다. 이는 인류 역사상 가장 대표적인 가치저장 수단인 금의 연간 채굴 증가율(약 1.5~1.7%)을 처음으로 하회한 역사적 분기점입니다.","다가오는 2028년 5차 반감기가 도래하면 블록 보상은 1.5625 BTC, 일일 신규 공급은 225 BTC로 축소되어 연간 공급 증가율이 약 0.41%까지 낮아집니다. 주요국 법정화폐 광의통화(M2)가 장기 평균 연 6~8%씩 팽창해 온 것과 대조적인 통화 희소성 격차입니다."],"diagram":{"type":"semantic-bars","title":"주요 자산별 연간 공급 증가율(인플레이션율) 비교","subtitle":"낮을수록 신규 물량 희석 압력이 적은 경화(Hard Asset) 성격","items":[{"label":"주요국 법정화폐 M2 (장기 평균)","value":"연 ~6.5% ~ 8.0%","badge":"탄력적 팽창","pct":100,"colorClass":"sem-bonds"},{"label":"실물 은 (Silver)","value":"연 ~2.5% ~ 3.0%","badge":"산업·귀금속","pct":38,"colorClass":"sem-silver"},{"label":"실물 금 (Gold)","value":"연 ~1.6%","badge":"전통 가치저장","pct":22,"colorClass":"sem-gold"},{"label":"비트코인 4차 반감기 (2024~2028)","value":"연 ~0.83%","badge":"450 BTC / 일","pct":12,"colorClass":"sem-btc"},{"label":"비트코인 5차 반감기 (2028~2032)","value":"연 ~0.41%","badge":"225 BTC / 일","pct":6,"colorClass":"sem-btc"}],"caption":"※ 법정화폐 M2는 미국·유로존 등 주요 중앙은행 장기 추세 범위, 금·은은 세계금협회(WGC)·실버인스티튜트 추산 기준입니다."}},{"id":"historical-cycles-miner-pressure","heading":"3. 역대 1~4차 반감기 비교와 채굴자 매도 압력 구조","paragraphs":["반감기가 시장 수급에 영향을 미치는 직접 경로는 채굴자(Miner)의 구조적 매도 물량 감소입니다. 채굴 기업은 전기요금, 데이터센터 임차료, 차세대 ASIC 장비 상각비를 법정화폐로 지불해야 하므로 신규 채굴한 비트코인의 상당 부분을 시장에 매도하는 필연적 매도 주체(Natural Seller)입니다.","반감기 직전에는 비효율적 구형 장비를 운영하는 채굴자의 수익성이 급감하면서 보유 물량을 미리 처분하는 채굴자 항복(Miner Capitulation) 구간이 단기 변동성을 유발하기도 합니다. 그러나 구조조정이 마무리되고 일일 신규 공급이 절반으로 줄어든 상태가 수개월 누적되면, 거래소 유동성 대비 매도 압력이 뚜렷하게 약화됩니다.","다만 1~4차 반감기를 거치며 비트코인 시가총액이 수조 달러 규모로 커졌기 때문에, 각 사이클의 수익률 배수는 점진적으로 완만해지는 수익률 체감(Diminishing Returns) 현상이 동반되었습니다. 과거의 수십 배 상승률을 기계적으로 대입하는 오류를 피해야 합니다."],"table":{"headers":["회차 (시점)","블록 보상 변화","일일 신규 발행","채굴자 매도 압력 특징","사이클 핵심 동력"],"rows":[["1차 (2012.11)","50 → 25 BTC","7,200 → 3,600 BTC","초기 GPU/ASIC 전환기, 소규모 개인 채굴 중심","초기 인지도 확산 및 글로벌 거래소 태동"],["2차 (2016.07)","25 → 12.5 BTC","3,600 → 1,800 BTC","전문 채굴장 등장, 반감기 전후 단기 조정 후 랠리","개인 투자자 대중화 및 글로벌 현물 거래량 폭증"],["3차 (2020.05)","12.5 → 6.25 BTC","1,800 → 900 BTC","대형 상장 채굴사 부상, 보유(HODL) 전략 병행","글로벌 양적완화(M2 급증) + 기업 재무 자산 편입"],["4차 (2024.04)","6.25 → 3.125 BTC","900 → 450 BTC","일일 공급 450 BTC 축소, 해시레이트 효율 경쟁 심화","미국 현물 ETF 자금 유입 + 반감기 전 사상최고가 선반영"]]},"callout":{"tone":"info","title":"4차 반감기의 구조적 변화: 현물 ETF 선반영","body":"과거 1~3차 사이클에서는 반감기 이후에야 전고점을 돌파했지만, 2024년 4차 반감기에는 미국 현물 ETF 승인 자금이 선제 유입되며 반감기 이전에 사상 최고가를 경신했습니다. 공급 축소와 기관 수요가 결합할 때 사이클 리듬이 변형될 수 있음을 보여줍니다."}},{"id":"halving-2028-and-macro-caution","heading":"4. 2028년 5차 반감기·수수료 시장 전환과 거시 유동성 주의점","paragraphs":["2028년 예정된 5차 반감기(블록 1,050,000)에서는 블록 보상이 1.5625 BTC로 줄어들어 하루 신규 공급량이 단 225 BTC에 불과해집니다. 이 시점부터는 신규 발행량 자체가 전체 일일 현물 거래량에서 차지하는 비중이 극도로 작아지므로, 단순한 \"공급 절반 축소\" 내러티브보다 온체인 네트워크 보안 예산(Security Budget)과 거래 수수료 비중 변화가 중요한 장기 의제로 부상합니다.","또한 반감기 4년 사이클을 절대적인 시계처럼 맹신하는 것은 위험합니다. 역대 강세장의 시기를 자세히 들여다보면 미국 연준(Fed)의 유동성 공급, 글로벌 M2 증가율 반등, 실질금리 하락 등 거시경제 유동성 사이클과 공교롭게 맞물린 구간이 많았습니다.","따라서 실전 투자에서는 반감기 일정을 맹목적인 매수·매도 날짜로 삼기보다, SatsPulse의 거시 이벤트 카운트다운(CPI·FOMC·반감기)과 현물 ETF 순유입·온체인 MVRV 지표를 함께 교차 검증하며 분할 매수 및 리스크 관리 전략을 수립하는 것이 합리적입니다."],"callout":{"tone":"warn","title":"반감기 맹신 주의: 유동성과 수요가 동반되어야 합니다","body":"공급이 절반으로 줄어들더라도 긴축적인 고금리·신용 경색 국면에서 글로벌 위험자산 수요 자체가 위축되면 반감기 직후 수개월간 횡보하거나 깊은 조정이 나타날 수 있습니다. 반감기는 단독 매수 신호가 아닌 장기 수급의 구조적 순풍으로 해석해야 합니다."}}],"faqs":[{"q":"비트코인 반감기는 정확히 어떤 기준으로 발생하나요?","a":"특정 달력 날짜가 아니라 비트코인 블록체인에 210,000개의 블록이 추가로 채굴될 때마다 자동으로 실행됩니다. 평균 블록 생성 시간이 약 10분이지만 해시레이트 증감에 따라 미세하게 빨라지거나 늦어질 수 있어 예정 날짜는 수 주 단위로 변동됩니다."},{"q":"반감기 직전에 매수해서 직후에 매도하는 단기 전략이 유효한가요?","a":"역사적으로 반감기 당일 전후 수 주간은 기대감 선반영에 따른 차익 실현과 채굴자 매도, \"뉴스에 팔아라(Sell the News)\" 현상으로 변동성이 크거나 횡보하는 경우가 많았습니다. 공급 축소의 누적 효과는 단기 이벤트보다 6~18개월의 중장기 구간에서 더 뚜렷하게 나타났습니다."},{"q":"2140년경 블록 보상이 0이 되면 채굴자들은 네트워크를 떠나지 않나요?","a":"채굴자의 수익은 [블록 보조금 + 블록 내 거래 수수료]로 구성됩니다. 반감기가 거듭되며 보조금은 점차 0에 수렴하지만, 비트코인 결제·정산 레이어로서의 온체인 수요와 수수료 시장이 성숙하고 비트코인 단위 가치가 높아지면 거래 수수료만으로 보안 예산을 유지하도록 설계되어 있습니다."},{"q":"4차·5차 반감기로 갈수록 공급 충격 효과가 약해지나요?","a":"신규 발행량 감소분의 절대 BTC 수량은 매 회차 절반으로 줄어듭니다(900→450→225 BTC/일). 따라서 반감기 단독으로 수십 배 폭등을 만드는 힘은 초기보다 완만해지지만, 반대로 유통 매물 대비 연간 희석률이 1% 미만으로 내려가 현물 ETF나 기관의 소규모 순매수에도 가격이 민감하게 반응하는 구조가 강화됩니다."}],"cta":{"title":"다음 비트코인 반감기와 CPI·FOMC 카운트다운을 실시간 확인하세요","desc":"SatsPulse 메인 대시보드의 거시경제·반감기 이벤트 카운트다운에서 남은 블록과 일정을 실시간으로 추적할 수 있습니다.","btnLabel":"반감기 카운트다운 보기 →"},"relatedCards":[{"tag":"밸류에이션","title":"미국 비트코인 현물 ETF 자금 흐름","desc":"일일 신규 채굴량 450 BTC 대비 기관 수급 흡수 배수 분석","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"밸류에이션","title":"비트코인 시가총액 vs 금·빅테크","desc":"2,100만 BTC 공급 한도와 목표 시가총액별 1 BTC 가격 산출","href":"/guides/bitcoin-marketcap-valuation/"},{"tag":"지표·심리","title":"비트코인 온체인 핵심 지표 입문","desc":"MVRV·NUPL·거래소 보유량으로 읽는 사이클 저점과 과열","href":"/guides/bitcoin-onchain-metrics-intro/"},{"tag":"실시간 도구","title":"DCA 적립식 백테스트 계산기","desc":"반감기 4년 사이클 구간별 적립식 매수 수익률 직접 검증","href":"/tools/dca/"}]},"en":{"title":"Bitcoin Halving 4-Year Cycle \u0026 Supply Shock Mechanics Explained","shortTitle":"Bitcoin Halving \u0026 Supply Shock","description":"Understand the Bitcoin halving formula (R_n = 50 / 2^n), supply reduction milestones from 2012 to 2028, annual inflation vs. gold and fiat M2, miner sell pressure, and the long-term transition to a fee-driven security model.","categoryLabel":"Valuation","eyebrow":"SatsPulse Deep-Dive #06","heroAlt":"SatsPulse illustration depicting Bitcoin 210,000-block halving supply step-downs and programmed scarcity curve","heroCaption":"The halving is a code-enforced monetary schedule that cuts new Bitcoin issuance exactly in half every 210,000 blocks (~4 years).","summaryBullets":["Bitcoin slashes its block subsidy in half every 210,000 blocks (R_n = 50 ÷ 2^n), mathematically capping total supply at 21 million BTC.","After the 4th halving in April 2024 (block 840,000; 3.125 BTC/block, 450 BTC/day), Bitcoin’s annual issuance rate fell to ~0.83% — lower than gold’s ~1.6%.","Historically, major price expansions unfolded 6–18 months post-halving as cumulative supply contraction coincided with global liquidity cycles.","By the 5th halving in 2028 (block 1,050,000, 1.5625 BTC), daily issuance drops to 225 BTC and on-chain transaction fees gain strategic weight."],"formula":{"label":"Halving Subsidy \u0026 Annual Issuance Formula","expr":"Block Subsidy R_n = 50 ÷ 2^n BTC  |  Annual Inflation (%) = (Annual New Supply ÷ Circulating Supply) × 100","note":"4th Halving (n=4): R_4 = 3.125 BTC · 450 BTC/day · ~164,250 BTC/yr → ~0.83% annual inflation on ~19.96M BTC"},"sections":[{"id":"halving-protocol-mechanics","heading":"1. Protocol Mechanics and Perfectly Inelastic Supply","paragraphs":["The Bitcoin halving is a deterministic monetary rule hard-coded into consensus: every 210,000 blocks—roughly four years at Bitcoin’s 10-minute target block interval—the block subsidy paid to proof-of-work miners is cut by 50%.","Central banks can expand fiat supply at will during fiscal stress, and even physical gold exhibits supply elasticity: when gold prices surge, previously unprofitable mines reopen and raise output. Bitcoin has zero supply elasticity. Even if demand multiplies tenfold, the 2,016-block difficulty adjustment keeps issuance locked to the same schedule.","Because over 95% of the 21 million BTC cap has already been mined, each successive halving reinforces Bitcoin’s role as a predictable, programmatic hard asset."],"bullets":["Geometric convergence: The series 210,000 × (50 + 25 + 12.5 + …) converges precisely to 21,000,000 BTC around the year 2140.","Front-loaded distribution: Less than 5% of total Bitcoin supply remains to be issued over the next century."],"diagram":{"type":"step-cards","title":"Bitcoin Halving Epochs 1–5 (2012–2028)","subtitle":"Programmed block subsidy and daily issuance step-downs every 210,000 blocks","cols":4,"steps":[{"badge":"1st · Nov 2012","title":"Block 210,000","value":"50 → 25 BTC","desc":"Daily issuance fell 7,200 → 3,600 BTC, kicking off Bitcoin’s first breakout above $1,000."},{"badge":"2nd · Jul 2016","title":"Block 420,000","value":"25 → 12.5 BTC","desc":"Daily issuance fell 3,600 → 1,800 BTC, preceding the global retail boom toward $20,000 in late 2017."},{"badge":"3rd · May 2020","title":"Block 630,000","value":"12.5 → 6.25 BTC","desc":"Daily issuance fell 1,800 → 900 BTC amid global QE and corporate treasury adoption toward $69,000."},{"badge":"4th–5th · 2024–2028","title":"Block 840k → 1.05M","value":"3.125 → 1.5625 BTC","desc":"Daily issuance drops from 450 BTC to 225 BTC in 2028, pushing annual inflation below 0.5%."}],"caption":"The 5th halving (block 1,050,000) is projected for spring 2028 depending on average block intervals."}},{"id":"inflation-comparison-hard-assets","heading":"2. Annual Supply Growth: Bitcoin vs. Gold, Silver \u0026 Fiat M2","paragraphs":["Comparing annual supply growth rates reveals why institutional allocators view Bitcoin through a hard-money lens. After the 4th halving in April 2024, Bitcoin’s ~0.83% annual issuance undercut physical gold (~1.6%) for the first time.","Once the 5th halving arrives in 2028, Bitcoin’s ~0.41% issuance rate will be roughly a quarter of gold’s supply growth and a fraction of major fiat M2 expansion (~6.5%–8.0% long-term trend)."],"diagram":{"type":"semantic-bars","title":"Annual Supply Growth Rate Across Monetary Assets","subtitle":"Lower annual issuance means less structural dilution for long-term holders","items":[{"label":"Major Fiat M2 (Long-Term Avg)","value":"~6.5% – 8.0% / yr","badge":"Elastic Supply","pct":100,"colorClass":"sem-bonds"},{"label":"Physical Silver","value":"~2.5% – 3.0% / yr","badge":"Industrial + Precious","pct":38,"colorClass":"sem-silver"},{"label":"Physical Gold","value":"~1.6% / yr","badge":"Legacy Store of Value","pct":22,"colorClass":"sem-gold"},{"label":"Bitcoin 4th Epoch (2024–2028)","value":"~0.83% / yr","badge":"450 BTC / day","pct":12,"colorClass":"sem-btc"},{"label":"Bitcoin 5th Epoch (2028–2032)","value":"~0.41% / yr","badge":"225 BTC / day","pct":6,"colorClass":"sem-btc"}],"caption":"Approximate long-term ranges based on central bank M2 trends, World Gold Council, and Bitcoin consensus issuance."}},{"id":"historical-cycles-miner-pressure","heading":"3. Historical Halvings and Structural Miner Sell Pressure","paragraphs":["Miners are natural sellers because electricity, hosting, and ASIC capex are denominated in fiat. Cutting daily issuance in half directly shrinks the forced structural sell flow hitting spot exchanges every single day.","Before and immediately after a halving, inefficient miners often capitulate and liquidate reserves, creating short-term chop. Over subsequent quarters, however, the thinner structural sell flow meets steady or rising demand, while diminishing percentage multiples reflect Bitcoin’s much larger market cap."],"table":{"headers":["Epoch (Date)","Subsidy Cut","Daily Issuance","Miner Flow Dynamics","Primary Cycle Catalyst"],"rows":[["1st (Nov 2012)","50 → 25 BTC","7,200 → 3,600 BTC","GPU-to-ASIC shift, hobbyist miners","Early awareness and first global exchanges"],["2nd (Jul 2016)","25 → 12.5 BTC","3,600 → 1,800 BTC","Industrial farms emerge; brief post-halving dip","Global retail onboarding and exchange expansion"],["3rd (May 2020)","12.5 → 6.25 BTC","1,800 → 900 BTC","Publicly traded miners adopt treasury HODL","Pandemic QE liquidity + corporate balance sheets"],["4th (Apr 2024)","6.25 → 3.125 BTC","900 → 450 BTC","450 BTC/day cap; efficiency \u0026 energy competition","US Spot ETF inflows front-running prior ATH"]]},"callout":{"tone":"info","title":"Structural Shift in the 4th Cycle: Spot ETF Front-Running","body":"Unlike the first three cycles, Bitcoin broke its previous all-time high before the 2024 halving due to US Spot ETF inflows—showing how institutional demand interacts with programmed supply cuts."}},{"id":"halving-2028-and-macro-caution","heading":"4. The 2028 Transition to Fee Markets and Macro Liquidity Caution","paragraphs":["From the 2028 halving onward (225 BTC/day), newly mined supply represents a tiny fraction of daily spot turnover. Long-term network security increasingly relies on a healthy on-chain fee market alongside higher BTC purchasing power.","Crucially, the halving is not a standalone clock that guarantees instant upside. Past bull phases coincided with expanding global M2 liquidity and easing rates. Pair halving milestones with CPI/FOMC macro calendars, ETF net flows, and on-chain MVRV valuations."],"callout":{"tone":"warn","title":"Do Not Treat the Halving as a Standalone Timing Signal","body":"Even after supply halves, tight monetary policy or credit stress can keep Bitcoin range-bound for months. View the halving as a multi-year structural tailwind rather than a guaranteed short-term trigger."}}],"faqs":[{"q":"Is the Bitcoin halving triggered by a calendar date or block height?","a":"It is triggered strictly by block height—every 210,000 blocks. Because actual block intervals fluctuate slightly around the 10-minute target as hash rate changes, the exact calendar date shifts by days or weeks until the target block nears."},{"q":"Does Bitcoin always rally immediately on halving day?","a":"No. The weeks surrounding the halving often bring choppy consolidation or \"sell the news\" pullbacks as speculative leverage resets. Historically, the cumulative supply effect became most visible 6 to 18 months afterward."},{"q":"How will Bitcoin stay secure when block subsidies approach zero around 2140?","a":"Miner revenue equals block subsidy plus transaction fees. As subsidies taper over the coming century, settlement demand on Bitcoin’s base layer and higher BTC value are designed to transition security funding toward transaction fees."},{"q":"Do halvings become less impactful over time?","a":"In raw BTC terms, each reduction is half as large (900 → 450 → 225 BTC/day), contributing to more mature cycle multiples. However, sub-1% annual dilution means even moderate institutional ETF demand absorbs multiples of new supply."}],"cta":{"title":"Track the Next Bitcoin Halving, CPI \u0026 FOMC Countdowns Live","desc":"Monitor remaining blocks and upcoming macro catalysts in real time on the SatsPulse dashboard.","btnLabel":"Open Halving Countdown →"},"relatedCards":[{"tag":"Valuation","title":"US Spot Bitcoin ETF Flows Guide","desc":"Comparing daily ETF net inflows against the 450 BTC daily mining rate","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"Valuation","title":"Bitcoin Market Cap vs. Gold \u0026 Big Tech","desc":"Target price math across the 21M BTC supply cap","href":"/guides/bitcoin-marketcap-valuation/"},{"tag":"Indicators","title":"Bitcoin On-Chain Metrics Intro","desc":"Reading cycle bottoms and peaks with MVRV, NUPL, and exchange reserves","href":"/guides/bitcoin-onchain-metrics-intro/"},{"tag":"Live Tool","title":"DCA Backtest Simulator","desc":"Simulate recurring accumulation across 4-year halving cycles","href":"/tools/dca/"}]},"ja":{"title":"ビットコイン半減期(Halving)の4年サイクルと供給ショックの仕組み","shortTitle":"ビットコイン半減期と供給ショック","description":"21万ブロックごとに報酬が半減する計算式(R_n = 50 / 2^n)から1〜5次半減期の供給推移、金・銀・法定通貨M2とのインフレ率比較、マイナー売り圧力の変化と2028年の手数料市場移行まで体系的に解説します。","categoryLabel":"バリュエーション","eyebrow":"SatsPulse 深掘りガイド #06","heroAlt":"ビットコインの21万ブロックごとの半減期とプログラムされた希少性曲線を表現したSatsPulse半減期ガイド代表イラスト","heroCaption":"半減期は中央銀行の裁量ではなくコードで固定された金融政策であり、約4年ごとに新規供給量を厳密に半減させます。","summaryBullets":["210,000ブロック（約4年）ごとにブロック報酬が半減し（R_n = 50 ÷ 2^n）、総発行上限は2,100万BTCに永久固定されています。","2024年4月の第4次半減期（ブロック840,000）以降、報酬は3.125 BTC（日次450 BTC）、年率インフレ率は約0.83%となり、金（約1.6%）を下回りました。","過去サイクルでは半減期直後の急騰よりも、6〜18カ月かけて累積する供給縮小とマクロ流動性（M2・金利）の連動が上昇トレンドを形成しました。","2028年の第5次半減期（ブロック1,050,000、報酬1.5625 BTC）以降は新規発行の比率がさらに低下し、オンチェーン手数料市場の重要性が高まります。"],"formula":{"label":"半減期ブロック報酬・年間インフレ率公式","expr":"ブロック報酬 R_n = 50 ÷ 2^n BTC  |  年間インフレ率(%) = (年間新規発行量 ÷ 現在流通量) × 100","note":"第4次半減期(n=4): 3.125 BTC · 日次450 BTC · 年間約164,250 BTC → 流通量約1,996万BTC基準で年約0.83%"},"sections":[{"id":"halving-protocol-mechanics","heading":"1. 半減期のプロトコル設計と完全非弾力的な供給構造","paragraphs":["ビットコイン半減期（Halving）は、プルーフ・オブ・ワーク（PoW）マイナーが新ブロック生成時に受け取るブロック報酬が210,000ブロックごとに厳密に半分になるルールです。平均ブロック間隔が約10分に調整されるため、約4年周期で発生します。","法定通貨は中央銀行が景気対策として供給を拡大でき、実物の金であっても価格上昇時には採掘コストの高い鉱山が稼働して供給が増える「供給弾力性」を持ちます。一方、ビットコインは価格が何倍になっても難易度調整により発行ペースが変わらない完全非弾力的な供給構造を持っています。"],"bullets":["等比級数の収束：210,000 × (50 + 25 + 12.5 + …) の総和は2,100万BTCに収束し、2140年頃に最後の発行が完了します。","既に95%以上が採掘済みであり、今後100年以上にわたって新規供給される残量は5%未満です。"],"diagram":{"type":"step-cards","title":"第1次〜第5次ビットコイン半減期の供給縮小ステップ (2012〜2028)","subtitle":"210,000ブロックごとに半減するブロック報酬と日次新規発行量","cols":4,"steps":[{"badge":"第1次 · 2012.11","title":"ブロック 210,000","value":"50 → 25 BTC","desc":"日次発行7,200→3,600 BTC。初期市場で初の1,000ドル突破サイクルを牽引しました。"},{"badge":"第2次 · 2016.07","title":"ブロック 420,000","value":"25 → 12.5 BTC","desc":"日次発行3,600→1,800 BTC。個人取引所の拡大とともに2017年末の約2万ドル高値を形成しました。"},{"badge":"第3次 · 2020.05","title":"ブロック 630,000","value":"12.5 → 6.25 BTC","desc":"日次発行1,800→900 BTC。大規模金融緩和と企業財務採用が重なり6.9万ドルに到達しました。"},{"badge":"第4〜5次 · 2024〜2028","title":"ブロック 84万 → 105万","value":"3.125 → 1.5625 BTC","desc":"日次450 BTCから2028年には225 BTCへ縮小。年率0.4〜0.8%台の超低インフレ期に入ります。"}],"caption":"※第5次半減期（ブロック1,050,000）は平均ブロック速度により2028年春頃と予測されます。"}},{"id":"inflation-comparison-hard-assets","heading":"2. 法定通貨M2・金・銀との年間供給増加率比較","paragraphs":["長期の価値保存資産を評価する際、既存在庫に対する年間新規供給の割合（インフレ率）が重要です。2024年の第4次半減期によりビットコインの年率供給増加率は約0.83%となり、歴史上初めて金（約1.6%）を下回りました。","2028年の第5次半減期では約0.41%まで低下し、長期平均で年6〜8%拡大してきた主要法定通貨M2との希少性コントラストが一層鮮明になります。"],"diagram":{"type":"semantic-bars","title":"主要資産別の年間供給増加率（インフレ率）比較","subtitle":"数値が低いほど新規供給による希薄化圧力が小さいハードアセット特性","items":[{"label":"主要法定通貨 M2（長期平均）","value":"年 ~6.5% ~ 8.0%","badge":"弾力的拡大","pct":100,"colorClass":"sem-bonds"},{"label":"実物 銀 (Silver)","value":"年 ~2.5% ~ 3.0%","badge":"産業・貴金属","pct":38,"colorClass":"sem-silver"},{"label":"実物 金 (Gold)","value":"年 ~1.6%","badge":"伝統的価値保存","pct":22,"colorClass":"sem-gold"},{"label":"BTC 第4次半減期 (2024〜2028)","value":"年 ~0.83%","badge":"450 BTC / 日","pct":12,"colorClass":"sem-btc"},{"label":"BTC 第5次半減期 (2028〜2032)","value":"年 ~0.41%","badge":"225 BTC / 日","pct":6,"colorClass":"sem-btc"}],"caption":"※各国中央銀行M2長期推移、World Gold Council、ビットコイン発行スケジュールに基づく概算値です。"}},{"id":"historical-cycles-miner-pressure","heading":"3. 歴代半減期サイクル比較とマイナー売り圧力の変化","paragraphs":["マイナーは電力料金や設備費を法定通貨で支払うため、採掘したBTCの一部を継続的に市場売却する構造的な売り手です。半減期はこの強制売却フローを直接半分に削り落とします。","ただし時価総額が拡大するにつれ、サイクルごとの上昇倍率は緩やかになる逓減傾向（Diminishing Returns）が見られます。過去の極端な倍率をそのまま当てはめない冷静な視点が必要です。"],"table":{"headers":["回次 (時期)","報酬変化","日次新規供給","マイナー需給の特徴","主な上昇ドライバー"],"rows":[["第1次 (2012.11)","50 → 25 BTC","7,200 → 3,600 BTC","GPUからASICへの移行期","初期認知拡大と取引所黎明期"],["第2次 (2016.07)","25 → 12.5 BTC","3,600 → 1,800 BTC","専門マイニングファーム台頭","世界的な個人投資家参入"],["第3次 (2020.05)","12.5 → 6.25 BTC","1,800 → 900 BTC","上場マイナーの保有戦略拡大","大規模金融緩和と企業財務組み入れ"],["第4次 (2024.04)","6.25 → 3.125 BTC","900 → 450 BTC","電力効率競争の激化","米国現物ETF資金流入による高値先行更新"]]},"callout":{"tone":"info","title":"第4次半減期の構造変化：現物ETFによる先行織り込み","body":"第1〜3次では半減期後に過去最高値を更新しましたが、2024年は米国現物ETFの資金流入により半減期前に最高値を突破しました。供給縮小と機関需要の掛け合わせがサイクルのリズムを変化させています。"}},{"id":"halving-2028-and-macro-caution","heading":"4. 2028年第5次半減期とマクロ流動性との併用解釈","paragraphs":["2028年の第5次半減期で日次発行が225 BTCまで縮小すると、ネットワークのセキュリティ予算はブロック補助金からオンチェーン取引手数料へと徐々に軸足を移していきます。","また半減期は単独の売買シグナルではなく、米FRBの金融政策やグローバルM2流動性、現物ETF純流入、MVRVなどのオンチェーン指標と組み合わせて解釈することが重要です。"],"callout":{"tone":"warn","title":"半減期単独の過信に注意","body":"高金利や信用収縮でリスク資産全般の需要が細る局面では、半減期後であっても数カ月間の停滞や調整が起こり得ます。半減期は長期の構造的追い風として捉えてください。"}}],"faqs":[{"q":"半減期は日付で決まりますか、それともブロック数ですか？","a":"厳密に210,000ブロックごとに自動実行されます。ハッシュレートの増減によってブロック生成間隔がわずかに変動するため、カレンダー上の予定日は直前まで数日〜数週間前後します。"},{"q":"半減期当日に価格が急騰するケースが多いですか？","a":"むしろ直前までの期待織り込みにより、当日は材料出尽くし（Sell the News）や調整が起きやすい傾向があります。供給縮小の累積効果は6〜18カ月の中長期で現れやすいのが特徴です。"},{"q":"将来ブロック報酬がゼロになってもネットワークは維持されますか？","a":"マイナー報酬は「ブロック補助金＋取引手数料」で構成されます。補助金が逓減するにつれ、決済レイヤーとしての手数料需要とBTC単価の上昇によってセキュリティ予算を支える設計です。"},{"q":"回数を重ねるほど半減期の影響力は薄れますか？","a":"減少するBTC数量自体は毎回半分になりますが、年率希薄化が1%未満まで低下することで、現物ETFなどの機関フローが新規供給の何倍も吸収しやすい需給構造が強まります。"}],"cta":{"title":"次回半減期とCPI・FOMCカウントダウンをリアルタイム確認","desc":"SatsPulseメインダッシュボードで残りブロックと主要マクロイベント日程をリアルタイム追跡できます。","btnLabel":"半減期カウントダウンを見る →"},"relatedCards":[{"tag":"バリュエーション","title":"米国ビットコイン現物ETF資金フロー","desc":"日次新規採掘量450 BTCに対する機関需給の吸収倍率を解説","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"バリュエーション","title":"ビットコイン時価総額 vs 金・ビッグテック","desc":"2,100万BTC上限に基づく目標価格シミュレーション","href":"/guides/bitcoin-marketcap-valuation/"},{"tag":"指標・心理","title":"ビットコイン・オンチェーン指標入門","desc":"MVRV・NUPL・取引所残高で読む底値と過熱圏","href":"/guides/bitcoin-onchain-metrics-intro/"},{"tag":"ライブツール","title":"DCA積立バックテスト計算機","desc":"4年サイクルを通じた積立リターンを過去データで検証","href":"/tools/dca/"}]},"zh":{"title":"比特币减半(Halving)四年周期与供应冲击机制深度解析","shortTitle":"比特币减半与供应冲击","description":"从每21万区块奖励减半公式(R_n = 50 / 2^n)出发，系统梳理第1至第5次减半供应缩减、对比黄金白银与法币M2的年化通胀率、矿工抛压结构以及2028年向手续费市场过渡的长期逻辑。","categoryLabel":"估值分析","eyebrow":"SatsPulse 深度指南 #06","heroAlt":"展示比特币每21万区块减半周期与程序化稀缺供应曲线的 SatsPulse 减半指南主插画","heroCaption":"减半并非央行酌情决定，而是写入共识代码的货币政策，约每四年将新增比特币供应速度精确减半。","summaryBullets":["比特币协议每 210,000 个区块（约 4 年）将区块补贴减半（R_n = 50 ÷ 2^n），并将总供应量永久锁定在 2,100 万枚 BTC。","2024 年 4 月第 4 次减半（区块 840,000）后，区块奖励降至 3.125 BTC（日产 450 BTC），年化发行通胀率约 0.83%，首次低于黄金（约 1.6%）。","历史上主升浪往往并非发生在减半当日，而是在 6–18 个月内随着供应缩减累积并与全球流动性（M2、利率）共振时展开。","2028 年第 5 次减半（区块 1,050,000，奖励 1.5625 BTC）后日产仅 225 BTC，链上交易手续费在安全预算中的权重将持续上升。"],"formula":{"label":"减半区块奖励与年化发行通胀公式","expr":"区块奖励 R_n = 50 ÷ 2^n BTC  |  年化通胀率(%) = (年度新增发行量 ÷ 当前流通量) × 100","note":"第4次减半(n=4): 3.125 BTC · 日产 450 BTC · 年产约 164,250 BTC → 按约 1,996 万 BTC 流通量计年通胀约 0.83%"},"sections":[{"id":"halving-protocol-mechanics","heading":"1. 减半协议原理与完全无弹性供应结构","paragraphs":["比特币减半（Halving）是指工作量证明（PoW）矿工每挖出 210,000 个区块后，所获得的区块补贴自动削减 50% 的共识规则。由于难度调整算法将平均出块时间锚定在约 10 分钟，210,000 个区块大约对应四年。","法定货币可在财政或经济压力下由央行增发，即便是实物黄金也存在供应弹性——金价暴涨时会刺激高成本矿山复产。比特币则完全无供应弹性：无论价格上涨多少倍，每 2,016 个区块的难度调整都会将发行速度锁死在既定轨道上。"],"bullets":["几何级数收敛：210,000 × (50 + 25 + 12.5 + …) 的总和精确收敛于 21,000,000 BTC，预计 2140 年左右挖出最后一聪。","超 95% 的比特币已被开采，未来一百多年新增供应占比不足 5%。"],"diagram":{"type":"step-cards","title":"第 1 至第 5 次比特币减半供应缩减阶段 (2012–2028)","subtitle":"每 210,000 个区块减半的区块奖励与日均新增发行量","cols":4,"steps":[{"badge":"第1次 · 2012.11","title":"区块 210,000","value":"50 → 25 BTC","desc":"日产由 7,200 降至 3,600 BTC，开启首次突破 1,000 美元的早期牛市周期。"},{"badge":"第2次 · 2016.07","title":"区块 420,000","value":"25 → 12.5 BTC","desc":"日产降至 1,800 BTC，伴随全球散户交易所普及在 2017 年底触及约 2 万美元。"},{"badge":"第3次 · 2020.05","title":"区块 630,000","value":"12.5 → 6.25 BTC","desc":"日产降至 900 BTC，叠加全球量化宽松与上市公司资产负债表配置升至 6.9 万美元。"},{"badge":"第4–5次 · 2024–2028","title":"区块 84万 → 105万","value":"3.125 → 1.5625 BTC","desc":"日产由 450 BTC 在 2028 年进一步降至 225 BTC，迈入低于 0.5% 的超低通胀时代。"}],"caption":"※ 第 5 次减半（区块 1,050,000）预计于 2028 年春季触发，具体日期取决于实际平均出块速度。"}},{"id":"inflation-comparison-hard-assets","heading":"2. 比特币与黄金、白银及法币 M2 的年化供应增速对比","paragraphs":["衡量价值存储资产的稀缺防御力，核心指标是年度新增供应占既有存量的比例。2024 年第 4 次减半后，比特币约 0.83% 的年化发行率首次低于实物黄金（约 1.6%）。","到 2028 年第 5 次减半时，比特币年化供应增速将降至约 0.41%，仅为黄金的四分之一，更远低于主要法币 M2 长期年均 6.5%–8.0% 的扩张速度。"],"diagram":{"type":"semantic-bars","title":"主要资产年化供应增速（通胀率）对比","subtitle":"数值越低，长期持有者面临的新增筹码稀释压力越小","items":[{"label":"主要法币 M2（长期均值）","value":"年 ~6.5% – 8.0%","badge":"弹性扩张","pct":100,"colorClass":"sem-bonds"},{"label":"实物白银 (Silver)","value":"年 ~2.5% – 3.0%","badge":"工业+贵金属","pct":38,"colorClass":"sem-silver"},{"label":"实物黄金 (Gold)","value":"年 ~1.6%","badge":"传统储值","pct":22,"colorClass":"sem-gold"},{"label":"BTC 第4次减半期 (2024–2028)","value":"年 ~0.83%","badge":"450 BTC / 日","pct":12,"colorClass":"sem-btc"},{"label":"BTC 第5次减半期 (2028–2032)","value":"年 ~0.41%","badge":"225 BTC / 日","pct":6,"colorClass":"sem-btc"}],"caption":"※ 参考主要央行 M2 长期趋势、世界黄金协会（WGC）及比特币共识发行曲线估算。"}},{"id":"historical-cycles-miner-pressure","heading":"3. 历次减半周期对比与矿工结构性抛压","paragraphs":["矿工需要用法币支付电费、托管费与矿机折旧，因此是现货市场的天然结构性卖方。减半将每日被迫流向市场的新增挖矿抛压直接砍半。","但随着比特币总市值迈入数万亿美元级别，每轮周期的涨幅倍数呈边际递减趋势（Diminishing Returns），切忌简单套用早期数十倍涨幅预期。"],"table":{"headers":["轮次 (时间)","奖励变化","日均新增","矿工抛压特征","周期核心驱动"],"rows":[["第1次 (2012.11)","50 → 25 BTC","7,200 → 3,600 BTC","GPU 向 ASIC 过渡，极客矿工为主","早期认知扩散与交易所起步"],["第2次 (2016.07)","25 → 12.5 BTC","3,600 → 1,800 BTC","专业矿场兴起，减半前后短暂回踩","全球散户入场与现货交易量爆发"],["第3次 (2020.05)","12.5 → 6.25 BTC","1,800 → 900 BTC","上市矿企崛起并采用囤币策略","全球放水（M2激增）+ 企业财库配置"],["第4次 (2024.04)","6.25 → 3.125 BTC","900 → 450 BTC","450 BTC 上限下拼能效与低价电力","美国现货 ETF 资金抢跑并提前破前高"]]},"callout":{"tone":"info","title":"第 4 次减半的结构变化：现货 ETF 提前兑现前高","body":"前三次周期均在减半后才突破历史前高，但 2024 年美国现货 ETF 资金提前涌入，使比特币在减半前就创出新高，说明机构需求正在重塑传统周期节奏。"}},{"id":"halving-2028-and-macro-caution","heading":"4. 2028 年第 5 次减半、手续费过渡与宏观流动性警示","paragraphs":["2028 年第 5 次减半后日产仅 225 BTC，网络长期安全预算将逐步从区块补贴过渡至链上手续费市场。","更重要的是，切勿将减半当作孤立的择时信号。历史牛市均伴随宏观流动性改善，应结合 CPI/FOMC 日历、现货 ETF 净流入与 MVRV 估值进行综合判断。"],"callout":{"tone":"warn","title":"警惕唯减半论：仍需需求与宏观流动性配合","body":"即便供应减半，若处于高利率紧缩或信用收缩期，市场仍可能横盘或回调数月。应将减半视为中长期结构性顺风，而非短期必涨保证。"}}],"faqs":[{"q":"比特币减半是按日历日期还是按区块高度触发？","a":"严格按区块高度每 210,000 个区块自动触发。由于算力变化会使平均出块时间在 10 分钟上下小幅波动，日历预计日期会随出块速度动态微调。"},{"q":"减半当天买入或卖出是否有效？","a":"历史上减半前后数周常因预期提前消化而出现“买预期卖事实”的震荡回撤。供应缩减的累积效应通常在减半后 6 至 18 个月才更明显地体现在价格趋势中。"},{"q":"2140 年区块补贴归零后，矿工还会继续维护网络吗？","a":"矿工收入由区块补贴与链上交易手续费共同组成。随着补贴递减，比特币作为全球结算层的手续费需求及单枚价值提升，将逐步接棒承担网络安全预算。"},{"q":"随着减半次数增加，供应冲击会越来越弱吗？","a":"按绝对枚数看，每次削减量减半（900→450→225 BTC/日），确实使涨幅倍数更趋成熟；但年化稀释率降至 1% 以下后，现货 ETF 等机构净买入更容易形成数倍于新增产出的供需缺口。"}],"cta":{"title":"实时追踪下一次比特币减半与 CPI · FOMC 倒计时","desc":"在 SatsPulse 首页宏观事件倒计时面板中实时查看剩余区块与关键宏观日程。","btnLabel":"查看减半倒计时 →"},"relatedCards":[{"tag":"估值分析","title":"美国比特币现货 ETF 资金流向","desc":"对比日均 450 BTC 产出与机构净流入吸收倍数","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"估值分析","title":"比特币市值对比黄金与科技巨头","desc":"基于 2,100 万枚供应上限测算目标单价","href":"/guides/bitcoin-marketcap-valuation/"},{"tag":"指标与情绪","title":"比特币链上核心指标入门","desc":"用 MVRV、NUPL 与交易所余额判读周期底部与过热","href":"/guides/bitcoin-onchain-metrics-intro/"},{"tag":"实时工具","title":"DCA 定投回测计算器","desc":"验证穿越四年减半周期的定期定额收益表现","href":"/tools/dca/"}]}}};
+    const GD_PAYLOAD = {"mode":"article","slug":"bitcoin-halving-cycle","readMinutes":8,"simulator":{"id":"sim-halving","afterSectionIndex":1},"ui":{"ko":{"hubCrumb":"가이드","pageTitle":"비트코인 심층 가이드 아카이브 | SatsPulse","pageDesc":"김치프리미엄, 사토시 단위, 시가총액 밸류에이션, DCA 적립식 전략, 거시경제와 보안까지 데이터와 도식으로 정리한 SatsPulse 비트코인 심층 가이드 아카이브.","hubH1":"비트코인 심층 가이드 아카이브","hubSub":"지표 해석, 단위·전략, 밸류에이션·거시, 실전 보안까지 SatsPulse 실시간 도구와 바로 연결되는 심층 가이드 모음입니다.","readMinTpl":"약 {m}분 읽기","readCta":"읽기 →","emptyFilter":"선택한 카테고리에 등록된 가이드가 아직 없습니다.","toolsSecH":"실시간 비트코인 분석 도구 바로가기","toolsSecSub":"가이드에서 다룬 핵심 지표와 공식을 SatsPulse 실시간 계산기로 직접 검증해 보세요.","tool1Tag":"김프·환율","tool1T":"김치프리미엄 계산기","tool1D":"업비트·바이낸스 실시간 괴리율과 환율 반영 순차익 계산","tool2Tag":"단위 변환","tool2T":"사토시(Sats) 변환기","tool2D":"KRW·USD·JPY 법정화폐와 Sats·BTC 실시간 양방향 환산","tool3Tag":"밸류에이션","tool3T":"시총 비교 시뮬레이터","tool3D":"금·은·빅테크 대비 비트코인 목표 시가총액 및 단가 시뮬레이션","tool4Tag":"적립식 전략","tool4T":"DCA 적립식 백테스트","tool4D":"실제 역사적 시세 기반 적립식 매수 수익률·평균매수가 시뮬레이션","summaryTitle":"핵심 요약","tocTitle":"목차","pubLabel":"발행","updLabel":"업데이트","faqH":"자주 묻는 질문 (FAQ)","relH":"관련 가이드 및 도구","disc":"본 가이드는 공개 시장 데이터와 온체인·거시경제 원리를 바탕으로 작성된 정보 제공용 교육 콘텐츠입니다. 특정 자산의 매수·매도를 권유하거나 투자 수익을 보장하지 않으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다."},"en":{"hubCrumb":"Guides","pageTitle":"Bitcoin Deep-Dive Guides Archive | SatsPulse","pageDesc":"Data-driven Bitcoin guides covering Kimchi Premium, Satoshi units, market cap valuation, DCA strategy, macroeconomics, and self-custody security.","hubH1":"Bitcoin Deep-Dive Guides","hubSub":"Structured guides on market indicators, units \u0026 strategy, valuation \u0026 macro, and practical security — linked directly to SatsPulse live tools.","readMinTpl":"{m} min read","readCta":"Read →","emptyFilter":"No guides are published in this category yet.","toolsSecH":"Open SatsPulse Live Tools","toolsSecSub":"Test the formulas and indicators covered in these guides with live market calculators.","tool1Tag":"Spread \u0026 FX","tool1T":"Kimchi Premium Calculator","tool1D":"Live Upbit vs. Binance spread and FX-adjusted arbitrage breakdown","tool2Tag":"Unit Conversion","tool2T":"Sats Converter","tool2D":"Instant two-way KRW, USD, JPY, Sats, and BTC conversion","tool3Tag":"Valuation","tool3T":"Market Cap Simulator","tool3D":"Simulate BTC price against Gold, Silver, and major global assets","tool4Tag":"DCA Strategy","tool4T":"DCA Backtest Simulator","tool4D":"Historical dollar-cost averaging return and harmonic average cost","summaryTitle":"Key Takeaways","tocTitle":"Table of Contents","pubLabel":"Published","updLabel":"Updated","faqH":"Frequently Asked Questions","relH":"Related Guides \u0026 Tools","disc":"This guide is provided for educational and informational purposes only based on public market data and economic principles. Nothing here constitutes financial or investment advice; all investment decisions remain solely your responsibility."},"ja":{"hubCrumb":"ガイド","pageTitle":"ビットコイン深掘りガイド一覧 | SatsPulse","pageDesc":"キムチプレミアム、サトシ単位、時価総額バリュエーション、DCA積立戦略、マクロ経済、セキュリティを図解とデータで解説するSatsPulseガイドアーカイブ。","hubH1":"ビットコイン深掘りガイド一覧","hubSub":"指標解釈・単位と戦略・バリュエーションとマクロ・実践セキュリティまで、SatsPulseのリアルタイム計算ツールと連動して学べます。","readMinTpl":"約{m}分","readCta":"読む →","emptyFilter":"このカテゴリにはまだガイドが登録されていません。","toolsSecH":"リアルタイム分析ツールを開く","toolsSecSub":"ガイドで解説した指標や計算式をSatsPulseのライブツールで直接検証できます。","tool1Tag":"乖離・為替","tool1T":"キムチプレミアム計算機","tool1D":"UpbitとBinanceのリアルタイム乖離率と為替反映差額を算出","tool2Tag":"単位換算","tool2T":"Sats換算ツール","tool2D":"KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算","tool3Tag":"時価総額","tool3T":"時価総額シミュレーター","tool3D":"金・銀・主要企業と比較したビットコイン目標価格シミュレーション","tool4Tag":"積立戦略","tool4T":"DCA積立バックテスト","tool4D":"過去の価格データに基づく積立投資リターン・平均取得単価検証","summaryTitle":"重要ポイント","tocTitle":"目次","pubLabel":"公開","updLabel":"更新","faqH":"よくある質問 (FAQ)","relH":"関連ガイド・ツール","disc":"本ガイドは公開市場データと経済原理に基づく情報提供・教育目的のコンテンツです。特定資産の売買推奨や投資助言ではなく、最終的な投資判断はご自身の責任で行ってください。"},"zh":{"hubCrumb":"指南","pageTitle":"比特币深度指南归档 | SatsPulse","pageDesc":"涵盖泡菜溢价、聪(Sats)单位、市值估值、定投(DCA)策略、宏观经济与安全实践的 SatsPulse 比特币深度图解指南归档。","hubH1":"比特币深度指南归档","hubSub":"从市场指标、单位策略、估值宏观到实务安全，每篇指南均与 SatsPulse 实时分析工具直接联动。","readMinTpl":"约 {m} 分钟","readCta":"阅读 →","emptyFilter":"该分类下暂无已发布的指南。","toolsSecH":"直达 SatsPulse 实时分析工具","toolsSecSub":"在实时计算器中亲手验证指南中介绍的核心公式与市场指标。","tool1Tag":"溢价与汇率","tool1T":"泡菜溢价计算器","tool1D":"实时追踪 Upbit 与 Binance 价差及汇率折算净差","tool2Tag":"单位换算","tool2T":"Sats 单位换算器","tool2D":"KRW、USD、JPY 法币与 Sats、BTC 实时双向换算","tool3Tag":"市值估值","tool3T":"市值对比模拟器","tool3D":"对标黄金、白银与全球核心资产模拟比特币目标单价","tool4Tag":"定投策略","tool4T":"DCA 定投回测","tool4D":"基于历史行情测算定期定额收益与调和平均成本","summaryTitle":"核心摘要","tocTitle":"目录","pubLabel":"发布","updLabel":"更新","faqH":"常见问题 (FAQ)","relH":"相关指南与工具","disc":"本指南基于公开市场数据与经济学原理编写，仅供信息参考与学习交流，不构成任何投资建议或收益承诺。投资决策及相应风险由用户自行承担。"}},"i18n":{"ko":{"title":"비트코인 반감기(Halving) 4년 사이클과 공급 충격 메커니즘","shortTitle":"비트코인 반감기와 공급 충격","description":"21만 블록마다 블록 보상이 절반으로 줄어드는 비트코인 반감기 공식(R_n = 50 / 2^n)부터 1~5차 공급 축소 단계, 금·은·법정화폐 대비 연간 인플레이션율, 채굴자 매도 압력과 2028년 수수료 시장 전환까지 심층 정리합니다.","categoryLabel":"밸류에이션","eyebrow":"SatsPulse 심층 가이드 #06","heroAlt":"비트코인 21만 블록 반감기 주기마다 신규 발행량이 절반으로 줄어드는 공급 충격 곡선을 시각화한 SatsPulse 반감기 가이드 대표 일러스트","heroCaption":"반감기는 중앙은행의 재량이 아닌 코드로 고정된 통화 정책이며, 약 4년마다 신규 비트코인 공급 속도를 정확히 절반으로 줄입니다.","summaryBullets":["비트코인 프로토콜은 210,000블록(약 4년)마다 블록 보상을 절반으로 삭감하며(R_n = 50 ÷ 2^n), 총 발행량을 2,100만 BTC로 영구 고정합니다.","2024년 4월 4차 반감기(블록 840,000) 이후 블록 보상은 3.125 BTC(일일 450 BTC), 연간 발행 인플레이션율은 약 0.83%로 금(약 1.6%)보다 낮아졌습니다.","반감기 직후 즉각적인 급등보다 6~18개월에 걸쳐 누적된 공급 축소와 글로벌 거시 유동성(M2·금리)이 맞물릴 때 본격적인 추세가 형성되었습니다.","2028년 5차 반감기(블록 1,050,000, 보상 1.5625 BTC) 이후에는 블록 보조금 비중이 줄어들고 온체인 거래 수수료 시장의 중요성이 커집니다."],"formula":{"label":"반감기 블록 보상 및 연간 발행 인플레이션 공식","expr":"블록 보상 R_n = 50 ÷ 2^n BTC  |  연간 인플레이션율(%) = (연간 신규 발행량 ÷ 현재 유통량) × 100","note":"4차 반감기(n=4): R_4 = 3.125 BTC · 일일 450 BTC · 연간 약 164,250 BTC → 유통량 ~1,996만 BTC 기준 연 0.82~0.85%"},"sections":[{"id":"halving-protocol-mechanics","heading":"1. 반감기의 프로토콜 원리와 절대적 희소성 설계","paragraphs":["비트코인 반감기(Halving)는 작업증명(PoW) 채굴자가 새로운 블록을 생성할 때 받는 블록 보조금(Block Subsidy)이 정확히 210,000블록마다 절반으로 줄어드는 통화 발행 규칙입니다. 비트코인 네트워크의 난이도 조정 알고리즘은 평균 블록 생성 간격을 약 10분으로 유지하므로, 210,000블록은 시간으로 환산하면 약 4년(1,458일 내외)에 해당합니다.","전통 법정화폐는 경기 침체나 재정 적자가 발생하면 중앙은행이 금리 인하와 양적완화(QE)를 통해 통화 공급을 탄력적으로 늘릴 수 있습니다. 심지어 실물 금(Gold) 역시 가격이 급등하면 과거에는 채산성이 없던 심해·저품위 광산 개발이 재개되면서 공급이 일정 부분 늘어나는 공급 탄력성(Supply Elasticity)을 지닙니다.","반면 비트코인은 가격이 2배, 10배 올라도 난이도 조정(2,016블록마다 재계산) 덕분에 하루 발행량과 2,100만 BTC 상한이 단 1사토시도 늘어나지 않습니다. 수요가 증가할 때 공급이 반응하지 못하는 완전 비탄력적 공급 구조가 바로 반감기 공급 충격(Supply Shock)의 이론적 토대입니다."],"bullets":["기하급수적 수렴: 210,000 × (50 + 25 + 12.5 + 6.25 + …)의 무한등비급수 합은 정확히 21,000,000 BTC에 수렴하며, 2140년경 마지막 사토시가 발행됩니다.","초기 발행 집중: 전체 2,100만 BTC 중 이미 95% 이상(약 1,996만 BTC 이상)이 채굴되었으며, 남은 100여 년 동안 발행될 물량은 5% 미만에 불과합니다."],"diagram":{"type":"step-cards","title":"1차~5차 비트코인 반감기 공급 축소 단계 (2012~2028)","subtitle":"210,000블록마다 절반으로 감소하는 블록 보상과 일일 신규 발행량","cols":4,"steps":[{"badge":"1차 · 2012.11","title":"블록 210,000","value":"50 → 25 BTC","desc":"일일 발행량 7,200→3,600 BTC. 초기 얼리어답터 중심 시장에서 첫 1,000달러 돌파 사이클을 열었습니다."},{"badge":"2차 · 2016.07","title":"블록 420,000","value":"25 → 12.5 BTC","desc":"일일 발행량 3,600→1,800 BTC. 글로벌 개인 거래소 확장과 함께 2017년 말 약 2만 달러 정점을 기록했습니다."},{"badge":"3차 · 2020.05","title":"블록 630,000","value":"12.5 → 6.25 BTC","desc":"일일 발행량 1,800→900 BTC. 팬데믹 유동성 확대와 상장사 재무 편입이 맞물리며 6.9만 달러에 도달했습니다."},{"badge":"4~5차 · 2024~2028","title":"블록 84만 → 105만","value":"3.125 → 1.5625 BTC","desc":"일일 발행량 450 BTC에서 2028년 225 BTC로 축소. 금보다 낮은 연 0.4~0.8%대 초저인플레이션 시대에 진입합니다."}],"caption":"※ 5차 반감기(블록 1,050,000) 예정 시점은 평균 블록 생성 속도에 따라 2028년 3~4월경으로 추정됩니다."}},{"id":"inflation-comparison-hard-assets","heading":"2. 법정화폐·금·은 대비 비트코인 연간 공급 증가율 비교","paragraphs":["자산의 장기 구매력 보존 능력을 평가할 때 핵심적으로 보는 지표가 연간 공급 증가율(발행 인플레이션율)과 스톡투플로우(Stock-to-Flow, 기존 재고 ÷ 연간 신규 공급) 비율입니다. 기존 재고 대비 신규 공급이 적을수록 희소성 방어력이 강해집니다.","2024년 4월 4차 반감기 이후 비트코인의 연간 신규 발행량은 약 164,250 BTC로 줄어들면서 연간 공급 증가율이 약 0.83% 수준으로 떨어졌습니다. 이는 인류 역사상 가장 대표적인 가치저장 수단인 금의 연간 채굴 증가율(약 1.5~1.7%)을 처음으로 하회한 역사적 분기점입니다.","다가오는 2028년 5차 반감기가 도래하면 블록 보상은 1.5625 BTC, 일일 신규 공급은 225 BTC로 축소되어 연간 공급 증가율이 약 0.41%까지 낮아집니다. 주요국 법정화폐 광의통화(M2)가 장기 평균 연 6~8%씩 팽창해 온 것과 대조적인 통화 희소성 격차입니다."],"diagram":{"type":"semantic-bars","title":"주요 자산별 연간 공급 증가율(인플레이션율) 비교","subtitle":"낮을수록 신규 물량 희석 압력이 적은 경화(Hard Asset) 성격","items":[{"label":"주요국 법정화폐 M2 (장기 평균)","value":"연 ~6.5% ~ 8.0%","badge":"탄력적 팽창","pct":100,"colorClass":"sem-rose"},{"label":"실물 은 (Silver)","value":"연 ~2.5% ~ 3.0%","badge":"산업·귀금속","pct":38,"colorClass":"sem-silver"},{"label":"실물 금 (Gold)","value":"연 ~1.6%","badge":"전통 가치저장","pct":22,"colorClass":"sem-gold"},{"label":"비트코인 4차 반감기 (2024~2028)","value":"연 ~0.83%","badge":"450 BTC / 일","pct":12,"colorClass":"sem-btc"},{"label":"비트코인 5차 반감기 (2028~2032)","value":"연 ~0.41%","badge":"225 BTC / 일","pct":6,"colorClass":"sem-emerald"}],"caption":"※ 법정화폐 M2는 미국·유로존 등 주요 중앙은행 장기 추세 범위, 금·은은 세계금협회(WGC)·실버인스티튜트 추산 기준입니다."}},{"id":"historical-cycles-miner-pressure","heading":"3. 역대 1~4차 반감기 비교와 채굴자 매도 압력 구조","paragraphs":["반감기가 시장 수급에 영향을 미치는 직접 경로는 채굴자(Miner)의 구조적 매도 물량 감소입니다. 채굴 기업은 전기요금, 데이터센터 임차료, 차세대 ASIC 장비 상각비를 법정화폐로 지불해야 하므로 신규 채굴한 비트코인의 상당 부분을 시장에 매도하는 필연적 매도 주체(Natural Seller)입니다.","반감기 직전에는 비효율적 구형 장비를 운영하는 채굴자의 수익성이 급감하면서 보유 물량을 미리 처분하는 채굴자 항복(Miner Capitulation) 구간이 단기 변동성을 유발하기도 합니다. 그러나 구조조정이 마무리되고 일일 신규 공급이 절반으로 줄어든 상태가 수개월 누적되면, 거래소 유동성 대비 매도 압력이 뚜렷하게 약화됩니다.","다만 1~4차 반감기를 거치며 비트코인 시가총액이 수조 달러 규모로 커졌기 때문에, 각 사이클의 수익률 배수는 점진적으로 완만해지는 수익률 체감(Diminishing Returns) 현상이 동반되었습니다. 과거의 수십 배 상승률을 기계적으로 대입하는 오류를 피해야 합니다."],"table":{"headers":["회차 (시점)","블록 보상 변화","일일 신규 발행","채굴자 매도 압력 특징","사이클 핵심 동력"],"rows":[["1차 (2012.11)","50 → 25 BTC","7,200 → 3,600 BTC","초기 GPU/ASIC 전환기, 소규모 개인 채굴 중심","초기 인지도 확산 및 글로벌 거래소 태동"],["2차 (2016.07)","25 → 12.5 BTC","3,600 → 1,800 BTC","전문 채굴장 등장, 반감기 전후 단기 조정 후 랠리","개인 투자자 대중화 및 글로벌 현물 거래량 폭증"],["3차 (2020.05)","12.5 → 6.25 BTC","1,800 → 900 BTC","대형 상장 채굴사 부상, 보유(HODL) 전략 병행","글로벌 양적완화(M2 급증) + 기업 재무 자산 편입"],["4차 (2024.04)","6.25 → 3.125 BTC","900 → 450 BTC","일일 공급 450 BTC 축소, 해시레이트 효율 경쟁 심화","미국 현물 ETF 자금 유입 + 반감기 전 사상최고가 선반영"]]},"callout":{"tone":"info","title":"4차 반감기의 구조적 변화: 현물 ETF 선반영","body":"과거 1~3차 사이클에서는 반감기 이후에야 전고점을 돌파했지만, 2024년 4차 반감기에는 미국 현물 ETF 승인 자금이 선제 유입되며 반감기 이전에 사상 최고가를 경신했습니다. 공급 축소와 기관 수요가 결합할 때 사이클 리듬이 변형될 수 있음을 보여줍니다."}},{"id":"halving-2028-and-macro-caution","heading":"4. 2028년 5차 반감기·수수료 시장 전환과 거시 유동성 주의점","paragraphs":["2028년 예정된 5차 반감기(블록 1,050,000)에서는 블록 보상이 1.5625 BTC로 줄어들어 하루 신규 공급량이 단 225 BTC에 불과해집니다. 이 시점부터는 신규 발행량 자체가 전체 일일 현물 거래량에서 차지하는 비중이 극도로 작아지므로, 단순한 \"공급 절반 축소\" 내러티브보다 온체인 네트워크 보안 예산(Security Budget)과 거래 수수료 비중 변화가 중요한 장기 의제로 부상합니다.","또한 반감기 4년 사이클을 절대적인 시계처럼 맹신하는 것은 위험합니다. 역대 강세장의 시기를 자세히 들여다보면 미국 연준(Fed)의 유동성 공급, 글로벌 M2 증가율 반등, 실질금리 하락 등 거시경제 유동성 사이클과 공교롭게 맞물린 구간이 많았습니다.","따라서 실전 투자에서는 반감기 일정을 맹목적인 매수·매도 날짜로 삼기보다, SatsPulse의 거시 이벤트 카운트다운(CPI·FOMC·반감기)과 현물 ETF 순유입·온체인 MVRV 지표를 함께 교차 검증하며 분할 매수 및 리스크 관리 전략을 수립하는 것이 합리적입니다."],"callout":{"tone":"warn","title":"반감기 맹신 주의: 유동성과 수요가 동반되어야 합니다","body":"공급이 절반으로 줄어들더라도 긴축적인 고금리·신용 경색 국면에서 글로벌 위험자산 수요 자체가 위축되면 반감기 직후 수개월간 횡보하거나 깊은 조정이 나타날 수 있습니다. 반감기는 단독 매수 신호가 아닌 장기 수급의 구조적 순풍으로 해석해야 합니다."}}],"faqs":[{"q":"비트코인 반감기는 정확히 어떤 기준으로 발생하나요?","a":"특정 달력 날짜가 아니라 비트코인 블록체인에 210,000개의 블록이 추가로 채굴될 때마다 자동으로 실행됩니다. 평균 블록 생성 시간이 약 10분이지만 해시레이트 증감에 따라 미세하게 빨라지거나 늦어질 수 있어 예정 날짜는 수 주 단위로 변동됩니다."},{"q":"반감기 직전에 매수해서 직후에 매도하는 단기 전략이 유효한가요?","a":"역사적으로 반감기 당일 전후 수 주간은 기대감 선반영에 따른 차익 실현과 채굴자 매도, \"뉴스에 팔아라(Sell the News)\" 현상으로 변동성이 크거나 횡보하는 경우가 많았습니다. 공급 축소의 누적 효과는 단기 이벤트보다 6~18개월의 중장기 구간에서 더 뚜렷하게 나타났습니다."},{"q":"2140년경 블록 보상이 0이 되면 채굴자들은 네트워크를 떠나지 않나요?","a":"채굴자의 수익은 [블록 보조금 + 블록 내 거래 수수료]로 구성됩니다. 반감기가 거듭되며 보조금은 점차 0에 수렴하지만, 비트코인 결제·정산 레이어로서의 온체인 수요와 수수료 시장이 성숙하고 비트코인 단위 가치가 높아지면 거래 수수료만으로 보안 예산을 유지하도록 설계되어 있습니다."},{"q":"4차·5차 반감기로 갈수록 공급 충격 효과가 약해지나요?","a":"신규 발행량 감소분의 절대 BTC 수량은 매 회차 절반으로 줄어듭니다(900→450→225 BTC/일). 따라서 반감기 단독으로 수십 배 폭등을 만드는 힘은 초기보다 완만해지지만, 반대로 유통 매물 대비 연간 희석률이 1% 미만으로 내려가 현물 ETF나 기관의 소규모 순매수에도 가격이 민감하게 반응하는 구조가 강화됩니다."}],"cta":{"title":"다음 비트코인 반감기와 CPI·FOMC 카운트다운을 실시간 확인하세요","desc":"SatsPulse 메인 대시보드의 거시경제·반감기 이벤트 카운트다운에서 남은 블록과 일정을 실시간으로 추적할 수 있습니다.","btnLabel":"반감기 카운트다운 보기 →"},"relatedCards":[{"tag":"밸류에이션","title":"미국 비트코인 현물 ETF 자금 흐름","desc":"일일 신규 채굴량 450 BTC 대비 기관 수급 흡수 배수 분석","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"밸류에이션","title":"비트코인 시가총액 vs 금·빅테크","desc":"2,100만 BTC 공급 한도와 목표 시가총액별 1 BTC 가격 산출","href":"/guides/bitcoin-marketcap-valuation/"},{"tag":"지표·심리","title":"비트코인 온체인 핵심 지표 입문","desc":"MVRV·NUPL·거래소 보유량으로 읽는 사이클 저점과 과열","href":"/guides/bitcoin-onchain-metrics-intro/"},{"tag":"실시간 도구","title":"DCA 적립식 백테스트 계산기","desc":"반감기 4년 사이클 구간별 적립식 매수 수익률 직접 검증","href":"/tools/dca/"}]},"en":{"title":"Bitcoin Halving 4-Year Cycle \u0026 Supply Shock Mechanics Explained","shortTitle":"Bitcoin Halving \u0026 Supply Shock","description":"Understand the Bitcoin halving formula (R_n = 50 / 2^n), supply reduction milestones from 2012 to 2028, annual inflation vs. gold and fiat M2, miner sell pressure, and the long-term transition to a fee-driven security model.","categoryLabel":"Valuation","eyebrow":"SatsPulse Deep-Dive #06","heroAlt":"SatsPulse illustration depicting Bitcoin 210,000-block halving supply step-downs and programmed scarcity curve","heroCaption":"The halving is a code-enforced monetary schedule that cuts new Bitcoin issuance exactly in half every 210,000 blocks (~4 years).","summaryBullets":["Bitcoin slashes its block subsidy in half every 210,000 blocks (R_n = 50 ÷ 2^n), mathematically capping total supply at 21 million BTC.","After the 4th halving in April 2024 (block 840,000; 3.125 BTC/block, 450 BTC/day), Bitcoin’s annual issuance rate fell to ~0.83% — lower than gold’s ~1.6%.","Historically, major price expansions unfolded 6–18 months post-halving as cumulative supply contraction coincided with global liquidity cycles.","By the 5th halving in 2028 (block 1,050,000, 1.5625 BTC), daily issuance drops to 225 BTC and on-chain transaction fees gain strategic weight."],"formula":{"label":"Halving Subsidy \u0026 Annual Issuance Formula","expr":"Block Subsidy R_n = 50 ÷ 2^n BTC  |  Annual Inflation (%) = (Annual New Supply ÷ Circulating Supply) × 100","note":"4th Halving (n=4): R_4 = 3.125 BTC · 450 BTC/day · ~164,250 BTC/yr → ~0.83% annual inflation on ~19.96M BTC"},"sections":[{"id":"halving-protocol-mechanics","heading":"1. Protocol Mechanics and Perfectly Inelastic Supply","paragraphs":["The Bitcoin halving is a deterministic monetary rule hard-coded into consensus: every 210,000 blocks—roughly four years at Bitcoin’s 10-minute target block interval—the block subsidy paid to proof-of-work miners is cut by 50%.","Central banks can expand fiat supply at will during fiscal stress, and even physical gold exhibits supply elasticity: when gold prices surge, previously unprofitable mines reopen and raise output. Bitcoin has zero supply elasticity. Even if demand multiplies tenfold, the 2,016-block difficulty adjustment keeps issuance locked to the same schedule.","Because over 95% of the 21 million BTC cap has already been mined, each successive halving reinforces Bitcoin’s role as a predictable, programmatic hard asset."],"bullets":["Geometric convergence: The series 210,000 × (50 + 25 + 12.5 + …) converges precisely to 21,000,000 BTC around the year 2140.","Front-loaded distribution: Less than 5% of total Bitcoin supply remains to be issued over the next century."],"diagram":{"type":"step-cards","title":"Bitcoin Halving Epochs 1–5 (2012–2028)","subtitle":"Programmed block subsidy and daily issuance step-downs every 210,000 blocks","cols":4,"steps":[{"badge":"1st · Nov 2012","title":"Block 210,000","value":"50 → 25 BTC","desc":"Daily issuance fell 7,200 → 3,600 BTC, kicking off Bitcoin’s first breakout above $1,000."},{"badge":"2nd · Jul 2016","title":"Block 420,000","value":"25 → 12.5 BTC","desc":"Daily issuance fell 3,600 → 1,800 BTC, preceding the global retail boom toward $20,000 in late 2017."},{"badge":"3rd · May 2020","title":"Block 630,000","value":"12.5 → 6.25 BTC","desc":"Daily issuance fell 1,800 → 900 BTC amid global QE and corporate treasury adoption toward $69,000."},{"badge":"4th–5th · 2024–2028","title":"Block 840k → 1.05M","value":"3.125 → 1.5625 BTC","desc":"Daily issuance drops from 450 BTC to 225 BTC in 2028, pushing annual inflation below 0.5%."}],"caption":"The 5th halving (block 1,050,000) is projected for spring 2028 depending on average block intervals."}},{"id":"inflation-comparison-hard-assets","heading":"2. Annual Supply Growth: Bitcoin vs. Gold, Silver \u0026 Fiat M2","paragraphs":["Comparing annual supply growth rates reveals why institutional allocators view Bitcoin through a hard-money lens. After the 4th halving in April 2024, Bitcoin’s ~0.83% annual issuance undercut physical gold (~1.6%) for the first time.","Once the 5th halving arrives in 2028, Bitcoin’s ~0.41% issuance rate will be roughly a quarter of gold’s supply growth and a fraction of major fiat M2 expansion (~6.5%–8.0% long-term trend)."],"diagram":{"type":"semantic-bars","title":"Annual Supply Growth Rate Across Monetary Assets","subtitle":"Lower annual issuance means less structural dilution for long-term holders","items":[{"label":"Major Fiat M2 (Long-Term Avg)","value":"~6.5% – 8.0% / yr","badge":"Elastic Supply","pct":100,"colorClass":"sem-rose"},{"label":"Physical Silver","value":"~2.5% – 3.0% / yr","badge":"Industrial + Precious","pct":38,"colorClass":"sem-silver"},{"label":"Physical Gold","value":"~1.6% / yr","badge":"Legacy Store of Value","pct":22,"colorClass":"sem-gold"},{"label":"Bitcoin 4th Epoch (2024–2028)","value":"~0.83% / yr","badge":"450 BTC / day","pct":12,"colorClass":"sem-btc"},{"label":"Bitcoin 5th Epoch (2028–2032)","value":"~0.41% / yr","badge":"225 BTC / day","pct":6,"colorClass":"sem-emerald"}],"caption":"Approximate long-term ranges based on central bank M2 trends, World Gold Council, and Bitcoin consensus issuance."}},{"id":"historical-cycles-miner-pressure","heading":"3. Historical Halvings and Structural Miner Sell Pressure","paragraphs":["Miners are natural sellers because electricity, hosting, and ASIC capex are denominated in fiat. Cutting daily issuance in half directly shrinks the forced structural sell flow hitting spot exchanges every single day.","Before and immediately after a halving, inefficient miners often capitulate and liquidate reserves, creating short-term chop. Over subsequent quarters, however, the thinner structural sell flow meets steady or rising demand, while diminishing percentage multiples reflect Bitcoin’s much larger market cap."],"table":{"headers":["Epoch (Date)","Subsidy Cut","Daily Issuance","Miner Flow Dynamics","Primary Cycle Catalyst"],"rows":[["1st (Nov 2012)","50 → 25 BTC","7,200 → 3,600 BTC","GPU-to-ASIC shift, hobbyist miners","Early awareness and first global exchanges"],["2nd (Jul 2016)","25 → 12.5 BTC","3,600 → 1,800 BTC","Industrial farms emerge; brief post-halving dip","Global retail onboarding and exchange expansion"],["3rd (May 2020)","12.5 → 6.25 BTC","1,800 → 900 BTC","Publicly traded miners adopt treasury HODL","Pandemic QE liquidity + corporate balance sheets"],["4th (Apr 2024)","6.25 → 3.125 BTC","900 → 450 BTC","450 BTC/day cap; efficiency \u0026 energy competition","US Spot ETF inflows front-running prior ATH"]]},"callout":{"tone":"info","title":"Structural Shift in the 4th Cycle: Spot ETF Front-Running","body":"Unlike the first three cycles, Bitcoin broke its previous all-time high before the 2024 halving due to US Spot ETF inflows—showing how institutional demand interacts with programmed supply cuts."}},{"id":"halving-2028-and-macro-caution","heading":"4. The 2028 Transition to Fee Markets and Macro Liquidity Caution","paragraphs":["From the 2028 halving onward (225 BTC/day), newly mined supply represents a tiny fraction of daily spot turnover. Long-term network security increasingly relies on a healthy on-chain fee market alongside higher BTC purchasing power.","Crucially, the halving is not a standalone clock that guarantees instant upside. Past bull phases coincided with expanding global M2 liquidity and easing rates. Pair halving milestones with CPI/FOMC macro calendars, ETF net flows, and on-chain MVRV valuations."],"callout":{"tone":"warn","title":"Do Not Treat the Halving as a Standalone Timing Signal","body":"Even after supply halves, tight monetary policy or credit stress can keep Bitcoin range-bound for months. View the halving as a multi-year structural tailwind rather than a guaranteed short-term trigger."}}],"faqs":[{"q":"Is the Bitcoin halving triggered by a calendar date or block height?","a":"It is triggered strictly by block height—every 210,000 blocks. Because actual block intervals fluctuate slightly around the 10-minute target as hash rate changes, the exact calendar date shifts by days or weeks until the target block nears."},{"q":"Does Bitcoin always rally immediately on halving day?","a":"No. The weeks surrounding the halving often bring choppy consolidation or \"sell the news\" pullbacks as speculative leverage resets. Historically, the cumulative supply effect became most visible 6 to 18 months afterward."},{"q":"How will Bitcoin stay secure when block subsidies approach zero around 2140?","a":"Miner revenue equals block subsidy plus transaction fees. As subsidies taper over the coming century, settlement demand on Bitcoin’s base layer and higher BTC value are designed to transition security funding toward transaction fees."},{"q":"Do halvings become less impactful over time?","a":"In raw BTC terms, each reduction is half as large (900 → 450 → 225 BTC/day), contributing to more mature cycle multiples. However, sub-1% annual dilution means even moderate institutional ETF demand absorbs multiples of new supply."}],"cta":{"title":"Track the Next Bitcoin Halving, CPI \u0026 FOMC Countdowns Live","desc":"Monitor remaining blocks and upcoming macro catalysts in real time on the SatsPulse dashboard.","btnLabel":"Open Halving Countdown →"},"relatedCards":[{"tag":"Valuation","title":"US Spot Bitcoin ETF Flows Guide","desc":"Comparing daily ETF net inflows against the 450 BTC daily mining rate","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"Valuation","title":"Bitcoin Market Cap vs. Gold \u0026 Big Tech","desc":"Target price math across the 21M BTC supply cap","href":"/guides/bitcoin-marketcap-valuation/"},{"tag":"Indicators","title":"Bitcoin On-Chain Metrics Intro","desc":"Reading cycle bottoms and peaks with MVRV, NUPL, and exchange reserves","href":"/guides/bitcoin-onchain-metrics-intro/"},{"tag":"Live Tool","title":"DCA Backtest Simulator","desc":"Simulate recurring accumulation across 4-year halving cycles","href":"/tools/dca/"}]},"ja":{"title":"ビットコイン半減期(Halving)の4年サイクルと供給ショックの仕組み","shortTitle":"ビットコイン半減期と供給ショック","description":"21万ブロックごとに報酬が半減する計算式(R_n = 50 / 2^n)から1〜5次半減期の供給推移、金・銀・法定通貨M2とのインフレ率比較、マイナー売り圧力の変化と2028年の手数料市場移行まで体系的に解説します。","categoryLabel":"バリュエーション","eyebrow":"SatsPulse 深掘りガイド #06","heroAlt":"ビットコインの21万ブロックごとの半減期とプログラムされた希少性曲線を表現したSatsPulse半減期ガイド代表イラスト","heroCaption":"半減期は中央銀行の裁量ではなくコードで固定された金融政策であり、約4年ごとに新規供給量を厳密に半減させます。","summaryBullets":["210,000ブロック（約4年）ごとにブロック報酬が半減し（R_n = 50 ÷ 2^n）、総発行上限は2,100万BTCに永久固定されています。","2024年4月の第4次半減期（ブロック840,000）以降、報酬は3.125 BTC（日次450 BTC）、年率インフレ率は約0.83%となり、金（約1.6%）を下回りました。","過去サイクルでは半減期直後の急騰よりも、6〜18カ月かけて累積する供給縮小とマクロ流動性（M2・金利）の連動が上昇トレンドを形成しました。","2028年の第5次半減期（ブロック1,050,000、報酬1.5625 BTC）以降は新規発行の比率がさらに低下し、オンチェーン手数料市場の重要性が高まります。"],"formula":{"label":"半減期ブロック報酬・年間インフレ率公式","expr":"ブロック報酬 R_n = 50 ÷ 2^n BTC  |  年間インフレ率(%) = (年間新規発行量 ÷ 現在流通量) × 100","note":"第4次半減期(n=4): 3.125 BTC · 日次450 BTC · 年間約164,250 BTC → 流通量約1,996万BTC基準で年約0.83%"},"sections":[{"id":"halving-protocol-mechanics","heading":"1. 半減期のプロトコル設計と完全非弾力的な供給構造","paragraphs":["ビットコイン半減期（Halving）は、プルーフ・オブ・ワーク（PoW）マイナーが新ブロック生成時に受け取るブロック報酬が210,000ブロックごとに厳密に半分になるルールです。平均ブロック間隔が約10分に調整されるため、約4年周期で発生します。","法定通貨は中央銀行が景気対策として供給を拡大でき、実物の金であっても価格上昇時には採掘コストの高い鉱山が稼働して供給が増える「供給弾力性」を持ちます。一方、ビットコインは価格が何倍になっても難易度調整により発行ペースが変わらない完全非弾力的な供給構造を持っています。"],"bullets":["等比級数の収束：210,000 × (50 + 25 + 12.5 + …) の総和は2,100万BTCに収束し、2140年頃に最後の発行が完了します。","既に95%以上が採掘済みであり、今後100年以上にわたって新規供給される残量は5%未満です。"],"diagram":{"type":"step-cards","title":"第1次〜第5次ビットコイン半減期の供給縮小ステップ (2012〜2028)","subtitle":"210,000ブロックごとに半減するブロック報酬と日次新規発行量","cols":4,"steps":[{"badge":"第1次 · 2012.11","title":"ブロック 210,000","value":"50 → 25 BTC","desc":"日次発行7,200→3,600 BTC。初期市場で初の1,000ドル突破サイクルを牽引しました。"},{"badge":"第2次 · 2016.07","title":"ブロック 420,000","value":"25 → 12.5 BTC","desc":"日次発行3,600→1,800 BTC。個人取引所の拡大とともに2017年末の約2万ドル高値を形成しました。"},{"badge":"第3次 · 2020.05","title":"ブロック 630,000","value":"12.5 → 6.25 BTC","desc":"日次発行1,800→900 BTC。大規模金融緩和と企業財務採用が重なり6.9万ドルに到達しました。"},{"badge":"第4〜5次 · 2024〜2028","title":"ブロック 84万 → 105万","value":"3.125 → 1.5625 BTC","desc":"日次450 BTCから2028年には225 BTCへ縮小。年率0.4〜0.8%台の超低インフレ期に入ります。"}],"caption":"※第5次半減期（ブロック1,050,000）は平均ブロック速度により2028年春頃と予測されます。"}},{"id":"inflation-comparison-hard-assets","heading":"2. 法定通貨M2・金・銀との年間供給増加率比較","paragraphs":["長期の価値保存資産を評価する際、既存在庫に対する年間新規供給の割合（インフレ率）が重要です。2024年の第4次半減期によりビットコインの年率供給増加率は約0.83%となり、歴史上初めて金（約1.6%）を下回りました。","2028年の第5次半減期では約0.41%まで低下し、長期平均で年6〜8%拡大してきた主要法定通貨M2との希少性コントラストが一層鮮明になります。"],"diagram":{"type":"semantic-bars","title":"主要資産別の年間供給増加率（インフレ率）比較","subtitle":"数値が低いほど新規供給による希薄化圧力が小さいハードアセット特性","items":[{"label":"主要法定通貨 M2（長期平均）","value":"年 ~6.5% ~ 8.0%","badge":"弾力的拡大","pct":100,"colorClass":"sem-rose"},{"label":"実物 銀 (Silver)","value":"年 ~2.5% ~ 3.0%","badge":"産業・貴金属","pct":38,"colorClass":"sem-silver"},{"label":"実物 金 (Gold)","value":"年 ~1.6%","badge":"伝統的価値保存","pct":22,"colorClass":"sem-gold"},{"label":"BTC 第4次半減期 (2024〜2028)","value":"年 ~0.83%","badge":"450 BTC / 日","pct":12,"colorClass":"sem-btc"},{"label":"BTC 第5次半減期 (2028〜2032)","value":"年 ~0.41%","badge":"225 BTC / 日","pct":6,"colorClass":"sem-emerald"}],"caption":"※各国中央銀行M2長期推移、World Gold Council、ビットコイン発行スケジュールに基づく概算値です。"}},{"id":"historical-cycles-miner-pressure","heading":"3. 歴代半減期サイクル比較とマイナー売り圧力の変化","paragraphs":["マイナーは電力料金や設備費を法定通貨で支払うため、採掘したBTCの一部を継続的に市場売却する構造的な売り手です。半減期はこの強制売却フローを直接半分に削り落とします。","ただし時価総額が拡大するにつれ、サイクルごとの上昇倍率は緩やかになる逓減傾向（Diminishing Returns）が見られます。過去の極端な倍率をそのまま当てはめない冷静な視点が必要です。"],"table":{"headers":["回次 (時期)","報酬変化","日次新規供給","マイナー需給の特徴","主な上昇ドライバー"],"rows":[["第1次 (2012.11)","50 → 25 BTC","7,200 → 3,600 BTC","GPUからASICへの移行期","初期認知拡大と取引所黎明期"],["第2次 (2016.07)","25 → 12.5 BTC","3,600 → 1,800 BTC","専門マイニングファーム台頭","世界的な個人投資家参入"],["第3次 (2020.05)","12.5 → 6.25 BTC","1,800 → 900 BTC","上場マイナーの保有戦略拡大","大規模金融緩和と企業財務組み入れ"],["第4次 (2024.04)","6.25 → 3.125 BTC","900 → 450 BTC","電力効率競争の激化","米国現物ETF資金流入による高値先行更新"]]},"callout":{"tone":"info","title":"第4次半減期の構造変化：現物ETFによる先行織り込み","body":"第1〜3次では半減期後に過去最高値を更新しましたが、2024年は米国現物ETFの資金流入により半減期前に最高値を突破しました。供給縮小と機関需要の掛け合わせがサイクルのリズムを変化させています。"}},{"id":"halving-2028-and-macro-caution","heading":"4. 2028年第5次半減期とマクロ流動性との併用解釈","paragraphs":["2028年の第5次半減期で日次発行が225 BTCまで縮小すると、ネットワークのセキュリティ予算はブロック補助金からオンチェーン取引手数料へと徐々に軸足を移していきます。","また半減期は単独の売買シグナルではなく、米FRBの金融政策やグローバルM2流動性、現物ETF純流入、MVRVなどのオンチェーン指標と組み合わせて解釈することが重要です。"],"callout":{"tone":"warn","title":"半減期単独の過信に注意","body":"高金利や信用収縮でリスク資産全般の需要が細る局面では、半減期後であっても数カ月間の停滞や調整が起こり得ます。半減期は長期の構造的追い風として捉えてください。"}}],"faqs":[{"q":"半減期は日付で決まりますか、それともブロック数ですか？","a":"厳密に210,000ブロックごとに自動実行されます。ハッシュレートの増減によってブロック生成間隔がわずかに変動するため、カレンダー上の予定日は直前まで数日〜数週間前後します。"},{"q":"半減期当日に価格が急騰するケースが多いですか？","a":"むしろ直前までの期待織り込みにより、当日は材料出尽くし（Sell the News）や調整が起きやすい傾向があります。供給縮小の累積効果は6〜18カ月の中長期で現れやすいのが特徴です。"},{"q":"将来ブロック報酬がゼロになってもネットワークは維持されますか？","a":"マイナー報酬は「ブロック補助金＋取引手数料」で構成されます。補助金が逓減するにつれ、決済レイヤーとしての手数料需要とBTC単価の上昇によってセキュリティ予算を支える設計です。"},{"q":"回数を重ねるほど半減期の影響力は薄れますか？","a":"減少するBTC数量自体は毎回半分になりますが、年率希薄化が1%未満まで低下することで、現物ETFなどの機関フローが新規供給の何倍も吸収しやすい需給構造が強まります。"}],"cta":{"title":"次回半減期とCPI・FOMCカウントダウンをリアルタイム確認","desc":"SatsPulseメインダッシュボードで残りブロックと主要マクロイベント日程をリアルタイム追跡できます。","btnLabel":"半減期カウントダウンを見る →"},"relatedCards":[{"tag":"バリュエーション","title":"米国ビットコイン現物ETF資金フロー","desc":"日次新規採掘量450 BTCに対する機関需給の吸収倍率を解説","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"バリュエーション","title":"ビットコイン時価総額 vs 金・ビッグテック","desc":"2,100万BTC上限に基づく目標価格シミュレーション","href":"/guides/bitcoin-marketcap-valuation/"},{"tag":"指標・心理","title":"ビットコイン・オンチェーン指標入門","desc":"MVRV・NUPL・取引所残高で読む底値と過熱圏","href":"/guides/bitcoin-onchain-metrics-intro/"},{"tag":"ライブツール","title":"DCA積立バックテスト計算機","desc":"4年サイクルを通じた積立リターンを過去データで検証","href":"/tools/dca/"}]},"zh":{"title":"比特币减半(Halving)四年周期与供应冲击机制深度解析","shortTitle":"比特币减半与供应冲击","description":"从每21万区块奖励减半公式(R_n = 50 / 2^n)出发，系统梳理第1至第5次减半供应缩减、对比黄金白银与法币M2的年化通胀率、矿工抛压结构以及2028年向手续费市场过渡的长期逻辑。","categoryLabel":"估值分析","eyebrow":"SatsPulse 深度指南 #06","heroAlt":"展示比特币每21万区块减半周期与程序化稀缺供应曲线的 SatsPulse 减半指南主插画","heroCaption":"减半并非央行酌情决定，而是写入共识代码的货币政策，约每四年将新增比特币供应速度精确减半。","summaryBullets":["比特币协议每 210,000 个区块（约 4 年）将区块补贴减半（R_n = 50 ÷ 2^n），并将总供应量永久锁定在 2,100 万枚 BTC。","2024 年 4 月第 4 次减半（区块 840,000）后，区块奖励降至 3.125 BTC（日产 450 BTC），年化发行通胀率约 0.83%，首次低于黄金（约 1.6%）。","历史上主升浪往往并非发生在减半当日，而是在 6–18 个月内随着供应缩减累积并与全球流动性（M2、利率）共振时展开。","2028 年第 5 次减半（区块 1,050,000，奖励 1.5625 BTC）后日产仅 225 BTC，链上交易手续费在安全预算中的权重将持续上升。"],"formula":{"label":"减半区块奖励与年化发行通胀公式","expr":"区块奖励 R_n = 50 ÷ 2^n BTC  |  年化通胀率(%) = (年度新增发行量 ÷ 当前流通量) × 100","note":"第4次减半(n=4): 3.125 BTC · 日产 450 BTC · 年产约 164,250 BTC → 按约 1,996 万 BTC 流通量计年通胀约 0.83%"},"sections":[{"id":"halving-protocol-mechanics","heading":"1. 减半协议原理与完全无弹性供应结构","paragraphs":["比特币减半（Halving）是指工作量证明（PoW）矿工每挖出 210,000 个区块后，所获得的区块补贴自动削减 50% 的共识规则。由于难度调整算法将平均出块时间锚定在约 10 分钟，210,000 个区块大约对应四年。","法定货币可在财政或经济压力下由央行增发，即便是实物黄金也存在供应弹性——金价暴涨时会刺激高成本矿山复产。比特币则完全无供应弹性：无论价格上涨多少倍，每 2,016 个区块的难度调整都会将发行速度锁死在既定轨道上。"],"bullets":["几何级数收敛：210,000 × (50 + 25 + 12.5 + …) 的总和精确收敛于 21,000,000 BTC，预计 2140 年左右挖出最后一聪。","超 95% 的比特币已被开采，未来一百多年新增供应占比不足 5%。"],"diagram":{"type":"step-cards","title":"第 1 至第 5 次比特币减半供应缩减阶段 (2012–2028)","subtitle":"每 210,000 个区块减半的区块奖励与日均新增发行量","cols":4,"steps":[{"badge":"第1次 · 2012.11","title":"区块 210,000","value":"50 → 25 BTC","desc":"日产由 7,200 降至 3,600 BTC，开启首次突破 1,000 美元的早期牛市周期。"},{"badge":"第2次 · 2016.07","title":"区块 420,000","value":"25 → 12.5 BTC","desc":"日产降至 1,800 BTC，伴随全球散户交易所普及在 2017 年底触及约 2 万美元。"},{"badge":"第3次 · 2020.05","title":"区块 630,000","value":"12.5 → 6.25 BTC","desc":"日产降至 900 BTC，叠加全球量化宽松与上市公司资产负债表配置升至 6.9 万美元。"},{"badge":"第4–5次 · 2024–2028","title":"区块 84万 → 105万","value":"3.125 → 1.5625 BTC","desc":"日产由 450 BTC 在 2028 年进一步降至 225 BTC，迈入低于 0.5% 的超低通胀时代。"}],"caption":"※ 第 5 次减半（区块 1,050,000）预计于 2028 年春季触发，具体日期取决于实际平均出块速度。"}},{"id":"inflation-comparison-hard-assets","heading":"2. 比特币与黄金、白银及法币 M2 的年化供应增速对比","paragraphs":["衡量价值存储资产的稀缺防御力，核心指标是年度新增供应占既有存量的比例。2024 年第 4 次减半后，比特币约 0.83% 的年化发行率首次低于实物黄金（约 1.6%）。","到 2028 年第 5 次减半时，比特币年化供应增速将降至约 0.41%，仅为黄金的四分之一，更远低于主要法币 M2 长期年均 6.5%–8.0% 的扩张速度。"],"diagram":{"type":"semantic-bars","title":"主要资产年化供应增速（通胀率）对比","subtitle":"数值越低，长期持有者面临的新增筹码稀释压力越小","items":[{"label":"主要法币 M2（长期均值）","value":"年 ~6.5% – 8.0%","badge":"弹性扩张","pct":100,"colorClass":"sem-rose"},{"label":"实物白银 (Silver)","value":"年 ~2.5% – 3.0%","badge":"工业+贵金属","pct":38,"colorClass":"sem-silver"},{"label":"实物黄金 (Gold)","value":"年 ~1.6%","badge":"传统储值","pct":22,"colorClass":"sem-gold"},{"label":"BTC 第4次减半期 (2024–2028)","value":"年 ~0.83%","badge":"450 BTC / 日","pct":12,"colorClass":"sem-btc"},{"label":"BTC 第5次减半期 (2028–2032)","value":"年 ~0.41%","badge":"225 BTC / 日","pct":6,"colorClass":"sem-emerald"}],"caption":"※ 参考主要央行 M2 长期趋势、世界黄金协会（WGC）及比特币共识发行曲线估算。"}},{"id":"historical-cycles-miner-pressure","heading":"3. 历次减半周期对比与矿工结构性抛压","paragraphs":["矿工需要用法币支付电费、托管费与矿机折旧，因此是现货市场的天然结构性卖方。减半将每日被迫流向市场的新增挖矿抛压直接砍半。","但随着比特币总市值迈入数万亿美元级别，每轮周期的涨幅倍数呈边际递减趋势（Diminishing Returns），切忌简单套用早期数十倍涨幅预期。"],"table":{"headers":["轮次 (时间)","奖励变化","日均新增","矿工抛压特征","周期核心驱动"],"rows":[["第1次 (2012.11)","50 → 25 BTC","7,200 → 3,600 BTC","GPU 向 ASIC 过渡，极客矿工为主","早期认知扩散与交易所起步"],["第2次 (2016.07)","25 → 12.5 BTC","3,600 → 1,800 BTC","专业矿场兴起，减半前后短暂回踩","全球散户入场与现货交易量爆发"],["第3次 (2020.05)","12.5 → 6.25 BTC","1,800 → 900 BTC","上市矿企崛起并采用囤币策略","全球放水（M2激增）+ 企业财库配置"],["第4次 (2024.04)","6.25 → 3.125 BTC","900 → 450 BTC","450 BTC 上限下拼能效与低价电力","美国现货 ETF 资金抢跑并提前破前高"]]},"callout":{"tone":"info","title":"第 4 次减半的结构变化：现货 ETF 提前兑现前高","body":"前三次周期均在减半后才突破历史前高，但 2024 年美国现货 ETF 资金提前涌入，使比特币在减半前就创出新高，说明机构需求正在重塑传统周期节奏。"}},{"id":"halving-2028-and-macro-caution","heading":"4. 2028 年第 5 次减半、手续费过渡与宏观流动性警示","paragraphs":["2028 年第 5 次减半后日产仅 225 BTC，网络长期安全预算将逐步从区块补贴过渡至链上手续费市场。","更重要的是，切勿将减半当作孤立的择时信号。历史牛市均伴随宏观流动性改善，应结合 CPI/FOMC 日历、现货 ETF 净流入与 MVRV 估值进行综合判断。"],"callout":{"tone":"warn","title":"警惕唯减半论：仍需需求与宏观流动性配合","body":"即便供应减半，若处于高利率紧缩或信用收缩期，市场仍可能横盘或回调数月。应将减半视为中长期结构性顺风，而非短期必涨保证。"}}],"faqs":[{"q":"比特币减半是按日历日期还是按区块高度触发？","a":"严格按区块高度每 210,000 个区块自动触发。由于算力变化会使平均出块时间在 10 分钟上下小幅波动，日历预计日期会随出块速度动态微调。"},{"q":"减半当天买入或卖出是否有效？","a":"历史上减半前后数周常因预期提前消化而出现“买预期卖事实”的震荡回撤。供应缩减的累积效应通常在减半后 6 至 18 个月才更明显地体现在价格趋势中。"},{"q":"2140 年区块补贴归零后，矿工还会继续维护网络吗？","a":"矿工收入由区块补贴与链上交易手续费共同组成。随着补贴递减，比特币作为全球结算层的手续费需求及单枚价值提升，将逐步接棒承担网络安全预算。"},{"q":"随着减半次数增加，供应冲击会越来越弱吗？","a":"按绝对枚数看，每次削减量减半（900→450→225 BTC/日），确实使涨幅倍数更趋成熟；但年化稀释率降至 1% 以下后，现货 ETF 等机构净买入更容易形成数倍于新增产出的供需缺口。"}],"cta":{"title":"实时追踪下一次比特币减半与 CPI · FOMC 倒计时","desc":"在 SatsPulse 首页宏观事件倒计时面板中实时查看剩余区块与关键宏观日程。","btnLabel":"查看减半倒计时 →"},"relatedCards":[{"tag":"估值分析","title":"美国比特币现货 ETF 资金流向","desc":"对比日均 450 BTC 产出与机构净流入吸收倍数","href":"/guides/us-spot-bitcoin-etf-flows/"},{"tag":"估值分析","title":"比特币市值对比黄金与科技巨头","desc":"基于 2,100 万枚供应上限测算目标单价","href":"/guides/bitcoin-marketcap-valuation/"},{"tag":"指标与情绪","title":"比特币链上核心指标入门","desc":"用 MVRV、NUPL 与交易所余额判读周期底部与过热","href":"/guides/bitcoin-onchain-metrics-intro/"},{"tag":"实时工具","title":"DCA 定投回测计算器","desc":"验证穿越四年减半周期的定期定额收益表现","href":"/tools/dca/"}]}}};
 
     function gdEsc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
@@ -2298,14 +3725,20 @@
         const dotY = (112 - 88 * Math.sin(theta)).toFixed(1);
         const tipX = (120 + 66 * Math.cos(theta)).toFixed(1);
         const tipY = (112 - 66 * Math.sin(theta)).toFixed(1);
-        const gradId = 'gd-gauge-grad-' + Math.round(val);
+        const gradId = 'gd-gauge-grad-' + Math.round(val) + '-' + ((diagram.zones && diagram.zones.length) || 4);
+        const toneHex = { red: '#EF4444', orange: '#F97316', amber: '#EAB308', blue: '#3B82F6', green: '#22C55E', emerald: '#10B981' };
+        const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
+        const stopColors = zones.length >= 2
+          ? zones.map((z) => toneHex[z.tone] || '#F97316')
+          : ['#EF4444', '#F97316', '#EAB308', '#10B981'];
+        const stopsHtml = stopColors.map((hex, i) => {
+          const pct = Math.round((i / Math.max(1, stopColors.length - 1)) * 100);
+          return '<stop offset="' + pct + '%" stop-color="' + hex + '"/>';
+        }).join('');
         const svgHtml = '<div class="gd-gauge-wrap">'
           + '<svg class="gd-gauge-svg" viewBox="0 0 240 130" role="img" aria-label="' + gdEsc((diagram.title || '') + ': ' + val) + '">'
           + '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="0%">'
-          + '<stop offset="0%" stop-color="#E11D48"/>'
-          + '<stop offset="35%" stop-color="#F7931A"/>'
-          + '<stop offset="68%" stop-color="#0284C7"/>'
-          + '<stop offset="100%" stop-color="#059669"/>'
+          + stopsHtml
           + '</linearGradient></defs>'
           + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>'
           + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="url(#' + gradId + ')" stroke-width="14" stroke-linecap="round" opacity="0.92"/>'
@@ -2316,8 +3749,8 @@
           + '<div class="gd-gauge-readout"><span class="gd-gauge-val">' + gdEsc(String(val)) + '</span>'
           + (diagram.valueLabel ? '<span class="gd-gauge-label">' + gdEsc(diagram.valueLabel) + '</span>' : '')
           + '</div></div>';
-        const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
-        const zonesHtml = '<div class="gd-gauge-zones">' + zones.map((z) => {
+        const zonesCls = zones.length === 5 ? 'gd-gauge-zones is-count-5' : 'gd-gauge-zones';
+        const zonesHtml = '<div class="' + zonesCls + '">' + zones.map((z) => {
           const tone = z.tone ? 'is-' + z.tone : 'is-orange';
           return '<div class="gd-zone-card ' + gdEsc(tone) + '">'
             + '<div class="gd-zone-head"><span>' + gdEsc(z.title) + '</span><span class="gd-zone-range">' + gdEsc(z.range) + '</span></div>'
@@ -2530,10 +3963,27 @@
               : '';
             let tHtml = '';
             if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
+              const cols = sec.table.headers.length;
+              const maxLen = cols <= 4 ? 14 : (cols === 5 ? 12 : 9);
+              const nowrapCols = sec.table.headers.map((_, ci) => {
+                if (ci >= cols - 1) return false;
+                return sec.table.rows.every((r) => {
+                  const s = String(r[ci] == null ? '' : r[ci]);
+                  return s.indexOf('\n') === -1 && s.length <= maxLen;
+                });
+              });
               tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
-                + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
+                + sec.table.headers.map((h, ci) => {
+                  const hs = String(h == null ? '' : h);
+                  const cls = hs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] && hs.length <= maxLen ? ' class="is-nowrap"' : '');
+                  return '<th' + cls + '>' + gdEsc(hs) + '</th>';
+                }).join('')
                 + '</tr></thead><tbody>'
-                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td' + (String(c).indexOf('\n') !== -1 ? ' class="is-preline"' : '') + '>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
+                + sec.table.rows.map((r) => '<tr>' + r.map((c, ci) => {
+                  const cs = String(c == null ? '' : c);
+                  const cls = cs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] ? ' class="is-nowrap"' : '');
+                  return '<td' + cls + '>' + gdEsc(cs) + '</td>';
+                }).join('') + '</tr>').join('')
                 + '</tbody></table></div>'
                 + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
             }

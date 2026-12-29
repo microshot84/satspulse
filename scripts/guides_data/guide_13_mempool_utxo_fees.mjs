@@ -9,6 +9,7 @@ export const guide13MempoolUtxoFees = {
   updatedAt: '2026-12-29',
   readMinutes: 9,
   heroImage: '/assets/guides/guide-13-mempool-utxo-fees.webp',
+  simulator: { id: 'sim-mempool-utxo', afterSectionIndex: 2 },
   relatedTool: { href: '/tools/sats/' },
   i18n: {
     ko: {
@@ -57,8 +58,8 @@ export const guide13MempoolUtxoFees = {
           id: 'address-format-vb-savings',
           heading: '2. 주소 형식별(Legacy·SegWit·Taproot) 입력 크기와 수수료 절감률',
           paragraphs: [
-            '같은 1개의 UTXO를 사용하더라도 어떤 비트코인 주소 형식을 쓰느냐에 따라 트랜잭션 크기와 수수료가 극적으로 달라집니다. 2009년 초기 표준인 Legacy(P2PKH, `1...` 시작)는 서명 데이터(Witness)에 할인이 적용되지 않아 입력 1개당 약 148 vB를 차지합니다.',
-            '2017년 세그윗(SegWit) 업그레이드 이후 도입된 Native SegWit(Bech32, `bc1q...` 시작)은 서명 영역을 분리해 무게(Weight)를 1/4로 할인받으므로 입력당 크기가 약 68 vB로 절반 이하(-54%)로 줄어듭니다. 2021년 활성화 된 Taproot(Bech32m, `bc1p...` 시작)는 슈노어(Schnorr) 서명을 적용해 단일 서명 입력당 약 57.5 vB까지 경량화(-61%)하며, 멀티시그 거래에서도 단일 서명과 동일한 크기를 유지해 프라이버시와 효율을 동시에 높입니다.',
+            '같은 1개의 UTXO를 사용하더라도 어떤 비트코인 주소 형식을 쓰느냐에 따라 트랜잭션 크기와 수수료가 극적으로 달라집니다. 2009년 초기 표준인 Legacy(P2PKH, 1... 시작)는 서명 데이터(Witness)에 할인이 적용되지 않아 입력 1개당 약 148 vB를 차지합니다.',
+            '2017년 세그윗(SegWit) 업그레이드 이후 도입된 Native SegWit(Bech32, bc1q... 시작)은 서명 영역을 분리해 무게(Weight)를 1/4로 할인받으므로 입력당 크기가 약 68 vB로 절반 이하(-54%)로 줄어듭니다. 2021년 활성화 된 Taproot(Bech32m, bc1p... 시작)는 슈노어(Schnorr) 서명을 적용해 단일 서명 입력당 약 57.5 vB까지 경량화(-61%)하며, 멀티시그 거래에서도 단일 서명과 동일한 크기를 유지해 프라이버시와 효율을 동시에 높입니다.',
           ],
           diagram: {
             type: 'semantic-bars',
@@ -87,7 +88,7 @@ export const guide13MempoolUtxoFees = {
           id: 'utxo-fee-cost-matrix',
           heading: '3. UTXO 개수(1 vs 10 vs 50) × 수수료율 비용 매트릭스',
           paragraphs: [
-            'UTXO 관리가 왜 중요한지는 실제 비용 매트릭스를 보면 즉시 체감할 수 있습니다. Native SegWit(`bc1q`) 지갑을 기준으로, 깔끔하게 관리된 단일 UTXO(140 vB)와 매주 소액 출금해 10개(720 vB) 또는 50개(3,440 vB)로 쪼개진 지갑이 혼잡기에 송금할 때의 비용 차이는 수십 배에 달합니다.',
+            'UTXO 관리가 왜 중요한지는 실제 비용 매트릭스를 보면 즉시 체감할 수 있습니다. Native SegWit(bc1q) 지갑을 기준으로, 깔끔하게 관리된 단일 UTXO(140 vB)와 매주 소액 출금해 10개(720 vB) 또는 50개(3,440 vB)로 쪼개진 지갑이 혼잡기에 송금할 때의 비용 차이는 수십 배에 달합니다.',
             '특히 강세장 과열이나 온체인 혼잡으로 수수료율이 150 sat/vB까지 치솟을 때 50개의 UTXO를 한 번에 보내려면 516,000 sats(약 70만 원 이상)를 수수료로 지불해야 합니다. 만약 각 UTXO가 20,000 sats짜리 소액이었다면 송금하려는 금액보다 수수료가 더 비싸져 사실상 영구 동결되는 "경제적 더스트(Economic Dust)" 상태에 빠지게 됩니다.',
           ],
           table: {
@@ -114,7 +115,7 @@ export const guide13MempoolUtxoFees = {
             '장기 보유자가 멤풀이 한산한 주말(통상 토·일요일 UTC 새벽~오전)에 UTXO 통합을 실행할 때는 수수료 절감뿐 아니라 온체인 프라이버시까지 반드시 함께 고려해야 합니다.',
           ],
           bullets: [
-            '원칙 1 · 저혼잡 타이밍 선별: 멤풀 차트에서 다음 블록 수수료가 5~10 sat/vB 이하로 내려온 주말이나 비수기 시간대를 선택해 본인 지갑의 새 `bc1q` 주소로 자기 자신에게 송금(Self-Send)하여 통합합니다.',
+            '원칙 1 · 저혼잡 타이밍 선별: 멤풀 차트에서 다음 블록 수수료가 5~10 sat/vB 이하로 내려온 주말이나 비수기 시간대를 선택해 본인 지갑의 새 bc1q 주소로 자기 자신에게 송금(Self-Send)하여 통합합니다.',
             '원칙 2 · KYC / 비KYC 출처 분리: 실명 인증 거래소에서 출금한 KYC UTXO와 P2P·채굴 등으로 획득한 비KYC UTXO를 하나의 통합 트랜잭션에 섞으면 온체인 분석상 동일 소유주로 영구 연결되므로 반드시 라벨링(Coin Control)해 분리 보관합니다.',
             '원칙 3 · 과도한 단일 거대 UTXO 지양: 모든 자산을 단 1개의 UTXO로만 합쳐 두면 추후 소액 결제 시 전체 잔액 규모가 상대방에게 노출될 수 있으므로, 보관 규모에 맞춰 0.05~0.5 BTC 등 목적별 여러 덩어리로 균형 있게 관리합니다.',
           ],
