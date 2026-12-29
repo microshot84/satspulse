@@ -1,12 +1,14 @@
 /**
  * SatsPulse Deep-Dive Guides Data Registry & Schema
  *
- * Future guide modules (01..15, e.g. `./guide_01_kimchi_premium.mjs`) are imported
- * and registered in `GUIDES`.
- *
- * Ticket 4A intentionally keeps `GUIDES = []` so no thin/empty `/guides/` HTML
- * pages are deployed before content articles land in Ticket 4B.
+ * Guide modules (01..05 in Batch 1; expandable to 15) are imported and
+ * registered in `GUIDES`.
  */
+import { guide01KimchiPremium } from './guide_01_kimchi_premium.mjs';
+import { guide02Satoshi } from './guide_02_satoshi.mjs';
+import { guide03Dca } from './guide_03_dca.mjs';
+import { guide04FearGreed } from './guide_04_fear_greed.mjs';
+import { guide05MarketCap } from './guide_05_marketcap.mjs';
 
 /**
  * @typedef {'indicator' | 'strategy' | 'valuation' | 'macro' | 'security'} GuideCategoryId
@@ -197,4 +199,10 @@ export const GUIDE_HUB_FILTERS = [
 ];
 
 /** @type {GuideEntry[]} */
-export const GUIDES = [];
+export const GUIDES = [
+  guide01KimchiPremium,
+  guide02Satoshi,
+  guide03Dca,
+  guide04FearGreed,
+  guide05MarketCap,
+];
