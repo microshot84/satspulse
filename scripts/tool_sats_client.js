@@ -34,6 +34,8 @@ const EVERYDAY = [
 ];
 
 const CUR_SYM = { KRW: '₩', USD: '$', JPY: '¥' };
+const LANG_DEFAULT_CUR = { ko: 'KRW', en: 'USD', ja: 'JPY', zh: 'USD' };
+const DEFAULT_AMT = { KRW: 100000, USD: 100, JPY: 10000 };
 
 const st = {
   usd: 95000,
@@ -42,6 +44,7 @@ const st = {
   cur: 'KRW',
   source: 'fiat',
   activeItem: null,
+  lastLang: null,
 };
 
 function T(k) { const d = SD[curLang] || SD.ko; return d[k] != null ? d[k] : (SD.ko[k] || ''); }
@@ -248,7 +251,7 @@ function setCurrency(cur) {
   st.cur = cur;
   st.activeItem = null;
   st.source = 'fiat';
-  $('in-fiat').value = cur === 'KRW' ? 100000 : (cur === 'JPY' ? 10000 : 100);
+  $('in-fiat').value = String(DEFAULT_AMT[cur] || 100);
   renderAll(true);
 }
 
@@ -258,6 +261,14 @@ function applySatsLang(lang) {
   document.documentElement.lang = lang;
   safeSet('sp_lang', lang);
   syncShellNav(lang);
+  if (st.lastLang !== lang) {
+    st.lastLang = lang;
+    const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
+    st.cur = nextCur;
+    st.activeItem = null;
+    st.source = 'fiat';
+    if ($('in-fiat')) $('in-fiat').value = String(DEFAULT_AMT[nextCur] || 100);
+  }
   const d = SD[lang] || SD.ko;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const v = d[el.getAttribute('data-i18n')];

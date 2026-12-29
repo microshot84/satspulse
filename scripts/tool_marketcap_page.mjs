@@ -156,6 +156,7 @@ export function renderToolMarketCapPage({ renderShell, esc, safeJsonForScript, S
     <section class="card kp-section" id="related">
       ${tx('h2', 'relH')}
       <div class="kp-links">
+        <a class="kp-link" href="/#marketcap"><span><span class="kp-link-t" data-i18n="relRank">${T('relRank')}</span><span class="kp-link-d" data-i18n="relRankD">${T('relRankD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/tools/"><span><span class="kp-link-t" data-i18n="relHub">${T('relHub')}</span><span class="kp-link-d" data-i18n="relHubD">${T('relHubD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/tools/sats/"><span><span class="kp-link-t" data-i18n="relSats">${T('relSats')}</span><span class="kp-link-d" data-i18n="relSatsD">${T('relSatsD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/kimchi-premium/"><span><span class="kp-link-t" data-i18n="relKimp">${T('relKimp')}</span><span class="kp-link-d" data-i18n="relKimpD">${T('relKimpD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>

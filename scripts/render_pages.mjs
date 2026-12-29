@@ -547,7 +547,7 @@ export function renderWeeklyPage(report, prevReport, nextReport) {
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="/weekly/" data-shell-i18n="wkArchive">주간 아카이브</a>
-        <a class="btn btn-primary" href="/#tools">Live Dashboard &amp; Sats Tools →</a>
+        <a class="btn btn-primary" href="/tools/">Live Dashboard &amp; Sats Tools →</a>
       </div>
     </div>`;
 

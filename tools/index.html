@@ -291,10 +291,18 @@
   .tl-cmp-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; font-weight:700; color:var(--text); }
   .tl-cmp-val { font-family:var(--font-mono); font-size:13px; color:var(--text-muted); }
   .tl-cmp-track { height:14px; border-radius:999px; background:var(--bg-subtle); border:1px solid var(--border); overflow:hidden; }
-  .tl-cmp-fill { height:100%; border-radius:999px; transition:width 0.25s ease; }
-  .tl-cmp-fill.is-btc { background:var(--btc); }
-  .tl-cmp-fill.is-target { background:var(--blue); }
-  .tl-cmp-fill.is-bench { background:var(--text-muted); opacity:0.55; }
+  .tl-cmp-fill { height:100%; border-radius:999px; transition:width 0.25s ease, background 0.25s ease; }
+  .tl-cmp-fill.is-btc { background:linear-gradient(90deg, #F7931A, #FBBF24); }
+  .tl-cmp-fill.is-target { background:linear-gradient(90deg, #0284C7, #38BDF8); }
+  .tl-cmp-fill.is-bench { background:linear-gradient(90deg, #D97706, #FACC15); opacity:1; }
+  .tl-cmp-fill.sem-btc { background:linear-gradient(90deg, #F7931A, #FBBF24); }
+  .tl-cmp-fill.sem-gold { background:linear-gradient(90deg, #D97706, #FACC15); }
+  .tl-cmp-fill.sem-silver { background:linear-gradient(90deg, #94A3B8, #E2E8F0); box-shadow:inset 0 0 0 1px rgba(100, 116, 139, 0.45); }
+  .tl-cmp-fill.sem-copper { background:linear-gradient(90deg, #B45309, #EA580C); }
+  .tl-cmp-fill.sem-stock { background:linear-gradient(90deg, #059669, #34D399); }
+  .tl-cmp-fill.sem-equities { background:linear-gradient(90deg, #2563EB, #60A5FA); }
+  .tl-cmp-fill.sem-bonds { background:linear-gradient(90deg, #7C3AED, #A78BFA); }
+  .tl-cmp-fill.sem-ref { background:linear-gradient(90deg, #D97706, #F59E0B); }
   .tl-hub-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px; }
   .tl-hub-card { display:flex; flex-direction:column; justify-content:space-between; gap:14px; padding:20px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border); transition:border-color 0.15s ease, background 0.15s ease; }
   .tl-hub-card:hover { border-color:var(--btc-border); }
