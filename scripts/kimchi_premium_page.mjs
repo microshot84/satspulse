@@ -27,7 +27,7 @@ const KP_CSS = `
   .kp-kpi .pill, .kp-section .pill { font-size:12px; }
   .kp-live { font-size:12px; color:var(--text-muted); margin-top:10px; }
   .kp-tabs { display:inline-flex; gap:4px; padding:3px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; }
-  .kp-tab { padding:5px 14px; border-radius:8px; font-size:12.5px; font-weight:800; color:var(--text-muted); }
+  .kp-tab { display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:5px 14px; border-radius:8px; font-size:12.5px; font-weight:800; color:var(--text-muted); }
   .kp-tab.active { background:var(--btc); color:#FFFFFF; }
   .kp-chart-wrap { position:relative; margin-top:12px; }
   .kp-tip { display:none; position:absolute; z-index:5; pointer-events:none; padding:8px 10px; font-size:12px; line-height:1.5; color:var(--text); background:var(--bg-card); border:1px solid var(--btc-border); border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,0.15); white-space:nowrap; }
@@ -209,7 +209,7 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
       <div class="kp-links">
         <a class="kp-link" href="/"><span><span class="kp-link-t" data-i18n="relDash">${T('relDash')}</span><span class="kp-link-d" data-i18n="relDashD">${T('relDashD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/about/"><span><span class="kp-link-t" data-i18n="relAbout">${T('relAbout')}</span><span class="kp-link-d" data-i18n="relAboutD">${T('relAboutD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
-        <a class="kp-link" href="/privacy/"><span><span class="kp-link-t" data-i18n="relPrivacy">${T('relPrivacy')}</span><span class="kp-link-d" data-i18n="relPrivacyD">${T('relPrivacyD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
+        <a class="kp-link" href="/tools/dca/"><span><span class="kp-link-t" data-i18n="relDca">${T('relDca')}</span><span class="kp-link-d" data-i18n="relDcaD">${T('relDcaD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
         <a class="kp-link" href="/weekly/"><span><span class="kp-link-t" data-i18n="relWeekly">${T('relWeekly')}</span><span class="kp-link-d" data-i18n="relWeeklyD">${T('relWeeklyD')}</span></span><span class="kp-link-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>

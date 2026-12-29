@@ -20,7 +20,7 @@ export function renderToolsHubPage({ renderShell, esc, safeJsonForScript, SITE_U
     { n: 1, href: '/tools/sats/', pill: 'pill-orange' },
     { n: 2, href: '/tools/marketcap/', pill: 'pill-blue' },
     { n: 3, href: '/kimchi-premium/', pill: 'pill-green' },
-    { n: 4, href: '/#tools', pill: 'pill-gray' },
+    { n: 4, href: '/tools/dca/', pill: 'pill-gray' },
   ];
 
   const toolCardsHtml = toolItems.map(({ n, href, pill }) => `
@@ -96,7 +96,7 @@ export function renderToolsHubPage({ renderShell, esc, safeJsonForScript, SITE_U
           { '@type': 'ListItem', position: 1, name: ko.t1Title, url: `${SITE_URL}/tools/sats/` },
           { '@type': 'ListItem', position: 2, name: ko.t2Title, url: `${SITE_URL}/tools/marketcap/` },
           { '@type': 'ListItem', position: 3, name: ko.t3Title, url: `${SITE_URL}/kimchi-premium/` },
-          { '@type': 'ListItem', position: 4, name: ko.t4Title, url: `${SITE_URL}/#tools` },
+          { '@type': 'ListItem', position: 4, name: ko.t4Title, url: `${SITE_URL}/tools/dca/` },
         ],
       },
     },
