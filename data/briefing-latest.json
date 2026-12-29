@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-28T23:25:24.115Z",
-  "totalCount": 42,
+  "updatedAt": "2026-12-29T06:11:38.885Z",
+  "totalCount": 43,
   "briefing": {
-    "id": "2026-12-29-0825",
-    "slug": "2026-12-29-0825",
-    "permalink": "/briefings/2026-12-29-0825/",
-    "publishedAt": "2026-12-28T23:25:24.115Z",
+    "id": "2026-12-29-1511",
+    "slug": "2026-12-29-1511",
+    "permalink": "/briefings/2026-12-29-1511/",
+    "publishedAt": "2026-12-29T06:11:38.885Z",
     "date": "2026-12-29",
-    "timeKst": "08:25 KST",
+    "timeKst": "15:11 KST",
     "session": {
-      "en": "Asia Morning Briefing",
-      "ko": "아시아 오전 브리핑",
-      "ja": "アジア午前ブリーフィング",
-      "zh": "亚洲早盘简报"
+      "en": "Europe Open Briefing",
+      "ko": "유럽장 개장 브리핑",
+      "ja": "欧州市場オープン速報",
+      "zh": "欧盘开盘简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 48870,
-      "change24h": -0.54,
+      "priceUsd": 49008,
+      "change24h": 1.32,
       "low24h": 47676,
-      "high24h": 49442,
-      "fngVal": 13,
+      "high24h": 49300,
+      "fngVal": 12,
       "fngClass": "Extreme Fear"
     },
     "keyLevels": {
-      "resistance2": 49442,
-      "resistance1": 48870,
+      "resistance2": 49300,
+      "resistance1": 49008,
       "support1": 47676,
-      "support2": 46000
+      "support2": 47000
     },
     "sources": [
       {
         "source": "CoinDesk",
-        "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
-        "url": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
-        "category": "etf"
+        "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
+        "url": "https://www.coindesk.com/markets/2026/12/29/zcash-jumps-5-as-bitcoin-ether-and-sol-climb-with-asian-chip-stocks",
+        "category": "macro"
       },
       {
         "source": "Decrypt",
@@ -56,77 +56,77 @@
       },
       {
         "source": "CoinDesk",
-        "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
-        "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
+        "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
+        "url": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
         "category": "btc"
       },
       {
-        "source": "Cointelegraph",
-        "title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses",
-        "url": "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "source": "Decrypt",
+        "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+        "url": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash",
         "category": "btc"
       }
     ],
     "content": {
       "ko": {
-        "title": "비트코인 4만8천불 하회, 지정학적 리스크와 마운트곡스 물량 압박",
-        "summary": "미국의 쿠바 공습 등 지정학적 긴장과 마운트곡스의 16억 달러 규모 비트코인 이동 여파로 비트코인이 4만8천 달러 선을 밑돌았습니다. 극단적 공포 상태(13/100) 속에서 코어 인플레 가속과 연준 압박 등 거시경제적 역풍이 겹치며 시장 변동성이 확대되고 있습니다.",
+        "title": "비트코인 4만9천달러 복귀 및 인플레이션 압박 속 시장 브리핑",
+        "summary": "비트코인이 47,676달러 저점을 찍은 후 49,008달러 선으로 반등했으나, 극심한 공포 단계와 거시경제적 불확실성이 지속되고 있습니다. 미 연준 선호 인플레이션 지표의 상승과 Mt. Gox의 16억 6천만 달러 물량 이동이 시장에 부담을 주고 있습니다.",
         "analysis": {
-          "keyEvents": "미국의 쿠바 군사 타격으로 인해 비트코인이 한때 4만8천 달러 아래로 하락했으며, 6개월간 잠잠하던 마운트곡스 지갑에서 16억~16억 6천만 달러 상당의 비트코인이 이동해 공급 과잉 우려를 자극했습니다. 또한 마이클 세일러의 스트래티지가 3억 달러를 조달했음에도 추가 비트코인 매입을 집행하지 않은 점이 투자 심리에 부담을 주었습니다.",
-          "macroLink": "미국 코어 인플레이션이 3년 만에 최고치로 가속화된 가운데 트럼프 대통령이 연준을 맹비난하며 금리 인하를 압박하는 등 통화 정책 불확실성이 커졌습니다. 중국의 사상 최저 국채 금리로 인한 일본식 장기 침체 우려와 맞물려 글로벌 안전자산과 위험자산 전반에 걸쳐 하방 압력이 가해지고 있습니다.",
-          "watchPoints": "단기적으로 24시간 저점인 4만7,676달러와 심리적 지지선인 4만6,000달러의 방어 여부를 면밀히 주시해야 합니다. 마운트곡스 잔여 물량의 거래소 유입 여부와 증권거래위원회(SEC)의 토큰화 자산 브로커리지 편입 제안 관련 규제 변화를 모니터링해야 합니다."
+          "keyEvents": "비트코인은 최근 48,000달러 하회 이후 24시간 동안 1.32% 상승한 49,008달러를 기록하고 있습니다. Mt. Gox 지갑에서 16억 6천만 달러 상당의 BTC가 이동하여 대규모 매도 압력 우려가 커졌으나, 아시아 반도체주 상승과 함께 소폭 반등했습니다.",
+          "macroLink": "미 연준이 주시하는 핵심 인플레이션 지표가 3년 만에 최고치를 기록하며 금리 인하 기대감을 위축시켰습니다. 이에 트럼프는 연준을 비판하며 금리 인하를 요구하고 있으나, 일본의 금리 인상과 중국의 장기 채권 수익률 하락 등 글로벌 거시 악재가 위험 자산에 상방 압력을 제한하고 있습니다.",
+          "watchPoints": "단기적으로는 24시간 고점인 49,300달러 돌파 여부가 핵심 저항선으로 작용할 것입니다. 하방으로는 최근 저점인 47,676달러가 깨질 경우 추가적인 투매가 발생할 위험이 있으므로 Mt. Gox 관련 온체인 물량 이동을 주시해야 합니다."
         },
         "highlights": [
-          "미국의 쿠바 군사 타격 및 지정학적 리스크로 비트코인 4만8천 달러 하회",
-          "마운트곡스 관련 16억 달러 이상 규모 비트코인 대규모 이동 발생",
-          "공포탐욕지수 13(극단적 공포) 기록 및 코어 인플레이션 3년래 최고치 경신"
+          "비트코인 $49,008 거래 중, 공포·탐욕 지수 12 (극심한 공포)",
+          "Mt. Gox 지갑에서 $16.6억 규모 BTC 이동 발생",
+          "미 연준 선호 핵심 인플레이션 지표 3년 만에 최고치 기록"
         ],
-        "outlook": "지정학적 충격과 마운트곡스 공급 물량 우려가 단기 하방 압력을 주도하고 있으나, 거시적 금리 인하 압박과 SEC의 토큰화 자산 제도권 편입 논의는 중장기 구조적 변화를 시사합니다. 단기적으로는 4만7천 달러 선 안착 여부와 매도세 진정 국면을 확인해야 합니다."
+        "outlook": "공포·탐욕 지수가 12로 극심한 공포 상태를 나타내는 가운데, 인플레이션 반등과 거시적 악재로 인해 단기적으로 하방 변동성이 우세할 수 있습니다."
       },
       "en": {
-        "title": "Bitcoin Drops Below $48K Amid Cuba Strike and Mt. Gox Transfers",
-        "summary": "Bitcoin traded below $48,000 following U.S. military strikes on Cuba and the movement of $1.6 billion in dormant Mt. Gox Bitcoin. The Fear & Greed Index plunged to Extreme Fear (13/100) as sticky core inflation and political clashes with the Fed compound market pressure.",
+        "title": "Bitcoin Rebounds to $49K Amid Inflation Surge and Mt. Gox Transfers",
+        "summary": "Bitcoin trades at $49,008 following a recovery from 24-hour lows of $47,676, despite sustained Extreme Fear in the market. Accelerating core inflation and $1.66 billion in Mt. Gox transfers continue to weigh on broader sentiment.",
         "analysis": {
-          "keyEvents": "U.S. military strikes on Cuba triggered a broad risk-off move, dragging Bitcoin below $48,000 alongside gold. Compounding the supply anxiety, defunct exchange Mt. Gox moved approximately $1.6 billion to $1.66 billion in Bitcoin after six months of inactivity, nearly emptying its remaining stash. Meanwhile, MicroStrategy raised $300 million but notably purchased zero Bitcoin in this cycle.",
-          "macroLink": "Core inflation accelerated to a three-year high, complicating the macro backdrop while President Trump sharply criticized the Federal Reserve, demanding lower rates. This unfolds against a broader backdrop of global stress, including record-low Chinese bond yields sparking fears of stagnation and equities weighing under geopolitical tensions.",
-          "watchPoints": "Monitor the 24-hour low of $47,676 and psychological support near $46,000 over the next 6 to 24 hours. Track whether the Mt. Gox transferred funds land on exchanges for liquidation and observe reaction to SEC proposals on tokenized assets in brokerages."
+          "keyEvents": "Bitcoin recovered 1.32% to trade at $49,008 after dipping below $48,000. On-chain alerts highlighted a massive transfer of $1.66 billion in BTC from Mt. Gox wallets, nearly emptying its remaining reserve.",
+          "macroLink": "The Fed's preferred core inflation measure accelerated to a three-year high, creating strong headwinds for rate-cut expectations. Coupled with Japan raising interest rates to 31-year highs and China facing stagnant yields, global liquidity conditions remain highly constrained.",
+          "watchPoints": "Immediate resistance sits at the 24-hour high of $49,300. On the downside, the local support level at $47,676 must hold over the next 6-24 hours to prevent a deeper correction toward the $47,000 psychological barrier."
         },
         "highlights": [
-          "U.S. military strikes on Cuba pressure risk assets, pulling Bitcoin under $48,000",
-          "Defunct Mt. Gox wallets shift $1.66 billion in BTC, ending 6-month dormancy",
-          "Fear & Greed Index drops to 13 (Extreme Fear) with core inflation hitting 3-year highs"
+          "BTC trades at $49,008 with Fear & Greed Index at 12 (Extreme Fear)",
+          "Mt. Gox moves $1.66 billion worth of Bitcoin in major wallet activity",
+          "US Core inflation hits 3-year high, complicating Fed interest rate path"
         ],
-        "outlook": "Immediate price action remains vulnerable to geopolitical headlines and potential Mt. Gox distribution overhang. While macroeconomic pressure from sticky inflation and Fed friction persist, regulatory evolution toward tokenized assets points to long-term institutional integration."
+        "outlook": "With macroeconomic inflation pressures rising alongside potential supply overhangs from defunct exchanges, crypto markets remain exposed to downside risk in the short term."
       },
       "ja": {
-        "title": "米国のキューバ攻撃とマウントゴックス動向でビットコイン4万8千ドル割れ",
-        "summary": "米軍のキューバ空爆による地政학的リスクと、マウントゴックスによる16億ドル相当のビットコイン移動を受け、ビットコインは4万8千ドルを下回りました。極度の恐怖（13/100）が広がる中、コアインフレの加速とFRBを巡る政治的圧力が市場の重荷となっています。",
+        "title": "ビットコイン49,000ドル回復とインフレ懸念の中の市場ブリーフィング",
+        "summary": "ビットコインは24時間安値47,676ドルから49,008ドルへと反発しましたが、市場は極度の恐怖状態にあります。米インフレ指標の加速とMt. Goxによる16.6億ドルの送金が上値を抑えています。",
         "analysis": {
-          "keyEvents": "米軍のキューバ軍事攻撃がリスクオフを引き起こし、ビットコインは金とともに下落して4万8千ドルを割り込みました。さらに、6カ月間停止していたマウントゴックスのウォレットから約16億〜16億6千万ドルのビットコインが移動し、供給過剰懸念が強まりました。また、マイクロストラテジーが3億ドルを調達したもののビットコインを追加購入しなかったことも心理的負担となりました。",
-          "macroLink": "コアインフレ率が3年ぶり高水準へと加速する中、トランプ大統領がFRBを批判して利下げを要求するなど金融政策の不確実性が高まっています。中国の記録的な低金利による日本型の停滞懸念も重なり、グローバル市場全体で下방圧力となっています。",
-          "watchPoints": "直近24時間の安値である4万7,676ドルおよび心理的節目である4万6,000ドル付近の防衛ラインに注目してください。マウントゴックスの移動資金が取引所に流入するかどうか、およびSECのトークン化資産に関する提案の進展を確認する必要があります。"
+          "keyEvents": "ビットコインは一時48,000ドルを下回った後、1.32%上昇して49,008ドルで推移しています。Mt. Goxのウォレットから16億6,000万ドル相当のBTCが移動し、供給圧惑への警戒が高まりました。",
+          "macroLink": "FRBが重視するコアインフレ指標が3年ぶりの高水準に加速し、利下げ観測が後退しました。日銀による31年ぶりの高水準への利上げや中国の債券利回り低下も重なり、グローバルなリスク資産への資金流入が制限されています。",
+          "watchPoints": "今後の6〜24時間では、直近高値である49,300ドルのレジスタンス突破が課題となります。下値では47,676ドルのサポートを維持できるかが重要です。"
         },
         "highlights": [
-          "キューバへの軍事攻撃と地政学的リスクによりビットコインが4万8千ドルを下回る",
-          "マウントゴックスが6カぶりに16億ドル超のビットコインを移動",
-          "恐怖貪欲指数が13（極度の恐怖）を記録、コアインフレは3年ぶり高水準"
+          "BTCは49,008ドルで推移、恐怖＆強欲指数は12（極度の恐怖）",
+          "Mt. Goxウォレットから16.6億ドル相当のBTCが移動",
+          "米コアインフレ率が3年ぶりの高水準を記録"
         ],
-        "outlook": "地政学的ショックとマウントゴックスの売り圧力への懸念が短期的な下落を主導しています。マクロ環境の逆風が続く一方、証券口座におけるトークン化資産の規制整備などは中長期的な構造変化を示唆しており、まずは短期的な下値支持線の堅牢性を見極める必要があります。"
+        "outlook": "マクロ経済のインフレ圧力と潜在的な売り圧力が存在する中で、短期的には下値リスクに警戒が必要です。"
       },
       "zh": {
-        "title": "受古巴空袭与门头沟转账影响，比特币跌破48,000美元",
-        "summary": "由于美国对古巴发动军事打击引发地盘缘政治风险，加之破产交易所门头沟（Mt. Gox）转移价值16亿美元的比特币，比特币跌破48,000美元关口。在极度恐慌情绪（13/100）压顶之际，核心通胀加速及美联储政策博弈持续对市场构成宏观逆风。",
+        "title": "比特币重返4.9万美元 通胀飙升与清算转移引发市场简报",
+        "summary": "比特币从24小时低点47,676美元反弹至49,008美元，但市场仍处于极度恐惧状态。美联储偏好的通胀指标升至三年高位，加上Mt. Gox转移16.6亿美元比特币，对反弹构成压制。",
         "analysis": {
-          "keyEvents": "美国对古巴的军事打击触发了市场避险情绪，比特币与黄金一同承压并跌破48,000美元。雪上加霜的是，沉寂六个月的门头沟钱包转移了约16亿至16.6亿美元的比特币，几乎清空了剩余库存，加剧了市场对潜在抛压的担忧。此外，微策略（MicroStrategy）虽筹集了3亿美元资金但在本周期中未增持任何比特币。",
-          "macroLink": "美国核心通胀率加速至三年高位，而特朗普总统公开批评美联储并施压要求降息，导致货币政策不确定性加剧。加之中国创纪录的国债收益率引发对日本式停滞的担忧，全球市场普遍面临避险和去杠杆压力。",
-          "watchPoints": "在未来6至24小时内，需密切关注24小时低点47,676美元以及46,000美元心理支撑位的防守情况。同时应追踪门头沟转移的代币是否流入交易所变现，并关注SEC关于将代币化资产纳入经纪账户提案的后续进展。"
+          "keyEvents": "比特币在跌破48,000美元后反弹1.32%，目前报49,008美元。Mt. Gox钱包近期转移了价值16.6亿美元的比特币，使其储备几乎清空，引发了市场对潜在抛压的担忧。",
+          "macroLink": "美联储偏好的核心通胀指标创下三年新高，削弱了降息预期。加上日本央行加息至31年新高以及中国长期国债收益率走低，宏观流动性环境对风险资产持续施压。",
+          "watchPoints": "未来6至24小时内，需重点关注24小时高点49,300美元的阻力强度。若再次下探，需密切监控47,676美元支撑位是否有效。"
         },
         "highlights": [
-          "美国对古巴军事打击引发地缘政治避险，比特币失守48,000美元",
-          "门头沟钱包转移16.6亿美元比特币，结束六个月沉寂状态",
-          "恐慌与贪婪指数跌至13（极度恐慌），核心通胀率触及三年新高"
+          "比特币报49,008美元，恐慌与贪婪指数为12（极度恐慌）",
+          "Mt. Gox转移16.6亿美元比特币，钱包几乎清空",
+          "美国核心通胀率创三年新高，加剧美联储政策不确定性"
         ],
-        "outlook": "地缘政治冲击与潜在的供给端抛压在短期内主导了市场的下行趋势。尽管宏观通胀黏性与美联储博弈仍带来扰动，但合规层面的代币化资产提案展现了长期的制度化趋势，短期内需重点观察4.7万美元附近的承接力度。"
+        "outlook": "在宏观通胀压力抬头及破产交易所潜在抛盘的双重影响下，加密市场短期内仍面临一定的下行风险。"
       }
     }
   }
