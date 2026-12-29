@@ -1,0 +1,84 @@
+name: Visual & Layout QA
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**/*.html'
+      - 'scripts/**'
+      - 'src/**'
+      - 'sitemap.xml'
+      - '.github/workflows/qa-visual.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'QA target environment (local static server vs live production)'
+        required: true
+        type: choice
+        options:
+          - local
+          - live
+        default: 'local'
+      strict:
+        description: 'Fail workflow if any FAIL issue is detected'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-visual-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PLAYWRIGHT_VERSION: '1.52.0'
+
+jobs:
+  qa-visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cache Playwright Chromium binaries
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+
+      - name: Install Playwright & Chromium in /tmp/pw-runner
+        run: |
+          mkdir -p /tmp/pw-runner
+          npm --prefix /tmp/pw-runner install --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
+            /tmp/pw-runner/node_modules/.bin/playwright install --with-deps chromium
+          else
+            /tmp/pw-runner/node_modules/.bin/playwright install-deps chromium
+          fi
+
+      - name: Run Playwright Visual & Layout QA
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw-runner/node_modules/playwright/index.mjs
+          QA_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'local' }}
+          QA_BASE_URL: https://satspulse.net
+          QA_STRICT: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.strict) || 'true' }}
+        run: node scripts/qa_playwright.mjs
+
+      - name: Upload QA report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report-and-screenshots
+          path: qa-artifacts/
+          retention-days: 7
+          if-no-files-found: warn
