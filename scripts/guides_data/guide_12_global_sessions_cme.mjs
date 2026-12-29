@@ -9,6 +9,7 @@ export const guide12GlobalSessionsCme = {
   updatedAt: '2026-12-29',
   readMinutes: 8,
   heroImage: '/assets/guides/guide-12-global-sessions-cme.webp',
+  simulator: { id: 'sim-sessions-cme', afterSectionIndex: 1 },
   relatedTool: { href: '/kimchi-premium/' },
   i18n: {
     ko: {

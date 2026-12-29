@@ -47,7 +47,7 @@ export const guide09SpotBitcoinEtf = {
             items: [
               { label: '강세장 피크 일일 ETF 순유입 (예: $9억~$11억)', value: '~9,000 ~ 11,000 BTC', badge: '채굴량의 20배+', pct: 100, colorClass: 'sem-btc' },
               { label: '활발한 확장기 일평균 순유입 (예: $3억~$4.5억)', value: '~3,000 ~ 4,500 BTC', badge: '채굴량의 7~10배', pct: 45, colorClass: 'sem-equities' },
-              { label: '완만한 순유입일 (예: $1억~$1.5억)', value: '~1,000 ~ 1,500 BTC', badge: '채굴량의 2~3배', pct: 18, colorClass: 'sem-gold' },
+              { label: '완만한 순유입일 (예: $1억~$1.5억)', value: '~1,000 ~ 1,500 BTC', badge: '채굴량의 2~3배', pct: 18, colorClass: 'sem-emerald' },
               { label: '비트코인 4차 반감기 일일 신규 채굴량', value: '450 BTC / 일 (고정)', badge: '기준선 1.0배', pct: 6, colorClass: 'sem-silver' },
             ],
             caption: '※ 1 BTC = $100,000 가정 시의 직관적 배수 비교이며, 순유출(음수) 발생일에는 반대로 단기 매도 압력으로 작용합니다.',
@@ -176,7 +176,7 @@ export const guide09SpotBitcoinEtf = {
             items: [
               { label: 'Peak Bull Inflow Day ($900M–$1.1B)', value: '~9,000 – 11,000 BTC', badge: '20x+ Mining', pct: 100, colorClass: 'sem-btc' },
               { label: 'Active Expansion Avg ($300M–$450M)', value: '~3,000 – 4,500 BTC', badge: '7x–10x Mining', pct: 45, colorClass: 'sem-equities' },
-              { label: 'Moderate Inflow Day ($100M–$150M)', value: '~1,000 – 1,500 BTC', badge: '2x–3x Mining', pct: 18, colorClass: 'sem-gold' },
+              { label: 'Moderate Inflow Day ($100M–$150M)', value: '~1,000 – 1,500 BTC', badge: '2x–3x Mining', pct: 18, colorClass: 'sem-emerald' },
               { label: 'Daily New Bitcoin Mining Supply', value: '450 BTC / day (Fixed)', badge: '1.0x Baseline', pct: 6, colorClass: 'sem-silver' },
             ],
             caption: 'Conversely, net outflow days introduce temporary spot selling pressure as shares are redeemed.',
@@ -301,7 +301,7 @@ export const guide09SpotBitcoinEtf = {
             items: [
               { label: '強気相場ピーク純流入 ($9億〜$11億)', value: '~9,000 ~ 11,000 BTC', badge: '採掘の20倍+', pct: 100, colorClass: 'sem-btc' },
               { label: '活発な拡大期平均 ($3億〜$4.5億)', value: '~3,000 ~ 4,500 BTC', badge: '採掘の7〜10倍', pct: 45, colorClass: 'sem-equities' },
-              { label: '緩やかな純流入 ($1億〜$1.5億)', value: '~1,000 ~ 1,500 BTC', badge: '採掘の2〜3倍', pct: 18, colorClass: 'sem-gold' },
+              { label: '緩やかな純流入 ($1億〜$1.5億)', value: '~1,000 ~ 1,500 BTC', badge: '採掘の2〜3倍', pct: 18, colorClass: 'sem-emerald' },
               { label: '第4次半減期 日次新規採掘量', value: '450 BTC / 日 (固定)', badge: '基準 1.0倍', pct: 6, colorClass: 'sem-silver' },
             ],
             caption: '※純流出（マイナス）日には逆に現物売り圧力として作用します。',
@@ -425,7 +425,7 @@ export const guide09SpotBitcoinEtf = {
             items: [
               { label: '牛市峰值单日净流入 ($9亿–$11亿)', value: '~9,000 – 11,000 BTC', badge: '日产 20 倍+', pct: 100, colorClass: 'sem-btc' },
               { label: '活跃扩张期日均净流入 ($3亿–$4.5亿)', value: '~3,000 – 4,500 BTC', badge: '日产 7–10 倍', pct: 45, colorClass: 'sem-equities' },
-              { label: '温和净流入日 ($1亿–$1.5亿)', value: '~1,000 – 1,500 BTC', badge: '日产 2–3 倍', pct: 18, colorClass: 'sem-gold' },
+              { label: '温和净流入日 ($1亿–$1.5亿)', value: '~1,000 – 1,500 BTC', badge: '日产 2–3 倍', pct: 18, colorClass: 'sem-emerald' },
               { label: '第 4 次减半后日均新增产出', value: '450 BTC / 日 (固定)', badge: '基准 1.0 倍', pct: 6, colorClass: 'sem-silver' },
             ],
             caption: '※ 反之，出现净流出日则会转化为阶段性现货抛压。',

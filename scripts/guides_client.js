@@ -56,14 +56,20 @@
         const dotY = (112 - 88 * Math.sin(theta)).toFixed(1);
         const tipX = (120 + 66 * Math.cos(theta)).toFixed(1);
         const tipY = (112 - 66 * Math.sin(theta)).toFixed(1);
-        const gradId = 'gd-gauge-grad-' + Math.round(val);
+        const gradId = 'gd-gauge-grad-' + Math.round(val) + '-' + ((diagram.zones && diagram.zones.length) || 4);
+        const toneHex = { red: '#EF4444', orange: '#F97316', amber: '#EAB308', blue: '#3B82F6', green: '#22C55E', emerald: '#10B981' };
+        const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
+        const stopColors = zones.length >= 2
+          ? zones.map((z) => toneHex[z.tone] || '#F97316')
+          : ['#EF4444', '#F97316', '#EAB308', '#10B981'];
+        const stopsHtml = stopColors.map((hex, i) => {
+          const pct = Math.round((i / Math.max(1, stopColors.length - 1)) * 100);
+          return '<stop offset="' + pct + '%" stop-color="' + hex + '"/>';
+        }).join('');
         const svgHtml = '<div class="gd-gauge-wrap">'
           + '<svg class="gd-gauge-svg" viewBox="0 0 240 130" role="img" aria-label="' + gdEsc((diagram.title || '') + ': ' + val) + '">'
           + '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="0%">'
-          + '<stop offset="0%" stop-color="#E11D48"/>'
-          + '<stop offset="35%" stop-color="#F7931A"/>'
-          + '<stop offset="68%" stop-color="#0284C7"/>'
-          + '<stop offset="100%" stop-color="#059669"/>'
+          + stopsHtml
           + '</linearGradient></defs>'
           + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>'
           + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="url(#' + gradId + ')" stroke-width="14" stroke-linecap="round" opacity="0.92"/>'
@@ -74,8 +80,8 @@
           + '<div class="gd-gauge-readout"><span class="gd-gauge-val">' + gdEsc(String(val)) + '</span>'
           + (diagram.valueLabel ? '<span class="gd-gauge-label">' + gdEsc(diagram.valueLabel) + '</span>' : '')
           + '</div></div>';
-        const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
-        const zonesHtml = '<div class="gd-gauge-zones">' + zones.map((z) => {
+        const zonesCls = zones.length === 5 ? 'gd-gauge-zones is-count-5' : 'gd-gauge-zones';
+        const zonesHtml = '<div class="' + zonesCls + '">' + zones.map((z) => {
           const tone = z.tone ? 'is-' + z.tone : 'is-orange';
           return '<div class="gd-zone-card ' + gdEsc(tone) + '">'
             + '<div class="gd-zone-head"><span>' + gdEsc(z.title) + '</span><span class="gd-zone-range">' + gdEsc(z.range) + '</span></div>'
@@ -288,10 +294,27 @@
               : '';
             let tHtml = '';
             if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
+              const cols = sec.table.headers.length;
+              const maxLen = cols <= 4 ? 14 : (cols === 5 ? 12 : 9);
+              const nowrapCols = sec.table.headers.map((_, ci) => {
+                if (ci >= cols - 1) return false;
+                return sec.table.rows.every((r) => {
+                  const s = String(r[ci] == null ? '' : r[ci]);
+                  return s.indexOf('\n') === -1 && s.length <= maxLen;
+                });
+              });
               tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
-                + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
+                + sec.table.headers.map((h, ci) => {
+                  const hs = String(h == null ? '' : h);
+                  const cls = hs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] && hs.length <= maxLen ? ' class="is-nowrap"' : '');
+                  return '<th' + cls + '>' + gdEsc(hs) + '</th>';
+                }).join('')
                 + '</tr></thead><tbody>'
-                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td' + (String(c).indexOf('\n') !== -1 ? ' class="is-preline"' : '') + '>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
+                + sec.table.rows.map((r) => '<tr>' + r.map((c, ci) => {
+                  const cs = String(c == null ? '' : c);
+                  const cls = cs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] ? ' class="is-nowrap"' : '');
+                  return '<td' + cls + '>' + gdEsc(cs) + '</td>';
+                }).join('') + '</tr>').join('')
                 + '</tbody></table></div>'
                 + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
             }

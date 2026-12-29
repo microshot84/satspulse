@@ -67,6 +67,31 @@ const SIM_SSR_META = {
     title: '온체인 MVRV · NUPL · 거래소 유출입 시뮬레이터',
     sub: '현물 시세와 실현 가격(Realized Price), 30일 거래소 순유출입 및 ETF 수탁 지갑 보정을 결합해 밸류에이션 국면을 판독합니다.',
   },
+  'sim-self-custody': {
+    badge: '공식 시뮬레이터',
+    title: '셀프 커스터디 보안 진단 & 권장 분산 비중 시뮬레이터',
+    sub: '보유 평가액·거래 빈도·보안 위생 4항목을 기반으로 보안 준비도 점수와 거래소·핫월렛·콜드월렛 100% 권장 분산 비중을 산출합니다.',
+  },
+  'sim-sessions-cme': {
+    badge: '공식 시뮬레이터',
+    title: '24시간 글로벌 세션 탐색기 & CME 주말 갭 계산기',
+    sub: 'KST·UTC·EST 실시간 활성 세션 유동성과 금요일 CME 종가 대비 월요일 시가 갭 크기·등급을 즉시 계산합니다.',
+  },
+  'sim-mempool-utxo': {
+    badge: '공식 시뮬레이터',
+    title: '온체인 수수료(sat/vB)·UTXO 통합 절감 시뮬레이터',
+    sub: '주소 형식·UTXO 개수·수수료율에 따른 트랜잭션 크기(vB)와 100 sat/vB 급등기 직송금 대비 5 sat/vB 사전 통합 절감액을 계산합니다.',
+  },
+  'sim-macro-liquidity': {
+    badge: '공식 시뮬레이터',
+    title: '실질 금리·글로벌 M2·DXY 거시 유동성 국면 시뮬레이터',
+    sub: '미 국채 10년물·기대 인플레이션(BEI)·글로벌 M2 YoY·DXY를 결합해 실질 금리와 8~12주 시차 거시 유동성 스코어를 진단합니다.',
+  },
+  'sim-mdd-rebalancing': {
+    badge: '공식 시뮬레이터',
+    title: '손실 비대칭성·레버리지 청산 & 포트폴리오 리밸런싱 시뮬레이터',
+    sub: '하락폭·레버리지 배수에 따른 청산 위험과 원금 회복 필요 수익률, 목표 BTC 비중별 포트폴리오 MDD 방어 효과를 시뮬레이션합니다.',
+  },
 };
 
 export const GUIDE_UI_DICT = {
@@ -242,16 +267,22 @@ export function renderDiagramHtml(diagram, esc = defaultEsc) {
     const dotY = (112 - 88 * Math.sin(theta)).toFixed(1);
     const tipX = (120 + 66 * Math.cos(theta)).toFixed(1);
     const tipY = (112 - 66 * Math.sin(theta)).toFixed(1);
-    const gradId = `gd-gauge-grad-${Math.round(val)}`;
+    const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
+    const gradId = `gd-gauge-grad-${Math.round(val)}-${zones.length || 4}`;
+    const toneHex = { red: '#EF4444', orange: '#F97316', amber: '#EAB308', blue: '#3B82F6', green: '#22C55E', emerald: '#10B981' };
+    const stopColors = zones.length >= 2
+      ? zones.map((z) => toneHex[z.tone] || '#F97316')
+      : ['#EF4444', '#F97316', '#EAB308', '#10B981'];
+    const stopsHtml = stopColors.map((hex, i) => {
+      const pct = Math.round((i / Math.max(1, stopColors.length - 1)) * 100);
+      return `<stop offset="${pct}%" stop-color="${hex}"/>`;
+    }).join('');
     const svgHtml = `
       <div class="gd-gauge-wrap">
         <svg class="gd-gauge-svg" viewBox="0 0 240 130" role="img" aria-label="${esc(`${diagram.title || ''}: ${val}`)}">
           <defs>
             <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#E11D48"/>
-              <stop offset="35%" stop-color="#F7931A"/>
-              <stop offset="68%" stop-color="#0284C7"/>
-              <stop offset="100%" stop-color="#059669"/>
+              ${stopsHtml}
             </linearGradient>
           </defs>
           <path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>
@@ -265,8 +296,8 @@ export function renderDiagramHtml(diagram, esc = defaultEsc) {
           ${diagram.valueLabel ? `<span class="gd-gauge-label">${esc(diagram.valueLabel)}</span>` : ''}
         </div>
       </div>`;
-    const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
-    const zonesHtml = `<div class="gd-gauge-zones">${zones.map((z) => {
+    const zonesCls = zones.length === 5 ? 'gd-gauge-zones is-count-5' : 'gd-gauge-zones';
+    const zonesHtml = `<div class="${zonesCls}">${zones.map((z) => {
       const tone = z.tone ? `is-${z.tone}` : 'is-orange';
       return `<div class="gd-zone-card ${esc(tone)}"><div class="gd-zone-head"><span>${esc(z.title)}</span><span class="gd-zone-range">${esc(z.range)}</span></div><p class="gd-zone-desc">${esc(z.desc)}</p></div>`;
     }).join('')}</div>`;
@@ -539,9 +570,29 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
     const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
       ? `<ul class="gd-bullets">${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
       : '';
-    const tHtml = sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)
-      ? `<div class="gd-table-wrap"><table class="gd-table"><thead><tr>${sec.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td${String(c).includes('\n') ? ' class="is-preline"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${sec.table.note ? `<p class="gd-table-note">${esc(sec.table.note)}</p>` : ''}`
-      : '';
+    let tHtml = '';
+    if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
+      const cols = sec.table.headers.length;
+      const maxLen = cols <= 4 ? 14 : (cols === 5 ? 12 : 9);
+      const nowrapCols = sec.table.headers.map((_, ci) => {
+        if (ci >= cols - 1) return false;
+        return sec.table.rows.every((r) => {
+          const s = String(r[ci] == null ? '' : r[ci]);
+          return !s.includes('\n') && s.length <= maxLen;
+        });
+      });
+      const thHtml = sec.table.headers.map((h, ci) => {
+        const hs = String(h == null ? '' : h);
+        const cls = hs.includes('\n') ? ' class="is-preline"' : (nowrapCols[ci] && hs.length <= maxLen ? ' class="is-nowrap"' : '');
+        return `<th${cls}>${esc(hs)}</th>`;
+      }).join('');
+      const tbHtml = sec.table.rows.map((r) => `<tr>${r.map((c, ci) => {
+        const cs = String(c == null ? '' : c);
+        const cls = cs.includes('\n') ? ' class="is-preline"' : (nowrapCols[ci] ? ' class="is-nowrap"' : '');
+        return `<td${cls}>${esc(cs)}</td>`;
+      }).join('')}</tr>`).join('');
+      tHtml = `<div class="gd-table-wrap"><table class="gd-table"><thead><tr>${thHtml}</tr></thead><tbody>${tbHtml}</tbody></table></div>${sec.table.note ? `<p class="gd-table-note">${esc(sec.table.note)}</p>` : ''}`;
+    }
     const dHtml = sec.diagram ? renderDiagramHtml(sec.diagram, esc) : '';
     const cHtml = sec.callout
       ? `<div class="gd-callout${sec.callout.tone === 'warn' ? ' is-warn' : (sec.callout.tone === 'tip' ? ' is-tip' : '')}">

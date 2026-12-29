@@ -29,7 +29,7 @@ export const guide07UpbitVsBinance = {
       formula: {
         label: '국내 투자자 실질 매수 단가 공식',
         expr: '실질 매수 단가(KRW) = 글로벌 BTC(USD) × USD/KRW 환율 × (1 + 김치프리미엄 + 거래 수수료 + 슬리피지)',
-        note: '예시: $95,000 × 1,420원 × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,478,450원 (단순 환산가 대비 약 +2.65% 비용 반영)',
+        note: '예시: $95,000 × 1,420원 × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,474,850원 (단순 환산가 대비 약 +2.65% 비용 반영)',
       },
       sections: [
         {
@@ -66,7 +66,7 @@ export const guide07UpbitVsBinance = {
             items: [
               { label: '글로벌 USDT 현물·선물 허브 (바이낸스 등)', value: '가격 발견 주도 · 최상위 호가 깊이', badge: '글로벌 기준축', pct: 100, colorClass: 'sem-btc' },
               { label: '미국 USD 현물·ETF 수탁 허브 (코인베이스 등)', value: '기관 수급·현물 ETF 결제 기준', badge: '기관 기준축', pct: 68, colorClass: 'sem-equities' },
-              { label: '한국 KRW 현물 마켓 (업비트 등)', value: '글로벌 현물 ~3~10% · 아시아 리테일 핵심', badge: '로컬 수급축', pct: 28, colorClass: 'sem-gold' },
+              { label: '한국 KRW 현물 마켓 (업비트 등)', value: '글로벌 현물 ~3~10% · 아시아 리테일 핵심', badge: '로컬 수급축', pct: 28, colorClass: 'sem-emerald' },
               { label: '기타 지역 법정화폐 마켓 (JPY·EUR 등)', value: '지역별 현물 유동성 분산', badge: '보조 유동성', pct: 18, colorClass: 'sem-silver' },
             ],
             caption: '※ 시장 국면(미국 장 시간 vs 아시아 장 시간, 알트장 여부)에 따라 거래소별 거래량 점유율은 유동적으로 변동합니다.',
@@ -164,7 +164,7 @@ export const guide07UpbitVsBinance = {
       formula: {
         label: 'Effective KRW Acquisition Cost Formula',
         expr: 'Effective KRW Price = Global BTC (USD) × USD/KRW × (1 + Kimchi Premium + Trading Fee + Slippage)',
-        note: 'Example: $95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ ₩138,478,450 (+2.65% over raw parity)',
+        note: 'Example: $95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ ₩138,474,850 (+2.65% over raw parity)',
       },
       sections: [
         {
@@ -201,7 +201,7 @@ export const guide07UpbitVsBinance = {
             items: [
               { label: 'Global USDT Spot & Perp Hub (Binance, etc.)', value: 'Primary 24/7 Price Discovery', badge: 'Global Core', pct: 100, colorClass: 'sem-btc' },
               { label: 'US USD Spot & ETF Hub (Coinbase, etc.)', value: 'Institutional & ETF Benchmark', badge: 'Institutional Core', pct: 68, colorClass: 'sem-equities' },
-              { label: 'Korean KRW Spot Market (Upbit, etc.)', value: '~3%–10% Global Spot · Asia Retail Hub', badge: 'Local Flow', pct: 28, colorClass: 'sem-gold' },
+              { label: 'Korean KRW Spot Market (Upbit, etc.)', value: '~3%–10% Global Spot · Asia Retail Hub', badge: 'Local Flow', pct: 28, colorClass: 'sem-emerald' },
               { label: 'Other Regional Fiat Markets (JPY, EUR)', value: 'Distributed Regional Liquidity', badge: 'Secondary', pct: 18, colorClass: 'sem-silver' },
             ],
             caption: 'Volume shares fluctuate dynamically between US trading hours, Asian hours, and high-volatility events.',
@@ -297,7 +297,7 @@ export const guide07UpbitVsBinance = {
       formula: {
         label: '実質取得単価の計算式',
         expr: '実質取得単価(KRW) = グローバルBTC(USD) × USD/KRW為替 × (1 + キムチプレミアム + 手数料 + スリッページ)',
-        note: '例: $95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,478,450 KRW（単純換算比 +2.65%）',
+        note: '例: $95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,474,850 KRW（単純換算比 +2.65%）',
       },
       sections: [
         {
@@ -334,7 +334,7 @@ export const guide07UpbitVsBinance = {
             items: [
               { label: 'グローバルUSDT現物・先物ハブ (Binance等)', value: '24時間価格発見を主導・最厚オーダーブック', badge: '世界基準軸', pct: 100, colorClass: 'sem-btc' },
               { label: '米国USD現物・ETFハブ (Coinbase等)', value: '機関需給・現物ETF決済ベンチマーク', badge: '機関基準軸', pct: 68, colorClass: 'sem-equities' },
-              { label: '韓国KRW現物市場 (Upbit等)', value: '世界現物の約3〜10%・アジア個人の中核', badge: 'ローカル需給', pct: 28, colorClass: 'sem-gold' },
+              { label: '韓国KRW現物市場 (Upbit等)', value: '世界現物の約3〜10%・アジア個人の中核', badge: 'ローカル需給', pct: 28, colorClass: 'sem-emerald' },
               { label: 'その他地域法定通貨 (JPY・EUR等)', value: '地域別現物流動性に分散', badge: '補助流動性', pct: 18, colorClass: 'sem-silver' },
             ],
             caption: '※米国時間帯・アジア時間帯・相場局面によって各市場のシェアは変動します。',
@@ -429,7 +429,7 @@ export const guide07UpbitVsBinance = {
       formula: {
         label: '实际买入单价核心公式',
         expr: '实际买入单价(KRW) = 全球 BTC(USD) × USD/KRW 汇率 × (1 + 泡菜溢价 + 交易手续费 + 滑点)',
-        note: '示例：$95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,478,450 KRW（较基准折算高约 +2.65%）',
+        note: '示例：$95,000 × 1,420 KRW × (1 + 0.025 + 0.0005 + 0.0010) ≈ 138,474,850 KRW（较基准折算高约 +2.65%）',
       },
       sections: [
         {
@@ -466,7 +466,7 @@ export const guide07UpbitVsBinance = {
             items: [
               { label: '全球 USDT 现货与合约枢纽 (Binance 等)', value: '主导 24 小时价格发现 · 最深盘口', badge: '全球核心', pct: 100, colorClass: 'sem-btc' },
               { label: '美国 USD 现货与 ETF 枢纽 (Coinbase 等)', value: '机构资金与现货 ETF 结算基准', badge: '机构核心', pct: 68, colorClass: 'sem-equities' },
-              { label: '韩国 KRW 现货市场 (Upbit 等)', value: '约占全球现货 3%–10% · 亚洲散户核心', badge: '本土供需', pct: 28, colorClass: 'sem-gold' },
+              { label: '韩国 KRW 现货市场 (Upbit 等)', value: '约占全球现货 3%–10% · 亚洲散户核心', badge: '本土供需', pct: 28, colorClass: 'sem-emerald' },
               { label: '其他区域法币市场 (JPY / EUR 等)', value: '区域现货流动性分散', badge: '辅助流动性', pct: 18, colorClass: 'sem-silver' },
             ],
             caption: '※ 不同交易时段（美盘/亚盘）与市场行情下，各市场成交量占比动态变化。',

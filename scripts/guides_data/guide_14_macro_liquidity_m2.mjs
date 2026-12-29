@@ -9,6 +9,7 @@ export const guide14MacroLiquidityM2 = {
   updatedAt: '2026-12-29',
   readMinutes: 9,
   heroImage: '/assets/guides/guide-14-macro-liquidity-m2.webp',
+  simulator: { id: 'sim-macro-liquidity', afterSectionIndex: 1 },
   relatedTool: { href: '/tools/marketcap/' },
   i18n: {
     ko: {
@@ -46,7 +47,7 @@ export const guide14MacroLiquidityM2 = {
             cols: 4,
             steps: [
               { badge: '1단계 · 정책', title: '연준 금리·QT/QE', value: '유동성 밸브', desc: 'FOMC 기준금리 경로, 대차대조표 축소(QT) 중단 및 주요국 중앙은행 완화 기조가 유동성의 출발점입니다.' },
-              { badge: '2단계 · 통화량', title: '글로벌 M2 확장', value: 'Fed+ECB+BOJ+PBOC', desc: '미국·유로존·일본·중국 4대 중앙은행 통화량(달러 환산 M2)이 바닥을 찍고 상승 추세로 전환합니다.' },
+              { badge: '2단계 · 통화량', title: '글로벌 M2 확장', value: 'Fed · ECB · BOJ · PBOC', desc: '미국·유로존·일본·중국 4대 중앙은행 통화량(달러 환산 M2)이 바닥을 찍고 상승 추세로 전환합니다.' },
               { badge: '3단계 · 가격 변수', title: 'DXY·실질금리 안정', value: '기회비용 하락', desc: '달러 강세(DXY)가 진정되고 10년물 실질 금리가 하락하면서 글로벌 금융 여건(FCI)이 완화됩니다.' },
               { badge: '4단계 · 자산 반영', title: '비트코인 시차 반응', value: '약 8~12주 시차', desc: '공급 비탄력적인 비트코인이 현물 ETF와 글로벌 위험선호 자금을 흡수하며 가장 높은 탄력으로 반응합니다.' },
             ],
@@ -176,7 +177,7 @@ export const guide14MacroLiquidityM2 = {
             cols: 4,
             steps: [
               { badge: 'Stage 1 · Policy', title: 'Fed Rates & QT/QE', value: 'Liquidity Valve', desc: 'FOMC rate trajectory, QT tapering, and global central bank easing initiate the liquidity cycle.' },
-              { badge: 'Stage 2 · Money', title: 'Global M2 Expansion', value: 'Fed+ECB+BOJ+PBOC', desc: 'USD-denominated aggregate M2 across major economies bottoms and resumes expanding.' },
+              { badge: 'Stage 2 · Money', title: 'Global M2 Expansion', value: 'Fed · ECB · BOJ · PBOC', desc: 'USD-denominated aggregate M2 across major economies bottoms and resumes expanding.' },
               { badge: 'Stage 3 · Pricing', title: 'DXY & Real Yields Ease', value: 'Lower Hurdle', desc: 'Dollar strength cools and 10Y real yields decline, loosening global financial conditions.' },
               { badge: 'Stage 4 · Impact', title: 'Bitcoin Lagged Move', value: '~8–12 Week Lag', desc: 'Inelastic BTC supply absorbs institutional ETF and risk-on inflows with the highest elasticity.' },
             ],

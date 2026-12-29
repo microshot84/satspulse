@@ -416,10 +416,14 @@
     min-width: 0;
     table-layout: auto;
     border-collapse: collapse;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 13.5px;
   }
   .gd-table th, .gd-table td {
     padding: 11px 12px;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 13.5px;
     line-height: 1.5;
     text-align: left;
@@ -429,7 +433,12 @@
     overflow-wrap: anywhere;
     white-space: normal;
   }
-  .gd-table td.is-preline { white-space: pre-line; }
+  .gd-table th.is-preline, .gd-table td.is-preline { white-space: pre-line; }
+  .gd-table th.is-nowrap, .gd-table td.is-nowrap {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
   .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table th {
     font-size: 12.5px;
@@ -468,7 +477,7 @@
     font-weight: 700;
     color: var(--text);
   }
-  .gd-sim-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
+  .gd-sim-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
   .gd-sim-range {
     width: 100%;
     height: 28px;
@@ -484,7 +493,8 @@
     border: 1px solid var(--border);
     background: var(--bg-card);
     color: var(--text);
-    font-family: var(--font-mono);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 14px;
     font-weight: 700;
   }
@@ -499,6 +509,8 @@
     border: 1px solid var(--border);
     background: var(--bg-card);
     color: var(--text-muted);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
@@ -506,6 +518,71 @@
   }
   .gd-sim-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
   .gd-sim-chip.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .gd-sim-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .gd-sim-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .gd-sim-check:hover { border-color: var(--btc-border); }
+  .gd-sim-check.active { border-color: #10B981; background: rgba(16, 185, 129, 0.12); color: var(--text); }
+  .gd-sim-check-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .gd-sim-check.active .gd-sim-check-box { background: #10B981; border-color: #10B981; color: #FFFFFF; }
+  .gd-sim-divider {
+    margin: 18px 0 14px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+  }
+  .gd-sim-part-title {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .gd-sim-timeline-wrap { position: relative; margin-top: 6px; }
+  .gd-sim-timeline-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .gd-sim-timeline-pin {
+    position: absolute;
+    top: -3px;
+    width: 4px;
+    height: 28px;
+    border-radius: 2px;
+    background: var(--text);
+    box-shadow: 0 0 0 2px var(--bg-card);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
   .gd-sim-output { display: flex; flex-direction: column; gap: 14px; }
   .gd-sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .gd-sim-kpis.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -526,7 +603,8 @@
   .gd-sim-kpi strong {
     display: block;
     margin-top: 4px;
-    font-family: var(--font-mono);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
     font-size: 14.5px;
     font-weight: 800;
     line-height: 1.35;
@@ -534,6 +612,8 @@
     overflow-wrap: anywhere;
   }
   .gd-sim-kpi strong.is-accent { color: var(--btc-deep); }
+  .gd-sim-kpi strong.is-danger { color: #EF4444; }
+  .gd-sim-kpi strong.is-safe { color: #10B981; }
   .gd-sim-subbox {
     padding: 14px 16px;
     border-radius: var(--radius-md);
@@ -572,21 +652,28 @@
   .gd-diagram-sub { margin: 0; font-size: 12.5px; color: var(--text-muted); }
   .gd-diagram-caption { margin: 12px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 
-  /* SatsPulse semantic asset colors */
-  .sem-btc { background: linear-gradient(90deg, #F7931A, #FBBF24); }
-  .sem-gold { background: linear-gradient(90deg, #D97706, #FACC15); }
-  .sem-silver { background: linear-gradient(90deg, #94A3B8, #E2E8F0); box-shadow: inset 0 0 0 1px rgba(100, 116, 139, 0.45); }
-  .sem-copper { background: linear-gradient(90deg, #B45309, #EA580C); }
-  .sem-stock { background: linear-gradient(90deg, #059669, #34D399); }
-  .sem-equities { background: linear-gradient(90deg, #2563EB, #60A5FA); }
-  .sem-bonds { background: linear-gradient(90deg, #7C3AED, #A78BFA); }
+  /* SatsPulse semantic color palette (distinct high-contrast hues) */
+  .sem-red { background: linear-gradient(90deg, #DC2626, #EF4444); }
+  .sem-rose { background: linear-gradient(90deg, #E11D48, #F43F5E); }
+  .sem-orange { background: linear-gradient(90deg, #EA580C, #F97316); }
+  .sem-btc { background: linear-gradient(90deg, #EA580C, #F7931A); }
+  .sem-amber { background: linear-gradient(90deg, #D97706, #F59E0B); }
+  .sem-gold { background: linear-gradient(90deg, #CA8A04, #EAB308); }
+  .sem-green { background: linear-gradient(90deg, #16A34A, #22C55E); }
+  .sem-emerald, .sem-stock { background: linear-gradient(90deg, #059669, #10B981); }
+  .sem-cyan { background: linear-gradient(90deg, #0891B2, #06B6D4); }
+  .sem-blue, .sem-equities { background: linear-gradient(90deg, #2563EB, #3B82F6); }
+  .sem-purple, .sem-bonds { background: linear-gradient(90deg, #7C3AED, #8B5CF6); }
+  .sem-slate { background: linear-gradient(90deg, #475569, #64748B); }
+  .sem-silver { background: linear-gradient(90deg, #94A3B8, #CBD5E1); box-shadow: inset 0 0 0 1px rgba(100, 116, 139, 0.45); }
+  .sem-copper { background: linear-gradient(90deg, #9A3412, #C2410C); }
 
   /* Diagram 1: semantic-bars */
   .gd-bars { display: flex; flex-direction: column; gap: 11px; }
   .gd-bar-row { display: flex; flex-direction: column; gap: 5px; }
   .gd-bar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--text); }
-  .gd-bar-meta { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
-  .gd-bar-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+  .gd-bar-meta { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--text-muted); }
+  .gd-bar-badge { padding: 2px 8px; border-radius: 999px; font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
   .gd-bar-track { height: 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); overflow: hidden; }
   .gd-bar-fill { height: 100%; border-radius: 999px; min-width: 4px; transition: width 0.25s ease; }
 
@@ -601,25 +688,28 @@
   .gd-legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text); }
   .gd-legend-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
   .gd-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
-  .gd-legend-val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+  .gd-legend-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
 
   /* Diagram 3: gauge-zones (title strictly outside SVG) */
   .gd-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
   .gd-gauge-svg { width: 100%; max-width: 300px; height: auto; display: block; overflow: visible; }
   .gd-gauge-readout { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .gd-gauge-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--text); }
+  .gd-gauge-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 800; color: var(--text); }
   .gd-gauge-label { font-size: 13px; font-weight: 700; color: var(--btc-deep); }
   .gd-gauge-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gd-gauge-zones.is-count-5 .gd-zone-card:last-child { grid-column: 1 / -1; }
   .gd-zone-card {
     padding: 12px 14px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
     border-left: 3px solid var(--btc);
   }
-  .gd-zone-card.is-red { border-left-color: var(--red); }
-  .gd-zone-card.is-orange { border-left-color: var(--btc); }
-  .gd-zone-card.is-blue { border-left-color: var(--blue); }
-  .gd-zone-card.is-green { border-left-color: var(--green); }
+  .gd-zone-card.is-red { border-left-color: #EF4444; }
+  .gd-zone-card.is-orange { border-left-color: #F97316; }
+  .gd-zone-card.is-amber { border-left-color: #EAB308; }
+  .gd-zone-card.is-blue { border-left-color: #3B82F6; }
+  .gd-zone-card.is-green { border-left-color: #22C55E; }
+  .gd-zone-card.is-emerald { border-left-color: #10B981; }
   .gd-zone-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--text); }
-  .gd-zone-range { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .gd-zone-range { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
   .gd-zone-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
 
   /* Diagram 4: step-cards (3-4 column comparison/flow grid) */
@@ -632,10 +722,11 @@
   }
   .gd-step-badge {
     display: inline-flex; align-self: flex-start; padding: 2px 8px; border-radius: 999px;
+    font-family: inherit; font-variant-numeric: tabular-nums;
     font-size: 12px; font-weight: 800; background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border);
   }
   .gd-step-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); }
-  .gd-step-val { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--btc-deep); }
+  .gd-step-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 800; color: var(--btc-deep); white-space: normal; overflow-wrap: anywhere; }
   .gd-step-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
 
   /* Related tool CTA banner */
@@ -710,7 +801,7 @@
   .gd-hub-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .gd-hub-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px 18px; }
   .gd-hub-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .gd-hub-read { font-size: 12px; font-weight: 600; color: var(--text-muted); font-family: var(--font-mono); }
+  .gd-hub-read { font-size: 12px; font-weight: 600; color: var(--text-muted); font-family: inherit; font-variant-numeric: tabular-nums; }
   .gd-hub-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }
   .gd-hub-desc {
     margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted);
@@ -720,16 +811,17 @@
     padding-top: 10px; border-top: 1px solid var(--border-soft);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .gd-hub-date { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+  .gd-hub-date { font-size: 12px; color: var(--text-muted); font-family: inherit; font-variant-numeric: tabular-nums; }
   .gd-card-cta { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: var(--btc-deep); }
   .gd-empty { margin-top: 18px; padding: 28px 18px; text-align: center; font-size: 14px; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); }
 
   @media (max-width: 720px) {
     h1 { font-size: 22px; }
     .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2,
-    .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4 {
+    .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4, .gd-sim-checks {
       grid-template-columns: 1fr;
     }
+    .gd-gauge-zones.is-count-5 .gd-zone-card:last-child { grid-column: auto; }
     .gd-cta { flex-direction: column; align-items: flex-start; }
   }
 </style>
@@ -856,7 +948,7 @@
       </div></div><p class="gd-diagram-caption">※ 실제 수수료와 세금을 제외한 원리 설명용 예시이며, 하락 후 회복이 전제될 때 조화평균 효과가 실현됩니다.</p></div>
     </section><section class="card gd-section" id="dca-vs-lump-sum-regimes" style="scroll-margin-top:84px;">
       <h2>2. 시장 국면별 DCA vs 거치식(Lump-Sum) 성과 비교</h2>
-      <p>역사적 백테스트 데이터를 객관적으로 보면 “DCA가 언제나 거치식을 이긴다”는 말은 사실이 아닙니다. 이미 목돈을 보유한 상태에서 시장이 우상향 추세를 바로 시작한다면, 자본을 첫날 전액 투입해 시장 노출 기간(Time in the Market)을 극대화하는 거치식이 통계적으로 약 60~68%의 구간에서 더 높은 절대 수익을 기록합니다.</p><p>그럼에도 비트코인 시장에서 개인 투자자에게 DCA가 핵심 표준 전략으로 자리 잡은 이유는 두 가지입니다. 첫째, 대부분의 직장인·사업자는 한 번에 목돈을 넣는 대신 매월 발생하는 근로·사업 현금흐름을 투자합니다. 둘째, 비트코인은 사이클마다 50~75% 수준의 깊은 조정을 동반하므로 고점 거치식 진입 시 발생하는 극심한 최대 낙폭(MDD)을 견디지 못하고 저점에서 손절할 행동 리스크가 매우 크기 때문입니다.</p><div class="gd-table-wrap"><table class="gd-table"><thead><tr><th>시장 국면</th><th>DCA (정기 적립식)</th><th>Lump-Sum (거치식)</th><th>적합한 투자자 유형</th></tr></thead><tbody><tr><td>일방적 강세장 (우상향)</td><td>평균 단가가 점진 상승해 수익률은 거치식 대비 다소 낮음</td><td>초기 저점 전액 노출로 절대 수익률 최대화</td><td>이미 저평가 구간에서 목돈을 준비한 고위험 감내형</td></tr><tr><td>고점 진입 후 하락·반등장</td><td>하락 구간 대량 매집으로 본전 회복 시점이 훨씬 빠름</td><td>원점 회복 전까지 장기간 깊은 평가손실(-40~70%) 노출</td><td>변동성 스트레스를 줄이며 장기 보유하려는 대다수 개인</td></tr><tr><td>장기 횡보·박스권 장세</td><td>등락 반복 속 조화평균 효과로 완만한 단가 개선</td><td>진입 시점에 따라 수익률 정체(0% 부근 머무름)</td><td>방향성 예측 없이 꾸준한 사토시 적립 목표</td></tr><tr><td>지속 하락장 (미회복)</td><td>손실 폭은 거치식보다 완만하나 원금 손실은 동일하게 발생</td><td>초기 투입분 전체가 하락폭에 그대로 노출</td><td>반드시 여유 자금·장기 시계(4년+ 사이클) 전제 필요</td></tr></tbody></table></div><div class="gd-callout">
+      <p>역사적 백테스트 데이터를 객관적으로 보면 “DCA가 언제나 거치식을 이긴다”는 말은 사실이 아닙니다. 이미 목돈을 보유한 상태에서 시장이 우상향 추세를 바로 시작한다면, 자본을 첫날 전액 투입해 시장 노출 기간(Time in the Market)을 극대화하는 거치식이 통계적으로 약 60~68%의 구간에서 더 높은 절대 수익을 기록합니다.</p><p>그럼에도 비트코인 시장에서 개인 투자자에게 DCA가 핵심 표준 전략으로 자리 잡은 이유는 두 가지입니다. 첫째, 대부분의 직장인·사업자는 한 번에 목돈을 넣는 대신 매월 발생하는 근로·사업 현금흐름을 투자합니다. 둘째, 비트코인은 사이클마다 50~75% 수준의 깊은 조정을 동반하므로 고점 거치식 진입 시 발생하는 극심한 최대 낙폭(MDD)을 견디지 못하고 저점에서 손절할 행동 리스크가 매우 크기 때문입니다.</p><div class="gd-table-wrap"><table class="gd-table"><thead><tr><th class="is-nowrap">시장 국면</th><th>DCA (정기 적립식)</th><th>Lump-Sum (거치식)</th><th>적합한 투자자 유형</th></tr></thead><tbody><tr><td class="is-nowrap">일방적 강세장 (우상향)</td><td>평균 단가가 점진 상승해 수익률은 거치식 대비 다소 낮음</td><td>초기 저점 전액 노출로 절대 수익률 최대화</td><td>이미 저평가 구간에서 목돈을 준비한 고위험 감내형</td></tr><tr><td class="is-nowrap">고점 진입 후 하락·반등장</td><td>하락 구간 대량 매집으로 본전 회복 시점이 훨씬 빠름</td><td>원점 회복 전까지 장기간 깊은 평가손실(-40~70%) 노출</td><td>변동성 스트레스를 줄이며 장기 보유하려는 대다수 개인</td></tr><tr><td class="is-nowrap">장기 횡보·박스권 장세</td><td>등락 반복 속 조화평균 효과로 완만한 단가 개선</td><td>진입 시점에 따라 수익률 정체(0% 부근 머무름)</td><td>방향성 예측 없이 꾸준한 사토시 적립 목표</td></tr><tr><td class="is-nowrap">지속 하락장 (미회복)</td><td>손실 폭은 거치식보다 완만하나 원금 손실은 동일하게 발생</td><td>초기 투입분 전체가 하락폭에 그대로 노출</td><td>반드시 여유 자금·장기 시계(4년+ 사이클) 전제 필요</td></tr></tbody></table></div><div class="gd-callout">
           <div class="gd-callout-title">하이브리드 대안: 목돈 보유 시 분할 거치(Accelerated DCA)</div>
           <p>갑자기 목돈이 생겼다면 전액 일괄 매수나 3년 초장기 분할 대신, 3~6개월에 걸쳐 6~12회로 나누어 진입하는 ‘단기 분할 거치’가 상승 소외감과 고점 물림 리스크를 동시에 완화합니다.</p>
         </div>
@@ -1158,14 +1250,20 @@
         const dotY = (112 - 88 * Math.sin(theta)).toFixed(1);
         const tipX = (120 + 66 * Math.cos(theta)).toFixed(1);
         const tipY = (112 - 66 * Math.sin(theta)).toFixed(1);
-        const gradId = 'gd-gauge-grad-' + Math.round(val);
+        const gradId = 'gd-gauge-grad-' + Math.round(val) + '-' + ((diagram.zones && diagram.zones.length) || 4);
+        const toneHex = { red: '#EF4444', orange: '#F97316', amber: '#EAB308', blue: '#3B82F6', green: '#22C55E', emerald: '#10B981' };
+        const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
+        const stopColors = zones.length >= 2
+          ? zones.map((z) => toneHex[z.tone] || '#F97316')
+          : ['#EF4444', '#F97316', '#EAB308', '#10B981'];
+        const stopsHtml = stopColors.map((hex, i) => {
+          const pct = Math.round((i / Math.max(1, stopColors.length - 1)) * 100);
+          return '<stop offset="' + pct + '%" stop-color="' + hex + '"/>';
+        }).join('');
         const svgHtml = '<div class="gd-gauge-wrap">'
           + '<svg class="gd-gauge-svg" viewBox="0 0 240 130" role="img" aria-label="' + gdEsc((diagram.title || '') + ': ' + val) + '">'
           + '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="0%">'
-          + '<stop offset="0%" stop-color="#E11D48"/>'
-          + '<stop offset="35%" stop-color="#F7931A"/>'
-          + '<stop offset="68%" stop-color="#0284C7"/>'
-          + '<stop offset="100%" stop-color="#059669"/>'
+          + stopsHtml
           + '</linearGradient></defs>'
           + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>'
           + '<path d="M 32 112 A 88 88 0 0 1 208 112" fill="none" stroke="url(#' + gradId + ')" stroke-width="14" stroke-linecap="round" opacity="0.92"/>'
@@ -1176,8 +1274,8 @@
           + '<div class="gd-gauge-readout"><span class="gd-gauge-val">' + gdEsc(String(val)) + '</span>'
           + (diagram.valueLabel ? '<span class="gd-gauge-label">' + gdEsc(diagram.valueLabel) + '</span>' : '')
           + '</div></div>';
-        const zones = Array.isArray(diagram.zones) ? diagram.zones : [];
-        const zonesHtml = '<div class="gd-gauge-zones">' + zones.map((z) => {
+        const zonesCls = zones.length === 5 ? 'gd-gauge-zones is-count-5' : 'gd-gauge-zones';
+        const zonesHtml = '<div class="' + zonesCls + '">' + zones.map((z) => {
           const tone = z.tone ? 'is-' + z.tone : 'is-orange';
           return '<div class="gd-zone-card ' + gdEsc(tone) + '">'
             + '<div class="gd-zone-head"><span>' + gdEsc(z.title) + '</span><span class="gd-zone-range">' + gdEsc(z.range) + '</span></div>'
@@ -1390,10 +1488,27 @@
               : '';
             let tHtml = '';
             if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
+              const cols = sec.table.headers.length;
+              const maxLen = cols <= 4 ? 14 : (cols === 5 ? 12 : 9);
+              const nowrapCols = sec.table.headers.map((_, ci) => {
+                if (ci >= cols - 1) return false;
+                return sec.table.rows.every((r) => {
+                  const s = String(r[ci] == null ? '' : r[ci]);
+                  return s.indexOf('\n') === -1 && s.length <= maxLen;
+                });
+              });
               tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
-                + sec.table.headers.map((h) => '<th>' + gdEsc(h) + '</th>').join('')
+                + sec.table.headers.map((h, ci) => {
+                  const hs = String(h == null ? '' : h);
+                  const cls = hs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] && hs.length <= maxLen ? ' class="is-nowrap"' : '');
+                  return '<th' + cls + '>' + gdEsc(hs) + '</th>';
+                }).join('')
                 + '</tr></thead><tbody>'
-                + sec.table.rows.map((r) => '<tr>' + r.map((c) => '<td' + (String(c).indexOf('\n') !== -1 ? ' class="is-preline"' : '') + '>' + gdEsc(c) + '</td>').join('') + '</tr>').join('')
+                + sec.table.rows.map((r) => '<tr>' + r.map((c, ci) => {
+                  const cs = String(c == null ? '' : c);
+                  const cls = cs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] ? ' class="is-nowrap"' : '');
+                  return '<td' + cls + '>' + gdEsc(cs) + '</td>';
+                }).join('') + '</tr>').join('')
                 + '</tbody></table></div>'
                 + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
             }
