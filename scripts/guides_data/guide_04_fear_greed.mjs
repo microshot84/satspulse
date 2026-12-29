@@ -9,6 +9,7 @@ export const guide04FearGreed = {
   updatedAt: '2026-12-29',
   readMinutes: 7,
   heroImage: '/assets/guides/guide-04-fear-greed.webp',
+  heroImageLight: '/assets/guides/guide-04-fear-greed-light.webp',
   relatedTool: { href: '/' },
   i18n: {
     ko: {

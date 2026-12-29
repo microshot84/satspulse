@@ -12,6 +12,49 @@
       return Math.max(min, Math.min(max, v));
     }
 
+    function gdGetTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'light' || attr === 'dark') return attr;
+      try {
+        return localStorage.getItem('sp_theme') === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        return 'light';
+      }
+    }
+
+    function syncGuideThemeImages() {
+      const isLight = gdGetTheme() === 'light';
+      document.querySelectorAll('.gd-theme-img').forEach((img) => {
+        const target = isLight
+          ? (img.getAttribute('data-src-light') || img.getAttribute('data-src-dark'))
+          : (img.getAttribute('data-src-dark') || img.getAttribute('data-src-light'));
+        if (target && img.getAttribute('src') !== target) {
+          img.setAttribute('src', target);
+        }
+      });
+    }
+
+    (function bindGuideThemeSync() {
+      syncGuideThemeImages();
+      if (typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver((muts) => {
+          for (let i = 0; i < muts.length; i++) {
+            if (muts[i].attributeName === 'data-theme') {
+              syncGuideThemeImages();
+              break;
+            }
+          }
+        });
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          setTimeout(syncGuideThemeImages, 0);
+        });
+      }
+    })();
+
     function gdRenderDiagram(diagram) {
       if (!diagram || !diagram.type) return '';
       const headHtml = '<div class="gd-diagram-head"><h3 class="gd-diagram-title">' + gdEsc(diagram.title || '') + '</h3>'
@@ -133,11 +176,15 @@
           grid.innerHTML = '<div class="gd-empty">' + gdEsc(ui.emptyFilter || '') + '</div>';
           return;
         }
+        const isLight = gdGetTheme() === 'light';
         grid.innerHTML = items.map((g) => {
           const loc = (g.i18n && (g.i18n[lang] || g.i18n.ko)) || {};
           const readText = (ui.readMinTpl || '{m} min').replace('{m}', String(g.readMinutes || 5));
+          const darkSrc = g.heroImage;
+          const lightSrc = g.heroImageLight || g.heroImage;
+          const activeSrc = isLight ? lightSrc : darkSrc;
           return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/">'
-            + '<div class="gd-hub-thumb"><img src="' + gdEsc(g.heroImage) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
+            + '<div class="gd-hub-thumb"><img class="gd-theme-img" src="' + gdEsc(activeSrc) + '" data-src-dark="' + gdEsc(darkSrc) + '" data-src-light="' + gdEsc(lightSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="1600" height="900" loading="lazy" decoding="async" /></div>'
             + '<div class="gd-hub-body"><div>'
             + '<div class="gd-hub-meta"><span class="pill ' + gdEsc(g.pillClass || 'pill-orange') + '">' + gdEsc(loc.categoryLabel || '') + '</span>'
             + '<span class="gd-hub-read">' + gdEsc(readText) + '</span></div>'
@@ -148,6 +195,7 @@
             + '<span class="gd-card-cta">' + gdEsc(ui.readCta || '읽기 →') + '</span>'
             + '</div></div></a>';
         }).join('');
+        syncGuideThemeImages();
       }
 
       function applyGuideHubLang(lang) {

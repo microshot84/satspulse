@@ -9,6 +9,7 @@ export const guide02Satoshi = {
   updatedAt: '2026-12-29',
   readMinutes: 6,
   heroImage: '/assets/guides/guide-02-satoshi.webp',
+  heroImageLight: '/assets/guides/guide-02-satoshi-light.webp',
   relatedTool: { href: '/tools/sats/' },
   i18n: {
     ko: {

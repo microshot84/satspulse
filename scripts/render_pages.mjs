@@ -230,7 +230,7 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
   const resolvedOgImage = ogImage || `${SITE_URL}/og-image.png?v=2`;
   const isBriefings = String(canonicalPath || '').startsWith('/briefings/');
   const isWeekly = String(canonicalPath || '').startsWith('/weekly/');
-  const isTools = String(canonicalPath || '').startsWith('/tools/');
+  const isTools = String(canonicalPath || '').startsWith('/tools/') || String(canonicalPath || '').startsWith('/kimchi-premium/');
   const isGuides = String(canonicalPath || '').startsWith('/guides/');
   const guidesActive = typeof hasGuides === 'boolean' ? hasGuides : GUIDES.length > 0;
   const guidesHref = guidesActive ? '/guides/' : '/#guide';

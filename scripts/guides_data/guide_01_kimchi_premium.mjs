@@ -9,6 +9,7 @@ export const guide01KimchiPremium = {
   updatedAt: '2026-12-29',
   readMinutes: 7,
   heroImage: '/assets/guides/guide-01-kimchi-premium.webp',
+  heroImageLight: '/assets/guides/guide-01-kimchi-premium-light.webp',
   relatedTool: { href: '/kimchi-premium/' },
   i18n: {
     ko: {

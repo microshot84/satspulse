@@ -10,7 +10,8 @@ export const KP_DESC = {
 
 export const KP = {
   ko: {
-    crumb: '김치프리미엄',
+    crumbHub: '분석 도구 허브',
+    crumb: '실시간 김치프리미엄',
     h1: '실시간 김치프리미엄 허브',
     sub: '국내 원화 시세와 글로벌 BTC·환율을 15초마다 대조해 김치프리미엄을 계산하고, 90일·1년 역사적 분포 속에서 지금 수치가 어디쯤인지 보여 드립니다.',
     live: 'LIVE · 15초 갱신',
@@ -123,7 +124,8 @@ export const KP = {
     disc: '투자 면책 고지: 이 페이지의 모든 수치와 해설은 공개 시장 데이터를 바탕으로 한 정보 제공 목적의 참고 자료이며 투자 권유나 매매 신호가 아닙니다. 가상자산은 가격 변동성이 매우 크고 원금 손실 위험이 있으며, 모든 투자 판단과 책임은 이용자 본인에게 있습니다.',
   },
   en: {
-    crumb: 'Kimchi Premium',
+    crumbHub: 'Tools Hub',
+    crumb: 'Live Kimchi Premium',
     h1: 'Live Kimchi Premium Hub',
     sub: 'Every 15 seconds we compare Korean won prices with global BTC and the FX rate to compute the Kimchi Premium, then show where it sits in its 90-day and 1-year history.',
     live: 'LIVE · refresh 15s',
@@ -236,7 +238,8 @@ export const KP = {
     disc: 'Investment disclaimer: All figures and commentary on this page are reference material for information purposes based on public market data. They are not investment advice or trading signals. Crypto assets are highly volatile and may result in loss of principal; all decisions and responsibility rest with you.',
   },
   ja: {
-    crumb: 'キムチプレミアム',
+    crumbHub: '分析ツールハブ',
+    crumb: 'リアルタイム・キムチプレミアム',
     h1: 'リアルタイム・キムチプレミアム専用ページ',
     sub: '韓国ウォン建て価格とグローバルBTC・為替を15秒ごとに照合してキムチプレミアムを算出し、90日・1年の過去分布の中で現在の水準を確認できます。',
     live: 'LIVE · 15秒更新',
@@ -349,7 +352,8 @@ export const KP = {
     disc: '投資免責事項：本ページのすべての数値と解説は、公開市場データに基づく情報提供目的の参考資料であり、投資勧誘や売買シグナルではありません。暗号資産は価格変動が非常に大きく元本割れのリスクがあり、すべての投資判断と責任は利用者ご自身にあります。',
   },
   zh: {
-    crumb: '泡菜溢价',
+    crumbHub: '分析工具中心',
+    crumb: '实时泡菜溢价',
     h1: '实时泡菜溢价专题页',
     sub: '每15秒对照韩元报价与全球BTC及汇率计算泡菜溢价，并在90日与1年历史分布中展示当前数值所处的位置。',
     live: 'LIVE · 15秒刷新',

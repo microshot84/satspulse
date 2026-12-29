@@ -16,7 +16,7 @@ export const SATS_DESC = {
 
 export const SATS_DICT = {
   ko: {
-    crumbHub: '분석 도구',
+    crumbHub: '분석 도구 허브',
     crumb: '사토시(Sats) 변환기',
     h1: '사토시(Sats) 체감 변환기',
     sub: '원화(KRW)·달러(USD)·엔화(JPY) 금액을 실시간 시세 기준 사토시(Sats)와 BTC로 양방향 환산합니다. 소수점 대신 정수로 비트코인 가치를 체감하고 100만·1,000만 Sats 적립 마일스톤을 점검해 보세요.',
@@ -99,7 +99,7 @@ export const SATS_DICT = {
     disc: '투자 면책 고지: 사토시(Sats) 변환기의 모든 환산 수치는 공개 시장 현물 시세와 환율을 바탕으로 한 정보 제공 목적의 참고 계산값이며, 거래소 수수료·슬리피지·세금은 포함되지 않습니다. 본 콘텐츠는 투자 권유가 아니며 모든 투자 판단의 책임은 이용자 본인에게 있습니다.',
   },
   en: {
-    crumbHub: 'Tools',
+    crumbHub: 'Tools Hub',
     crumb: 'Sats Converter',
     h1: 'Sats Reality Converter',
     sub: 'Convert KRW, USD, and JPY bi-directionally with Satoshis (Sats) and BTC at live spot prices. Think in whole-number Sats instead of tiny decimals and track your 1M & 10M Sats milestones.',
@@ -182,7 +182,7 @@ export const SATS_DICT = {
     disc: 'Investment Disclaimer: All Sats Converter outputs are informational estimates based on public spot prices and FX rates, excluding exchange fees, slippage, and taxes. Nothing on this page is financial or investment advice.',
   },
   ja: {
-    crumbHub: '分析ツール',
+    crumbHub: '分析ツールハブ',
     crumb: 'Sats変換器',
     h1: 'サトシ(Sats)体感変換器',
     sub: 'KRW・USD・JPYの金額をリアルタイム相場基準でサトシ(Sats)およびBTCに双方向換算します。小数点ではなく整数でビットコインの価値を体感し、100万・1,000万Sats達成率を確認しましょう。',
@@ -265,7 +265,7 @@ export const SATS_DICT = {
     disc: '投資免責事項：サトシ変換器の数値は公開現物相場・為替レートに基づく参考値であり、取引手数料・スリッページ・税金は含まれません。投資助言ではなく、最終判断はご自身の責任で行ってください。',
   },
   zh: {
-    crumbHub: '分析工具',
+    crumbHub: '分析工具中心',
     crumb: '聪(Sats)换算器',
     h1: '聪(Sats)体感换算器',
     sub: '基于实时现货行情与汇率，双向换算韩元(KRW)、美元(USD)、日元(JPY)与聪(Sats)及 BTC。用整数直觉理解比特币价值，并追踪 100 万与 1,000 万 Sats 里程碑。',

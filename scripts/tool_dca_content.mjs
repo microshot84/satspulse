@@ -17,7 +17,7 @@ export const DCA_DESC = {
 
 export const DCA_DICT = {
   ko: {
-    crumbHub: '계산기 허브',
+    crumbHub: '분석 도구 허브',
     crumb: '적립식(DCA) 백테스트',
     h1: '비트코인 적립식(DCA) 백테스트 계산기',
     sub: '매주·격주·매월 일정 금액을 비트코인에 분할 적립했을 때의 실제 누적 수익률, 조화평균 매입 단가, 확보 사토시(Sats), 거치식 대비 성과를 실시간 시세와 과거 데이터로 검증합니다.',
@@ -215,7 +215,7 @@ export const DCA_DICT = {
     disc: 'Backtest outputs are educational simulations based on historical BTC/USD prices and current FX rates, excluding trading fees, taxes, and historical FX shifts. Past performance does not guarantee future results and nothing here is financial advice.',
   },
   ja: {
-    crumbHub: '計算ツールハブ',
+    crumbHub: '分析ツールハブ',
     crumb: '積立(DCA)バックテスト',
     h1: 'ビットコイン積立(DCA)バックテスト計算機',
     sub: '毎週・隔週・毎月一定額をビットコインに積立投資した場合の累計収益率、調和平均取得単価、獲得サトシ(Sats)、一括投資(Lump-Sum)比較を過去データとリアルタイム相場で検証します。',
@@ -314,7 +314,7 @@ export const DCA_DICT = {
     disc: '本ページの積立(DCA)バックテストは公開過去BTC/USD相場と現在為替レートに基づく参考シミュレーションであり、手数料・税金・過去為替変動は反映されていません。過去実績は将来成果を保証せず、投資判断は自己責任で行ってください。',
   },
   zh: {
-    crumbHub: '计算器中心',
+    crumbHub: '分析工具中心',
     crumb: '定投(DCA)回测',
     h1: '比特币定投(DCA)历史回测计算器',
     sub: '模拟按周、双周或按月固定金额分批买入比特币的历史累计收益率、调和平均成本、累计聪(Sats)数量以及与一次性买入(Lump-Sum)的实战对比。',
