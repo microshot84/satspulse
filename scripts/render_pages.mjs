@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderKimchiPremiumPage } from './kimchi_premium_page.mjs';
+import { renderToolsHubPage } from './tools_hub_page.mjs';
+import { renderToolSatsPage } from './tool_sats_page.mjs';
+import { renderToolMarketCapPage } from './tool_marketcap_page.mjs';
 
 const SITE_URL = 'https://satspulse.net';
 const ROOT_DIR = process.cwd();
@@ -223,6 +226,7 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
   const isBriefings = String(canonicalPath || '').startsWith('/briefings/');
   const isWeekly = String(canonicalPath || '').startsWith('/weekly/');
   const isKimchi = String(canonicalPath || '').startsWith('/kimchi-premium/');
+  const isTools = String(canonicalPath || '').startsWith('/tools/');
   const isDash = false;
   const isAbout = false;
   const jsonLdTags = (jsonLdList || [])
@@ -282,7 +286,7 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
         <a href="/"${isDash ? ' class="is-current"' : ''}${isDash ? ' aria-current="page"' : ''} data-shell-i18n="dashNav">대시보드</a>
         <a href="/kimchi-premium/"${isKimchi ? ' class="is-current"' : ''}${isKimchi ? ' aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/#marketcap" data-shell-i18n="mcap">시총 순위</a>
-        <a href="/#tools" data-shell-i18n="tools">계산기</a>
+        <a href="/#tools"${isTools ? ' class="is-current"' : ''}${isTools ? ' aria-current="page"' : ''} data-shell-i18n="tools">계산기</a>
         <a href="/briefings/"${isBriefings ? ' class="is-current"' : ''}${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
         <a href="/weekly/"${isWeekly ? ' class="is-current"' : ''}${isWeekly ? ' aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
         <a href="/about/" class="nav-about-pill"${isAbout ? ' aria-current="page"' : ''}><img class="brand-mini-icon brand-icon-light" src="/brand-icon-light.png" width="17" height="17" alt="" decoding="async" /><img class="brand-mini-icon brand-icon-dark" src="/brand-icon-dark.png" width="17" height="17" alt="" decoding="async" /><span data-shell-i18n="about">SatsPulse란?</span></a>
@@ -305,7 +309,7 @@ function renderShell({ title, description, canonicalPath, robots = 'index, follo
         <a href="/" class="mobile-quick-chip${isDash ? ' active' : ''}"${isDash ? ' aria-current="page"' : ''} data-shell-i18n="dashNav">대시보드</a>
         <a href="/kimchi-premium/" class="mobile-quick-chip${isKimchi ? ' active' : ''}"${isKimchi ? ' aria-current="page"' : ''} data-shell-i18n="kimchi">김치프리미엄</a>
         <a href="/#marketcap" class="mobile-quick-chip" data-shell-i18n="mcap">시총 순위</a>
-        <a href="/#tools" class="mobile-quick-chip" data-shell-i18n="tools">계산기</a>
+        <a href="/#tools" class="mobile-quick-chip${isTools ? ' active' : ''}"${isTools ? ' aria-current="page"' : ''} data-shell-i18n="tools">계산기</a>
         <a href="/briefings/" class="mobile-quick-chip${isBriefings ? ' active' : ''}"${isBriefings ? ' aria-current="page"' : ''} data-shell-i18n="briefings">브리핑</a>
         <a href="/weekly/" class="mobile-quick-chip${isWeekly ? ' active' : ''}"${isWeekly ? ' aria-current="page"' : ''} data-shell-i18n="weekly">주간 리포트</a>
         <a href="/about/" class="mobile-quick-chip${isAbout ? ' active' : ''}"${isAbout ? ' aria-current="page"' : ''} data-shell-i18n="about">SatsPulse란?</a>
@@ -975,6 +979,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, 
   }
   // 1b. Indexed Kimchi Premium evergreen hub (/kimchi-premium/)
   renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, SITE_URL, ROOT_DIR });
+  // 1c. Indexed Tools hub & dedicated tool pages (/tools/, /tools/sats/, /tools/marketcap/)
+  renderToolsHubPage({ renderShell, esc, safeJsonForScript, SITE_URL, ROOT_DIR });
+  renderToolSatsPage({ renderShell, esc, safeJsonForScript, SITE_URL, ROOT_DIR });
+  renderToolMarketCapPage({ renderShell, esc, safeJsonForScript, SITE_URL, ROOT_DIR });
   // 2. Indexed weekly deep-dive reports (/weekly/ & /weekly/<slug>/) — never capped
   if (fs.existsSync(wkFile)) {
     const wkData = JSON.parse(fs.readFileSync(wkFile, 'utf8'));
