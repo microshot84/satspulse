@@ -111,7 +111,7 @@
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
   .breadcrumb a:hover { color: var(--btc-deep); }
   .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; }
-  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .pill-orange { background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border); }
   .pill-green { background: var(--green-bg); color: var(--green); }
   .pill-red { background: var(--red-bg); color: var(--red); }
@@ -120,10 +120,10 @@
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
   .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
-  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 24px; }
-  .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
-  .stat-box small { display: block; font-size: 11px; color: var(--text-soft); font-weight: 600; }
-  .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+  .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
+  .stat-box small { display: block; font-size: 12px; color: var(--text-soft); font-weight: 600; }
+  .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); overflow-wrap: anywhere; }
   .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; }
   .prose-section { margin: 0 0 24px; }
   .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
@@ -479,11 +479,86 @@
   }
   .gd-sim-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 800; color: var(--btc-deep); }
   .gd-sim-range {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
     width: 100%;
-    height: 28px;
-    accent-color: var(--btc);
+    height: 32px;
+    margin: 2px 0;
+    padding: 0;
+    background: transparent;
     cursor: pointer;
-    margin: 0;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    z-index: 1;
+  }
+  .gd-sim-range:focus-visible {
+    outline: 2px solid var(--btc);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+  .gd-sim-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--btc) 0%,
+      var(--btc) var(--val-pct, 50%),
+      var(--border) var(--val-pct, 50%),
+      var(--border) 100%
+    );
+    border: 0;
+    cursor: pointer;
+  }
+  .gd-sim-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--btc);
+    border: 2.5px solid var(--bg-card);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--btc-border);
+    cursor: grab;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .gd-sim-range::-webkit-slider-thumb:hover {
+    transform: scale(1.08);
+    box-shadow: 0 2px 8px rgba(247, 147, 26, 0.35), 0 0 0 2px var(--btc-border);
+  }
+  .gd-sim-range:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.12);
+  }
+  .gd-sim-range::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--border);
+    border: 0;
+    cursor: pointer;
+  }
+  .gd-sim-range::-moz-range-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--btc);
+  }
+  .gd-sim-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--btc);
+    border: 2.5px solid var(--bg-card);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--btc-border);
+    cursor: grab;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .gd-sim-range:active::-moz-range-thumb {
+    cursor: grabbing;
+    transform: scale(1.12);
   }
   .gd-sim-input {
     width: 100%;
@@ -517,7 +592,7 @@
     transition: all 0.15s ease;
   }
   .gd-sim-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
-  .gd-sim-chip.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
+  .gd-sim-chip.active, .gd-sim-chip.is-active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
   .gd-sim-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .gd-sim-check {
     display: flex;
@@ -537,7 +612,7 @@
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .gd-sim-check:hover { border-color: var(--btc-border); }
-  .gd-sim-check.active { border-color: #10B981; background: rgba(16, 185, 129, 0.12); color: var(--text); }
+  .gd-sim-check.active, .gd-sim-check.is-active { border-color: #10B981; background: rgba(16, 185, 129, 0.12); color: var(--text); }
   .gd-sim-check-box {
     display: inline-flex;
     align-items: center;
@@ -550,7 +625,7 @@
     font-weight: 800;
     flex-shrink: 0;
   }
-  .gd-sim-check.active .gd-sim-check-box { background: #10B981; border-color: #10B981; color: #FFFFFF; }
+  .gd-sim-check.active .gd-sim-check-box, .gd-sim-check.is-active .gd-sim-check-box { background: #10B981; border-color: #10B981; color: #FFFFFF; }
   .gd-sim-divider {
     margin: 18px 0 14px;
     padding-top: 16px;
@@ -2568,7 +2643,7 @@
       function getDefaultState(simId, lang) {
         if (simId === 'sim-fear-greed') {
           const defaultAmt = lang === 'en' ? 1000 : (lang === 'ja' ? 150000 : (lang === 'zh' ? 7000 : 1000000));
-          return { index: 28, amount: defaultAmt, amountLang: lang };
+          return { index: 28, amount: defaultAmt, amountLang: lang, amountEdited: false };
         }
         if (simId === 'sim-halving') return { epochId: 4, price: 95000 };
         if (simId === 'sim-exchange-cost') return { globalPrice: 95000, fx: 1440, kimp: 2.5, amtKrw: 10000000 };
@@ -2586,535 +2661,787 @@
       function getState(simId, lang) {
         if (!SIM_STATE[simId]) {
           SIM_STATE[simId] = getDefaultState(simId, lang);
+        } else if (simId === 'sim-fear-greed' && !SIM_STATE[simId].amountEdited && SIM_STATE[simId].amountLang !== lang) {
+          SIM_STATE[simId].amount = lang === 'en' ? 1000 : (lang === 'ja' ? 150000 : (lang === 'zh' ? 7000 : 1000000));
+          SIM_STATE[simId].amountLang = lang;
         }
         return SIM_STATE[simId];
       }
 
-      function renderSimFearGreed(el, lang) {
-        const t = SIM_I18N['sim-fear-greed'][lang] || SIM_I18N['sim-fear-greed'].ko;
-        const st = getState('sim-fear-greed', lang);
-        const idx = simClamp(st.index, 0, 100);
-        const amt = Math.max(0, Number(st.amount) || 0);
-        const zone = t.zones.find(function (z) { return idx <= z.max; }) || t.zones[t.zones.length - 1];
-        const adjAmt = Math.round(amt * zone.mult);
-
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-fg-range">' + simEsc(t.lblIndex) + '</label><strong class="gd-sim-val">' + idx + '</strong></div>'
-          + '    <input id="sim-fg-range" class="gd-sim-range" type="range" min="0" max="100" step="1" value="' + idx + '" />'
-          + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
-            return '<button type="button" class="gd-sim-chip' + (idx === p.val ? ' active' : '') + '" data-fg-val="' + p.val + '">' + simEsc(p.label) + '</button>';
-          }).join('') + '</div>'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-fg-amt">' + simEsc(t.lblAmount) + '</label></div>'
-          + '    <input id="sim-fg-amt" class="gd-sim-input" type="number" min="0" step="100" value="' + amt + '" inputmode="numeric" />'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-gauge-wrap">'
-          +      renderGaugeSvg(idx, 'sim-fg-grad', t.title + ': ' + idx, '#F7931A')
-          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + idx + '</span><span class="pill ' + simEsc(zone.tone) + '">' + simEsc(zone.name) + '</span></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-kpis">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiZone) + '</small><strong>' + simEsc(zone.name) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMult) + '</small><strong class="is-accent">' + simEsc(zone.action) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiAdj) + '</small><strong>' + simEsc(t.curPrefix + fmtNum(adjAmt, 0) + t.curSuffix) + '</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(zone.note) + '</div>'
-          + '  <p class="gd-sim-disc">' + simEsc(t.disc) + '</p>'
-          + '</div>';
-
-        const rEl = el.querySelector('#sim-fg-range');
-        if (rEl) rEl.addEventListener('input', function () {
-          st.index = Number(rEl.value);
-          renderSimFearGreed(el, lang);
-        });
-        const aEl = el.querySelector('#sim-fg-amt');
-        if (aEl) aEl.addEventListener('change', function () {
-          st.amount = Math.max(0, Number(aEl.value) || 0);
-          renderSimFearGreed(el, lang);
-        });
-        el.querySelectorAll('[data-fg-val]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.index = Number(btn.getAttribute('data-fg-val'));
-            renderSimFearGreed(el, lang);
-          });
-        });
+      function setValText(root, key, text) {
+        const node = root.querySelector('[data-sim-val="' + key + '"]');
+        if (node) node.textContent = text;
       }
 
-      function renderSimHalving(el, lang) {
-        const t = SIM_I18N['sim-halving'][lang] || SIM_I18N['sim-halving'].ko;
-        const st = getState('sim-halving', lang);
-        const ep = t.epochs.find(function (e) { return e.id === st.epochId; }) || t.epochs[3];
-        const price = simClamp(st.price, 30000, 250000);
-        const dailyBtc = ep.reward * 144;
-        const dailyUsdM = (dailyBtc * price) / 1e6;
-        const annualBtc = dailyBtc * 365;
-        const inflationPct = (annualBtc / ep.circ) * 100;
-        const goldPct = 1.7;
-        const maxBar = Math.max(inflationPct, goldPct, 2.5);
-        const btcBarW = simClamp((inflationPct / maxBar) * 100, 4, 100);
-        const goldBarW = simClamp((goldPct / maxBar) * 100, 4, 100);
-        const statusMsg = inflationPct < goldPct ? t.belowGold : t.aboveGold;
-
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblEpoch) + '</span><strong class="gd-sim-val">Block ' + simEsc(ep.block) + '</strong></div>'
-          + '    <div class="gd-sim-presets">' + t.epochs.map(function (e) {
-            return '<button type="button" class="gd-sim-chip' + (e.id === ep.id ? ' active' : '') + '" data-ep-id="' + e.id + '">' + simEsc(e.label) + '</button>';
-          }).join('') + '</div>'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-hlv-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val">$' + fmtNum(price, 0) + '</strong></div>'
-          + '    <input id="sim-hlv-price" class="gd-sim-range" type="range" min="30000" max="250000" step="5000" value="' + price + '" />'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-sim-kpis is-4">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiReward) + '</small><strong class="is-accent">' + ep.reward + ' BTC</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDailyBtc) + '</small><strong>' + fmtNum(dailyBtc, 0) + ' BTC</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDailyUsd) + '</small><strong>$' + fmtNum(dailyUsdM, 1) + 'M</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMined) + '</small><strong>' + fmtNum(ep.minedPct, 1) + '%</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong><span class="pill ' + (inflationPct < goldPct ? 'pill-green' : 'pill-orange') + '">' + simEsc(statusMsg) + '</span></div>'
-          + '    <div class="gd-bars">'
-          + '      <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barBtc) + '</span><span class="gd-bar-meta">' + fmtNum(inflationPct, 2) + '% / yr</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-btc" style="width:' + btcBarW.toFixed(1) + '%;"></div></div></div>'
-          + '      <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barGold) + '</span><span class="gd-bar-meta">~' + fmtNum(goldPct, 1) + '% / yr</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-gold" style="width:' + goldBarW.toFixed(1) + '%;"></div></div></div>'
-          + '    </div>'
-          + '  </div>'
-          + '</div>';
-
-        el.querySelectorAll('[data-ep-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.epochId = Number(btn.getAttribute('data-ep-id'));
-            renderSimHalving(el, lang);
-          });
-        });
-        const pEl = el.querySelector('#sim-hlv-price');
-        if (pEl) pEl.addEventListener('input', function () {
-          st.price = Number(pEl.value);
-          renderSimHalving(el, lang);
-        });
+      function syncRangeProgress(inp, explicitVal) {
+        if (!inp) return;
+        const min = Number(inp.min);
+        const max = Number(inp.max);
+        const v = Number(explicitVal != null ? explicitVal : inp.value);
+        if (explicitVal != null && String(inp.value) !== String(v)) {
+          inp.value = String(v);
+        }
+        const pct = (Number.isFinite(min) && Number.isFinite(max) && max > min)
+          ? simClamp(((v - min) / (max - min)) * 100, 0, 100)
+          : 0;
+        if (inp.style && typeof inp.style.setProperty === 'function') {
+          inp.style.setProperty('--val-pct', pct.toFixed(2) + '%');
+        }
+        if (typeof inp.setAttribute === 'function') {
+          inp.setAttribute('aria-valuenow', String(v));
+        }
       }
 
-      function renderSimExchangeCost(el, lang) {
-        const t = SIM_I18N['sim-exchange-cost'][lang] || SIM_I18N['sim-exchange-cost'].ko;
-        const st = getState('sim-exchange-cost', lang);
-        const globalPrice = simClamp(st.globalPrice, 50000, 200000);
-        const fx = simClamp(st.fx, 1200, 1600);
-        const kimp = simClamp(st.kimp, -5, 15);
-        const amtKrw = simClamp(st.amtKrw, 1000000, 50000000);
-
-        const globalBaseKrw = globalPrice * fx;
-        const globalEffKrw = globalBaseKrw * 1.001; // 0.10% Binance spot fee
-        const slippageRate = 0.0002 + ((amtKrw / 1e7) * 0.0004); // modest KRW orderbook slippage
-        const upbitEffKrw = globalBaseKrw * (1 + kimp / 100) * (1 + 0.0005 + slippageRate);
-        const diffKrw = upbitEffKrw - globalEffKrw;
-        const diffPct = (diffKrw / globalEffKrw) * 100;
-
-        const upbitSats = Math.round((amtKrw / upbitEffKrw) * 1e8);
-        const globalSats = Math.round((amtKrw / globalEffKrw) * 1e8);
-        const satsDiff = upbitSats - globalSats;
-
-        const stratText = kimp < 0 ? t.stratNeg : (kimp <= 4 ? t.stratNorm : t.stratHigh);
-        const amtUsd = Math.round(amtKrw / fx);
-
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls is-2col">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-ex-global">' + simEsc(t.lblGlobal) + '</label><strong class="gd-sim-val">$' + fmtNum(globalPrice, 0) + '</strong></div>'
-          + '    <input id="sim-ex-global" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + globalPrice + '" />'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-ex-fx">' + simEsc(t.lblFx) + '</label><strong class="gd-sim-val">' + fmtNum(fx, 0) + ' KRW</strong></div>'
-          + '    <input id="sim-ex-fx" class="gd-sim-range" type="range" min="1200" max="1600" step="5" value="' + fx + '" />'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-ex-kimp">' + simEsc(t.lblKimp) + '</label><strong class="gd-sim-val">' + fmtSigned(kimp, 1, '%') + '</strong></div>'
-          + '    <input id="sim-ex-kimp" class="gd-sim-range" type="range" min="-5" max="15" step="0.5" value="' + kimp + '" />'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-ex-amt">' + simEsc(t.lblAmt) + '</label><strong class="gd-sim-val">₩' + fmtNum(amtKrw, 0) + ' (~$' + fmtNum(amtUsd, 0) + ')</strong></div>'
-          + '    <input id="sim-ex-amt" class="gd-sim-range" type="range" min="1000000" max="50000000" step="1000000" value="' + amtKrw + '" />'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-sim-kpis is-4">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiUpbit) + '</small><strong class="is-accent">₩' + fmtNum(Math.round(upbitEffKrw), 0) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiGlobal) + '</small><strong>₩' + fmtNum(Math.round(globalEffKrw), 0) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSpread) + '</small><strong>' + fmtSigned(diffPct, 2, '%') + ' (' + (diffKrw >= 0 ? '+₩' : '-₩') + fmtNum(Math.abs(Math.round(diffKrw)), 0) + ')</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSats) + '</small><strong>' + fmtSigned(satsDiff, 0, ' Sats') + '</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(stratText) + '</div>'
-          + '</div>';
-
-        const bindRange = function (id, key) {
-          const inp = el.querySelector(id);
-          if (inp) inp.addEventListener('input', function () {
-            st[key] = Number(inp.value);
-            renderSimExchangeCost(el, lang);
-          });
-        };
-        bindRange('#sim-ex-global', 'globalPrice');
-        bindRange('#sim-ex-fx', 'fx');
-        bindRange('#sim-ex-kimp', 'kimp');
-        bindRange('#sim-ex-amt', 'amtKrw');
+      function setActiveClass(btn, isOn) {
+        if (!btn || !btn.classList) return;
+        btn.classList.toggle('active', Boolean(isOn));
+        btn.classList.toggle('is-active', Boolean(isOn));
       }
 
-      function renderSimBtcDominance(el, lang) {
-        const t = SIM_I18N['sim-btc-dominance'][lang] || SIM_I18N['sim-btc-dominance'].ko;
-        const st = getState('sim-btc-dominance', lang);
-        const btcd = simClamp(st.btcd, 35, 72);
-        const stableShare = 8.5;
-        const effShare = st.adjStable ? Math.min(99, (btcd / (100 - stableShare)) * 100) : btcd;
-        const altShare = Math.max(0, 100 - btcd - stableShare);
+      function createSimFearGreed() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-fear-greed'][lang] || SIM_I18N['sim-fear-greed'].ko;
+          const st = getState('sim-fear-greed', lang);
+          const idx = simClamp(st.index, 0, 100);
+          const amt = Math.max(0, Number(st.amount) || 0);
+          const zone = t.zones.find(function (z) { return idx <= z.max; }) || t.zones[t.zones.length - 1];
+          const adjAmt = Math.round(amt * zone.mult);
 
-        let phase;
-        if (st.trend === 'up') {
-          if (effShare >= 58) phase = t.phases.btcDom;
-          else if (effShare >= 48) phase = t.phases.largeAlt;
-          else phase = t.phases.altHeat;
-        } else {
-          if (effShare >= 55) phase = t.phases.riskOff;
-          else phase = t.phases.capitulation;
+          setValText(el, 'index', String(idx));
+          syncRangeProgress(el.querySelector('#sim-fg-range'));
+          el.querySelectorAll('[data-fg-val]').forEach(function (btn) {
+            setActiveClass(btn, idx === Number(btn.getAttribute('data-fg-val')));
+          });
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-gauge-wrap">'
+              +    renderGaugeSvg(idx, 'sim-fg-grad', t.title + ': ' + idx, '#F7931A')
+              + '  <div class="gd-gauge-readout"><span class="gd-gauge-val">' + idx + '</span><span class="pill ' + simEsc(zone.tone) + '">' + simEsc(zone.name) + '</span></div>'
+              + '</div>'
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiZone) + '</small><strong>' + simEsc(zone.name) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMult) + '</small><strong class="is-accent">' + simEsc(zone.action) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiAdj) + '</small><strong>' + simEsc(t.curPrefix + fmtNum(adjAmt, 0) + t.curSuffix) + '</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(zone.note) + '</div>'
+              + '<p class="gd-sim-disc">' + simEsc(t.disc) + '</p>';
+          }
         }
 
-        const gaugePct = simClamp(((effShare - 35) / 40) * 100, 0, 100);
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-fear-greed'][lang] || SIM_I18N['sim-fear-greed'].ko;
+          const st = getState('sim-fear-greed', lang);
+          const idx = simClamp(st.index, 0, 100);
+          const amt = Math.max(0, Number(st.amount) || 0);
 
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblTrend) + '</span></div>'
-          + '    <div class="gd-sim-presets">'
-          + '      <button type="button" class="gd-sim-chip' + (st.trend === 'up' ? ' active' : '') + '" data-btcd-trend="up">' + simEsc(t.trendUp) + '</button>'
-          + '      <button type="button" class="gd-sim-chip' + (st.trend === 'down' ? ' active' : '') + '" data-btcd-trend="down">' + simEsc(t.trendDown) + '</button>'
-          + '      <button type="button" class="gd-sim-chip' + (st.adjStable ? ' active' : '') + '" data-btcd-stable="toggle">' + simEsc(st.adjStable ? t.stableOn : t.stableOff) + '</button>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-btcd-range">' + simEsc(t.lblBtcd) + '</label><strong class="gd-sim-val">' + fmtNum(btcd, 1) + '%</strong></div>'
-          + '    <input id="sim-btcd-range" class="gd-sim-range" type="range" min="35" max="72" step="0.5" value="' + btcd + '" />'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-gauge-wrap">'
-          +      renderGaugeSvg(gaugePct, 'sim-btcd-grad', t.title + ': ' + fmtNum(effShare, 1) + '%', '#F7931A')
-          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + fmtNum(effShare, 1) + '%</span><span class="pill ' + simEsc(phase.tone) + '">' + simEsc(phase.name) + '</span></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
-          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
-          + '      <div class="gd-stack-seg sem-btc" style="width:' + btcd.toFixed(1) + '%;"></div>'
-          + '      <div class="gd-stack-seg sem-equities" style="width:' + altShare.toFixed(1) + '%;"></div>'
-          + '      <div class="gd-stack-seg sem-silver" style="width:' + stableShare.toFixed(1) + '%;"></div>'
-          + '    </div>'
-          + '    <div class="gd-stack-legend">'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segBtc) + '</span></span><span class="gd-legend-val">' + fmtNum(btcd, 1) + '%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-equities"></span><span>' + simEsc(t.segAlt) + '</span></span><span class="gd-legend-val">' + fmtNum(altShare, 1) + '%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-silver"></span><span>' + simEsc(t.segStable) + '</span></span><span class="gd-legend-val">' + fmtNum(stableShare, 1) + '%</span></div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(phase.desc) + '</div>'
-          + '</div>';
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-fg-range">' + simEsc(t.lblIndex) + '</label><strong class="gd-sim-val" data-sim-val="index">' + idx + '</strong></div>'
+            + '    <input id="sim-fg-range" class="gd-sim-range" type="range" min="0" max="100" step="1" value="' + idx + '" />'
+            + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
+              return '<button type="button" class="gd-sim-chip' + (idx === p.val ? ' active is-active' : '') + '" data-fg-val="' + p.val + '">' + simEsc(p.label) + '</button>';
+            }).join('') + '</div>'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-fg-amt">' + simEsc(t.lblAmount) + '</label></div>'
+            + '    <input id="sim-fg-amt" class="gd-sim-input" type="number" min="0" step="100" value="' + amt + '" inputmode="numeric" />'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
 
-        el.querySelectorAll('[data-btcd-trend]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.trend = btn.getAttribute('data-btcd-trend');
-            renderSimBtcDominance(el, lang);
+          el.setAttribute('data-sim-mounted', 'sim-fear-greed');
+          el.setAttribute('data-sim-lang', lang);
+
+          const rEl = el.querySelector('#sim-fg-range');
+          if (rEl) rEl.addEventListener('input', function () {
+            st.index = Number(rEl.value);
+            update(el, lang);
           });
-        });
-        const stbBtn = el.querySelector('[data-btcd-stable]');
-        if (stbBtn) stbBtn.addEventListener('click', function () {
-          st.adjStable = !st.adjStable;
-          renderSimBtcDominance(el, lang);
-        });
-        const rEl = el.querySelector('#sim-btcd-range');
-        if (rEl) rEl.addEventListener('input', function () {
-          st.btcd = Number(rEl.value);
-          renderSimBtcDominance(el, lang);
-        });
-      }
-
-      function renderSimEtfFlows(el, lang) {
-        const t = SIM_I18N['sim-etf-flows'][lang] || SIM_I18N['sim-etf-flows'].ko;
-        const st = getState('sim-etf-flows', lang);
-        const flowM = simClamp(st.flowM, -500, 1500);
-        const price = simClamp(st.price, 50000, 200000);
-        const basisPct = simClamp(st.basisPct, 0, 50);
-
-        const nominalBtc = (flowM * 1e6) / price;
-        const dirPct = 100 - basisPct;
-        const dirBtc = nominalBtc > 0 ? nominalBtc * (dirPct / 100) : nominalBtc;
-        const absorbMult = dirBtc / 450;
-
-        let noteText;
-        if (flowM < 0) noteText = t.noteOut;
-        else if (absorbMult >= 3) noteText = t.noteStrong;
-        else if (absorbMult >= 1) noteText = t.noteMild;
-        else noteText = t.noteFlat;
-
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-etf-flow">' + simEsc(t.lblFlow) + '</label><strong class="gd-sim-val">' + (flowM >= 0 ? '+$' : '-$') + fmtNum(Math.abs(flowM), 0) + 'M</strong></div>'
-          + '    <input id="sim-etf-flow" class="gd-sim-range" type="range" min="-500" max="1500" step="25" value="' + flowM + '" />'
-          + '  </div>'
-          + '  <div class="gd-sim-controls is-2col">'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-etf-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val">$' + fmtNum(price, 0) + '</strong></div>'
-          + '      <input id="sim-etf-price" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + price + '" />'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-etf-basis">' + simEsc(t.lblBasis) + '</label><strong class="gd-sim-val">' + basisPct + '%</strong></div>'
-          + '      <input id="sim-etf-basis" class="gd-sim-range" type="range" min="0" max="50" step="5" value="' + basisPct + '" />'
-          + '    </div>'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-sim-kpis">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNominal) + '</small><strong>' + fmtSigned(Math.round(nominalBtc), 0, ' BTC') + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNet) + '</small><strong class="is-accent">' + fmtSigned(Math.round(dirBtc), 0, ' BTC') + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMult) + '</small><strong class="is-accent">' + fmtSigned(absorbMult, 1, 'x') + '</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
-          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
-          + '      <div class="gd-stack-seg sem-btc" style="width:' + dirPct + '%;"></div>'
-          + '      <div class="gd-stack-seg sem-bonds" style="width:' + basisPct + '%;"></div>'
-          + '    </div>'
-          + '    <div class="gd-stack-legend">'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segDir) + '</span></span><span class="gd-legend-val">' + dirPct + '%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-bonds"></span><span>' + simEsc(t.segHedge) + '</span></span><span class="gd-legend-val">' + basisPct + '%</span></div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(noteText) + '</div>'
-          + '</div>';
-
-        const bindR = function (id, key) {
-          const inp = el.querySelector(id);
-          if (inp) inp.addEventListener('input', function () {
-            st[key] = Number(inp.value);
-            renderSimEtfFlows(el, lang);
+          const aEl = el.querySelector('#sim-fg-amt');
+          if (aEl) {
+            const onAmt = function () {
+              st.amount = Math.max(0, Number(aEl.value) || 0);
+              st.amountEdited = true;
+              update(el, lang);
+            };
+            aEl.addEventListener('input', onAmt);
+            aEl.addEventListener('change', onAmt);
+          }
+          el.querySelectorAll('[data-fg-val]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.index = Number(btn.getAttribute('data-fg-val'));
+              syncRangeProgress(rEl, st.index);
+              update(el, lang);
+            });
           });
-        };
-        bindR('#sim-etf-flow', 'flowM');
-        bindR('#sim-etf-price', 'price');
-        bindR('#sim-etf-basis', 'basisPct');
-      }
 
-      function renderSimOnchainMvrv(el, lang) {
-        const t = SIM_I18N['sim-onchain-mvrv'][lang] || SIM_I18N['sim-onchain-mvrv'].ko;
-        const st = getState('sim-onchain-mvrv', lang);
-        const spot = simClamp(st.spot, 30000, 250000);
-        const realized = simClamp(st.realized, 20000, 80000);
-        const rawFlow = simClamp(st.netflow, -80000, 80000);
-        const adjFlow = st.etfFilter ? Math.round(rawFlow * 0.65) : rawFlow;
-
-        const mvrv = spot / realized;
-        const nuplPct = ((spot - realized) / spot) * 100;
-        const zone = t.zones.find(function (z) { return mvrv <= z.max; }) || t.zones[t.zones.length - 1];
-        const gaugePct = simClamp(((mvrv - 0.5) / 4.0) * 100, 0, 100);
-
-        const isProfit = spot >= realized;
-        const realShare = isProfit ? simClamp((realized / spot) * 100, 5, 100) : simClamp((spot / realized) * 100, 5, 100);
-        const diffShare = Math.max(0, 100 - realShare);
-
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls is-2col">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-oc-spot">' + simEsc(t.lblSpot) + '</label><strong class="gd-sim-val">$' + fmtNum(spot, 0) + '</strong></div>'
-          + '    <input id="sim-oc-spot" class="gd-sim-range" type="range" min="30000" max="250000" step="1000" value="' + spot + '" />'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-oc-real">' + simEsc(t.lblRealized) + '</label><strong class="gd-sim-val">$' + fmtNum(realized, 0) + '</strong></div>'
-          + '    <input id="sim-oc-real" class="gd-sim-range" type="range" min="20000" max="80000" step="1000" value="' + realized + '" />'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-oc-flow">' + simEsc(t.lblNetflow) + '</label><strong class="gd-sim-val">' + fmtSigned(rawFlow, 0, ' BTC') + '</strong></div>'
-          + '    <input id="sim-oc-flow" class="gd-sim-range" type="range" min="-80000" max="80000" step="2500" value="' + rawFlow + '" />'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblFilter) + '</span></div>'
-          + '    <button type="button" class="gd-sim-chip' + (st.etfFilter ? ' active' : '') + '" data-oc-filter="toggle">' + simEsc(st.etfFilter ? t.filterOn : t.filterOff) + '</button>'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-gauge-wrap">'
-          +      renderGaugeSvg(gaugePct, 'sim-oc-grad', 'MVRV ' + fmtNum(mvrv, 2), '#F7931A')
-          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + fmtNum(mvrv, 2) + 'x</span><span class="pill ' + simEsc(zone.tone) + '">' + simEsc(zone.name) + '</span></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-kpis">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMvrv) + '</small><strong class="is-accent">' + fmtNum(mvrv, 2) + 'x</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNupl) + '</small><strong>' + fmtSigned(nuplPct, 1, '%') + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiFlow) + '</small><strong>' + fmtSigned(adjFlow, 0, ' BTC') + '</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
-          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
-          + '      <div class="gd-stack-seg sem-equities" style="width:' + realShare.toFixed(1) + '%;"></div>'
-          + '      <div class="gd-stack-seg ' + (isProfit ? 'sem-btc' : 'sem-copper') + '" style="width:' + diffShare.toFixed(1) + '%;"></div>'
-          + '    </div>'
-          + '    <div class="gd-stack-legend">'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-equities"></span><span>' + simEsc(t.segReal) + '</span></span><span class="gd-legend-val">' + fmtNum(realShare, 1) + '%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch ' + (isProfit ? 'sem-btc' : 'sem-copper') + '"></span><span>' + simEsc(isProfit ? t.segProfit : t.segLoss) + '</span></span><span class="gd-legend-val">' + fmtNum(diffShare, 1) + '%</span></div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(zone.desc) + '</div>'
-          + '</div>';
-
-        const bindR = function (id, key) {
-          const inp = el.querySelector(id);
-          if (inp) inp.addEventListener('input', function () {
-            st[key] = Number(inp.value);
-            renderSimOnchainMvrv(el, lang);
-          });
-        };
-        bindR('#sim-oc-spot', 'spot');
-        bindR('#sim-oc-real', 'realized');
-        bindR('#sim-oc-flow', 'netflow');
-        const fltBtn = el.querySelector('[data-oc-filter]');
-        if (fltBtn) fltBtn.addEventListener('click', function () {
-          st.etfFilter = !st.etfFilter;
-          renderSimOnchainMvrv(el, lang);
-        });
-      }
-
-      function renderSimSelfCustody(el, lang) {
-        const t = SIM_I18N['sim-self-custody'][lang] || SIM_I18N['sim-self-custody'].ko;
-        const st = getState('sim-self-custody', lang);
-        const usdVal = simClamp(st.usdVal, 1000, 500000);
-        const checks = st.checks || { tfa: true, metal: true, test: true, phish: false };
-        let checkedCnt = 0;
-        t.checks.forEach(function (c) { if (checks[c.id]) checkedCnt++; });
-
-        const cadencePts = st.freq === 'long' ? 18 : (st.freq === 'monthly' ? 14 : 8);
-        const bonusPts = (usdVal >= 20000 && checks.metal && checks.phish) ? 10 : (checks.tfa ? 6 : 0);
-        const score = simClamp(checkedCnt * 18 + cadencePts + bonusPts, 0, 100);
-        const tier = t.tiers.find(function (z) { return score <= z.max; }) || t.tiers[t.tiers.length - 1];
-
-        let cex = 45, hot = 35, cold = 20;
-        if (usdVal >= 100000) { cex = 5; hot = 5; cold = 90; }
-        else if (usdVal >= 25000) { cex = 10; hot = 10; cold = 80; }
-        else if (usdVal >= 5000) { cex = 20; hot = 20; cold = 60; }
-
-        if (st.freq === 'active') {
-          const shift = Math.min(cold, 20);
-          cex += Math.round(shift * 0.75);
-          hot += shift - Math.round(shift * 0.75);
-          cold -= shift;
-        } else if (st.freq === 'long') {
-          const cDrop = Math.min(cex - 5, 5);
-          const hDrop = Math.min(hot - 5, 5);
-          cex -= Math.max(0, cDrop);
-          hot -= Math.max(0, hDrop);
-          cold = 100 - cex - hot;
+          update(el, lang);
         }
 
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-sc-val">' + simEsc(t.lblValue) + '</label><strong class="gd-sim-val">' + simEsc(fmtFiatFromUsd(usdVal, lang, false)) + '</strong></div>'
-          + '    <input id="sim-sc-val" class="gd-sim-range" type="range" min="1000" max="500000" step="1000" value="' + usdVal + '" />'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblFreq) + '</span></div>'
-          + '    <div class="gd-sim-presets">' + t.freqs.map(function (f) {
-            return '<button type="button" class="gd-sim-chip' + (st.freq === f.id ? ' active' : '') + '" data-sc-freq="' + simEsc(f.id) + '">' + simEsc(f.label) + '</button>';
-          }).join('') + '</div>'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblHygiene) + '</span><strong class="gd-sim-val">' + checkedCnt + ' / 4</strong></div>'
-          + '    <div class="gd-sim-checks">' + t.checks.map(function (c) {
-            const on = Boolean(checks[c.id]);
-            return '<button type="button" class="gd-sim-check' + (on ? ' active' : '') + '" data-sc-chk="' + simEsc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
-              + '<span class="gd-sim-check-box" aria-hidden="true">' + (on ? '✓' : '') + '</span>'
-              + '<span>' + simEsc(c.label) + '</span></button>';
-          }).join('') + '</div>'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-gauge-wrap">'
-          +      renderGaugeSvg(score, 'sim-sc-grad', t.title + ': ' + score, '#10B981')
-          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + score + simEsc(t.scoreSuffix) + '</span><span class="pill ' + simEsc(tier.tone) + '">' + simEsc(tier.name) + '</span></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-kpis">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiScore) + '</small><strong class="is-accent">' + score + simEsc(t.scoreSuffix) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiTier) + '</small><strong>' + simEsc(tier.name) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiCold) + '</small><strong class="is-safe">' + cold + '%</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
-          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
-          + '      <div class="gd-stack-seg sem-red" style="width:' + cex + '%;"></div>'
-          + '      <div class="gd-stack-seg sem-blue" style="width:' + hot + '%;"></div>'
-          + '      <div class="gd-stack-seg sem-emerald" style="width:' + cold + '%;"></div>'
-          + '    </div>'
-          + '    <div class="gd-stack-legend">'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-red"></span><span>' + simEsc(t.segCex) + '</span></span><span class="gd-legend-val">' + cex + '%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segHot) + '</span></span><span class="gd-legend-val">' + hot + '%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segCold) + '</span></span><span class="gd-legend-val">' + cold + '%</span></div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(tier.advice) + '</div>'
-          + '</div>';
+        return { mount: mount, update: update };
+      }
 
-        const vEl = el.querySelector('#sim-sc-val');
-        if (vEl) vEl.addEventListener('input', function () {
-          st.usdVal = Number(vEl.value);
-          renderSimSelfCustody(el, lang);
-        });
-        el.querySelectorAll('[data-sc-freq]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.freq = btn.getAttribute('data-sc-freq');
-            renderSimSelfCustody(el, lang);
+      function createSimHalving() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-halving'][lang] || SIM_I18N['sim-halving'].ko;
+          const st = getState('sim-halving', lang);
+          const ep = t.epochs.find(function (e) { return e.id === st.epochId; }) || t.epochs[3];
+          const price = simClamp(st.price, 30000, 250000);
+          const dailyBtc = ep.reward * 144;
+          const dailyUsdM = (dailyBtc * price) / 1e6;
+          const annualBtc = dailyBtc * 365;
+          const inflationPct = (annualBtc / ep.circ) * 100;
+          const goldPct = 1.7;
+          const maxBar = Math.max(inflationPct, goldPct, 2.5);
+          const btcBarW = simClamp((inflationPct / maxBar) * 100, 4, 100);
+          const goldBarW = simClamp((goldPct / maxBar) * 100, 4, 100);
+          const statusMsg = inflationPct < goldPct ? t.belowGold : t.aboveGold;
+
+          setValText(el, 'block', 'Block ' + ep.block);
+          setValText(el, 'price', '$' + fmtNum(price, 0));
+          syncRangeProgress(el.querySelector('#sim-hlv-price'));
+          el.querySelectorAll('[data-ep-id]').forEach(function (btn) {
+            setActiveClass(btn, Number(btn.getAttribute('data-ep-id')) === ep.id);
           });
-        });
-        el.querySelectorAll('[data-sc-chk]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = btn.getAttribute('data-sc-chk');
-            st.checks[id] = !st.checks[id];
-            renderSimSelfCustody(el, lang);
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-sim-kpis is-4">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiReward) + '</small><strong class="is-accent">' + ep.reward + ' BTC</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDailyBtc) + '</small><strong>' + fmtNum(dailyBtc, 0) + ' BTC</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDailyUsd) + '</small><strong>$' + fmtNum(dailyUsdM, 1) + 'M</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMined) + '</small><strong>' + fmtNum(ep.minedPct, 1) + '%</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong><span class="pill ' + (inflationPct < goldPct ? 'pill-green' : 'pill-orange') + '">' + simEsc(statusMsg) + '</span></div>'
+              + '  <div class="gd-bars">'
+              + '    <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barBtc) + '</span><span class="gd-bar-meta">' + fmtNum(inflationPct, 2) + '% / yr</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-btc" style="width:' + btcBarW.toFixed(1) + '%;"></div></div></div>'
+              + '    <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barGold) + '</span><span class="gd-bar-meta">~' + fmtNum(goldPct, 1) + '% / yr</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-gold" style="width:' + goldBarW.toFixed(1) + '%;"></div></div></div>'
+              + '  </div>'
+              + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-halving'][lang] || SIM_I18N['sim-halving'].ko;
+          const st = getState('sim-halving', lang);
+          const ep = t.epochs.find(function (e) { return e.id === st.epochId; }) || t.epochs[3];
+          const price = simClamp(st.price, 30000, 250000);
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblEpoch) + '</span><strong class="gd-sim-val" data-sim-val="block">Block ' + simEsc(ep.block) + '</strong></div>'
+            + '    <div class="gd-sim-presets">' + t.epochs.map(function (e) {
+              return '<button type="button" class="gd-sim-chip' + (e.id === ep.id ? ' active is-active' : '') + '" data-ep-id="' + e.id + '">' + simEsc(e.label) + '</button>';
+            }).join('') + '</div>'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-hlv-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val" data-sim-val="price">$' + fmtNum(price, 0) + '</strong></div>'
+            + '    <input id="sim-hlv-price" class="gd-sim-range" type="range" min="30000" max="250000" step="5000" value="' + price + '" />'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-halving');
+          el.setAttribute('data-sim-lang', lang);
+
+          el.querySelectorAll('[data-ep-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.epochId = Number(btn.getAttribute('data-ep-id'));
+              update(el, lang);
+            });
           });
-        });
+          const pEl = el.querySelector('#sim-hlv-price');
+          if (pEl) pEl.addEventListener('input', function () {
+            st.price = Number(pEl.value);
+            update(el, lang);
+          });
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
+      }
+
+      function createSimExchangeCost() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-exchange-cost'][lang] || SIM_I18N['sim-exchange-cost'].ko;
+          const st = getState('sim-exchange-cost', lang);
+          const globalPrice = simClamp(st.globalPrice, 50000, 200000);
+          const fx = simClamp(st.fx, 1200, 1600);
+          const kimp = simClamp(st.kimp, -5, 15);
+          const amtKrw = simClamp(st.amtKrw, 1000000, 50000000);
+
+          const globalBaseKrw = globalPrice * fx;
+          const globalEffKrw = globalBaseKrw * 1.001; // 0.10% Binance spot fee
+          const slippageRate = 0.0002 + ((amtKrw / 1e7) * 0.0004); // modest KRW orderbook slippage
+          const upbitEffKrw = globalBaseKrw * (1 + kimp / 100) * (1 + 0.0005 + slippageRate);
+          const diffKrw = upbitEffKrw - globalEffKrw;
+          const diffPct = (diffKrw / globalEffKrw) * 100;
+
+          const upbitSats = Math.round((amtKrw / upbitEffKrw) * 1e8);
+          const globalSats = Math.round((amtKrw / globalEffKrw) * 1e8);
+          const satsDiff = upbitSats - globalSats;
+
+          const stratText = kimp < 0 ? t.stratNeg : (kimp <= 4 ? t.stratNorm : t.stratHigh);
+          const amtUsd = Math.round(amtKrw / fx);
+
+          setValText(el, 'globalPrice', '$' + fmtNum(globalPrice, 0));
+          setValText(el, 'fx', fmtNum(fx, 0) + ' KRW');
+          setValText(el, 'kimp', fmtSigned(kimp, 1, '%'));
+          setValText(el, 'amtKrw', '₩' + fmtNum(amtKrw, 0) + ' (~$' + fmtNum(amtUsd, 0) + ')');
+          syncRangeProgress(el.querySelector('#sim-ex-global'));
+          syncRangeProgress(el.querySelector('#sim-ex-fx'));
+          syncRangeProgress(el.querySelector('#sim-ex-kimp'));
+          syncRangeProgress(el.querySelector('#sim-ex-amt'));
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-sim-kpis is-4">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiUpbit) + '</small><strong class="is-accent">₩' + fmtNum(Math.round(upbitEffKrw), 0) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiGlobal) + '</small><strong>₩' + fmtNum(Math.round(globalEffKrw), 0) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSpread) + '</small><strong>' + fmtSigned(diffPct, 2, '%') + ' (' + (diffKrw >= 0 ? '+₩' : '-₩') + fmtNum(Math.abs(Math.round(diffKrw)), 0) + ')</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSats) + '</small><strong>' + fmtSigned(satsDiff, 0, ' Sats') + '</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(stratText) + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-exchange-cost'][lang] || SIM_I18N['sim-exchange-cost'].ko;
+          const st = getState('sim-exchange-cost', lang);
+          const globalPrice = simClamp(st.globalPrice, 50000, 200000);
+          const fx = simClamp(st.fx, 1200, 1600);
+          const kimp = simClamp(st.kimp, -5, 15);
+          const amtKrw = simClamp(st.amtKrw, 1000000, 50000000);
+          const amtUsd = Math.round(amtKrw / fx);
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls is-2col">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-ex-global">' + simEsc(t.lblGlobal) + '</label><strong class="gd-sim-val" data-sim-val="globalPrice">$' + fmtNum(globalPrice, 0) + '</strong></div>'
+            + '    <input id="sim-ex-global" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + globalPrice + '" />'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-ex-fx">' + simEsc(t.lblFx) + '</label><strong class="gd-sim-val" data-sim-val="fx">' + fmtNum(fx, 0) + ' KRW</strong></div>'
+            + '    <input id="sim-ex-fx" class="gd-sim-range" type="range" min="1200" max="1600" step="5" value="' + fx + '" />'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-ex-kimp">' + simEsc(t.lblKimp) + '</label><strong class="gd-sim-val" data-sim-val="kimp">' + fmtSigned(kimp, 1, '%') + '</strong></div>'
+            + '    <input id="sim-ex-kimp" class="gd-sim-range" type="range" min="-5" max="15" step="0.5" value="' + kimp + '" />'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-ex-amt">' + simEsc(t.lblAmt) + '</label><strong class="gd-sim-val" data-sim-val="amtKrw">₩' + fmtNum(amtKrw, 0) + ' (~$' + fmtNum(amtUsd, 0) + ')</strong></div>'
+            + '    <input id="sim-ex-amt" class="gd-sim-range" type="range" min="1000000" max="50000000" step="1000000" value="' + amtKrw + '" />'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-exchange-cost');
+          el.setAttribute('data-sim-lang', lang);
+
+          const bindRange = function (id, key) {
+            const inp = el.querySelector(id);
+            if (inp) inp.addEventListener('input', function () {
+              st[key] = Number(inp.value);
+              update(el, lang);
+            });
+          };
+          bindRange('#sim-ex-global', 'globalPrice');
+          bindRange('#sim-ex-fx', 'fx');
+          bindRange('#sim-ex-kimp', 'kimp');
+          bindRange('#sim-ex-amt', 'amtKrw');
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
+      }
+
+      function createSimBtcDominance() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-btc-dominance'][lang] || SIM_I18N['sim-btc-dominance'].ko;
+          const st = getState('sim-btc-dominance', lang);
+          const btcd = simClamp(st.btcd, 35, 72);
+          const stableShare = 8.5;
+          const effShare = st.adjStable ? Math.min(99, (btcd / (100 - stableShare)) * 100) : btcd;
+          const altShare = Math.max(0, 100 - btcd - stableShare);
+
+          let phase;
+          if (st.trend === 'up') {
+            if (effShare >= 58) phase = t.phases.btcDom;
+            else if (effShare >= 48) phase = t.phases.largeAlt;
+            else phase = t.phases.altHeat;
+          } else {
+            if (effShare >= 55) phase = t.phases.riskOff;
+            else phase = t.phases.capitulation;
+          }
+
+          const gaugePct = simClamp(((effShare - 35) / 40) * 100, 0, 100);
+
+          setValText(el, 'btcd', fmtNum(btcd, 1) + '%');
+          syncRangeProgress(el.querySelector('#sim-btcd-range'));
+          el.querySelectorAll('[data-btcd-trend]').forEach(function (btn) {
+            setActiveClass(btn, btn.getAttribute('data-btcd-trend') === st.trend);
+          });
+          const stbBtn = el.querySelector('[data-btcd-stable]');
+          if (stbBtn) {
+            setActiveClass(stbBtn, st.adjStable);
+            stbBtn.textContent = st.adjStable ? t.stableOn : t.stableOff;
+          }
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-gauge-wrap">'
+              +    renderGaugeSvg(gaugePct, 'sim-btcd-grad', t.title + ': ' + fmtNum(effShare, 1) + '%', '#F7931A')
+              + '  <div class="gd-gauge-readout"><span class="gd-gauge-val">' + fmtNum(effShare, 1) + '%</span><span class="pill ' + simEsc(phase.tone) + '">' + simEsc(phase.name) + '</span></div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+              + '  <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+              + '    <div class="gd-stack-seg sem-btc" style="width:' + btcd.toFixed(1) + '%;"></div>'
+              + '    <div class="gd-stack-seg sem-equities" style="width:' + altShare.toFixed(1) + '%;"></div>'
+              + '    <div class="gd-stack-seg sem-silver" style="width:' + stableShare.toFixed(1) + '%;"></div>'
+              + '  </div>'
+              + '  <div class="gd-stack-legend">'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segBtc) + '</span></span><span class="gd-legend-val">' + fmtNum(btcd, 1) + '%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-equities"></span><span>' + simEsc(t.segAlt) + '</span></span><span class="gd-legend-val">' + fmtNum(altShare, 1) + '%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-silver"></span><span>' + simEsc(t.segStable) + '</span></span><span class="gd-legend-val">' + fmtNum(stableShare, 1) + '%</span></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(phase.desc) + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-btc-dominance'][lang] || SIM_I18N['sim-btc-dominance'].ko;
+          const st = getState('sim-btc-dominance', lang);
+          const btcd = simClamp(st.btcd, 35, 72);
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblTrend) + '</span></div>'
+            + '    <div class="gd-sim-presets">'
+            + '      <button type="button" class="gd-sim-chip' + (st.trend === 'up' ? ' active is-active' : '') + '" data-btcd-trend="up">' + simEsc(t.trendUp) + '</button>'
+            + '      <button type="button" class="gd-sim-chip' + (st.trend === 'down' ? ' active is-active' : '') + '" data-btcd-trend="down">' + simEsc(t.trendDown) + '</button>'
+            + '      <button type="button" class="gd-sim-chip' + (st.adjStable ? ' active is-active' : '') + '" data-btcd-stable="toggle">' + simEsc(st.adjStable ? t.stableOn : t.stableOff) + '</button>'
+            + '    </div>'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-btcd-range">' + simEsc(t.lblBtcd) + '</label><strong class="gd-sim-val" data-sim-val="btcd">' + fmtNum(btcd, 1) + '%</strong></div>'
+            + '    <input id="sim-btcd-range" class="gd-sim-range" type="range" min="35" max="72" step="0.5" value="' + btcd + '" />'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-btc-dominance');
+          el.setAttribute('data-sim-lang', lang);
+
+          el.querySelectorAll('[data-btcd-trend]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.trend = btn.getAttribute('data-btcd-trend');
+              update(el, lang);
+            });
+          });
+          const stbBtn = el.querySelector('[data-btcd-stable]');
+          if (stbBtn) stbBtn.addEventListener('click', function () {
+            st.adjStable = !st.adjStable;
+            update(el, lang);
+          });
+          const rEl = el.querySelector('#sim-btcd-range');
+          if (rEl) rEl.addEventListener('input', function () {
+            st.btcd = Number(rEl.value);
+            update(el, lang);
+          });
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
+      }
+
+      function createSimEtfFlows() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-etf-flows'][lang] || SIM_I18N['sim-etf-flows'].ko;
+          const st = getState('sim-etf-flows', lang);
+          const flowM = simClamp(st.flowM, -500, 1500);
+          const price = simClamp(st.price, 50000, 200000);
+          const basisPct = simClamp(st.basisPct, 0, 50);
+
+          const nominalBtc = (flowM * 1e6) / price;
+          const dirPct = 100 - basisPct;
+          const dirBtc = nominalBtc > 0 ? nominalBtc * (dirPct / 100) : nominalBtc;
+          const absorbMult = dirBtc / 450;
+
+          let noteText;
+          if (flowM < 0) noteText = t.noteOut;
+          else if (absorbMult >= 3) noteText = t.noteStrong;
+          else if (absorbMult >= 1) noteText = t.noteMild;
+          else noteText = t.noteFlat;
+
+          setValText(el, 'flowM', (flowM >= 0 ? '+$' : '-$') + fmtNum(Math.abs(flowM), 0) + 'M');
+          setValText(el, 'price', '$' + fmtNum(price, 0));
+          setValText(el, 'basisPct', basisPct + '%');
+          syncRangeProgress(el.querySelector('#sim-etf-flow'));
+          syncRangeProgress(el.querySelector('#sim-etf-price'));
+          syncRangeProgress(el.querySelector('#sim-etf-basis'));
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNominal) + '</small><strong>' + fmtSigned(Math.round(nominalBtc), 0, ' BTC') + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNet) + '</small><strong class="is-accent">' + fmtSigned(Math.round(dirBtc), 0, ' BTC') + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMult) + '</small><strong class="is-accent">' + fmtSigned(absorbMult, 1, 'x') + '</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+              + '  <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+              + '    <div class="gd-stack-seg sem-btc" style="width:' + dirPct + '%;"></div>'
+              + '    <div class="gd-stack-seg sem-bonds" style="width:' + basisPct + '%;"></div>'
+              + '  </div>'
+              + '  <div class="gd-stack-legend">'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segDir) + '</span></span><span class="gd-legend-val">' + dirPct + '%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-bonds"></span><span>' + simEsc(t.segHedge) + '</span></span><span class="gd-legend-val">' + basisPct + '%</span></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(noteText) + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-etf-flows'][lang] || SIM_I18N['sim-etf-flows'].ko;
+          const st = getState('sim-etf-flows', lang);
+          const flowM = simClamp(st.flowM, -500, 1500);
+          const price = simClamp(st.price, 50000, 200000);
+          const basisPct = simClamp(st.basisPct, 0, 50);
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-etf-flow">' + simEsc(t.lblFlow) + '</label><strong class="gd-sim-val" data-sim-val="flowM">' + (flowM >= 0 ? '+$' : '-$') + fmtNum(Math.abs(flowM), 0) + 'M</strong></div>'
+            + '    <input id="sim-etf-flow" class="gd-sim-range" type="range" min="-500" max="1500" step="25" value="' + flowM + '" />'
+            + '  </div>'
+            + '  <div class="gd-sim-controls is-2col">'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-etf-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val" data-sim-val="price">$' + fmtNum(price, 0) + '</strong></div>'
+            + '      <input id="sim-etf-price" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + price + '" />'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-etf-basis">' + simEsc(t.lblBasis) + '</label><strong class="gd-sim-val" data-sim-val="basisPct">' + basisPct + '%</strong></div>'
+            + '      <input id="sim-etf-basis" class="gd-sim-range" type="range" min="0" max="50" step="5" value="' + basisPct + '" />'
+            + '    </div>'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-etf-flows');
+          el.setAttribute('data-sim-lang', lang);
+
+          const bindR = function (id, key) {
+            const inp = el.querySelector(id);
+            if (inp) inp.addEventListener('input', function () {
+              st[key] = Number(inp.value);
+              update(el, lang);
+            });
+          };
+          bindR('#sim-etf-flow', 'flowM');
+          bindR('#sim-etf-price', 'price');
+          bindR('#sim-etf-basis', 'basisPct');
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
+      }
+
+      function createSimOnchainMvrv() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-onchain-mvrv'][lang] || SIM_I18N['sim-onchain-mvrv'].ko;
+          const st = getState('sim-onchain-mvrv', lang);
+          const spot = simClamp(st.spot, 30000, 250000);
+          const realized = simClamp(st.realized, 20000, 80000);
+          const rawFlow = simClamp(st.netflow, -80000, 80000);
+          const adjFlow = st.etfFilter ? Math.round(rawFlow * 0.65) : rawFlow;
+
+          const mvrv = spot / realized;
+          const nuplPct = ((spot - realized) / spot) * 100;
+          const zone = t.zones.find(function (z) { return mvrv <= z.max; }) || t.zones[t.zones.length - 1];
+          const gaugePct = simClamp(((mvrv - 0.5) / 4.0) * 100, 0, 100);
+
+          const isProfit = spot >= realized;
+          const realShare = isProfit ? simClamp((realized / spot) * 100, 5, 100) : simClamp((spot / realized) * 100, 5, 100);
+          const diffShare = Math.max(0, 100 - realShare);
+
+          setValText(el, 'spot', '$' + fmtNum(spot, 0));
+          setValText(el, 'realized', '$' + fmtNum(realized, 0));
+          setValText(el, 'netflow', fmtSigned(rawFlow, 0, ' BTC'));
+          syncRangeProgress(el.querySelector('#sim-oc-spot'));
+          syncRangeProgress(el.querySelector('#sim-oc-real'));
+          syncRangeProgress(el.querySelector('#sim-oc-flow'));
+          const fltBtn = el.querySelector('[data-oc-filter]');
+          if (fltBtn) {
+            setActiveClass(fltBtn, st.etfFilter);
+            fltBtn.textContent = st.etfFilter ? t.filterOn : t.filterOff;
+          }
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-gauge-wrap">'
+              +    renderGaugeSvg(gaugePct, 'sim-oc-grad', 'MVRV ' + fmtNum(mvrv, 2), '#F7931A')
+              + '  <div class="gd-gauge-readout"><span class="gd-gauge-val">' + fmtNum(mvrv, 2) + 'x</span><span class="pill ' + simEsc(zone.tone) + '">' + simEsc(zone.name) + '</span></div>'
+              + '</div>'
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiMvrv) + '</small><strong class="is-accent">' + fmtNum(mvrv, 2) + 'x</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiNupl) + '</small><strong>' + fmtSigned(nuplPct, 1, '%') + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiFlow) + '</small><strong>' + fmtSigned(adjFlow, 0, ' BTC') + '</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+              + '  <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+              + '    <div class="gd-stack-seg sem-equities" style="width:' + realShare.toFixed(1) + '%;"></div>'
+              + '    <div class="gd-stack-seg ' + (isProfit ? 'sem-btc' : 'sem-copper') + '" style="width:' + diffShare.toFixed(1) + '%;"></div>'
+              + '  </div>'
+              + '  <div class="gd-stack-legend">'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-equities"></span><span>' + simEsc(t.segReal) + '</span></span><span class="gd-legend-val">' + fmtNum(realShare, 1) + '%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch ' + (isProfit ? 'sem-btc' : 'sem-copper') + '"></span><span>' + simEsc(isProfit ? t.segProfit : t.segLoss) + '</span></span><span class="gd-legend-val">' + fmtNum(diffShare, 1) + '%</span></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(zone.desc) + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-onchain-mvrv'][lang] || SIM_I18N['sim-onchain-mvrv'].ko;
+          const st = getState('sim-onchain-mvrv', lang);
+          const spot = simClamp(st.spot, 30000, 250000);
+          const realized = simClamp(st.realized, 20000, 80000);
+          const rawFlow = simClamp(st.netflow, -80000, 80000);
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls is-2col">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-oc-spot">' + simEsc(t.lblSpot) + '</label><strong class="gd-sim-val" data-sim-val="spot">$' + fmtNum(spot, 0) + '</strong></div>'
+            + '    <input id="sim-oc-spot" class="gd-sim-range" type="range" min="30000" max="250000" step="1000" value="' + spot + '" />'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-oc-real">' + simEsc(t.lblRealized) + '</label><strong class="gd-sim-val" data-sim-val="realized">$' + fmtNum(realized, 0) + '</strong></div>'
+            + '    <input id="sim-oc-real" class="gd-sim-range" type="range" min="20000" max="80000" step="1000" value="' + realized + '" />'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-oc-flow">' + simEsc(t.lblNetflow) + '</label><strong class="gd-sim-val" data-sim-val="netflow">' + fmtSigned(rawFlow, 0, ' BTC') + '</strong></div>'
+            + '    <input id="sim-oc-flow" class="gd-sim-range" type="range" min="-80000" max="80000" step="2500" value="' + rawFlow + '" />'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblFilter) + '</span></div>'
+            + '    <button type="button" class="gd-sim-chip' + (st.etfFilter ? ' active is-active' : '') + '" data-oc-filter="toggle">' + simEsc(st.etfFilter ? t.filterOn : t.filterOff) + '</button>'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-onchain-mvrv');
+          el.setAttribute('data-sim-lang', lang);
+
+          const bindR = function (id, key) {
+            const inp = el.querySelector(id);
+            if (inp) inp.addEventListener('input', function () {
+              st[key] = Number(inp.value);
+              update(el, lang);
+            });
+          };
+          bindR('#sim-oc-spot', 'spot');
+          bindR('#sim-oc-real', 'realized');
+          bindR('#sim-oc-flow', 'netflow');
+          const fltBtn = el.querySelector('[data-oc-filter]');
+          if (fltBtn) fltBtn.addEventListener('click', function () {
+            st.etfFilter = !st.etfFilter;
+            update(el, lang);
+          });
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
+      }
+
+      function createSimSelfCustody() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-self-custody'][lang] || SIM_I18N['sim-self-custody'].ko;
+          const st = getState('sim-self-custody', lang);
+          const usdVal = simClamp(st.usdVal, 1000, 500000);
+          const checks = st.checks || { tfa: true, metal: true, test: true, phish: false };
+          let checkedCnt = 0;
+          t.checks.forEach(function (c) { if (checks[c.id]) checkedCnt++; });
+
+          const cadencePts = st.freq === 'long' ? 18 : (st.freq === 'monthly' ? 14 : 8);
+          const bonusPts = (usdVal >= 20000 && checks.metal && checks.phish) ? 10 : (checks.tfa ? 6 : 0);
+          const score = simClamp(checkedCnt * 18 + cadencePts + bonusPts, 0, 100);
+          const tier = t.tiers.find(function (z) { return score <= z.max; }) || t.tiers[t.tiers.length - 1];
+
+          let cex = 45, hot = 35, cold = 20;
+          if (usdVal >= 100000) { cex = 5; hot = 5; cold = 90; }
+          else if (usdVal >= 25000) { cex = 10; hot = 10; cold = 80; }
+          else if (usdVal >= 5000) { cex = 20; hot = 20; cold = 60; }
+
+          if (st.freq === 'active') {
+            const shift = Math.min(cold, 20);
+            cex += Math.round(shift * 0.75);
+            hot += shift - Math.round(shift * 0.75);
+            cold -= shift;
+          } else if (st.freq === 'long') {
+            const cDrop = Math.min(cex - 5, 5);
+            const hDrop = Math.min(hot - 5, 5);
+            cex -= Math.max(0, cDrop);
+            hot -= Math.max(0, hDrop);
+            cold = 100 - cex - hot;
+          }
+
+          setValText(el, 'usdVal', fmtFiatFromUsd(usdVal, lang, false));
+          setValText(el, 'checkedCnt', checkedCnt + ' / 4');
+          syncRangeProgress(el.querySelector('#sim-sc-val'));
+          el.querySelectorAll('[data-sc-freq]').forEach(function (btn) {
+            setActiveClass(btn, btn.getAttribute('data-sc-freq') === st.freq);
+          });
+          el.querySelectorAll('[data-sc-chk]').forEach(function (btn) {
+            const cid = btn.getAttribute('data-sc-chk');
+            const on = Boolean(checks[cid]);
+            setActiveClass(btn, on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            const box = btn.querySelector('.gd-sim-check-box');
+            if (box) box.textContent = on ? '✓' : '';
+          });
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-gauge-wrap">'
+              +    renderGaugeSvg(score, 'sim-sc-grad', t.title + ': ' + score, '#10B981')
+              + '  <div class="gd-gauge-readout"><span class="gd-gauge-val">' + score + simEsc(t.scoreSuffix) + '</span><span class="pill ' + simEsc(tier.tone) + '">' + simEsc(tier.name) + '</span></div>'
+              + '</div>'
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiScore) + '</small><strong class="is-accent">' + score + simEsc(t.scoreSuffix) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiTier) + '</small><strong>' + simEsc(tier.name) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiCold) + '</small><strong class="is-safe">' + cold + '%</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+              + '  <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+              + '    <div class="gd-stack-seg sem-red" style="width:' + cex + '%;"></div>'
+              + '    <div class="gd-stack-seg sem-blue" style="width:' + hot + '%;"></div>'
+              + '    <div class="gd-stack-seg sem-emerald" style="width:' + cold + '%;"></div>'
+              + '  </div>'
+              + '  <div class="gd-stack-legend">'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-red"></span><span>' + simEsc(t.segCex) + '</span></span><span class="gd-legend-val">' + cex + '%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segHot) + '</span></span><span class="gd-legend-val">' + hot + '%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segCold) + '</span></span><span class="gd-legend-val">' + cold + '%</span></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(tier.advice) + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-self-custody'][lang] || SIM_I18N['sim-self-custody'].ko;
+          const st = getState('sim-self-custody', lang);
+          const usdVal = simClamp(st.usdVal, 1000, 500000);
+          const checks = st.checks || { tfa: true, metal: true, test: true, phish: false };
+          let checkedCnt = 0;
+          t.checks.forEach(function (c) { if (checks[c.id]) checkedCnt++; });
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-sc-val">' + simEsc(t.lblValue) + '</label><strong class="gd-sim-val" data-sim-val="usdVal">' + simEsc(fmtFiatFromUsd(usdVal, lang, false)) + '</strong></div>'
+            + '    <input id="sim-sc-val" class="gd-sim-range" type="range" min="1000" max="500000" step="1000" value="' + usdVal + '" />'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblFreq) + '</span></div>'
+            + '    <div class="gd-sim-presets">' + t.freqs.map(function (f) {
+              return '<button type="button" class="gd-sim-chip' + (st.freq === f.id ? ' active is-active' : '') + '" data-sc-freq="' + simEsc(f.id) + '">' + simEsc(f.label) + '</button>';
+            }).join('') + '</div>'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblHygiene) + '</span><strong class="gd-sim-val" data-sim-val="checkedCnt">' + checkedCnt + ' / 4</strong></div>'
+            + '    <div class="gd-sim-checks">' + t.checks.map(function (c) {
+              const on = Boolean(checks[c.id]);
+              return '<button type="button" class="gd-sim-check' + (on ? ' active is-active' : '') + '" data-sc-chk="' + simEsc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+                + '<span class="gd-sim-check-box" aria-hidden="true">' + (on ? '✓' : '') + '</span>'
+                + '<span>' + simEsc(c.label) + '</span></button>';
+            }).join('') + '</div>'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-self-custody');
+          el.setAttribute('data-sim-lang', lang);
+
+          const vEl = el.querySelector('#sim-sc-val');
+          if (vEl) vEl.addEventListener('input', function () {
+            st.usdVal = Number(vEl.value);
+            update(el, lang);
+          });
+          el.querySelectorAll('[data-sc-freq]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.freq = btn.getAttribute('data-sc-freq');
+              update(el, lang);
+            });
+          });
+          el.querySelectorAll('[data-sc-chk]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const id = btn.getAttribute('data-sc-chk');
+              st.checks[id] = !st.checks[id];
+              update(el, lang);
+            });
+          });
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
       }
 
       function fmtClock(h) {
@@ -3124,514 +3451,685 @@
         return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
       }
 
-      function renderSimSessionsCme(el, lang) {
-        const t = SIM_I18N['sim-sessions-cme'][lang] || SIM_I18N['sim-sessions-cme'].ko;
-        const st = getState('sim-sessions-cme', lang);
-        const hKst = simClamp(st.hourKst, 0, 23.5);
-        const hUtc = (hKst - 9 + 24) % 24;
-        const hEst = (hKst - 14 + 24) % 24;
+      function createSimSessionsCme() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-sessions-cme'][lang] || SIM_I18N['sim-sessions-cme'].ko;
+          const st = getState('sim-sessions-cme', lang);
+          const hKst = simClamp(st.hourKst, 0, 23.5);
+          const hUtc = (hKst - 9 + 24) % 24;
+          const hEst = (hKst - 14 + 24) % 24;
 
-        let sess;
-        if (hKst >= 9 && hKst < 16) sess = t.sessions.asia;
-        else if (hKst >= 16 && hKst < 22.5) sess = t.sessions.europe;
-        else if (hKst >= 22.5 || hKst < 2) sess = t.sessions.overlap;
-        else if (hKst >= 2 && hKst < 6) sess = t.sessions.usClose;
-        else sess = t.sessions.quiet;
+          let sess;
+          if (hKst >= 9 && hKst < 16) sess = t.sessions.asia;
+          else if (hKst >= 16 && hKst < 22.5) sess = t.sessions.europe;
+          else if (hKst >= 22.5 || hKst < 2) sess = t.sessions.overlap;
+          else if (hKst >= 2 && hKst < 6) sess = t.sessions.usClose;
+          else sess = t.sessions.quiet;
 
-        const pinPct = ((hKst / 24) * 100).toFixed(1);
+          const pinPct = ((hKst / 24) * 100).toFixed(1);
 
-        const fri = simClamp(st.friClose, 50000, 150000);
-        const mon = simClamp(st.monOpen, 50000, 150000);
-        const gapUsd = mon - fri;
-        const gapPct = (gapUsd / fri) * 100;
-        const absPct = Math.abs(gapPct);
+          const fri = simClamp(st.friClose, 50000, 150000);
+          const mon = simClamp(st.monOpen, 50000, 150000);
+          const gapUsd = mon - fri;
+          const gapPct = (gapUsd / fri) * 100;
+          const absPct = Math.abs(gapPct);
 
-        const dirLabel = gapUsd > 0 ? t.dirUp : (gapUsd < 0 ? t.dirDown : t.dirFlat);
-        const dirTone = gapUsd > 0 ? 'is-safe' : (gapUsd < 0 ? 'is-danger' : '');
-        let gradeLabel = t.gradeSmall;
-        let cmeNote = t.cmeNoteSmall;
-        if (absPct > 3.0) { gradeLabel = t.gradeBig; cmeNote = t.cmeNoteBig; }
-        else if (absPct >= 1.0) { gradeLabel = t.gradeMid; cmeNote = t.cmeNoteMid; }
+          const dirLabel = gapUsd > 0 ? t.dirUp : (gapUsd < 0 ? t.dirDown : t.dirFlat);
+          const dirTone = gapUsd > 0 ? 'is-safe' : (gapUsd < 0 ? 'is-danger' : '');
+          let gradeLabel = t.gradeSmall;
+          let cmeNote = t.cmeNoteSmall;
+          if (absPct > 3.0) { gradeLabel = t.gradeBig; cmeNote = t.cmeNoteBig; }
+          else if (absPct >= 1.0) { gradeLabel = t.gradeMid; cmeNote = t.cmeNoteMid; }
 
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<h3 class="gd-sim-part-title">' + simEsc(t.partATitle) + '</h3>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><label for="sim-ses-hr">' + simEsc(t.lblHour) + '</label><strong class="gd-sim-val">' + fmtClock(hKst) + ' KST</strong></div>'
-          + '    <input id="sim-ses-hr" class="gd-sim-range" type="range" min="0" max="23.5" step="0.5" value="' + hKst + '" />'
-          + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
-            return '<button type="button" class="gd-sim-chip' + (Math.abs(hKst - p.val) < 0.01 ? ' active' : '') + '" data-ses-hr="' + p.val + '">' + simEsc(p.label) + '</button>';
-          }).join('') + '</div>'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-sim-kpis">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiKst) + '</small><strong class="is-accent">' + fmtClock(hKst) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiUtc) + '</small><strong>' + fmtClock(hUtc) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiEst) + '</small><strong>' + fmtClock(hEst) + '</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong><span class="pill ' + simEsc(sess.tone) + '">' + simEsc(sess.name) + '</span></div>'
-          + '    <div class="gd-sim-timeline-wrap">'
-          + '      <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
-          + '        <div class="gd-stack-seg sem-purple" style="width:25%;"></div>'
-          + '        <div class="gd-stack-seg sem-slate" style="width:12.5%;"></div>'
-          + '        <div class="gd-stack-seg sem-emerald" style="width:29.2%;"></div>'
-          + '        <div class="gd-stack-seg sem-blue" style="width:27.1%;"></div>'
-          + '        <div class="gd-stack-seg sem-btc" style="width:6.2%;"></div>'
-          + '      </div>'
-          + '      <div class="gd-sim-timeline-pin" style="left:' + pinPct + '%;"></div>'
-          + '      <div class="gd-sim-timeline-ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
-          + '    </div>'
-          + '    <div class="gd-stack-legend">'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segAsia) + '</span></span><span class="gd-legend-val">21%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segEu) + '</span></span><span class="gd-legend-val">24%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segUsPm) + '</span></span><span class="gd-legend-val">Peak</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-purple"></span><span>' + simEsc(t.segUsAm) + '</span></span><span class="gd-legend-val">44% US</span></div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(sess.note) + '</div>'
-          + '</div>'
-          + '<div class="gd-sim-divider">'
-          + '  <h3 class="gd-sim-part-title">' + simEsc(t.partBTitle) + '</h3>'
-          + '  <div class="gd-sim-controls is-2col">'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-cme-fri">' + simEsc(t.lblFri) + '</label><strong class="gd-sim-val">$' + fmtNum(fri, 0) + '</strong></div>'
-          + '      <input id="sim-cme-fri" class="gd-sim-range" type="range" min="50000" max="150000" step="500" value="' + fri + '" />'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-cme-mon">' + simEsc(t.lblMon) + '</label><strong class="gd-sim-val">$' + fmtNum(mon, 0) + '</strong></div>'
-          + '      <input id="sim-cme-mon" class="gd-sim-range" type="range" min="50000" max="150000" step="500" value="' + mon + '" />'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-output">'
-          + '    <div class="gd-sim-kpis">'
-          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDir) + '</small><strong class="' + dirTone + '">' + simEsc(dirLabel) + '</strong></div>'
-          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSize) + '</small><strong class="is-accent">' + (gapUsd >= 0 ? '+$' : '-$') + fmtNum(Math.abs(gapUsd), 0) + ' (' + fmtSigned(gapPct, 2, '%') + ')</strong></div>'
-          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiGrade) + '</small><strong>' + simEsc(gradeLabel) + '</strong></div>'
-          + '    </div>'
-          + '    <div class="gd-sim-note">' + simEsc(cmeNote) + '</div>'
-          + '  </div>'
-          + '</div>';
-
-        const hEl = el.querySelector('#sim-ses-hr');
-        if (hEl) hEl.addEventListener('input', function () {
-          st.hourKst = Number(hEl.value);
-          renderSimSessionsCme(el, lang);
-        });
-        el.querySelectorAll('[data-ses-hr]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.hourKst = Number(btn.getAttribute('data-ses-hr'));
-            renderSimSessionsCme(el, lang);
+          setValText(el, 'hourKst', fmtClock(hKst) + ' KST');
+          setValText(el, 'friClose', '$' + fmtNum(fri, 0));
+          setValText(el, 'monOpen', '$' + fmtNum(mon, 0));
+          syncRangeProgress(el.querySelector('#sim-ses-hr'));
+          syncRangeProgress(el.querySelector('#sim-cme-fri'));
+          syncRangeProgress(el.querySelector('#sim-cme-mon'));
+          el.querySelectorAll('[data-ses-hr]').forEach(function (btn) {
+            setActiveClass(btn, Math.abs(hKst - Number(btn.getAttribute('data-ses-hr'))) < 0.01);
           });
-        });
-        const fEl = el.querySelector('#sim-cme-fri');
-        if (fEl) fEl.addEventListener('input', function () {
-          st.friClose = Number(fEl.value);
-          renderSimSessionsCme(el, lang);
-        });
-        const mEl = el.querySelector('#sim-cme-mon');
-        if (mEl) mEl.addEventListener('input', function () {
-          st.monOpen = Number(mEl.value);
-          renderSimSessionsCme(el, lang);
-        });
-      }
 
-      function renderSimMempoolUtxo(el, lang) {
-        const t = SIM_I18N['sim-mempool-utxo'][lang] || SIM_I18N['sim-mempool-utxo'].ko;
-        const st = getState('sim-mempool-utxo', lang);
-        const addrObj = t.addrs.find(function (a) { return a.id === st.addr; }) || t.addrs[2];
-        const inputs = simClamp(st.inputs, 1, 50);
-        const outputs = st.outputs === 2 ? 2 : 1;
-        const rate = simClamp(st.rate, 1, 150);
-        const price = simClamp(st.price, 50000, 200000);
+          const outA = el.querySelector('[data-sim-output="a"]');
+          if (outA) {
+            outA.innerHTML = ''
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiKst) + '</small><strong class="is-accent">' + fmtClock(hKst) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiUtc) + '</small><strong>' + fmtClock(hUtc) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiEst) + '</small><strong>' + fmtClock(hEst) + '</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong><span class="pill ' + simEsc(sess.tone) + '">' + simEsc(sess.name) + '</span></div>'
+              + '  <div class="gd-sim-timeline-wrap">'
+              + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+              + '      <div class="gd-stack-seg sem-purple" style="width:25%;"></div>'
+              + '      <div class="gd-stack-seg sem-slate" style="width:12.5%;"></div>'
+              + '      <div class="gd-stack-seg sem-emerald" style="width:29.2%;"></div>'
+              + '      <div class="gd-stack-seg sem-blue" style="width:27.1%;"></div>'
+              + '      <div class="gd-stack-seg sem-btc" style="width:6.2%;"></div>'
+              + '    </div>'
+              + '    <div class="gd-sim-timeline-pin" style="left:' + pinPct + '%;"></div>'
+              + '    <div class="gd-sim-timeline-ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
+              + '  </div>'
+              + '  <div class="gd-stack-legend">'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segAsia) + '</span></span><span class="gd-legend-val">21%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segEu) + '</span></span><span class="gd-legend-val">24%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segUsPm) + '</span></span><span class="gd-legend-val">Peak</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-purple"></span><span>' + simEsc(t.segUsAm) + '</span></span><span class="gd-legend-val">44% US</span></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(sess.note) + '</div>';
+          }
 
-        const inVb = inputs * addrObj.inVb;
-        const outVb = outputs * addrObj.outVb;
-        const ovhVb = addrObj.ovh;
-        const totalVb = Math.round(inVb + outVb + ovhVb);
-        const feeSats = Math.round(totalVb * rate);
-        const feeUsd = (feeSats / 1e8) * price;
-
-        const inPct = (inVb / (inVb + outVb + ovhVb)) * 100;
-        const outPct = (outVb / (inVb + outVb + ovhVb)) * 100;
-        const ovhPct = Math.max(0, 100 - inPct - outPct);
-
-        // Compare 100 sat/vB direct vs 5 sat/vB pre-consolidation + 100 sat/vB single spend
-        const direct100Sats = totalVb * 100;
-        let consolTotalSats = direct100Sats;
-        if (inputs > 1) {
-          const consolVb = Math.round(inputs * addrObj.inVb + addrObj.outVb + addrObj.ovh);
-          const singleVb = Math.round(addrObj.inVb + outputs * addrObj.outVb + addrObj.ovh);
-          consolTotalSats = consolVb * 5 + singleVb * 100;
+          const outB = el.querySelector('[data-sim-output="b"]');
+          if (outB) {
+            outB.innerHTML = ''
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiDir) + '</small><strong class="' + dirTone + '">' + simEsc(dirLabel) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSize) + '</small><strong class="is-accent">' + (gapUsd >= 0 ? '+$' : '-$') + fmtNum(Math.abs(gapUsd), 0) + ' (' + fmtSigned(gapPct, 2, '%') + ')</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiGrade) + '</small><strong>' + simEsc(gradeLabel) + '</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(cmeNote) + '</div>';
+          }
         }
-        const savedSats = Math.max(0, direct100Sats - consolTotalSats);
-        const savedPct = direct100Sats > 0 ? Math.round((savedSats / direct100Sats) * 100) : 0;
-        const savedUsd = (savedSats / 1e8) * price;
-        const consolBarW = direct100Sats > 0 ? simClamp((consolTotalSats / direct100Sats) * 100, 6, 100) : 100;
-        const noteMsg = inputs > 1 ? t.noteSaved.replace('{pct}', String(savedPct)) : t.noteSingle;
 
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblAddr) + '</span><strong class="gd-sim-val">' + addrObj.inVb + ' vB / in</strong></div>'
-          + '    <div class="gd-sim-presets">' + t.addrs.map(function (a) {
-            return '<button type="button" class="gd-sim-chip' + (a.id === addrObj.id ? ' active' : '') + '" data-utxo-addr="' + simEsc(a.id) + '">' + simEsc(a.label) + '</button>';
-          }).join('') + '</div>'
-          + '  </div>'
-          + '  <div class="gd-sim-controls is-2col">'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-utxo-in">' + simEsc(t.lblInputs) + '</label><strong class="gd-sim-val">' + inputs + ' UTXOs</strong></div>'
-          + '      <input id="sim-utxo-in" class="gd-sim-range" type="range" min="1" max="50" step="1" value="' + inputs + '" />'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblOutputs) + '</span></div>'
-          + '      <div class="gd-sim-presets">'
-          + '        <button type="button" class="gd-sim-chip' + (outputs === 1 ? ' active' : '') + '" data-utxo-out="1">' + simEsc(t.out1) + '</button>'
-          + '        <button type="button" class="gd-sim-chip' + (outputs === 2 ? ' active' : '') + '" data-utxo-out="2">' + simEsc(t.out2) + '</button>'
-          + '      </div>'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-utxo-rate">' + simEsc(t.lblRate) + '</label><strong class="gd-sim-val">' + rate + ' sat/vB</strong></div>'
-          + '      <input id="sim-utxo-rate" class="gd-sim-range" type="range" min="1" max="150" step="1" value="' + rate + '" />'
-          + '      <div class="gd-sim-presets">' + t.ratePresets.map(function (p) {
-            return '<button type="button" class="gd-sim-chip' + (rate === p.val ? ' active' : '') + '" data-utxo-rate="' + p.val + '">' + simEsc(p.label) + '</button>';
-          }).join('') + '</div>'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-utxo-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val">$' + fmtNum(price, 0) + '</strong></div>'
-          + '      <input id="sim-utxo-price" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + price + '" />'
-          + '    </div>'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-sim-kpis is-4">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiVb) + '</small><strong class="is-accent">' + fmtNum(totalVb, 0) + ' vB</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSats) + '</small><strong>' + fmtNum(feeSats, 0) + ' sats</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiFiat) + '</small><strong>' + simEsc(fmtFiatFromUsd(feeUsd, lang, 2)) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSave) + '</small><strong class="is-safe">' + fmtNum(savedSats, 0) + ' sats (' + simEsc(fmtFiatFromUsd(savedUsd, lang, 1)) + ')</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
-          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
-          + '      <div class="gd-stack-seg sem-btc" style="width:' + inPct.toFixed(1) + '%;"></div>'
-          + '      <div class="gd-stack-seg sem-blue" style="width:' + outPct.toFixed(1) + '%;"></div>'
-          + '      <div class="gd-stack-seg sem-slate" style="width:' + ovhPct.toFixed(1) + '%;"></div>'
-          + '    </div>'
-          + '    <div class="gd-stack-legend">'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segIn) + '</span></span><span class="gd-legend-val">' + fmtNum(inVb, 1) + ' vB (' + fmtNum(inPct, 0) + '%)</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segOut) + '</span></span><span class="gd-legend-val">' + fmtNum(outVb, 0) + ' vB (' + fmtNum(outPct, 0) + '%)</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-slate"></span><span>' + simEsc(t.segOvh) + '</span></span><span class="gd-legend-val">' + fmtNum(ovhVb, 1) + ' vB</span></div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.cmpTitle) + '</strong><span class="pill pill-green">-' + savedPct + '%</span></div>'
-          + '    <div class="gd-bars">'
-          + '      <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.cmpDirect) + '</span><span class="gd-bar-meta">' + fmtNum(direct100Sats, 0) + ' sats (' + simEsc(fmtFiatFromUsd((direct100Sats / 1e8) * price, lang, 1)) + ')</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-red" style="width:100%;"></div></div></div>'
-          + '      <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.cmpConsol) + '</span><span class="gd-bar-meta">' + fmtNum(consolTotalSats, 0) + ' sats (' + simEsc(fmtFiatFromUsd((consolTotalSats / 1e8) * price, lang, 1)) + ')</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-emerald" style="width:' + consolBarW.toFixed(1) + '%;"></div></div></div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(noteMsg) + '</div>'
-          + '</div>';
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-sessions-cme'][lang] || SIM_I18N['sim-sessions-cme'].ko;
+          const st = getState('sim-sessions-cme', lang);
+          const hKst = simClamp(st.hourKst, 0, 23.5);
+          const fri = simClamp(st.friClose, 50000, 150000);
+          const mon = simClamp(st.monOpen, 50000, 150000);
 
-        el.querySelectorAll('[data-utxo-addr]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.addr = btn.getAttribute('data-utxo-addr');
-            renderSimMempoolUtxo(el, lang);
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<h3 class="gd-sim-part-title">' + simEsc(t.partATitle) + '</h3>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><label for="sim-ses-hr">' + simEsc(t.lblHour) + '</label><strong class="gd-sim-val" data-sim-val="hourKst">' + fmtClock(hKst) + ' KST</strong></div>'
+            + '    <input id="sim-ses-hr" class="gd-sim-range" type="range" min="0" max="23.5" step="0.5" value="' + hKst + '" />'
+            + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
+              return '<button type="button" class="gd-sim-chip' + (Math.abs(hKst - p.val) < 0.01 ? ' active is-active' : '') + '" data-ses-hr="' + p.val + '">' + simEsc(p.label) + '</button>';
+            }).join('') + '</div>'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output="a"></div>'
+            + '<div class="gd-sim-divider">'
+            + '  <h3 class="gd-sim-part-title">' + simEsc(t.partBTitle) + '</h3>'
+            + '  <div class="gd-sim-controls is-2col">'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-cme-fri">' + simEsc(t.lblFri) + '</label><strong class="gd-sim-val" data-sim-val="friClose">$' + fmtNum(fri, 0) + '</strong></div>'
+            + '      <input id="sim-cme-fri" class="gd-sim-range" type="range" min="50000" max="150000" step="500" value="' + fri + '" />'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-cme-mon">' + simEsc(t.lblMon) + '</label><strong class="gd-sim-val" data-sim-val="monOpen">$' + fmtNum(mon, 0) + '</strong></div>'
+            + '      <input id="sim-cme-mon" class="gd-sim-range" type="range" min="50000" max="150000" step="500" value="' + mon + '" />'
+            + '    </div>'
+            + '  </div>'
+            + '  <div class="gd-sim-output" data-sim-output="b"></div>'
+            + '</div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-sessions-cme');
+          el.setAttribute('data-sim-lang', lang);
+
+          const hEl = el.querySelector('#sim-ses-hr');
+          if (hEl) hEl.addEventListener('input', function () {
+            st.hourKst = Number(hEl.value);
+            update(el, lang);
           });
-        });
-        el.querySelectorAll('[data-utxo-out]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.outputs = Number(btn.getAttribute('data-utxo-out'));
-            renderSimMempoolUtxo(el, lang);
+          el.querySelectorAll('[data-ses-hr]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.hourKst = Number(btn.getAttribute('data-ses-hr'));
+              syncRangeProgress(hEl, st.hourKst);
+              update(el, lang);
+            });
           });
-        });
-        el.querySelectorAll('[data-utxo-rate]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.rate = Number(btn.getAttribute('data-utxo-rate'));
-            renderSimMempoolUtxo(el, lang);
+          const fEl = el.querySelector('#sim-cme-fri');
+          if (fEl) fEl.addEventListener('input', function () {
+            st.friClose = Number(fEl.value);
+            update(el, lang);
           });
-        });
-        const bindR = function (id, key) {
-          const inp = el.querySelector(id);
-          if (inp) inp.addEventListener('input', function () {
-            st[key] = Number(inp.value);
-            renderSimMempoolUtxo(el, lang);
+          const mEl = el.querySelector('#sim-cme-mon');
+          if (mEl) mEl.addEventListener('input', function () {
+            st.monOpen = Number(mEl.value);
+            update(el, lang);
           });
-        };
-        bindR('#sim-utxo-in', 'inputs');
-        bindR('#sim-utxo-rate', 'rate');
-        bindR('#sim-utxo-price', 'price');
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
       }
 
-      function renderSimMacroLiquidity(el, lang) {
-        const t = SIM_I18N['sim-macro-liquidity'][lang] || SIM_I18N['sim-macro-liquidity'].ko;
-        const st = getState('sim-macro-liquidity', lang);
-        const nom = simClamp(st.nom, 2.0, 6.5);
-        const bei = simClamp(st.bei, 1.5, 4.0);
-        const m2 = simClamp(st.m2, -4.0, 14.0);
-        const dxy = simClamp(st.dxy, 90, 115);
+      function createSimMempoolUtxo() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-mempool-utxo'][lang] || SIM_I18N['sim-mempool-utxo'].ko;
+          const st = getState('sim-mempool-utxo', lang);
+          const addrObj = t.addrs.find(function (a) { return a.id === st.addr; }) || t.addrs[2];
+          const inputs = simClamp(st.inputs, 1, 50);
+          const outputs = st.outputs === 2 ? 2 : 1;
+          const rate = simClamp(st.rate, 1, 150);
+          const price = simClamp(st.price, 50000, 200000);
 
-        const realYield = nom - bei;
-        const sReal = simClamp(((3.5 - realYield) / 3.5) * 35, 0, 35);
-        const sM2 = simClamp(((m2 + 4.0) / 18.0) * 40, 0, 40);
-        const sDxy = simClamp(((115 - dxy) / 25.0) * 25, 0, 25);
-        const score = Math.round(simClamp(sReal + sM2 + sDxy, 0, 100));
-        const headPct = 100 - score;
-        const regime = t.regimes.find(function (r) { return score <= r.max; }) || t.regimes[t.regimes.length - 1];
+          const inVb = inputs * addrObj.inVb;
+          const outVb = outputs * addrObj.outVb;
+          const ovhVb = addrObj.ovh;
+          const totalVb = Math.round(inVb + outVb + ovhVb);
+          const feeSats = Math.round(totalVb * rate);
+          const feeUsd = (feeSats / 1e8) * price;
 
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblPresets) + '</span></div>'
-          + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
-            const act = Math.abs(nom - p.nom) < 0.05 && Math.abs(bei - p.bei) < 0.05 && Math.abs(m2 - p.m2) < 0.1 && Math.abs(dxy - p.dxy) < 0.1;
-            return '<button type="button" class="gd-sim-chip' + (act ? ' active' : '') + '" data-mac-pre="' + simEsc(p.id) + '">' + simEsc(p.label) + '</button>';
-          }).join('') + '</div>'
-          + '  </div>'
-          + '  <div class="gd-sim-controls is-2col">'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-mac-nom">' + simEsc(t.lblNom) + '</label><strong class="gd-sim-val">' + fmtNum(nom, 1) + '%</strong></div>'
-          + '      <input id="sim-mac-nom" class="gd-sim-range" type="range" min="2.0" max="6.5" step="0.1" value="' + nom + '" />'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-mac-bei">' + simEsc(t.lblBei) + '</label><strong class="gd-sim-val">' + fmtNum(bei, 1) + '%</strong></div>'
-          + '      <input id="sim-mac-bei" class="gd-sim-range" type="range" min="1.5" max="4.0" step="0.1" value="' + bei + '" />'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-mac-m2">' + simEsc(t.lblM2) + '</label><strong class="gd-sim-val">' + fmtSigned(m2, 1, '%') + '</strong></div>'
-          + '      <input id="sim-mac-m2" class="gd-sim-range" type="range" min="-4" max="14" step="0.5" value="' + m2 + '" />'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-mac-dxy">' + simEsc(t.lblDxy) + '</label><strong class="gd-sim-val">' + fmtNum(dxy, 1) + '</strong></div>'
-          + '      <input id="sim-mac-dxy" class="gd-sim-range" type="range" min="90" max="115" step="0.5" value="' + dxy + '" />'
-          + '    </div>'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-gauge-wrap">'
-          +      renderGaugeSvg(score, 'sim-mac-grad', t.title + ': ' + score, '#10B981')
-          + '    <div class="gd-gauge-readout"><span class="gd-gauge-val">' + score + ' / 100</span><span class="pill ' + simEsc(regime.tone) + '">' + simEsc(regime.name) + '</span></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-kpis">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiReal) + '</small><strong class="' + (realYield <= 1.2 ? 'is-safe' : (realYield >= 2.2 ? 'is-danger' : 'is-accent')) + '">' + fmtSigned(realYield, 2, '%') + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiScore) + '</small><strong class="is-accent">' + score + ' / 100</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRegime) + '</small><strong>' + simEsc(regime.name) + '</strong></div>'
-          + '  </div>'
-          + '  <div class="gd-sim-subbox">'
-          + '    <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
-          + '    <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
-          + '      <div class="gd-stack-seg sem-emerald" style="width:' + score + '%;"></div>'
-          + '      <div class="gd-stack-seg sem-red" style="width:' + headPct + '%;"></div>'
-          + '    </div>'
-          + '    <div class="gd-stack-legend">'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segTail) + '</span></span><span class="gd-legend-val">' + score + '%</span></div>'
-          + '      <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-red"></span><span>' + simEsc(t.segHead) + '</span></span><span class="gd-legend-val">' + headPct + '%</span></div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-note">' + simEsc(regime.desc) + '</div>'
-          + '</div>';
+          const inPct = (inVb / (inVb + outVb + ovhVb)) * 100;
+          const outPct = (outVb / (inVb + outVb + ovhVb)) * 100;
+          const ovhPct = Math.max(0, 100 - inPct - outPct);
 
-        el.querySelectorAll('[data-mac-pre]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
+          // Compare 100 sat/vB direct vs 5 sat/vB pre-consolidation + 100 sat/vB single spend
+          const direct100Sats = totalVb * 100;
+          let consolTotalSats = direct100Sats;
+          if (inputs > 1) {
+            const consolVb = Math.round(inputs * addrObj.inVb + addrObj.outVb + addrObj.ovh);
+            const singleVb = Math.round(addrObj.inVb + outputs * addrObj.outVb + addrObj.ovh);
+            consolTotalSats = consolVb * 5 + singleVb * 100;
+          }
+          const savedSats = Math.max(0, direct100Sats - consolTotalSats);
+          const savedPct = direct100Sats > 0 ? Math.round((savedSats / direct100Sats) * 100) : 0;
+          const savedUsd = (savedSats / 1e8) * price;
+          const consolBarW = direct100Sats > 0 ? simClamp((consolTotalSats / direct100Sats) * 100, 6, 100) : 100;
+          const noteMsg = inputs > 1 ? t.noteSaved.replace('{pct}', String(savedPct)) : t.noteSingle;
+
+          setValText(el, 'inVb', addrObj.inVb + ' vB / in');
+          setValText(el, 'inputs', inputs + ' UTXOs');
+          setValText(el, 'rate', rate + ' sat/vB');
+          setValText(el, 'price', '$' + fmtNum(price, 0));
+          syncRangeProgress(el.querySelector('#sim-utxo-in'));
+          syncRangeProgress(el.querySelector('#sim-utxo-rate'));
+          syncRangeProgress(el.querySelector('#sim-utxo-price'));
+          el.querySelectorAll('[data-utxo-addr]').forEach(function (btn) {
+            setActiveClass(btn, btn.getAttribute('data-utxo-addr') === addrObj.id);
+          });
+          el.querySelectorAll('[data-utxo-out]').forEach(function (btn) {
+            setActiveClass(btn, Number(btn.getAttribute('data-utxo-out')) === outputs);
+          });
+          el.querySelectorAll('[data-utxo-rate]').forEach(function (btn) {
+            setActiveClass(btn, Number(btn.getAttribute('data-utxo-rate')) === rate);
+          });
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-sim-kpis is-4">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiVb) + '</small><strong class="is-accent">' + fmtNum(totalVb, 0) + ' vB</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSats) + '</small><strong>' + fmtNum(feeSats, 0) + ' sats</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiFiat) + '</small><strong>' + simEsc(fmtFiatFromUsd(feeUsd, lang, 2)) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiSave) + '</small><strong class="is-safe">' + fmtNum(savedSats, 0) + ' sats (' + simEsc(fmtFiatFromUsd(savedUsd, lang, 1)) + ')</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+              + '  <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+              + '    <div class="gd-stack-seg sem-btc" style="width:' + inPct.toFixed(1) + '%;"></div>'
+              + '    <div class="gd-stack-seg sem-blue" style="width:' + outPct.toFixed(1) + '%;"></div>'
+              + '    <div class="gd-stack-seg sem-slate" style="width:' + ovhPct.toFixed(1) + '%;"></div>'
+              + '  </div>'
+              + '  <div class="gd-stack-legend">'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-btc"></span><span>' + simEsc(t.segIn) + '</span></span><span class="gd-legend-val">' + fmtNum(inVb, 1) + ' vB (' + fmtNum(inPct, 0) + '%)</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-blue"></span><span>' + simEsc(t.segOut) + '</span></span><span class="gd-legend-val">' + fmtNum(outVb, 0) + ' vB (' + fmtNum(outPct, 0) + '%)</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-slate"></span><span>' + simEsc(t.segOvh) + '</span></span><span class="gd-legend-val">' + fmtNum(ovhVb, 1) + ' vB</span></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.cmpTitle) + '</strong><span class="pill pill-green">-' + savedPct + '%</span></div>'
+              + '  <div class="gd-bars">'
+              + '    <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.cmpDirect) + '</span><span class="gd-bar-meta">' + fmtNum(direct100Sats, 0) + ' sats (' + simEsc(fmtFiatFromUsd((direct100Sats / 1e8) * price, lang, 1)) + ')</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-red" style="width:100%;"></div></div></div>'
+              + '    <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.cmpConsol) + '</span><span class="gd-bar-meta">' + fmtNum(consolTotalSats, 0) + ' sats (' + simEsc(fmtFiatFromUsd((consolTotalSats / 1e8) * price, lang, 1)) + ')</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-emerald" style="width:' + consolBarW.toFixed(1) + '%;"></div></div></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(noteMsg) + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-mempool-utxo'][lang] || SIM_I18N['sim-mempool-utxo'].ko;
+          const st = getState('sim-mempool-utxo', lang);
+          const addrObj = t.addrs.find(function (a) { return a.id === st.addr; }) || t.addrs[2];
+          const inputs = simClamp(st.inputs, 1, 50);
+          const outputs = st.outputs === 2 ? 2 : 1;
+          const rate = simClamp(st.rate, 1, 150);
+          const price = simClamp(st.price, 50000, 200000);
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblAddr) + '</span><strong class="gd-sim-val" data-sim-val="inVb">' + addrObj.inVb + ' vB / in</strong></div>'
+            + '    <div class="gd-sim-presets">' + t.addrs.map(function (a) {
+              return '<button type="button" class="gd-sim-chip' + (a.id === addrObj.id ? ' active is-active' : '') + '" data-utxo-addr="' + simEsc(a.id) + '">' + simEsc(a.label) + '</button>';
+            }).join('') + '</div>'
+            + '  </div>'
+            + '  <div class="gd-sim-controls is-2col">'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-utxo-in">' + simEsc(t.lblInputs) + '</label><strong class="gd-sim-val" data-sim-val="inputs">' + inputs + ' UTXOs</strong></div>'
+            + '      <input id="sim-utxo-in" class="gd-sim-range" type="range" min="1" max="50" step="1" value="' + inputs + '" />'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblOutputs) + '</span></div>'
+            + '      <div class="gd-sim-presets">'
+            + '        <button type="button" class="gd-sim-chip' + (outputs === 1 ? ' active is-active' : '') + '" data-utxo-out="1">' + simEsc(t.out1) + '</button>'
+            + '        <button type="button" class="gd-sim-chip' + (outputs === 2 ? ' active is-active' : '') + '" data-utxo-out="2">' + simEsc(t.out2) + '</button>'
+            + '      </div>'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-utxo-rate">' + simEsc(t.lblRate) + '</label><strong class="gd-sim-val" data-sim-val="rate">' + rate + ' sat/vB</strong></div>'
+            + '      <input id="sim-utxo-rate" class="gd-sim-range" type="range" min="1" max="150" step="1" value="' + rate + '" />'
+            + '      <div class="gd-sim-presets">' + t.ratePresets.map(function (p) {
+              return '<button type="button" class="gd-sim-chip' + (rate === p.val ? ' active is-active' : '') + '" data-utxo-rate="' + p.val + '">' + simEsc(p.label) + '</button>';
+            }).join('') + '</div>'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-utxo-price">' + simEsc(t.lblPrice) + '</label><strong class="gd-sim-val" data-sim-val="price">$' + fmtNum(price, 0) + '</strong></div>'
+            + '      <input id="sim-utxo-price" class="gd-sim-range" type="range" min="50000" max="200000" step="1000" value="' + price + '" />'
+            + '    </div>'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-mempool-utxo');
+          el.setAttribute('data-sim-lang', lang);
+
+          const rateInp = el.querySelector('#sim-utxo-rate');
+          el.querySelectorAll('[data-utxo-addr]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.addr = btn.getAttribute('data-utxo-addr');
+              update(el, lang);
+            });
+          });
+          el.querySelectorAll('[data-utxo-out]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.outputs = Number(btn.getAttribute('data-utxo-out'));
+              update(el, lang);
+            });
+          });
+          el.querySelectorAll('[data-utxo-rate]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.rate = Number(btn.getAttribute('data-utxo-rate'));
+              syncRangeProgress(rateInp, st.rate);
+              update(el, lang);
+            });
+          });
+          const bindR = function (id, key) {
+            const inp = el.querySelector(id);
+            if (inp) inp.addEventListener('input', function () {
+              st[key] = Number(inp.value);
+              update(el, lang);
+            });
+          };
+          bindR('#sim-utxo-in', 'inputs');
+          bindR('#sim-utxo-rate', 'rate');
+          bindR('#sim-utxo-price', 'price');
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
+      }
+
+      function createSimMacroLiquidity() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-macro-liquidity'][lang] || SIM_I18N['sim-macro-liquidity'].ko;
+          const st = getState('sim-macro-liquidity', lang);
+          const nom = simClamp(st.nom, 2.0, 6.5);
+          const bei = simClamp(st.bei, 1.5, 4.0);
+          const m2 = simClamp(st.m2, -4.0, 14.0);
+          const dxy = simClamp(st.dxy, 90, 115);
+
+          const realYield = nom - bei;
+          const sReal = simClamp(((3.5 - realYield) / 3.5) * 35, 0, 35);
+          const sM2 = simClamp(((m2 + 4.0) / 18.0) * 40, 0, 40);
+          const sDxy = simClamp(((115 - dxy) / 25.0) * 25, 0, 25);
+          const score = Math.round(simClamp(sReal + sM2 + sDxy, 0, 100));
+          const headPct = 100 - score;
+          const regime = t.regimes.find(function (r) { return score <= r.max; }) || t.regimes[t.regimes.length - 1];
+
+          setValText(el, 'nom', fmtNum(nom, 1) + '%');
+          setValText(el, 'bei', fmtNum(bei, 1) + '%');
+          setValText(el, 'm2', fmtSigned(m2, 1, '%'));
+          setValText(el, 'dxy', fmtNum(dxy, 1));
+          syncRangeProgress(el.querySelector('#sim-mac-nom'));
+          syncRangeProgress(el.querySelector('#sim-mac-bei'));
+          syncRangeProgress(el.querySelector('#sim-mac-m2'));
+          syncRangeProgress(el.querySelector('#sim-mac-dxy'));
+          el.querySelectorAll('[data-mac-pre]').forEach(function (btn) {
             const pid = btn.getAttribute('data-mac-pre');
             const p = t.presets.find(function (x) { return x.id === pid; });
-            if (p) {
-              st.nom = p.nom; st.bei = p.bei; st.m2 = p.m2; st.dxy = p.dxy;
-              renderSimMacroLiquidity(el, lang);
-            }
+            const act = Boolean(p) && Math.abs(nom - p.nom) < 0.05 && Math.abs(bei - p.bei) < 0.05 && Math.abs(m2 - p.m2) < 0.1 && Math.abs(dxy - p.dxy) < 0.1;
+            setActiveClass(btn, act);
           });
-        });
-        const bindR = function (id, key) {
-          const inp = el.querySelector(id);
-          if (inp) inp.addEventListener('input', function () {
-            st[key] = Number(inp.value);
-            renderSimMacroLiquidity(el, lang);
+
+          const out = el.querySelector('[data-sim-output]');
+          if (out) {
+            out.innerHTML = ''
+              + '<div class="gd-gauge-wrap">'
+              +    renderGaugeSvg(score, 'sim-mac-grad', t.title + ': ' + score, '#10B981')
+              + '  <div class="gd-gauge-readout"><span class="gd-gauge-val">' + score + ' / 100</span><span class="pill ' + simEsc(regime.tone) + '">' + simEsc(regime.name) + '</span></div>'
+              + '</div>'
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiReal) + '</small><strong class="' + (realYield <= 1.2 ? 'is-safe' : (realYield >= 2.2 ? 'is-danger' : 'is-accent')) + '">' + fmtSigned(realYield, 2, '%') + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiScore) + '</small><strong class="is-accent">' + score + ' / 100</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRegime) + '</small><strong>' + simEsc(regime.name) + '</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+              + '  <div class="gd-stack-bar" role="img" aria-label="' + simEsc(t.barTitle) + '">'
+              + '    <div class="gd-stack-seg sem-emerald" style="width:' + score + '%;"></div>'
+              + '    <div class="gd-stack-seg sem-red" style="width:' + headPct + '%;"></div>'
+              + '  </div>'
+              + '  <div class="gd-stack-legend">'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-emerald"></span><span>' + simEsc(t.segTail) + '</span></span><span class="gd-legend-val">' + score + '%</span></div>'
+              + '    <div class="gd-legend-item"><span class="gd-legend-left"><span class="gd-swatch sem-red"></span><span>' + simEsc(t.segHead) + '</span></span><span class="gd-legend-val">' + headPct + '%</span></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(regime.desc) + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-macro-liquidity'][lang] || SIM_I18N['sim-macro-liquidity'].ko;
+          const st = getState('sim-macro-liquidity', lang);
+          const nom = simClamp(st.nom, 2.0, 6.5);
+          const bei = simClamp(st.bei, 1.5, 4.0);
+          const m2 = simClamp(st.m2, -4.0, 14.0);
+          const dxy = simClamp(st.dxy, 90, 115);
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblPresets) + '</span></div>'
+            + '    <div class="gd-sim-presets">' + t.presets.map(function (p) {
+              const act = Math.abs(nom - p.nom) < 0.05 && Math.abs(bei - p.bei) < 0.05 && Math.abs(m2 - p.m2) < 0.1 && Math.abs(dxy - p.dxy) < 0.1;
+              return '<button type="button" class="gd-sim-chip' + (act ? ' active is-active' : '') + '" data-mac-pre="' + simEsc(p.id) + '">' + simEsc(p.label) + '</button>';
+            }).join('') + '</div>'
+            + '  </div>'
+            + '  <div class="gd-sim-controls is-2col">'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-mac-nom">' + simEsc(t.lblNom) + '</label><strong class="gd-sim-val" data-sim-val="nom">' + fmtNum(nom, 1) + '%</strong></div>'
+            + '      <input id="sim-mac-nom" class="gd-sim-range" type="range" min="2.0" max="6.5" step="0.1" value="' + nom + '" />'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-mac-bei">' + simEsc(t.lblBei) + '</label><strong class="gd-sim-val" data-sim-val="bei">' + fmtNum(bei, 1) + '%</strong></div>'
+            + '      <input id="sim-mac-bei" class="gd-sim-range" type="range" min="1.5" max="4.0" step="0.1" value="' + bei + '" />'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-mac-m2">' + simEsc(t.lblM2) + '</label><strong class="gd-sim-val" data-sim-val="m2">' + fmtSigned(m2, 1, '%') + '</strong></div>'
+            + '      <input id="sim-mac-m2" class="gd-sim-range" type="range" min="-4" max="14" step="0.5" value="' + m2 + '" />'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-mac-dxy">' + simEsc(t.lblDxy) + '</label><strong class="gd-sim-val" data-sim-val="dxy">' + fmtNum(dxy, 1) + '</strong></div>'
+            + '      <input id="sim-mac-dxy" class="gd-sim-range" type="range" min="90" max="115" step="0.5" value="' + dxy + '" />'
+            + '    </div>'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output></div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-macro-liquidity');
+          el.setAttribute('data-sim-lang', lang);
+
+          const nomInp = el.querySelector('#sim-mac-nom');
+          const beiInp = el.querySelector('#sim-mac-bei');
+          const m2Inp = el.querySelector('#sim-mac-m2');
+          const dxyInp = el.querySelector('#sim-mac-dxy');
+
+          el.querySelectorAll('[data-mac-pre]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const pid = btn.getAttribute('data-mac-pre');
+              const p = t.presets.find(function (x) { return x.id === pid; });
+              if (p) {
+                st.nom = p.nom; st.bei = p.bei; st.m2 = p.m2; st.dxy = p.dxy;
+                syncRangeProgress(nomInp, st.nom);
+                syncRangeProgress(beiInp, st.bei);
+                syncRangeProgress(m2Inp, st.m2);
+                syncRangeProgress(dxyInp, st.dxy);
+                update(el, lang);
+              }
+            });
           });
-        };
-        bindR('#sim-mac-nom', 'nom');
-        bindR('#sim-mac-bei', 'bei');
-        bindR('#sim-mac-m2', 'm2');
-        bindR('#sim-mac-dxy', 'dxy');
+          const bindR = function (inp, key) {
+            if (inp) inp.addEventListener('input', function () {
+              st[key] = Number(inp.value);
+              update(el, lang);
+            });
+          };
+          bindR(nomInp, 'nom');
+          bindR(beiInp, 'bei');
+          bindR(m2Inp, 'm2');
+          bindR(dxyInp, 'dxy');
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
       }
 
-      function renderSimMddRebalancing(el, lang) {
-        const t = SIM_I18N['sim-mdd-rebalancing'][lang] || SIM_I18N['sim-mdd-rebalancing'].ko;
-        const st = getState('sim-mdd-rebalancing', lang);
-        const dd = simClamp(st.dd, 10, 85);
-        const capUsd = simClamp(st.capUsd, 1000, 200000);
-        const lev = [1, 2, 3, 5].indexOf(st.lev) !== -1 ? st.lev : 1;
-        const weight = [5, 10, 20, 50].indexOf(st.weight) !== -1 ? st.weight : 10;
-        const method = st.method === 'cal' ? 'cal' : 'band';
+      function createSimMddRebalancing() {
+        function update(el, lang) {
+          const t = SIM_I18N['sim-mdd-rebalancing'][lang] || SIM_I18N['sim-mdd-rebalancing'].ko;
+          const st = getState('sim-mdd-rebalancing', lang);
+          const dd = simClamp(st.dd, 10, 85);
+          const capUsd = simClamp(st.capUsd, 1000, 200000);
+          const lev = [1, 2, 3, 5].indexOf(st.lev) !== -1 ? st.lev : 1;
+          const weight = [5, 10, 20, 50].indexOf(st.weight) !== -1 ? st.weight : 10;
+          const method = st.method === 'cal' ? 'cal' : 'band';
 
-        const effLoss = lev === 1 ? dd : Math.min(100, dd * lev);
-        const isLiq = lev > 1 && dd * lev >= 100;
-        const remUsd = isLiq ? 0 : capUsd * (1 - effLoss / 100);
-        const recPct = isLiq ? null : ((effLoss / 100) / (1 - effLoss / 100)) * 100;
+          const effLoss = lev === 1 ? dd : Math.min(100, dd * lev);
+          const isLiq = lev > 1 && dd * lev >= 100;
+          const remUsd = isLiq ? 0 : capUsd * (1 - effLoss / 100);
+          const recPct = isLiq ? null : ((effLoss / 100) / (1 - effLoss / 100)) * 100;
 
-        let stLabel = t.stSpot;
-        let stTone = 'is-safe';
-        if (isLiq) { stLabel = t.stLiq; stTone = 'is-danger'; }
-        else if (lev > 1) { stLabel = t.stWarn; stTone = 'is-accent'; }
+          let stLabel = t.stSpot;
+          let stTone = 'is-safe';
+          if (isLiq) { stLabel = t.stLiq; stTone = 'is-danger'; }
+          else if (lev > 1) { stLabel = t.stWarn; stTone = 'is-accent'; }
 
-        // Part B: Portfolio defense & dip-buy rebalancing calculation (1x spot)
-        const portDd = (weight / 100) * dd;
-        const btcPost = capUsd * (weight / 100) * (1 - dd / 100);
-        const cashPost = capUsd * (1 - weight / 100);
-        const totalPost = btcPost + cashPost;
-        const afterW = totalPost > 0 ? (btcPost / totalPost) * 100 : 0;
-        const targetBtcPost = totalPost * (weight / 100);
-        const rebalBuyUsd = Math.max(0, targetBtcPost - btcPost);
+          // Part B: Portfolio defense & dip-buy rebalancing calculation (1x spot)
+          const portDd = (weight / 100) * dd;
+          const btcPost = capUsd * (weight / 100) * (1 - dd / 100);
+          const cashPost = capUsd * (1 - weight / 100);
+          const totalPost = btcPost + cashPost;
+          const afterW = totalPost > 0 ? (btcPost / totalPost) * 100 : 0;
+          const targetBtcPost = totalPost * (weight / 100);
+          const rebalBuyUsd = Math.max(0, targetBtcPost - btcPost);
 
-        const btcBarW = simClamp((dd / 85) * 100, 8, 100);
-        const portBarW = simClamp((portDd / 85) * 100, 4, 100);
-        const methodLabel = method === 'cal' ? t.mCal : t.mBand;
-        const noteText = isLiq
-          ? t.noteLiq.replace('{lev}', String(lev)).replace('{liqPt}', fmtNum(100 / lev, 0))
-          : t.noteRebal
-              .replace('{method}', methodLabel)
-              .replace('{dd}', String(dd))
-              .replace('{portDd}', fmtNum(portDd, 1))
-              .replace('{afterW}', fmtNum(afterW, 1))
-              .replace('{buyAmt}', fmtFiatFromUsd(rebalBuyUsd, lang, false));
+          const btcBarW = simClamp((dd / 85) * 100, 8, 100);
+          const portBarW = simClamp((portDd / 85) * 100, 4, 100);
+          const methodLabel = method === 'cal' ? t.mCal : t.mBand;
+          const noteText = isLiq
+            ? t.noteLiq.replace('{lev}', String(lev)).replace('{liqPt}', fmtNum(100 / lev, 0))
+            : t.noteRebal
+                .replace('{method}', methodLabel)
+                .replace('{dd}', String(dd))
+                .replace('{portDd}', fmtNum(portDd, 1))
+                .replace('{afterW}', fmtNum(afterW, 1))
+                .replace('{buyAmt}', fmtFiatFromUsd(rebalBuyUsd, lang, false));
 
-        el.innerHTML = ''
-          + '<div class="gd-sim-head">'
-          + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
-          + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
-          + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
-          + '</div>'
-          + '<h3 class="gd-sim-part-title">' + simEsc(t.partATitle) + '</h3>'
-          + '<div class="gd-sim-controls">'
-          + '  <div class="gd-sim-controls is-2col">'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-mdd-dd">' + simEsc(t.lblDd) + '</label><strong class="gd-sim-val">-' + dd + '%</strong></div>'
-          + '      <input id="sim-mdd-dd" class="gd-sim-range" type="range" min="10" max="85" step="5" value="' + dd + '" />'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><label for="sim-mdd-cap">' + simEsc(t.lblCap) + '</label><strong class="gd-sim-val">' + simEsc(fmtFiatFromUsd(capUsd, lang, false)) + '</strong></div>'
-          + '      <input id="sim-mdd-cap" class="gd-sim-range" type="range" min="1000" max="200000" step="1000" value="' + capUsd + '" />'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-field">'
-          + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblLev) + '</span><strong class="gd-sim-val">' + lev + 'x</strong></div>'
-          + '    <div class="gd-sim-presets">' + t.levs.map(function (lv) {
-            return '<button type="button" class="gd-sim-chip' + (lev === lv.val ? ' active' : '') + '" data-mdd-lev="' + lv.val + '">' + simEsc(lv.label) + '</button>';
-          }).join('') + '</div>'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-output">'
-          + '  <div class="gd-sim-kpis">'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRem) + '</small><strong class="' + (isLiq ? 'is-danger' : 'is-accent') + '">' + simEsc(fmtFiatFromUsd(remUsd, lang, false)) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiStatus) + '</small><strong class="' + stTone + '">' + simEsc(stLabel) + '</strong></div>'
-          + '    <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRec) + '</small><strong class="' + (isLiq ? 'is-danger' : '') + '">' + (isLiq ? simEsc(t.recLiq) : '+' + fmtNum(recPct, 1) + '%') + '</strong></div>'
-          + '  </div>'
-          + '</div>'
-          + '<div class="gd-sim-divider">'
-          + '  <h3 class="gd-sim-part-title">' + simEsc(t.partBTitle) + '</h3>'
-          + '  <div class="gd-sim-controls is-2col">'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblWeight) + '</span><strong class="gd-sim-val">' + weight + '%</strong></div>'
-          + '      <div class="gd-sim-presets">' + [5, 10, 20, 50].map(function (w) {
-            return '<button type="button" class="gd-sim-chip' + (weight === w ? ' active' : '') + '" data-mdd-w="' + w + '">' + w + '%</button>';
-          }).join('') + '</div>'
-          + '    </div>'
-          + '    <div class="gd-sim-field">'
-          + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblMethod) + '</span></div>'
-          + '      <div class="gd-sim-presets">'
-          + '        <button type="button" class="gd-sim-chip' + (method === 'cal' ? ' active' : '') + '" data-mdd-m="cal">' + simEsc(t.mCal) + '</button>'
-          + '        <button type="button" class="gd-sim-chip' + (method === 'band' ? ' active' : '') + '" data-mdd-m="band">' + simEsc(t.mBand) + '</button>'
-          + '      </div>'
-          + '    </div>'
-          + '  </div>'
-          + '  <div class="gd-sim-output">'
-          + '    <div class="gd-sim-subbox">'
-          + '      <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
-          + '      <div class="gd-bars">'
-          + '        <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barBtc) + '</span><span class="gd-bar-meta">-' + dd + '%</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-red" style="width:' + btcBarW.toFixed(1) + '%;"></div></div></div>'
-          + '        <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barPort) + ' (' + weight + '% BTC)</span><span class="gd-bar-meta">-' + fmtNum(portDd, 1) + '%</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-emerald" style="width:' + portBarW.toFixed(1) + '%;"></div></div></div>'
-          + '      </div>'
-          + '    </div>'
-          + '    <div class="gd-sim-kpis">'
-          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiPortDd) + '</small><strong class="is-safe">-' + fmtNum(portDd, 1) + '%</strong></div>'
-          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiAfterW) + '</small><strong>' + fmtNum(afterW, 1) + '%</strong></div>'
-          + '      <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRebalBuy) + '</small><strong class="is-accent">' + simEsc(fmtFiatFromUsd(rebalBuyUsd, lang, false)) + '</strong></div>'
-          + '    </div>'
-          + '    <div class="gd-sim-note">' + simEsc(noteText) + '</div>'
-          + '  </div>'
-          + '</div>';
-
-        const ddEl = el.querySelector('#sim-mdd-dd');
-        if (ddEl) ddEl.addEventListener('input', function () {
-          st.dd = Number(ddEl.value);
-          renderSimMddRebalancing(el, lang);
-        });
-        const capEl = el.querySelector('#sim-mdd-cap');
-        if (capEl) capEl.addEventListener('input', function () {
-          st.capUsd = Number(capEl.value);
-          renderSimMddRebalancing(el, lang);
-        });
-        el.querySelectorAll('[data-mdd-lev]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.lev = Number(btn.getAttribute('data-mdd-lev'));
-            renderSimMddRebalancing(el, lang);
+          setValText(el, 'dd', '-' + dd + '%');
+          setValText(el, 'capUsd', fmtFiatFromUsd(capUsd, lang, false));
+          setValText(el, 'lev', lev + 'x');
+          setValText(el, 'weight', weight + '%');
+          syncRangeProgress(el.querySelector('#sim-mdd-dd'));
+          syncRangeProgress(el.querySelector('#sim-mdd-cap'));
+          el.querySelectorAll('[data-mdd-lev]').forEach(function (btn) {
+            setActiveClass(btn, Number(btn.getAttribute('data-mdd-lev')) === lev);
           });
-        });
-        el.querySelectorAll('[data-mdd-w]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.weight = Number(btn.getAttribute('data-mdd-w'));
-            renderSimMddRebalancing(el, lang);
+          el.querySelectorAll('[data-mdd-w]').forEach(function (btn) {
+            setActiveClass(btn, Number(btn.getAttribute('data-mdd-w')) === weight);
           });
-        });
-        el.querySelectorAll('[data-mdd-m]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            st.method = btn.getAttribute('data-mdd-m');
-            renderSimMddRebalancing(el, lang);
+          el.querySelectorAll('[data-mdd-m]').forEach(function (btn) {
+            setActiveClass(btn, btn.getAttribute('data-mdd-m') === method);
           });
-        });
+
+          const outA = el.querySelector('[data-sim-output="a"]');
+          if (outA) {
+            outA.innerHTML = ''
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRem) + '</small><strong class="' + (isLiq ? 'is-danger' : 'is-accent') + '">' + simEsc(fmtFiatFromUsd(remUsd, lang, false)) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiStatus) + '</small><strong class="' + stTone + '">' + simEsc(stLabel) + '</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRec) + '</small><strong class="' + (isLiq ? 'is-danger' : '') + '">' + (isLiq ? simEsc(t.recLiq) : '+' + fmtNum(recPct, 1) + '%') + '</strong></div>'
+              + '</div>';
+          }
+
+          const outB = el.querySelector('[data-sim-output="b"]');
+          if (outB) {
+            outB.innerHTML = ''
+              + '<div class="gd-sim-subbox">'
+              + '  <div class="gd-sim-subbox-head"><strong>' + simEsc(t.barTitle) + '</strong></div>'
+              + '  <div class="gd-bars">'
+              + '    <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barBtc) + '</span><span class="gd-bar-meta">-' + dd + '%</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-red" style="width:' + btcBarW.toFixed(1) + '%;"></div></div></div>'
+              + '    <div class="gd-bar-row"><div class="gd-bar-head"><span>' + simEsc(t.barPort) + ' (' + weight + '% BTC)</span><span class="gd-bar-meta">-' + fmtNum(portDd, 1) + '%</span></div><div class="gd-bar-track"><div class="gd-bar-fill sem-emerald" style="width:' + portBarW.toFixed(1) + '%;"></div></div></div>'
+              + '  </div>'
+              + '</div>'
+              + '<div class="gd-sim-kpis">'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiPortDd) + '</small><strong class="is-safe">-' + fmtNum(portDd, 1) + '%</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiAfterW) + '</small><strong>' + fmtNum(afterW, 1) + '%</strong></div>'
+              + '  <div class="gd-sim-kpi"><small>' + simEsc(t.kpiRebalBuy) + '</small><strong class="is-accent">' + simEsc(fmtFiatFromUsd(rebalBuyUsd, lang, false)) + '</strong></div>'
+              + '</div>'
+              + '<div class="gd-sim-note">' + simEsc(noteText) + '</div>';
+          }
+        }
+
+        function mount(el, lang) {
+          const t = SIM_I18N['sim-mdd-rebalancing'][lang] || SIM_I18N['sim-mdd-rebalancing'].ko;
+          const st = getState('sim-mdd-rebalancing', lang);
+          const dd = simClamp(st.dd, 10, 85);
+          const capUsd = simClamp(st.capUsd, 1000, 200000);
+          const lev = [1, 2, 3, 5].indexOf(st.lev) !== -1 ? st.lev : 1;
+          const weight = [5, 10, 20, 50].indexOf(st.weight) !== -1 ? st.weight : 10;
+          const method = st.method === 'cal' ? 'cal' : 'band';
+
+          el.innerHTML = ''
+            + '<div class="gd-sim-head">'
+            + '  <span class="pill pill-orange">' + simEsc(t.badge) + '</span>'
+            + '  <h2 class="gd-sim-title">' + simEsc(t.title) + '</h2>'
+            + '  <p class="gd-sim-sub">' + simEsc(t.sub) + '</p>'
+            + '</div>'
+            + '<h3 class="gd-sim-part-title">' + simEsc(t.partATitle) + '</h3>'
+            + '<div class="gd-sim-controls">'
+            + '  <div class="gd-sim-controls is-2col">'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-mdd-dd">' + simEsc(t.lblDd) + '</label><strong class="gd-sim-val" data-sim-val="dd">-' + dd + '%</strong></div>'
+            + '      <input id="sim-mdd-dd" class="gd-sim-range" type="range" min="10" max="85" step="5" value="' + dd + '" />'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><label for="sim-mdd-cap">' + simEsc(t.lblCap) + '</label><strong class="gd-sim-val" data-sim-val="capUsd">' + simEsc(fmtFiatFromUsd(capUsd, lang, false)) + '</strong></div>'
+            + '      <input id="sim-mdd-cap" class="gd-sim-range" type="range" min="1000" max="200000" step="1000" value="' + capUsd + '" />'
+            + '    </div>'
+            + '  </div>'
+            + '  <div class="gd-sim-field">'
+            + '    <div class="gd-sim-label-row"><span>' + simEsc(t.lblLev) + '</span><strong class="gd-sim-val" data-sim-val="lev">' + lev + 'x</strong></div>'
+            + '    <div class="gd-sim-presets">' + t.levs.map(function (lv) {
+              return '<button type="button" class="gd-sim-chip' + (lev === lv.val ? ' active is-active' : '') + '" data-mdd-lev="' + lv.val + '">' + simEsc(lv.label) + '</button>';
+            }).join('') + '</div>'
+            + '  </div>'
+            + '</div>'
+            + '<div class="gd-sim-output" data-sim-output="a"></div>'
+            + '<div class="gd-sim-divider">'
+            + '  <h3 class="gd-sim-part-title">' + simEsc(t.partBTitle) + '</h3>'
+            + '  <div class="gd-sim-controls is-2col">'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblWeight) + '</span><strong class="gd-sim-val" data-sim-val="weight">' + weight + '%</strong></div>'
+            + '      <div class="gd-sim-presets">' + [5, 10, 20, 50].map(function (w) {
+              return '<button type="button" class="gd-sim-chip' + (weight === w ? ' active is-active' : '') + '" data-mdd-w="' + w + '">' + w + '%</button>';
+            }).join('') + '</div>'
+            + '    </div>'
+            + '    <div class="gd-sim-field">'
+            + '      <div class="gd-sim-label-row"><span>' + simEsc(t.lblMethod) + '</span></div>'
+            + '      <div class="gd-sim-presets">'
+            + '        <button type="button" class="gd-sim-chip' + (method === 'cal' ? ' active is-active' : '') + '" data-mdd-m="cal">' + simEsc(t.mCal) + '</button>'
+            + '        <button type="button" class="gd-sim-chip' + (method === 'band' ? ' active is-active' : '') + '" data-mdd-m="band">' + simEsc(t.mBand) + '</button>'
+            + '      </div>'
+            + '    </div>'
+            + '  </div>'
+            + '  <div class="gd-sim-output" data-sim-output="b"></div>'
+            + '</div>';
+
+          el.setAttribute('data-sim-mounted', 'sim-mdd-rebalancing');
+          el.setAttribute('data-sim-lang', lang);
+
+          const ddEl = el.querySelector('#sim-mdd-dd');
+          if (ddEl) ddEl.addEventListener('input', function () {
+            st.dd = Number(ddEl.value);
+            update(el, lang);
+          });
+          const capEl = el.querySelector('#sim-mdd-cap');
+          if (capEl) capEl.addEventListener('input', function () {
+            st.capUsd = Number(capEl.value);
+            update(el, lang);
+          });
+          el.querySelectorAll('[data-mdd-lev]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.lev = Number(btn.getAttribute('data-mdd-lev'));
+              update(el, lang);
+            });
+          });
+          el.querySelectorAll('[data-mdd-w]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.weight = Number(btn.getAttribute('data-mdd-w'));
+              update(el, lang);
+            });
+          });
+          el.querySelectorAll('[data-mdd-m]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              st.method = btn.getAttribute('data-mdd-m');
+              update(el, lang);
+            });
+          });
+
+          update(el, lang);
+        }
+
+        return { mount: mount, update: update };
       }
 
-      const RENDERERS = {
-        'sim-fear-greed': renderSimFearGreed,
-        'sim-halving': renderSimHalving,
-        'sim-exchange-cost': renderSimExchangeCost,
-        'sim-btc-dominance': renderSimBtcDominance,
-        'sim-etf-flows': renderSimEtfFlows,
-        'sim-onchain-mvrv': renderSimOnchainMvrv,
-        'sim-self-custody': renderSimSelfCustody,
-        'sim-sessions-cme': renderSimSessionsCme,
-        'sim-mempool-utxo': renderSimMempoolUtxo,
-        'sim-macro-liquidity': renderSimMacroLiquidity,
-        'sim-mdd-rebalancing': renderSimMddRebalancing,
+      const SIMS = {
+        'sim-fear-greed': createSimFearGreed(),
+        'sim-halving': createSimHalving(),
+        'sim-exchange-cost': createSimExchangeCost(),
+        'sim-btc-dominance': createSimBtcDominance(),
+        'sim-etf-flows': createSimEtfFlows(),
+        'sim-onchain-mvrv': createSimOnchainMvrv(),
+        'sim-self-custody': createSimSelfCustody(),
+        'sim-sessions-cme': createSimSessionsCme(),
+        'sim-mempool-utxo': createSimMempoolUtxo(),
+        'sim-macro-liquidity': createSimMacroLiquidity(),
+        'sim-mdd-rebalancing': createSimMddRebalancing(),
       };
 
       function mountAll(lang) {
         activeLang = lang || activeLang || 'ko';
         document.querySelectorAll('.gd-sim-card[data-sim-id]').forEach(function (el) {
           const simId = el.getAttribute('data-sim-id');
-          const fn = RENDERERS[simId];
-          if (fn) fn(el, activeLang);
+          const sim = SIMS[simId];
+          if (!sim) return;
+          if (el.getAttribute('data-sim-mounted') === simId && el.getAttribute('data-sim-lang') === activeLang) {
+            sim.update(el, activeLang);
+          } else {
+            sim.mount(el, activeLang);
+          }
         });
       }
 
       window.SatsPulseGuideSims = {
         mountAll: mountAll,
-        ids: Object.keys(RENDERERS),
+        ids: Object.keys(SIMS),
       };
     })();
 
