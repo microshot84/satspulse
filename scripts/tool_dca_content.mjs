@@ -103,6 +103,8 @@ export const DCA_DICT = {
 
     relH: '관련 페이지',
     relHub: '비트코인 계산기 허브',
+    relGuide: 'DCA 적립식 vs 거치식 전략 가이드',
+    relGuideD: '조화평균 단가 원리, 시장 국면별 비교와 스마트 DCA 체크',
     relHubD: 'Sats·시총·김프·DCA 도구 한눈에 보기',
     relSats: 'Sats 단위 변환기',
     relSatsD: 'KRW·USD·JPY ↔ Sats·BTC 실시간 환산',
@@ -200,6 +202,8 @@ export const DCA_DICT = {
 
     relH: 'Related Pages',
     relHub: 'Bitcoin Tools Hub',
+    relGuide: 'Bitcoin DCA vs. Lump-Sum Strategy Guide',
+    relGuideD: 'Harmonic mean cost basis, market regimes & cadence tips',
     relHubD: 'Explore Sats, Market Cap, Kimchi Premium & DCA tools',
     relSats: 'Sats Unit Converter',
     relSatsD: 'Convert KRW, USD, JPY ↔ Sats & BTC live',
@@ -297,6 +301,8 @@ export const DCA_DICT = {
 
     relH: '関連ページ',
     relHub: 'ビットコイン計算ツールハブ',
+    relGuide: 'DCA積立 vs 一括投資 戦略ガイド',
+    relGuideD: '調和平均の単価原理・相場局面別比較と手数料管理',
     relHubD: 'Sats・時価総額・キムプレ・DCAツール一覧',
     relSats: 'Sats単位変換ツール',
     relSatsD: 'KRW・USD・JPY ↔ Sats・BTC リアルタイム換算',
@@ -394,6 +400,8 @@ export const DCA_DICT = {
 
     relH: '相关页面',
     relHub: '比特币计算器中心',
+    relGuide: '比特币定投 DCA vs 单笔策略指南',
+    relGuideD: '调和平均成本原理、行情对比与智能定投实战清单',
     relHubD: '一站式浏览 Sats、市值、泡菜溢价与定投工具',
     relSats: 'Sats 单位换算器',
     relSatsD: 'KRW·USD·JPY ↔ Sats·BTC 实时双向换算',
