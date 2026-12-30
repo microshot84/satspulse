@@ -152,14 +152,14 @@ export const guide12GlobalSessionsCme = {
     en: {
       title: '24/7 Global Crypto Trading Sessions & CME Gap Practical Guide',
       shortTitle: 'Global Sessions & CME Gaps',
-      description: 'Understand the Asia, Europe, US/New York, and thin weekend liquidity relay, 24-hour session volume share, CPI/FOMC/ETF settlement slippage, and the statistical reality behind CME Bitcoin futures weekend gaps.',
+      description: 'Map the 24/7 Asia, Europe, US, and weekend crypto liquidity relay, volume shares, CPI/FOMC/ETF slippage, and the statistical reality behind CME BTC gaps.',
       categoryLabel: 'Security & Practice',
       eyebrow: 'SatsPulse Deep-Dive #12',
       heroAlt: 'SatsPulse illustration mapping 24-hour Asia, Europe, and US crypto trading sessions alongside weekend CME futures gap formation',
       heroCaption: 'Spot Bitcoin trades 24/7, yet liquidity depth and volatility concentrate sharply around US/Europe session overlaps and CME futures open/close rhythms.',
       summaryBullets: [
         'Although spot markets never close, roughly 44% of daily volume clusters in the US (New York) session while weekend liquidity drops to around 11%.',
-        'Daily volatility follows a relay: Asia (00:00 UTC daily close) → Europe (institutional desk open) → US (CPI, FOMC, spot ETF settlement).',
+        'Daily volatility follows a relay: Asia (00:00 UTC daily close) → Europe (institutional desk open) → US (CPI, FOMC, Spot Bitcoin ETF settlement).',
         'Because CME Bitcoin futures close over weekends, any spot price move between Friday close and Monday open leaves a chart void called a CME Gap.',
         'While many gaps fill during range-bound regimes, strong breakaway gaps can remain unfilled for months—making blind counter-trend trades dangerous.',
       ],
@@ -173,9 +173,9 @@ export const guide12GlobalSessionsCme = {
           id: 'four-session-global-relay',
           heading: '1. The Four-Stage Global Crypto Session Relay',
           paragraphs: [
-            'Bitcoin operates 24 hours a day, 365 days a year, but market quality is far from uniform across the clock. Institutional working hours, US dollar settlement rails, spot ETF creation/redemption cutoffs, and perpetual funding intervals create recurring intraday liquidity waves.',
+            'Bitcoin operates 24 hours a day, 365 days a year, but market quality is far from uniform across the clock. Institutional working hours, US dollar settlement rails, Spot Bitcoin ETF creation/redemption cutoffs, and perpetual funding intervals create recurring intraday liquidity waves.',
             'The Asia session (00:00–07:00 UTC / 09:00–16:00 KST) opens right after the global UTC daily candle close. Retail flows across Korea, Japan, and Singapore often drive altcoin rotations and Kimchi Premium shifts.',
-            'As Europe (London/Frankfurt) comes online around 07:00 UTC, institutional market makers deepen books before peak liquidity arrives at the US equity open (13:30–14:30 UTC), where macro releases and spot ETF flows dominate price discovery.',
+            'As Europe (London/Frankfurt) comes online around 07:00 UTC, institutional market makers deepen books before peak liquidity arrives at the US equity open (13:30–14:30 UTC), where macro releases and Spot Bitcoin ETF flows dominate price discovery.',
           ],
           bullets: [
             'Peak liquidity overlap: The Europe afternoon / US morning overlap (13:30–17:00 UTC) consistently delivers the tightest spreads and deepest order books.',
@@ -189,7 +189,7 @@ export const guide12GlobalSessionsCme = {
             steps: [
               { badge: 'Asia · 09:00 KST', title: 'Daily Close & Retail', value: '~21% Share', desc: 'Follows 00:00 UTC daily candle close; active KRW Kimchi Premium shifts and altcoin momentum.' },
               { badge: 'Europe · 16:00 KST', title: 'London Desk Transition', value: '~24% Share', desc: 'European institutional desks and ETP market makers rebalance Asia moves ahead of US flows.' },
-              { badge: 'US · 22:30 KST', title: 'NY, ETFs & Macro', value: '~44% Share', desc: 'CPI, FOMC, Nasdaq open, and US spot ETF settlement drive peak volume and directional breakouts.' },
+              { badge: 'US · 22:30 KST', title: 'NY, ETFs & Macro', value: '~44% Share', desc: 'CPI, FOMC, Nasdaq open, and US Spot Bitcoin ETF settlement drive peak volume and directional breakouts.' },
               { badge: 'Weekend · Sat–Sun', title: 'Thin Books & CME Closed', value: '~11% Share', desc: 'Shallow depth invites sharp squeezes that directly create Monday morning CME futures gaps.' },
             ],
             caption: '※ US and European Daylight Saving Time shifts local KST/UTC open times by one hour each March and November.',
@@ -199,14 +199,14 @@ export const guide12GlobalSessionsCme = {
           id: 'session-volume-and-six-metrics',
           heading: '2. 24-Hour Volume Distribution & Six-Metric Session Matrix',
           paragraphs: [
-            'Since the launch of US spot Bitcoin ETFs, global price discovery has tilted decisively toward New York trading hours. Average volume splits roughly 44% US, 24% Europe, 21% Asia, and 11% across the weekend.',
-            'Around 16:00 ET (US equity close), spot ETF issuers benchmark net asset values (BRRNY) and execute creation/redemption hedges, frequently triggering brief but heavy bursts of spot volume.',
+            'Since the launch of US Spot Bitcoin ETFs, global price discovery has tilted decisively toward New York trading hours. Average volume splits roughly 44% US, 24% Europe, 21% Asia, and 11% across the weekend.',
+            'Around 16:00 ET (US equity close), Spot Bitcoin ETF issuers benchmark net asset values (BRRNY) and execute creation/redemption hedges, frequently triggering brief but heavy bursts of spot volume.',
             'Executing large orders via limit tranches during deep Europe/US overlap rather than thin Sunday nights materially reduces execution slippage over time.',
           ],
           diagram: {
             type: 'semantic-bars',
             title: 'Estimated Global Crypto Volume Share by Trading Session',
-            subtitle: 'Liquidity concentrates heavily in US hours following spot ETF institutionalization',
+            subtitle: 'Liquidity concentrates heavily in US hours following Spot Bitcoin ETF institutionalization',
             items: [
               { label: 'US / New York Session (13:30–21:00 UTC)', value: '~44%', badge: 'Peak Liquidity & ETFs', pct: 44, colorClass: 'sem-btc' },
               { label: 'Europe / London Session (07:00–13:30 UTC)', value: '~24%', badge: 'Institutional Bridge', pct: 24, colorClass: 'sem-equities' },
@@ -236,8 +236,8 @@ export const guide12GlobalSessionsCme = {
           ],
           callout: {
             tone: 'warn',
-            title: 'Never Treat CME Gaps as Guaranteed Mean-Reversion',
-            body: 'A CME gap is a record of weekend liquidity discontinuity, not a gravitational law. Combine gap levels with spot ETF flows, macro trend, and volume confirmation rather than fading breakouts mechanically.',
+            title: 'Never Treat CME Gaps as Automatic Mean-Reversion',
+            body: 'A CME gap is a record of weekend liquidity discontinuity, not a gravitational law. Combine gap levels with Spot Bitcoin ETF flows, macro trend, and volume confirmation rather than fading breakouts mechanically.',
           },
         },
         {
@@ -261,11 +261,11 @@ export const guide12GlobalSessionsCme = {
         },
         {
           q: 'Which hours have the highest Bitcoin volatility?',
-          a: 'The Europe-to-US overlap (13:30–17:00 UTC / 22:30–02:00 KST) exhibits the highest volume and sharpest directional moves, especially around US CPI, NFP, FOMC, and spot ETF settlement.',
+          a: 'The Europe-to-US overlap (13:30–17:00 UTC / 22:30–02:00 KST) exhibits the highest volume and sharpest directional moves, especially around US CPI, NFP, FOMC, and Spot Bitcoin ETF settlement.',
         },
         {
           q: 'Why does Bitcoin often whip around on weekends?',
-          a: 'Spot ETFs, CME futures, bank USD rails, and major institutional market makers are offline over weekends, leaving shallow order books vulnerable to outsized wicks and stop runs.',
+          a: 'Spot Bitcoin ETFs, CME futures, bank USD rails, and major institutional market makers are offline over weekends, leaving shallow order books vulnerable to outsized wicks and stop runs.',
         },
         {
           q: 'Does Daylight Saving Time affect crypto trading schedules?',
@@ -285,9 +285,9 @@ export const guide12GlobalSessionsCme = {
       ],
     },
     ja: {
-      title: '24時間グローバル暗号資産セッション別ボラティリティ特徴 — アジア・欧州・米国時間とCMEギャップ実践解説',
+      title: '24時間暗号資産セッション別ボラティリティ — アジア・欧米時間とCMEギャップ',
       shortTitle: 'グローバルセッションとCMEギャップ',
-      description: 'アジア(09:00)・欧州(16:00)・米国(22:30 JST/KST)・週末の薄い板の4段階リレー構造、24時間取引量比率、CPI/FOMC/ETF決済時のスリッページ、CME先物週末ギャップの仕組みと「窓埋め」統計の罠を実践解説。',
+      description: 'アジア(09:00)・欧州(16:00)・米国(22:30 JST/KST)・週末の薄い板の4段階リレー構造、24時間取引量比率、CPI/FOMC/ETF決済時のスリッページ、CME先物週末ギャップの仕組みと「窓埋め」統計の罠を実践的に解説します。',
       categoryLabel: 'セキュリティ・実践',
       eyebrow: 'SatsPulse 深掘りガイド #12',
       heroAlt: 'アジア・欧州・米国の24時間暗号資産セッションリレーと週末CME先物ギャップを可視化したSatsPulseイラスト',
@@ -308,7 +308,7 @@ export const guide12GlobalSessionsCme = {
           id: 'four-session-global-relay',
           heading: '1. アジア・欧州・米国・週末の4段階グローバルリレー構造',
           paragraphs: [
-            'ビットコインは閉場時間がない24時間市場ですが、時間帯ごとの流動性品質は均一ではありません。欧米機関デスクの営業時間、ドル決済網、米国現物ETFの設定・解約締切が重なり、毎日明確なボラティリティ周期が繰り返されます。',
+            'ビットコインは閉場時間がない24時間市場ですが、時間帯ごとの流動性品質は均一ではありません。欧米機関デスクの営業時間、ドル決済網、米国現物ビットコインETFの設定・解約締切が重なり、毎日明確なボラティリティ周期が繰り返されます。',
             'アジア時間(09:00〜16:00 JST/KST)はUTC 00:00の日足確定直後に始まり、韓国・日本・シンガポール勢を中心にキムチプレミアムやアルトコイン循環が活発化します。',
             '16:00頃から欧州デスクが参入して板が厚くなり、22:30(冬時間23:30)の米国株開場とともに1日で最大の出来高とトレンドブレイクが発生します。',
           ],
@@ -324,7 +324,7 @@ export const guide12GlobalSessionsCme = {
             steps: [
               { badge: 'アジア · 09:00~', title: '日足確定・アジア需給', value: '約21%比率', desc: 'UTC日足確定後の方向確認。韓国ウォン市場のキムチプレミアム変動が活発です。' },
               { badge: '欧州 · 16:00~', title: 'ロンドン勢・転換帯', value: '約24%比率', desc: '欧州機関とETPマーケットメイカーが合流し、アジア時間の過熱を調整しつつ米国へ繋ぎます。' },
-              { badge: '米国 · 22:30~', title: 'NY・ETF・マクロ指標', value: '約44%比率', desc: 'CPI・FOMC・ナスダック開場・現物ETF決済が集中し、1日最大の出来高と方向性が出ます。' },
+              { badge: '米国 · 22:30~', title: 'NY・ETF・マクロ指標', value: '約44%比率', desc: 'CPI・FOMC・ナスダック開場・現物ビットコインETF決済が集中し、1日最大の出来高と方向性が出ます。' },
               { badge: '週末 · 土〜日', title: '薄商い・CME休場', value: '約11%比率', desc: '機関流動性の低下で急変動が起きやすく、月曜朝のCME先物ギャップを直接生みます。' },
             ],
             caption: '※ 欧米サマータイム(DST)解除時は開場時刻が1時間後ろ倒しになります。',
@@ -335,12 +335,12 @@ export const guide12GlobalSessionsCme = {
           heading: '2. 24時間取引量分布とセッション別6大実戦指標',
           paragraphs: [
             '米国現物ビットコインETFの定着以降、価格発見の重心は明確に米国時間へ移りました。時間帯別シェアはおおよそ米国44%、欧州24%、アジア21%、週末11%の構造です。',
-            '特に米国東部時間16:00前後は現物ETFの基準価額算出(BRRNY)と設定・解約ヘッジが集中するため、引け際に太い約定波が発生しやすくなります。',
+            '特に米国東部時間16:00前後は現物ビットコインETFの基準価額算出(BRRNY)と設定・解約ヘッジが集中するため、引け際に太い約定波が発生しやすくなります。',
           ],
           diagram: {
             type: 'semantic-bars',
             title: 'グローバル24時間暗号資産取引量のセッション別シェア',
-            subtitle: '現物ETF定着後に進むニューヨーク時間への流動性集中',
+            subtitle: '現物ビットコインETF定着後に進むニューヨーク時間への流動性集中',
             items: [
               { label: '米国 / NYセッション (22:30〜06:00)', value: '約44%', badge: '最大流動性・ETF', pct: 44, colorClass: 'sem-btc' },
               { label: '欧州 / ロンドンセッション (16:00〜22:30)', value: '約24%', badge: '機関デスク', pct: 24, colorClass: 'sem-equities' },
@@ -370,7 +370,7 @@ export const guide12GlobalSessionsCme = {
           callout: {
             tone: 'warn',
             title: '「窓埋め」の機械的逆張りは厳禁',
-            body: 'CMEギャップは必ず戻る物理法則ではなく週末の流動性断絶の痕跡です。現物ETFフローやマクロ環境と併せて支持・抵抗の参考水準として活用してください。',
+            body: 'CMEギャップは必ず戻る物理法則ではなく週末の流動性断絶の痕跡です。現物ビットコインETFフローやマクロ環境と併せて支持・抵抗の参考水準として活用してください。',
           },
         },
         {
@@ -397,7 +397,7 @@ export const guide12GlobalSessionsCme = {
         },
         {
           q: '週末に急騰・急落が起きやすい理由は？',
-          a: '現物ETF・CME先物・銀行決済網・大手マーケットメイカーが休止するため板が薄くなり、少ない注文で連鎖清算が誘発されやすいためです。',
+          a: '現物ビットコインETF・CME先物・銀行決済網・大手マーケットメイカーが休止するため板が薄くなり、少ない注文で連鎖清算が誘発されやすいためです。',
         },
         {
           q: 'サマータイム切り替えで何が変わりますか？',
@@ -412,7 +412,7 @@ export const guide12GlobalSessionsCme = {
       relatedCards: [
         { tag: '指標・心理', title: 'Upbit vs Binance 流動性・板比較', desc: '国内板とグローバルUSDT市場のスリッページ構造の違い', href: '/guides/upbit-vs-binance-liquidity/' },
         { tag: '指標・心理', title: 'キムチプレミアム計算原理と解釈', desc: '週末・夜間の為替空白と乖離拡大メカニズムを整理', href: '/guides/kimchi-premium-guide/' },
-        { tag: 'バリュエーション', title: '米国ビットコイン現物ETF資金フロー', desc: 'NY引け決済と機関需給が価格発見に与える影響', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: 'バリュエーション', title: '米国現物ビットコインETF資金フロー', desc: 'NY引け決済と機関需給が価格発見に与える影響', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: 'ライブツール', title: 'キムチプレミアム計算機', desc: 'リアルタイム乖離率と為替反映差額を算出', href: '/kimchi-premium/' },
       ],
     },
@@ -426,7 +426,7 @@ export const guide12GlobalSessionsCme = {
       heroCaption: '比特币现货虽 365 天 24 小时运行，但流动性深度与波动率高度集中在欧美重叠时段与 CME 期货开收盘节点。',
       summaryBullets: [
         '尽管现货全天候交易，日内约 44% 的成交量集中在美盘(纽约)时段，而周末成交占比萎缩至约 11%，盘口深度明显变薄。',
-        '亚盘(UTC 00:00 日线收线) → 欧盘(机构做市接入) → 美盘(CPI、FOMC、现货 ETF 结算)构成每日波动接力。',
+        '亚盘(UTC 00:00 日线收线) → 欧盘(机构做市接入) → 美盘(CPI、FOMC、比特币现货ETF 结算)构成每日波动接力。',
         'CME 比特币期货周末休市，周五收盘价与周一开盘价之间因周末现货波动产生的价格真空即为 CME 缺口。',
         '震荡市缺口回补率虽高，但强趋势启动时的突破缺口可能数月不补，盲目逆势押注“必补缺口”极易爆仓。',
       ],
@@ -440,7 +440,7 @@ export const guide12GlobalSessionsCme = {
           id: 'four-session-global-relay',
           heading: '1. 亚盘、欧盘、美盘与周末四阶段全球接力结构',
           paragraphs: [
-            '与传统股票市场不同，比特币没有休市钟声，但全天 24 小时的成交质量并非均匀分布。全球机构作息、美元银行清算系统、美国现货 ETF 申赎基准定价窗口与永续合约资金费率结算节点交织，形成极具规律的日内流动性潮汐。',
+            '与传统股票市场不同，比特币没有休市钟声，但全天 24 小时的成交质量并非均匀分布。全球机构作息、美元银行清算系统、美国比特币现货ETF 申赎基准定价窗口与永续合约资金费率结算节点交织，形成极具规律的日内流动性潮汐。',
             '亚盘时段(北京时间 08:00~15:00 / KST 09:00~16:00)紧随 UTC 00:00 全球日线收盘展开，韩国、日本与新加坡市场活跃，泡菜溢价变动与山寨币轮动常在此阶段出现。',
             '北京时间 15:00~16:00 欧盘开启后，欧洲机构做市商补厚盘口；至晚间 21:30~22:30(冬令时顺延 1 小时)美股开盘，全天最深流动性与最强趋势突破正式登场。',
           ],
@@ -456,7 +456,7 @@ export const guide12GlobalSessionsCme = {
             steps: [
               { badge: '亚盘 · 09:00 KST', title: '日线收线与亚洲资金', value: '约 21% 占比', desc: 'UTC 00:00 日线确认后消化隔夜走势，韩元市场泡菜溢价波动与山寨轮动活跃。' },
               { badge: '欧盘 · 16:00 KST', title: '伦敦做市与过渡段', value: '约 24% 占比', desc: '欧洲机构与 ETP 做市商入场，常修正亚盘短线情绪并为美盘方向蓄势。' },
-              { badge: '美盘 · 22:30 KST', title: '纽约、ETF 与宏观数据', value: '约 44% 占比', desc: 'CPI、FOMC、纳斯达克开盘与现货 ETF 结算集中爆发，贡献全天最大成交量。' },
+              { badge: '美盘 · 22:30 KST', title: '纽约、ETF 与宏观数据', value: '约 44% 占比', desc: 'CPI、FOMC、纳斯达克开盘与比特币现货ETF 结算集中爆发，贡献全天最大成交量。' },
               { badge: '周末 · 周六~日', title: '薄盘插针与 CME 休市', value: '约 11% 占比', desc: '机构离场导致深度变浅，周末剧烈波动直接造成周一早间 CME 期货缺口。' },
             ],
             caption: '※ 欧美夏令时(3月~11月)与冬令时切换期间，对应亚洲本地开盘时间会整体顺延或提前 1 小时。',
@@ -466,13 +466,13 @@ export const guide12GlobalSessionsCme = {
           id: 'session-volume-and-six-metrics',
           heading: '2. 全球 24 小时成交量分布与时段六维实战对比',
           paragraphs: [
-            '美国比特币现货 ETF 落地后，全球定价权进一步向纽约时段倾斜。日内成交量大致呈现美盘 44%、欧盘 24%、亚盘 21%、周末 11% 的梯度格局。',
-            '美东时间下午 4 点(美股收盘)前后是现货 ETF 基准价(BRRNY)定价与申赎对冲集中期，常在盘尾出现短促但量能密集的脉冲波动。',
+            '美国比特币现货ETF 落地后，全球定价权进一步向纽约时段倾斜。日内成交量大致呈现美盘 44%、欧盘 24%、亚盘 21%、周末 11% 的梯度格局。',
+            '美东时间下午 4 点(美股收盘)前后是比特币现货ETF 基准价(BRRNY)定价与申赎对冲集中期，常在盘尾出现短促但量能密集的脉冲波动。',
           ],
           diagram: {
             type: 'semantic-bars',
             title: '全球 24 小时加密成交量各时段占比分布 (估算均值)',
-            subtitle: '现货 ETF 机构化后成交深度明显向纽约时段集中',
+            subtitle: '比特币现货ETF 机构化后成交深度明显向纽约时段集中',
             items: [
               { label: '美盘 / 纽约时段 (22:30~06:00 KST)', value: '约 44%', badge: '峰值流动性·ETF', pct: 44, colorClass: 'sem-btc' },
               { label: '欧盘 / 伦敦时段 (16:00~22:30 KST)', value: '约 24%', badge: '机构做市过渡', pct: 24, colorClass: 'sem-equities' },
@@ -502,7 +502,7 @@ export const guide12GlobalSessionsCme = {
           callout: {
             tone: 'warn',
             title: '切忌把 CME 缺口当作机械逆势信号',
-            body: 'CME 缺口只是周末流动性断层留下的图表痕迹，并非必然回归的物理定律。应结合现货 ETF 净流入、成交量与宏观趋势，将其作为关键支撑/阻力参考区而非独立做空依据。',
+            body: 'CME 缺口只是周末流动性断层留下的图表痕迹，并非必然回归的物理定律。应结合比特币现货ETF 净流入、成交量与宏观趋势，将其作为关键支撑/阻力参考区而非独立做空依据。',
           },
         },
         {
@@ -529,7 +529,7 @@ export const guide12GlobalSessionsCme = {
         },
         {
           q: '为什么周末经常出现急拉急砸？',
-          a: '周末现货 ETF、CME 期货、银行美元通道及大型做市商休假，盘口深度大幅下降，少量资金即可触发连锁止损与剧烈插针。',
+          a: '周末比特币现货ETF、CME 期货、银行美元通道及大型做市商休假，盘口深度大幅下降，少量资金即可触发连锁止损与剧烈插针。',
         },
         {
           q: '欧美夏令时切换对加密市场有影响吗？',
@@ -544,7 +544,7 @@ export const guide12GlobalSessionsCme = {
       relatedCards: [
         { tag: '指标与情绪', title: 'Upbit vs Binance 流动性与盘口', desc: '对比韩元现货盘口与全球 USDT 市场的深度及滑点差异', href: '/guides/upbit-vs-binance-liquidity/' },
         { tag: '指标与情绪', title: '泡菜溢价计算原理与实战解读', desc: '理解周末外汇休市如何放大地区价差波动', href: '/guides/kimchi-premium-guide/' },
-        { tag: '估值分析', title: '美国比特币现货 ETF 资金流向', desc: '解析纽约收盘结算与机构申赎如何主导全球定价', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: '估值分析', title: '美国比特币现货ETF 资金流向', desc: '解析纽约收盘结算与机构申赎如何主导全球定价', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: '实时工具', title: '泡菜溢价计算器', desc: '实时追踪 Upbit 与 Binance 价差及汇率折算净差', href: '/kimchi-premium/' },
       ],
     },

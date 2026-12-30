@@ -157,13 +157,13 @@ export const guide11SelfCustody = {
       ],
     },
     en: {
-      title: 'Bitcoin Self-Custody vs. Exchange Storage — Seed Phrases & Hardware Wallet Security',
+      title: 'Bitcoin Self-Custody Guide — Seed Phrases & Hardware Security',
       shortTitle: 'Bitcoin Self-Custody Security',
-      description: 'Master BIP-39/32/84 HD key derivation, the four-tier custody ladder (Exchange, Hot Wallet, Hardware Cold Wallet, Multisig), steel seed backups, passphrases, anti-phishing rules, and inheritance planning.',
+      description: 'Master BIP-39/32/84 key derivation, the four-tier Self-Custody ladder (Exchange, Hot, Hardware Cold, Multisig), steel seed backups, and inheritance rules.',
       categoryLabel: 'Security & Practice',
       eyebrow: 'SatsPulse Deep-Dive #11',
-      heroAlt: 'SatsPulse illustration contrasting centralized exchange custody with hardware wallet and steel seed self-custody security tiers',
-      heroCaption: 'On the Bitcoin network, true ownership is defined by private key control—not an exchange login—requiring progressive self-custody as holdings grow.',
+      heroAlt: 'SatsPulse illustration contrasting centralized exchange custody with hardware wallet and steel seed Self-Custody security tiers',
+      heroCaption: 'On the Bitcoin network, true ownership is defined by private key control—not an exchange login—requiring progressive Self-Custody as holdings grow.',
       summaryBullets: [
         'A BIP-39 12/24-word mnemonic deterministically derives your master seed and all BIP-32/84 private keys and receiving addresses.',
         'Exchange custody offers instant trading convenience but carries structural counterparty risks including insolvency, freezes, and account hijacking.',
@@ -181,7 +181,7 @@ export const guide11SelfCustody = {
           heading: '1. "Not Your Keys, Not Your Coins" and HD Key Derivation',
           paragraphs: [
             'When you hold Bitcoin on a centralized exchange (CEX), you do not directly control on-chain UTXOs; you hold an unsecured claim (IOU) on the exchange ledger. Historic collapses such as Mt. Gox and FTX demonstrated that insolvency, liquidity freezes, or regulatory halts can sever access overnight.',
-            'Self-custody removes third-party intermediaries by placing private key generation and transaction signing strictly in your hands. A Bitcoin wallet does not physically store coins inside the device; it stores cryptographic keys that authorize spending outputs recorded on the public blockchain.',
+            'Self-Custody removes third-party intermediaries by placing private key generation and transaction signing strictly in your hands. A Bitcoin wallet does not physically store coins inside the device; it stores cryptographic keys that authorize spending outputs recorded on the public blockchain.',
             'Modern wallets rely on open standards: BIP-39 (human-readable mnemonic words), BIP-32 (hierarchical deterministic key trees), and BIP-84 (Native SegWit bc1q derivation paths). Your 12 or 24 words encode 128–256 bits of entropy, optionally combined with a passphrase through PBKDF2-HMAC-SHA512 to yield a 512-bit master seed.',
           ],
           bullets: [
@@ -195,7 +195,7 @@ export const guide11SelfCustody = {
             cols: 4,
             steps: [
               { badge: 'Tier 1 · CEX', title: 'Centralized Exchange', value: 'Active Liquidity', desc: 'Fast order execution and fiat rails, but exposed to counterparty risk. Keep only active trading balances here.' },
-              { badge: 'Tier 2 · Hot', title: 'Mobile / Desktop Wallet', value: 'Daily Spending', desc: 'Self-custodied on internet-connected devices. Ideal for small payments, Lightning funding, and learning.' },
+              { badge: 'Tier 2 · Hot', title: 'Mobile / Desktop Wallet', value: 'Daily Spending', desc: 'Self-Custody on internet-connected devices. Ideal for small payments, Lightning funding, and learning.' },
               { badge: 'Tier 3 · Cold', title: 'Hardware Wallet', value: 'Core Long-Term', desc: 'Private keys stay isolated inside an offline secure element, signing transactions only after physical confirmation.' },
               { badge: 'Tier 4 · Multi', title: 'Multisig (2-of-3)', value: 'High-Value / Estate', desc: 'Distributes three keys across distinct vendors and locations, eliminating any single point of failure.' },
             ],
@@ -214,8 +214,8 @@ export const guide11SelfCustody = {
             headers: ['Custody Model', 'Key Control', 'Attack Surface', 'Counterparty Risk', 'Recovery / Estate', 'Best Fit'],
             rows: [
               ['Centralized Exchange', 'Exchange-held', 'Always online (account/API)', 'High (insolvency/freeze)', 'Low (support/legal)', 'Active trading, DCA staging'],
-              ['Mobile / PC Hot Wallet', 'User-held (single)', 'Online device / malware', 'None (self-custody)', 'Moderate (12/24 words)', 'Small payments, Lightning'],
-              ['Hardware Cold Wallet', 'User-held (isolated)', 'Offline signing (minimal)', 'None (self-custody)', 'Moderate (seed+passphrase)', 'Core multi-year savings'],
+              ['Mobile / PC Hot Wallet', 'User-held (single)', 'Online device / malware', 'None (Self-Custody)', 'Moderate (12/24 words)', 'Small payments, Lightning'],
+              ['Hardware Cold Wallet', 'User-held (isolated)', 'Offline signing (minimal)', 'None (Self-Custody)', 'Moderate (seed+passphrase)', 'Core multi-year savings'],
               ['Multisig (2-of-3)', 'Distributed keys', 'Air-gapped + geographic split', 'None (no single point)', 'High (needs descriptors)', 'Large stacks, family estates'],
             ],
             note: '※ Evaluate open-source firmware, air-gapped signing (QR/microSD), and secure element architecture when choosing hardware.',
@@ -239,7 +239,7 @@ export const guide11SelfCustody = {
           id: 'seed-backup-passphrase-and-anti-phishing',
           heading: '3. Metal Seed Backups, Passphrases & Anti-Phishing Rules',
           paragraphs: [
-            'Most self-custody losses stem not from broken cryptography, but from operational mistakes: photographing seed words, typing them into phishing sites, or losing paper cards to fire and water. Stamping seeds onto stainless steel or titanium plates protects against physical disasters.',
+            'Most Self-Custody losses stem not from broken cryptography, but from operational mistakes: photographing seed words, typing them into phishing sites, or losing paper cards to fire and water. Stamping seeds onto stainless steel or titanium plates protects against physical disasters.',
             'Adding an optional BIP-39 passphrase (the "25th word") derives a completely separate hidden wallet from the same 24 words. Even if an attacker discovers your metal seed plate, they cannot access the hidden balance without the passphrase, and a decoy balance on the base wallet can act as an early warning.',
             'Because a single typo or space in a passphrase opens a different empty wallet, never rely purely on memory—store the passphrase separately from the metal seed plate in a secure physical location.',
           ],
@@ -285,12 +285,12 @@ export const guide11SelfCustody = {
         },
         {
           q: 'Do individual long-term holders need 2-of-3 multisig right away?',
-          a: 'Not immediately. Multisig eliminates single-key failure but requires backing up wallet output descriptors/XPUBs alongside each seed. Master single-sig hardware custody first, then upgrade to multisig as your stack grows.',
+          a: 'Not immediately. Multisig eliminates single-key failure but requires backing up wallet output descriptors/XPUBs alongside each seed. Master single-sig hardware Self-Custody first, then upgrade to multisig as your stack grows.',
         },
       ],
       cta: {
         title: 'Calculate Your Withdrawal Size in Sats & Fiat',
-        desc: 'Check the live KRW, USD, and JPY value of your target self-custody UTXO (e.g., 0.01 BTC = 1,000,000 sats) before withdrawing.',
+        desc: 'Check the live KRW, USD, and JPY value of your target Self-Custody UTXO (e.g., 0.01 BTC = 1,000,000 sats) before withdrawing.',
         btnLabel: 'Open Sats Converter →',
       },
       relatedCards: [
@@ -301,13 +301,13 @@ export const guide11SelfCustody = {
       ],
     },
     ja: {
-      title: 'ビットコインのセルフカストディ(自己保管) vs 取引所保管 — シードフレーズ・ハードウェアウォレット保安原則',
-      shortTitle: 'ビットコイン自己保管の保安原則',
-      description: 'BIP-39/32/84のHD鍵派生構造から取引所・ホット・ハードウェア・マルチシグの4段階セキュリティ階層、金属シードバックアップ・パスフレーズ・フィッシング対策・相続設計まで実践解説。',
+      title: 'ビットコインのセルフカストディ vs 取引所保管 — シード・ハードウェア保安原則',
+      shortTitle: 'ビットコイン・セルフカストディ保安原則',
+      description: 'BIP-39/32/84のHD鍵派生構造から取引所・ホット・ハードウェア・マルチシグの4段階セキュリティ階層、金属シードバックアップ・パスフレーズ・フィッシング対策・相続設計まで実践的に解説します。',
       categoryLabel: 'セキュリティ・実践',
       eyebrow: 'SatsPulse 深掘りガイド #11',
       heroAlt: '取引所保管とハードウェアウォレット・金属シードによるセルフカストディのセキュリティ階層を比較したSatsPulseイラスト',
-      heroCaption: 'ビットコインの真の所有権は口座ログインではなく秘密鍵の制御権にあり、保有額が増えるほど段階的な自己保管への移行が不可欠です。',
+      heroCaption: 'ビットコインの真の所有権は口座ログインではなく秘密鍵の制御権にあり、保有額が増えるほど段階的なセルフカストディへの移行が不可欠です。',
       summaryBullets: [
         'BIP-39の12/24単語ニーモニックはBIP-32/84の階層的決定性(HD)経路を通じてすべての秘密鍵と受取アドレスを数学的に復元します。',
         '取引所保管は即時売買に便利ですが、破綻・出金停止・アカウント乗っ取りといったカウンターパーティリスクを伴います。',
@@ -325,7 +325,7 @@ export const guide11SelfCustody = {
           heading: '1. 「Not Your Keys, Not Your Coins」とHDウォレット鍵派生',
           paragraphs: [
             '中央集権取引所(CEX)にビットコインを預けている状態は、ブロックチェーン上の資産を直接所有しているのではなく、取引所に対する出金請求権(IOU)を持つにすぎません。過去のMt. GoxやFTX破綻が示した通り、経営破綻や出金凍結が起きれば即座に資産へアクセスできなくなります。',
-            'セルフカストディ(自己保管)は仲介者を排し、秘密鍵の生成と署名を完全に自己管理する手法です。ウォレットは端末内にコインを保管する箱ではなく、ブロックチェーン上のUTXOを動かす暗号署名の鍵束を管理する装置です。',
+            'セルフカストディは仲介者を排し、秘密鍵の生成と署名を完全に自分で管理する手法です。ウォレットは端末内にコインを保管する箱ではなく、ブロックチェーン上のUTXOを動かす暗号署名の鍵束を管理する装置です。',
             '現代のウォレットはBIP-39(ニーモニック)、BIP-32(HD鍵木)、BIP-84(Native SegWit bc1q経路)に準拠しています。12または24単語に任意のパスフレーズを組み合わせ、PBKDF2-HMAC-SHA512で512ビットのマスターシードを生成します。',
           ],
           bullets: [
@@ -358,8 +358,8 @@ export const guide11SelfCustody = {
             headers: ['保管方式', '秘密鍵管理', '攻撃面(接続性)', '第三者リスク', '復旧・相続難易度', '推奨用途'],
             rows: [
               ['中央集権取引所', '取引所管理', '常時オンライン', '高い(破綻・凍結)', '低い(窓口・法的手続)', '短期売買、積立待機資金'],
-              ['ホットウォレット', '自己管理(単一)', 'オンライン端末', 'なし(自己保管)', '中程度(12/24単語)', '少額決済、ライトニング'],
-              ['ハードウェアウォレット', '自己管理(隔離)', 'オフライン署名', 'なし(自己保管)', '中程度(シード+パス)', '中長期コア保有資産'],
+              ['ホットウォレット', '自己管理(単一)', 'オンライン端末', 'なし(セルフカストディ)', '中程度(12/24単語)', '少額決済、ライトニング'],
+              ['ハードウェアウォレット', '自己管理(隔離)', 'オフライン署名', 'なし(セルフカストディ)', '中程度(シード+パス)', '中長期コア保有資産'],
               ['マルチシグ(2-of-3)', '複数鍵分散', '完全隔離+地理分散', 'なし(単一障害排除)', '高い(記述子保存必須)', '高額資産、家族相続'],
             ],
             note: '※ 端末選定時はオープンソースファームウェア、エアギャップ(QR/microSD)対応、セキュアエレメント仕様を確認してください。',
@@ -371,10 +371,10 @@ export const guide11SelfCustody = {
             value: 78,
             valueLabel: 'ハードウェア＋金属シード（長期保有の標準）',
             zones: [
-              { range: '0〜25点', title: '取引所保管ゾーン', tone: 'red', desc: '短期売買や積立待機資金(保有BTCの5〜10%以下)。必ずハードウェアOTPと出金遅延を有効化。' },
-              { range: '26〜55点', title: 'ホットウォレットゾーン', tone: 'orange', desc: 'ビットコイン専用オープンソースアプリで少額決済とテスト出金手順を習得する段階。' },
-              { range: '56〜85点', title: 'ハードウェアコールドゾーン', tone: 'blue', desc: '長期コア資産の標準。オフライン署名端末＋耐火金属シード＋任意パスフレーズの組み合わせ。' },
-              { range: '86〜100点', title: 'マルチシグ分散ゾーン', tone: 'green', desc: '高額資産や相続向け。異メーカー2-of-3分散とOutput Descriptorバックアップを併用。' },
+              { range: '0〜25点', title: '取引所保管ゾーン', tone: 'red', desc: '短期売買や待機資金(保有BTCの5〜10%以下)に限定し、ハードウェアOTPと出金遅延を有効化します。' },
+              { range: '26〜55点', title: 'ホットウォレットゾーン', tone: 'orange', desc: 'ビットコイン専用オープンソースアプリで少額決済とテスト出金手順を習得します。' },
+              { range: '56〜85点', title: 'ハードウェアコールドゾーン', tone: 'blue', desc: '長期コア資産の標準構成です。オフライン署名端末・耐火金属シード・任意パスフレーズを組み合わせます。' },
+              { range: '86〜100点', title: 'マルチシグ分散ゾーン', tone: 'green', desc: '高額資産や相続向けです。異メーカー2-of-3分散とOutput Descriptorバックアップを併用します。' },
             ],
             caption: '※ 必ず自分の手で復旧リハーサルを完遂できる範囲で段階的に引き上げてください。',
           },
@@ -383,7 +383,7 @@ export const guide11SelfCustody = {
           id: 'seed-backup-passphrase-and-anti-phishing',
           heading: '3. 金属シード刻印・パスフレーズ(25番目の単語)とフィッシング対策',
           paragraphs: [
-            '自己保管事故の大半は暗号解読ではなく、シードの写真撮影・クラウド保存・フィッシング入力、あるいは紙メモの火災・水没によって起きます。長期保管用シードはステンレスやチタン製の金属プレートに刻印するのが基本です。',
+            'セルフカストディ事故の大半は暗号解読ではなく、シードの写真撮影・クラウド保存・フィッシング入力、あるいは紙メモの火災・水没によって起きます。長期保管用シードはステンレスやチタン製の金属プレートに刻印するのが基本です。',
             'さらにBIP-39のパスフレーズ(25番目の単語)を設定すると、同じ24単語から完全に別の隠しウォレットを派生できます。万一金属プレートが盗まれてもパスフレーズなしでは本命資産へ到達できず、通常ウォレットに少額を置くおとり運用も可能です。',
             'ただしパスフレーズは1文字の誤りや空白違いで別の空ウォレットが開くため、記憶頼みにせず金属シードとは別の安全な物理場所へ保管してください。',
           ],
@@ -439,7 +439,7 @@ export const guide11SelfCustody = {
       },
       relatedCards: [
         { tag: 'セキュリティ・実践', title: 'オンチェーン手数料・メンプール・UTXO管理', desc: '出金手数料の最適化とダストUTXO防止・低混雑統合の実践手法', href: '/guides/bitcoin-mempool-utxo-fees/' },
-        { tag: '単位・戦略', title: 'サトシ(Sats)単位と2,100万BTC', desc: '1 BTC = 1億Satsの単位体系と出金サイズ設計の基礎', href: '/guides/satoshi-unit-guide/' },
+        { tag: '単位・戦略', title: 'サトシ (Sats) 単位と2,100万BTC', desc: '1 BTC = 1億Satsの単位体系と出金サイズ設計の基礎', href: '/guides/satoshi-unit-guide/' },
         { tag: '指標・心理', title: 'ビットコインオンチェーン指標入門', desc: '取引所残高の流出入と長期保有者の保管トレンドを読む', href: '/guides/bitcoin-onchain-metrics-intro/' },
         { tag: 'ライブツール', title: 'Sats換算ツール', desc: 'KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算', href: '/tools/sats/' },
       ],
@@ -502,8 +502,8 @@ export const guide11SelfCustody = {
             headers: ['保管方式', '私钥控制权', '联网暴露面', '第三方破产风险', '恢复与继承难度', '适用场景'],
             rows: [
               ['中心化交易所(CEX)', '无(平台托管)', '常驻在线(账号/API)', '高(破产/冻结)', '低(客服/法定继承)', '短线交易、定投暂存'],
-              ['手机/电脑热钱包', '本人持有(单签)', '联网设备(防木马)', '无(自主保管)', '中(12/24词备份)', '日常小额支付、闪电网络'],
-              ['硬件冷钱包', '本人持有(芯片隔离)', '离线签名(极小)', '无(自主保管)', '中(助记词+口令)', '中长期核心储蓄(1年以上)'],
+              ['手机/电脑热钱包', '本人持有(单签)', '联网设备(防木马)', '无(自托管)', '中(12/24词备份)', '日常小额支付、闪电网络'],
+              ['硬件冷钱包', '本人持有(芯片隔离)', '离线签名(极小)', '无(自托管)', '中(助记词+口令)', '中长期核心储蓄(1年以上)'],
               ['多重签名(2-of-3)', '多密钥分散掌控', '气隙隔离+异地分散', '无(消除单点故障)', '高(须备份描述符)', '大额资产、企业金库、继承'],
             ],
             note: '※ 选购硬件钱包时建议重点核查固件是否开源、是否支持 QR/microSD 离线气隙签名及安全芯片架构。',
@@ -583,7 +583,7 @@ export const guide11SelfCustody = {
       },
       relatedCards: [
         { tag: '安全与实务', title: '链上手续费、内存池与 UTXO 管理', desc: '掌握费率估算、防粉尘 UTXO 与低拥堵合并实务策略', href: '/guides/bitcoin-mempool-utxo-fees/' },
-        { tag: '单位与策略', title: '聪(Sats)单位与 2,100 万上限', desc: '理解 1 BTC = 1 亿 Sats 换算体系与提币粒度规划', href: '/guides/satoshi-unit-guide/' },
+        { tag: '单位与策略', title: '聪 (Sats) 单位与 2,100 万上限', desc: '理解 1 BTC = 1 亿 Sats 换算体系与提币粒度规划', href: '/guides/satoshi-unit-guide/' },
         { tag: '指标与情绪', title: '比特币链上核心指标入门', desc: '从交易所净流出与长期持有者筹码读懂自托管趋势', href: '/guides/bitcoin-onchain-metrics-intro/' },
         { tag: '实时工具', title: 'Sats 单位换算器', desc: 'KRW、USD、JPY 法币与 Sats、BTC 实时双向换算', href: '/tools/sats/' },
       ],

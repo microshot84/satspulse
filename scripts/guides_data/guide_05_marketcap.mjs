@@ -140,9 +140,9 @@ export const guide05MarketCap = {
       ],
     },
     en: {
-      title: 'Bitcoin Market Cap vs. Gold & Big Tech — Supply Targets & Capital Inflow Multiplier',
+      title: 'Bitcoin Market Cap vs. Gold & Big Tech — Price Target Math',
       shortTitle: 'Bitcoin Market Cap vs. Gold & Tech',
-      description: 'Calculate realistic Bitcoin price targets from circulating supply, compare BTC against Global Equities, Gold, Big Tech, and Silver, and understand the 21M supply float and ETF inflow multiplier.',
+      description: 'Model Bitcoin price targets from circulating supply, benchmark BTC against Gold, Silver, and Big Tech, and analyze the 21M float and ETF inflow multiplier.',
       categoryLabel: 'Valuation',
       eyebrow: 'SatsPulse Deep-Dive #05',
       heroAlt: 'SatsPulse illustration comparing Bitcoin market cap against Global Equities, Gold, Big Tech, and Silver alongside the 21M supply cap',
@@ -151,7 +151,7 @@ export const guide05MarketCap = {
         'Implied BTC price equals Target Market Cap divided by Circulating Supply (~19.85M BTC), while Fully Diluted Valuation (FDV) uses the 21M hard cap.',
         'Benchmarking against Global Equities (~$120T), Gold (~$20T), Top Big Tech (~$3.5T), and Silver (~$1.8T) frames realistic long-term upside scenarios.',
         'Over 94% of the 21M cap is already mined, and ~3.0M–3.7M estimated lost coins shrink the true liquid float even further.',
-        'Because market cap reflects marginal price × total supply, $1 of net ETF or institutional inflow can expand market cap by multiple dollars via the inflow multiplier.',
+        'Because market cap reflects marginal price × total supply, $1 of net Spot Bitcoin ETF or institutional inflow can expand market cap by multiple dollars via the inflow multiplier.',
       ],
       formula: {
         label: 'Market-Cap Target Price Formula',
@@ -211,7 +211,7 @@ export const guide05MarketCap = {
         },
         {
           id: 'inflow-multiplier-and-etf',
-          heading: '3. The Fiat Inflow Multiplier and Spot ETF Demand Dynamics',
+          heading: '3. The Fiat Inflow Multiplier and Spot Bitcoin ETF Demand',
           paragraphs: [
             'A common misconception is that doubling Bitcoin’s market cap from $2T to $4T requires $2T in fresh cash inflows. Because market cap equals the last marginal trade price multiplied by total supply, inelastic holder behavior creates a fiat inflow multiplier: $1 of net spot buying can expand total market cap by $2–$5+ during tight-float regimes.',
             'Spot Bitcoin ETFs connect institutional wealth channels directly to this thin float. With post-halving daily issuance near ~450 BTC, sustained ETF and corporate treasury inflows exceeding daily issuance create persistent upward supply-demand tension.',
@@ -231,7 +231,7 @@ export const guide05MarketCap = {
           ],
           callout: {
             tone: 'warn',
-            title: 'Benchmark Math Is Not a Guarantee',
+            title: 'Benchmark Math Is Not a Price Forecast',
             body: 'An implied target price shows what 1 BTC would cost if a given market cap is achieved—never a promise of whether or when that milestone will occur.',
           },
         },
@@ -261,15 +261,15 @@ export const guide05MarketCap = {
       },
       relatedCards: [
         { tag: 'Live Tool', title: 'Market Cap Simulator', desc: 'Simulate BTC price against Gold, Silver, and major global assets', href: '/tools/marketcap/' },
-        { tag: 'Units & Strategy', title: 'Satoshi Units & Stacking Sats', desc: 'Beating unit bias and understanding 1 Sat = $0.01 parity math', href: '/guides/satoshi-unit-guide/' },
+        { tag: 'Units & Strategy', title: 'Satoshi (Sats) Units & Stacking', desc: 'Beating unit bias and understanding 1 Sat = $0.01 parity math', href: '/guides/satoshi-unit-guide/' },
         { tag: 'Units & Strategy', title: 'Bitcoin DCA vs. Lump-Sum', desc: 'Accumulating systematically across multi-year valuation cycles', href: '/guides/dca-backtest-strategy/' },
         { tag: 'Macroeconomics', title: 'Global Liquidity (M2), Rates & BTC', desc: 'How Fed real yields, DXY, and Global M2 drive Bitcoin valuation cycles', href: '/guides/macro-liquidity-m2-dxy-bitcoin/' },
       ],
     },
     ja: {
-      title: 'ビットコイン時価総額 vs 金・ビッグテック — 流通量基準の目標価格と資金流入乗数効果',
+      title: 'ビットコイン時価総額 vs 金・ビッグテック — 流通量基準の目標価格と乗数効果',
       shortTitle: 'ビットコイン時価総額 vs 金・ビッグテック',
-      description: '「予想1 BTC価格＝目標時価総額÷流通量」の算出式から、世界株式・金・ビッグテック・銀との時価総額階層比較、2,100万BTC供給構造、資金流入乗数効果と現物ETFの役割まで解説します。',
+      description: '「予想1 BTC価格＝目標時価総額÷流通量」の算出式から、世界株式・金・ビッグテック・銀との時価総額階層比較、2,100万BTC供給構造、資金流入乗数効果と現物ビットコインETFの役割まで解説します。',
       categoryLabel: 'バリュエーション',
       eyebrow: 'SatsPulse 深掘りガイド #05',
       heroAlt: '世界株式・金・ビッグテック・銀とビットコインの時価総額階層および2,100万枚供給上限を示すSatsPulse代表イラスト',
@@ -278,7 +278,7 @@ export const guide05MarketCap = {
         '目標1 BTC価格は「目標時価総額 ÷ 現在の流通量（約1,985万BTC）」で算出し、完全希薄化（FDV）は上限2,100万BTC基準を用います。',
         '世界株式（約$120T）、金（約$20T）、ビッグテック首位（約$3.5T）、銀（約$1.8T）との比較で現実的な到達シナリオを点検できます。',
         '2,100万BTCの94%以上が採掘済みであり、紛失推定（約300万〜370万BTC）を除いた実質流通フロートはさらに希少です。',
-        '時価総額は限界約定価格×総量で決まるため、現物ETF等の純流入1ドルが時価総額を数ドル押し上げる「資金流入乗数効果」が働きます。',
+        '時価総額は限界約定価格×総量で決まるため、現物ビットコインETF等の純流入1ドルが時価総額を数ドル押し上げる「資金流入乗数効果」が働きます。',
       ],
       formula: {
         label: '時価総額ベース目標価格式',
@@ -337,10 +337,10 @@ export const guide05MarketCap = {
         },
         {
           id: 'inflow-multiplier-and-etf',
-          heading: '3. 資金流入乗数効果と現物ETFの需給インパクト',
+          heading: '3. 資金流入乗数効果と現物ビットコインETFの需給インパクト',
           paragraphs: [
             '時価総額が2兆ドルから4兆ドルへ倍増するのに2兆ドルの現金流入が必要なわけではありません。時価総額は最終約定価格×総流通量で決まるため、長期保有者が売り板に出さない環境では純流入1ドルが時価総額を2〜5ドル以上動かす「資金流入乗数効果」が生じます。',
-            '日次新規採掘が約450 BTCに絞られた現在、米国現物ETFや企業トレジャリーの純流入が新規供給を上回り続けると構造的な需給逼迫が生まれます。',
+            '日次新規採掘が約450 BTCに絞られた現在、米国現物ビットコインETFや企業トレジャリーの純流入が新規供給を上回り続けると構造的な需給逼迫が生まれます。',
           ],
           callout: {
             tone: 'info',
@@ -352,12 +352,12 @@ export const guide05MarketCap = {
           id: 'valuation-limits-and-practice',
           heading: '4. 時価総額比較の限界と実戦ポートフォリオへの落とし込み',
           paragraphs: [
-            '金には中央銀行準備資産としての歴史があり、ビッグテック企業には毎年の営業キャッシュフローがあります。単純比較の限界を踏まえつつ、SatsPulse時価総額シミュレーターで保守・基本・楽観の3シナリオを把握しておくと、長期積立やリバランス判断の冷静な基準軸になります。',
+            '金には中央銀行準備資産としての歴史があり、ビッグテック企業には毎年の営業キャッシュフローがあります。単純比較の限界を踏まえつつ、SatsPulse時価総額シミュレーターで保守・基本・楽観の3シナリオを把握しておくと、ドルコスト平均法 (DCA) やリバランス判断の冷静な基準軸になります。',
           ],
           callout: {
             tone: 'warn',
-            title: 'シミュレーション価格は達成保証ではない',
-            body: 'ベンチマーク代入による試算価格は「その時価総額に到達した場合の算術価格」であり、到達時期や確実性を保証するものではありません。',
+            title: 'シミュレーション価格は達成保証ではありません',
+            body: 'ベンチマーク代入による試算価格は「その時価総額に到達した場合の算術価格」であり、到達時期や確実性を示すものではありません。',
           },
         },
       ],
@@ -386,15 +386,15 @@ export const guide05MarketCap = {
       },
       relatedCards: [
         { tag: 'ライブツール', title: '時価総額シミュレーター', desc: '金・銀・ビッグテックと比較したビットコイン目標単価計算', href: '/tools/marketcap/' },
-        { tag: '単位・戦略', title: 'サトシ（Sats）単位と少額積立', desc: '単位バイアス克服と1 Sat＝1セント水準の理解', href: '/guides/satoshi-unit-guide/' },
-        { tag: '単位・戦略', title: 'DCA積立 vs 一括投資バックテスト', desc: '長期バリュエーション軸に基づく定期積立戦略', href: '/guides/dca-backtest-strategy/' },
+        { tag: '単位・戦略', title: 'サトシ (Sats) 単位と少額積立', desc: '単位バイアス克服と1 Sat＝1セント水準の理解', href: '/guides/satoshi-unit-guide/' },
+        { tag: '単位・戦略', title: 'ドルコスト平均法 (DCA) vs 一括投資', desc: '長期バリュエーション軸に基づくドルコスト平均法 (DCA) 戦略', href: '/guides/dca-backtest-strategy/' },
         { tag: 'マクロ経済', title: 'マクロ流動性(M2)・金利・DXYとBTC', desc: '実質金利とグローバルM2が約8〜12週遅れでBTCへ波及する構造', href: '/guides/macro-liquidity-m2-dxy-bitcoin/' },
       ],
     },
     zh: {
       title: '比特币市值 vs 黄金与科技巨头 — 流通量目标单价公式与资金流入乘数效应',
       shortTitle: '比特币市值 vs 黄金与科技巨头',
-      description: '从“预期 1 BTC 价格 = 目标市值 ÷ 流通量”核心公式出发，对比全球股市、黄金、科技巨头与白银的市值层级，拆解 2,100 万 BTC 供给结构及现货 ETF 资金乘数效应。',
+      description: '从“预期 1 BTC 价格 = 目标市值 ÷ 流通量”核心公式出发，对比全球股市、黄金、科技巨头与白银的市值层级，拆解 2,100 万 BTC 供给结构及比特币现货ETF 资金乘数效应。',
       categoryLabel: '估值分析',
       eyebrow: 'SatsPulse 深度指南 #05',
       heroAlt: '对比全球股市、黄金、科技巨头、白银与比特币市值层级及 2,100 万供给上限的 SatsPulse 主图',
@@ -403,7 +403,7 @@ export const guide05MarketCap = {
         '比特币目标单价等于「目标市值 ÷ 当前流通量（约 1,985 万 BTC）」，完全稀释估值（FDV）按 2,100 万枚上限计算。',
         '通过对比全球股市（~$120T）、黄金（~$20T）、科技巨头榜首（~$3.5T）与白银（~$1.8T），可清晰锚定现实目标区间。',
         '2,100 万 BTC 中超 94% 已被挖出，扣除永久丢失估算（约 300~370 万 BTC）后，真实可交易流通盘远比账面更紧缺。',
-        '市值由边际成交价乘以总供应量决定，现货 ETF 每 1 美元净流入可在紧缩流通盘中撬动数美元市值增长（资金流入乘数效应）。',
+        '市值由边际成交价乘以总供应量决定，比特币现货ETF 每 1 美元净流入可在紧缩流通盘中撬动数美元市值增长（资金流入乘数效应）。',
       ],
       formula: {
         label: '市值目标单价核心公式',
@@ -463,10 +463,10 @@ export const guide05MarketCap = {
         },
         {
           id: 'inflow-multiplier-and-etf',
-          heading: '3. 资金流入乘数效应与现货 ETF 的结构性推动',
+          heading: '3. 资金流入乘数效应与比特币现货ETF 的结构性推动',
           paragraphs: [
             '许多人误以为比特币市值从 2 万亿美元翻倍至 4 万亿美元必须净流入整整 2 万亿美元现金。实际上，市值等于“最后一笔边际成交价 × 总流通量”，在大量长期持币者锁仓惜售的环境下，1 美元净买盘往往能撬动 2~5 美元以上的市值增量，这就是资金流入乘数效应。',
-            '在每日新增产币仅约 450 BTC 的背景下，美国现货 ETF 与企业财库只要维持稳定净流入并持续超过新增抛压，就会在紧缩流通盘上形成结构性供需紧平衡。',
+            '在每日新增产币仅约 450 BTC 的背景下，美国比特币现货ETF 与企业财库只要维持稳定净流入并持续超过新增抛压，就会在紧缩流通盘上形成结构性供需紧平衡。',
           ],
           callout: {
             tone: 'info',
@@ -478,12 +478,12 @@ export const guide05MarketCap = {
           id: 'valuation-limits-and-practice',
           heading: '4. 市值对标的局限性与理性组合用法',
           paragraphs: [
-            '黄金拥有数千年央行储备共识，科技巨头每年创造数百亿美元自由现金流，因此不能机械地将比特币与它们划等号。更务实的做法是借助 SatsPulse 市值对比模拟器，设定保守（白银~科技巨头）、基准（黄金 25%）与乐观（黄金 50%+）三档坐标，作为长期定投与再平衡的理性标尺。',
+            '黄金拥有数千年央行储备共识，科技巨头每年创造数百亿美元自由现金流，因此不能机械地将比特币与它们划等号。更务实的做法是借助 SatsPulse 市值对比模拟器，设定保守（白银~科技巨头）、基准（黄金 25%）与乐观（黄金 50%+）三档坐标，作为长期定投 (DCA) 与再平衡的理性标尺。',
           ],
           callout: {
             tone: 'warn',
             title: '对标测算不等于价格承诺',
-            body: '市值公式仅展示“达到特定市值时的数学单价”，并不保证该目标一定会实现或何时实现。',
+            body: '市值公式仅展示“达到特定市值时的数学单价”，并不代表该目标必然实现或何时实现。',
           },
         },
       ],
@@ -512,8 +512,8 @@ export const guide05MarketCap = {
       },
       relatedCards: [
         { tag: '实时工具', title: '市值对比模拟器', desc: '对标黄金、白银与全球核心资产模拟比特币目标单价', href: '/tools/marketcap/' },
-        { tag: '单位与策略', title: '聪（Sats）单位与小额囤币', desc: '消除单位偏见，理解 1 Sat = 1 美分背后的市值逻辑', href: '/guides/satoshi-unit-guide/' },
-        { tag: '单位与策略', title: '比特币定投 DCA vs 单笔回测', desc: '以长期估值坐标为锚点执行跨周期定期定额', href: '/guides/dca-backtest-strategy/' },
+        { tag: '单位与策略', title: '聪 (Sats) 单位与小额囤币', desc: '消除单位偏见，理解 1 Sat = 1 美分背后的市值逻辑', href: '/guides/satoshi-unit-guide/' },
+        { tag: '单位与策略', title: '比特币定投 (DCA) vs 单笔回测', desc: '以长期估值坐标为锚点执行跨周期定投 (DCA)', href: '/guides/dca-backtest-strategy/' },
         { tag: '宏观经济', title: '宏观流动性(M2)、利率与 BTC', desc: '解析美联储实际利率、DXY 与全球 M2 对比特币估值周期的传导', href: '/guides/macro-liquidity-m2-dxy-bitcoin/' },
       ],
     },

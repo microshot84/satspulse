@@ -151,11 +151,11 @@ export const guide06BitcoinHalving = {
     en: {
       title: 'Bitcoin Halving 4-Year Cycle & Supply Shock Mechanics Explained',
       shortTitle: 'Bitcoin Halving & Supply Shock',
-      description: 'Understand the Bitcoin halving formula (R_n = 50 / 2^n), supply reduction milestones from 2012 to 2028, annual inflation vs. gold and fiat M2, miner sell pressure, and the long-term transition to a fee-driven security model.',
+      description: 'Explore the Bitcoin Halving formula (R_n = 50 / 2^n), 2012–2028 issuance cuts, inflation vs. gold and fiat M2, miner sell pressure, and fee-market security.',
       categoryLabel: 'Valuation',
       eyebrow: 'SatsPulse Deep-Dive #06',
       heroAlt: 'SatsPulse illustration depicting Bitcoin 210,000-block halving supply step-downs and programmed scarcity curve',
-      heroCaption: 'The halving is a code-enforced monetary schedule that cuts new Bitcoin issuance exactly in half every 210,000 blocks (~4 years).',
+      heroCaption: 'The Bitcoin Halving is a code-enforced monetary schedule that cuts new Bitcoin issuance exactly in half every 210,000 blocks (~4 years).',
       summaryBullets: [
         'Bitcoin slashes its block subsidy in half every 210,000 blocks (R_n = 50 ÷ 2^n), mathematically capping total supply at 21 million BTC.',
         'After the 4th halving in April 2024 (block 840,000; 3.125 BTC/block, 450 BTC/day), Bitcoin’s annual issuance rate fell to ~0.83% — lower than gold’s ~1.6%.',
@@ -172,7 +172,7 @@ export const guide06BitcoinHalving = {
           id: 'halving-protocol-mechanics',
           heading: '1. Protocol Mechanics and Perfectly Inelastic Supply',
           paragraphs: [
-            'The Bitcoin halving is a deterministic monetary rule hard-coded into consensus: every 210,000 blocks—roughly four years at Bitcoin’s 10-minute target block interval—the block subsidy paid to proof-of-work miners is cut by 50%.',
+            'The Bitcoin Halving is a deterministic monetary rule hard-coded into consensus: every 210,000 blocks—roughly four years at Bitcoin’s 10-minute target block interval—the block subsidy paid to proof-of-work miners is cut by 50%.',
             'Central banks can expand fiat supply at will during fiscal stress, and even physical gold exhibits supply elasticity: when gold prices surge, previously unprofitable mines reopen and raise output. Bitcoin has zero supply elasticity. Even if demand multiplies tenfold, the 2,016-block difficulty adjustment keeps issuance locked to the same schedule.',
             'Because over 95% of the 21 million BTC cap has already been mined, each successive halving reinforces Bitcoin’s role as a predictable, programmatic hard asset.',
           ],
@@ -228,13 +228,13 @@ export const guide06BitcoinHalving = {
               ['1st (Nov 2012)', '50 → 25 BTC', '7,200 → 3,600 BTC', 'GPU-to-ASIC shift, hobbyist miners', 'Early awareness and first global exchanges'],
               ['2nd (Jul 2016)', '25 → 12.5 BTC', '3,600 → 1,800 BTC', 'Industrial farms emerge; brief post-halving dip', 'Global retail onboarding and exchange expansion'],
               ['3rd (May 2020)', '12.5 → 6.25 BTC', '1,800 → 900 BTC', 'Publicly traded miners adopt treasury HODL', 'Pandemic QE liquidity + corporate balance sheets'],
-              ['4th (Apr 2024)', '6.25 → 3.125 BTC', '900 → 450 BTC', '450 BTC/day cap; efficiency & energy competition', 'US Spot ETF inflows front-running prior ATH'],
+              ['4th (Apr 2024)', '6.25 → 3.125 BTC', '900 → 450 BTC', '450 BTC/day cap; efficiency & energy competition', 'US Spot Bitcoin ETF inflows front-running prior ATH'],
             ],
           },
           callout: {
             tone: 'info',
-            title: 'Structural Shift in the 4th Cycle: Spot ETF Front-Running',
-            body: 'Unlike the first three cycles, Bitcoin broke its previous all-time high before the 2024 halving due to US Spot ETF inflows—showing how institutional demand interacts with programmed supply cuts.',
+            title: 'Structural Shift in the 4th Cycle: Spot Bitcoin ETF Front-Running',
+            body: 'Unlike the first three cycles, Bitcoin broke its previous all-time high before the 2024 halving due to US Spot Bitcoin ETF inflows—showing how institutional demand interacts with programmed supply cuts.',
           },
         },
         {
@@ -242,18 +242,18 @@ export const guide06BitcoinHalving = {
           heading: '4. The 2028 Transition to Fee Markets and Macro Liquidity Caution',
           paragraphs: [
             'From the 2028 halving onward (225 BTC/day), newly mined supply represents a tiny fraction of daily spot turnover. Long-term network security increasingly relies on a healthy on-chain fee market alongside higher BTC purchasing power.',
-            'Crucially, the halving is not a standalone clock that guarantees instant upside. Past bull phases coincided with expanding global M2 liquidity and easing rates. Pair halving milestones with CPI/FOMC macro calendars, ETF net flows, and on-chain MVRV valuations.',
+            'Crucially, the halving is not a standalone clock that ensures immediate upside. Past bull phases coincided with expanding global M2 liquidity and easing rates. Pair halving milestones with CPI/FOMC macro calendars, Spot Bitcoin ETF net flows, and on-chain MVRV valuations.',
           ],
           callout: {
             tone: 'warn',
             title: 'Do Not Treat the Halving as a Standalone Timing Signal',
-            body: 'Even after supply halves, tight monetary policy or credit stress can keep Bitcoin range-bound for months. View the halving as a multi-year structural tailwind rather than a guaranteed short-term trigger.',
+            body: 'Even after supply halves, tight monetary policy or credit stress can keep Bitcoin range-bound for months. View the halving as a multi-year structural tailwind rather than an automatic short-term trigger.',
           },
         },
       ],
       faqs: [
         {
-          q: 'Is the Bitcoin halving triggered by a calendar date or block height?',
+          q: 'Is the Bitcoin Halving triggered by a calendar date or block height?',
           a: 'It is triggered strictly by block height—every 210,000 blocks. Because actual block intervals fluctuate slightly around the 10-minute target as hash rate changes, the exact calendar date shifts by days or weeks until the target block nears.',
         },
         {
@@ -266,7 +266,7 @@ export const guide06BitcoinHalving = {
         },
         {
           q: 'Do halvings become less impactful over time?',
-          a: 'In raw BTC terms, each reduction is half as large (900 → 450 → 225 BTC/day), contributing to more mature cycle multiples. However, sub-1% annual dilution means even moderate institutional ETF demand absorbs multiples of new supply.',
+          a: 'In raw BTC terms, each reduction is half as large (900 → 450 → 225 BTC/day), contributing to more mature cycle multiples. However, sub-1% annual dilution means even moderate institutional Spot Bitcoin ETF demand absorbs multiples of new supply.',
         },
       ],
       cta: {
@@ -278,11 +278,11 @@ export const guide06BitcoinHalving = {
         { tag: 'Valuation', title: 'US Spot Bitcoin ETF Flows Guide', desc: 'Comparing daily ETF net inflows against the 450 BTC daily mining rate', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: 'Valuation', title: 'Bitcoin Market Cap vs. Gold & Big Tech', desc: 'Target price math across the 21M BTC supply cap', href: '/guides/bitcoin-marketcap-valuation/' },
         { tag: 'Indicators', title: 'Bitcoin On-Chain Metrics Intro', desc: 'Reading cycle bottoms and peaks with MVRV, NUPL, and exchange reserves', href: '/guides/bitcoin-onchain-metrics-intro/' },
-        { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Simulate recurring accumulation across 4-year halving cycles', href: '/tools/dca/' },
+        { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Simulate recurring Dollar-Cost Averaging (DCA) across 4-year halving cycles', href: '/tools/dca/' },
       ],
     },
     ja: {
-      title: 'ビットコイン半減期(Halving)の4年サイクルと供給ショックの仕組み',
+      title: 'ビットコイン半減期の4年サイクルと供給ショックの仕組み',
       shortTitle: 'ビットコイン半減期と供給ショック',
       description: '21万ブロックごとに報酬が半減する計算式(R_n = 50 / 2^n)から1〜5次半減期の供給推移、金・銀・法定通貨M2とのインフレ率比較、マイナー売り圧力の変化と2028年の手数料市場移行まで体系的に解説します。',
       categoryLabel: 'バリュエーション',
@@ -305,7 +305,7 @@ export const guide06BitcoinHalving = {
           id: 'halving-protocol-mechanics',
           heading: '1. 半減期のプロトコル設計と完全非弾力的な供給構造',
           paragraphs: [
-            'ビットコイン半減期（Halving）は、プルーフ・オブ・ワーク（PoW）マイナーが新ブロック生成時に受け取るブロック報酬が210,000ブロックごとに厳密に半分になるルールです。平均ブロック間隔が約10分に調整されるため、約4年周期で発生します。',
+            'ビットコイン半減期（Bitcoin Halving）は、プルーフ・オブ・ワーク（PoW）マイナーが新ブロック生成時に受け取るブロック報酬が210,000ブロックごとに厳密に半分になるルールです。平均ブロック間隔が約10分に調整されるため、約4年周期で発生します。',
             '法定通貨は中央銀行が景気対策として供給を拡大でき、実物の金であっても価格上昇時には採掘コストの高い鉱山が稼働して供給が増える「供給弾力性」を持ちます。一方、ビットコインは価格が何倍になっても難易度調整により発行ペースが変わらない完全非弾力的な供給構造を持っています。',
           ],
           bullets: [
@@ -360,13 +360,13 @@ export const guide06BitcoinHalving = {
               ['第1次 (2012.11)', '50 → 25 BTC', '7,200 → 3,600 BTC', 'GPUからASICへの移行期', '初期認知拡大と取引所黎明期'],
               ['第2次 (2016.07)', '25 → 12.5 BTC', '3,600 → 1,800 BTC', '専門マイニングファーム台頭', '世界的な個人投資家参入'],
               ['第3次 (2020.05)', '12.5 → 6.25 BTC', '1,800 → 900 BTC', '上場マイナーの保有戦略拡大', '大規模金融緩和と企業財務組み入れ'],
-              ['第4次 (2024.04)', '6.25 → 3.125 BTC', '900 → 450 BTC', '電力効率競争の激化', '米国現物ETF資金流入による高値先行更新'],
+              ['第4次 (2024.04)', '6.25 → 3.125 BTC', '900 → 450 BTC', '電力効率競争の激化', '米国現物ビットコインETF資金流入による高値先行更新'],
             ],
           },
           callout: {
             tone: 'info',
-            title: '第4次半減期の構造変化：現物ETFによる先行織り込み',
-            body: '第1〜3次では半減期後に過去最高値を更新しましたが、2024年は米国現物ETFの資金流入により半減期前に最高値を突破しました。供給縮小と機関需要の掛け合わせがサイクルのリズムを変化させています。',
+            title: '第4次半減期の構造変化：現物ビットコインETFによる先行織り込み',
+            body: '第1〜3次では半減期後に過去最高値を更新しましたが、2024年は米国現物ビットコインETFの資金流入により半減期前に最高値を突破しました。供給縮小と機関需要の掛け合わせがサイクルのリズムを変化させています。',
           },
         },
         {
@@ -374,7 +374,7 @@ export const guide06BitcoinHalving = {
           heading: '4. 2028年第5次半減期とマクロ流動性との併用解釈',
           paragraphs: [
             '2028年の第5次半減期で日次発行が225 BTCまで縮小すると、ネットワークのセキュリティ予算はブロック補助金からオンチェーン取引手数料へと徐々に軸足を移していきます。',
-            'また半減期は単独の売買シグナルではなく、米FRBの金融政策やグローバルM2流動性、現物ETF純流入、MVRVなどのオンチェーン指標と組み合わせて解釈することが重要です。',
+            'また半減期は単独の売買シグナルではなく、米FRBの金融政策やグローバルM2流動性、現物ビットコインETF純流入、MVRVなどのオンチェーン指標と組み合わせて解釈することが重要です。',
           ],
           callout: {
             tone: 'warn',
@@ -398,7 +398,7 @@ export const guide06BitcoinHalving = {
         },
         {
           q: '回数を重ねるほど半減期の影響力は薄れますか？',
-          a: '減少するBTC数量自体は毎回半分になりますが、年率希薄化が1%未満まで低下することで、現物ETFなどの機関フローが新規供給の何倍も吸収しやすい需給構造が強まります。',
+          a: '減少するBTC数量自体は毎回半分になりますが、年率希薄化が1%未満まで低下することで、現物ビットコインETFなどの機関フローが新規供給の何倍も吸収しやすい需給構造が強まります。',
         },
       ],
       cta: {
@@ -407,10 +407,10 @@ export const guide06BitcoinHalving = {
         btnLabel: '半減期カウントダウンを見る →',
       },
       relatedCards: [
-        { tag: 'バリュエーション', title: '米国ビットコイン現物ETF資金フロー', desc: '日次新規採掘量450 BTCに対する機関需給の吸収倍率を解説', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: 'バリュエーション', title: '米国現物ビットコインETF資金フロー', desc: '日次新規採掘量450 BTCに対する機関需給の吸収倍率を解説', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: 'バリュエーション', title: 'ビットコイン時価総額 vs 金・ビッグテック', desc: '2,100万BTC上限に基づく目標価格シミュレーション', href: '/guides/bitcoin-marketcap-valuation/' },
         { tag: '指標・心理', title: 'ビットコイン・オンチェーン指標入門', desc: 'MVRV・NUPL・取引所残高で読む底値と過熱圏', href: '/guides/bitcoin-onchain-metrics-intro/' },
-        { tag: 'ライブツール', title: 'DCA積立バックテスト計算機', desc: '4年サイクルを通じた積立リターンを過去データで検証', href: '/tools/dca/' },
+        { tag: 'ライブツール', title: 'ドルコスト平均法 (DCA) バックテスト', desc: '4年サイクルを通じたDCAリターンを過去データで検証', href: '/tools/dca/' },
       ],
     },
     zh: {
@@ -492,13 +492,13 @@ export const guide06BitcoinHalving = {
               ['第1次 (2012.11)', '50 → 25 BTC', '7,200 → 3,600 BTC', 'GPU 向 ASIC 过渡，极客矿工为主', '早期认知扩散与交易所起步'],
               ['第2次 (2016.07)', '25 → 12.5 BTC', '3,600 → 1,800 BTC', '专业矿场兴起，减半前后短暂回踩', '全球散户入场与现货交易量爆发'],
               ['第3次 (2020.05)', '12.5 → 6.25 BTC', '1,800 → 900 BTC', '上市矿企崛起并采用囤币策略', '全球放水（M2激增）+ 企业财库配置'],
-              ['第4次 (2024.04)', '6.25 → 3.125 BTC', '900 → 450 BTC', '450 BTC 上限下拼能效与低价电力', '美国现货 ETF 资金抢跑并提前破前高'],
+              ['第4次 (2024.04)', '6.25 → 3.125 BTC', '900 → 450 BTC', '450 BTC 上限下拼能效与低价电力', '美国比特币现货ETF 资金抢跑并提前破前高'],
             ],
           },
           callout: {
             tone: 'info',
-            title: '第 4 次减半的结构变化：现货 ETF 提前兑现前高',
-            body: '前三次周期均在减半后才突破历史前高，但 2024 年美国现货 ETF 资金提前涌入，使比特币在减半前就创出新高，说明机构需求正在重塑传统周期节奏。',
+            title: '第 4 次减半的结构变化：比特币现货ETF 提前兑现前高',
+            body: '前三次周期均在减半后才突破历史前高，但 2024 年美国比特币现货ETF 资金提前涌入，使比特币在减半前就创出新高，说明机构需求正在重塑传统周期节奏。',
           },
         },
         {
@@ -506,12 +506,12 @@ export const guide06BitcoinHalving = {
           heading: '4. 2028 年第 5 次减半、手续费过渡与宏观流动性警示',
           paragraphs: [
             '2028 年第 5 次减半后日产仅 225 BTC，网络长期安全预算将逐步从区块补贴过渡至链上手续费市场。',
-            '更重要的是，切勿将减半当作孤立的择时信号。历史牛市均伴随宏观流动性改善，应结合 CPI/FOMC 日历、现货 ETF 净流入与 MVRV 估值进行综合判断。',
+            '更重要的是，切勿将减半当作孤立的择时信号。历史牛市均伴随宏观流动性改善，应结合 CPI/FOMC 日历、比特币现货ETF 净流入与 MVRV 估值进行综合判断。',
           ],
           callout: {
             tone: 'warn',
             title: '警惕唯减半论：仍需需求与宏观流动性配合',
-            body: '即便供应减半，若处于高利率紧缩或信用收缩期，市场仍可能横盘或回调数月。应将减半视为中长期结构性顺风，而非短期必涨保证。',
+            body: '即便供应减半，若处于高利率紧缩或信用收缩期，市场仍可能横盘或回调数月。应将减半视为中长期结构性顺风，而非短期必然上涨的承诺。',
           },
         },
       ],
@@ -530,7 +530,7 @@ export const guide06BitcoinHalving = {
         },
         {
           q: '随着减半次数增加，供应冲击会越来越弱吗？',
-          a: '按绝对枚数看，每次削减量减半（900→450→225 BTC/日），确实使涨幅倍数更趋成熟；但年化稀释率降至 1% 以下后，现货 ETF 等机构净买入更容易形成数倍于新增产出的供需缺口。',
+          a: '按绝对枚数看，每次削减量减半（900→450→225 BTC/日），确实使涨幅倍数更趋成熟；但年化稀释率降至 1% 以下后，比特币现货ETF 等机构净买入更容易形成数倍于新增产出的供需缺口。',
         },
       ],
       cta: {
@@ -539,10 +539,10 @@ export const guide06BitcoinHalving = {
         btnLabel: '查看减半倒计时 →',
       },
       relatedCards: [
-        { tag: '估值分析', title: '美国比特币现货 ETF 资金流向', desc: '对比日均 450 BTC 产出与机构净流入吸收倍数', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: '估值分析', title: '美国比特币现货ETF 资金流向', desc: '对比日均 450 BTC 产出与机构净流入吸收倍数', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: '估值分析', title: '比特币市值对比黄金与科技巨头', desc: '基于 2,100 万枚供应上限测算目标单价', href: '/guides/bitcoin-marketcap-valuation/' },
         { tag: '指标与情绪', title: '比特币链上核心指标入门', desc: '用 MVRV、NUPL 与交易所余额判读周期底部与过热', href: '/guides/bitcoin-onchain-metrics-intro/' },
-        { tag: '实时工具', title: 'DCA 定投回测计算器', desc: '验证穿越四年减半周期的定期定额收益表现', href: '/tools/dca/' },
+        { tag: '实时工具', title: '定投 (DCA) 回测计算器', desc: '验证穿越四年减半周期的定投 (DCA) 收益表现', href: '/tools/dca/' },
       ],
     },
   },

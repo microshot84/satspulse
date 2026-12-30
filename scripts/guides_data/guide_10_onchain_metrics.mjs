@@ -149,7 +149,7 @@ export const guide10OnchainMetrics = {
     en: {
       title: 'Bitcoin On-Chain Core Metrics (MVRV · NUPL · Exchange Reserve) Intro',
       shortTitle: 'Bitcoin On-Chain Metrics Intro',
-      description: 'Learn how Realized Cap powers MVRV and NUPL valuation gauges, how to combine them with Exchange Reserves, how to avoid ETF custodian wallet misreads, and how to build a cycle-aware DCA checklist.',
+      description: 'Learn how Realized Cap powers MVRV and NUPL valuation gauges, combine them with Exchange Reserves, avoid ETF custody misreads, and build a DCA checklist.',
       categoryLabel: 'Indicators & Sentiment',
       eyebrow: 'SatsPulse Deep-Dive #10',
       heroAlt: 'SatsPulse illustration visualizing Bitcoin on-chain UTXO data, MVRV and NUPL valuation bands, and exchange reserve flows',
@@ -158,7 +158,7 @@ export const guide10OnchainMetrics = {
         'Realized Cap values every coin at the price when it last moved on-chain, acting as the Bitcoin network’s aggregate acquisition cost basis.',
         'MVRV (Market Cap ÷ Realized Cap) below 1.0 marks historic capitulation value zones, while readings above 3.0–3.5 warn of cycle overheating.',
         'NUPL normalizes unrealized network profit/loss into a -1 to +1 sentiment scale from Capitulation to Euphoria.',
-        'Declining Exchange Reserves signal tighter liquid supply, but always verify against Spot ETF custodian wallet reshuffles to avoid false signals.',
+        'Declining Exchange Reserves signal tighter liquid supply, but always verify against Spot Bitcoin ETF custodian wallet reshuffles to avoid false signals.',
       ],
       formula: {
         label: 'Core On-Chain Valuation Formulas (MVRV & NUPL)',
@@ -231,7 +231,7 @@ export const guide10OnchainMetrics = {
           id: 'etf-custody-illusion-and-checklist',
           heading: '4. Avoiding ETF Custodian Misreads & Practical DCA Checklist',
           paragraphs: [
-            'Since US Spot ETFs launched, routine cold-wallet consolidations by custodians like Coinbase Custody occasionally get mislabeled by analytics engines as giant exchange inflows or outflows. Always cross-check sudden reserve jumps against daily ETF flow reports.',
+            'Since US Spot Bitcoin ETFs launched, routine cold-wallet consolidations by custodians like Coinbase Custody occasionally get mislabeled by analytics engines as giant exchange inflows or outflows. Always cross-check sudden reserve jumps against daily ETF flow reports.',
           ],
           bullets: [
             'Accumulation (MVRV < 1.2, NUPL < 0.15): Maintain or modestly boost scheduled DCA (e.g., 1.2x–1.5x) within your cash budget.',
@@ -256,7 +256,7 @@ export const guide10OnchainMetrics = {
           a: 'Yes, slightly—coins lost in 2009–2010 stay anchored at near-zero realized prices. Analysts adjust for this using STH-MVRV (155-day cohort) or free-float MVRV.',
         },
         {
-          q: 'Do falling Exchange Reserves guarantee rising Bitcoin prices?',
+          q: 'Do falling Exchange Reserves automatically drive higher Bitcoin prices?',
           a: 'Not automatically. Shrinking exchange supply is a bullish structural backdrop, but price still requires active spot or ETF demand to move higher.',
         },
         {
@@ -270,7 +270,7 @@ export const guide10OnchainMetrics = {
         btnLabel: 'Open DCA Backtest Simulator →',
       },
       relatedCards: [
-        { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Verify historical dollar-cost averaging returns and average cost', href: '/tools/dca/' },
+        { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Verify historical Dollar-Cost Averaging (DCA) returns and average cost', href: '/tools/dca/' },
         { tag: 'Strategy', title: 'DCA vs. Lump-Sum Backtest', desc: 'Harmonic mean math and volatility-friendly accumulation rules', href: '/guides/dca-backtest-strategy/' },
         { tag: 'Valuation', title: 'US Spot Bitcoin ETF Flows Guide', desc: 'How ETF custodian flows interact with exchange reserves', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: 'Security & Practice', title: 'Bitcoin Self-Custody Security', desc: 'Hardware wallets, steel seed backups, and four-tier custody security', href: '/guides/bitcoin-self-custody-guide/' },
@@ -279,7 +279,7 @@ export const guide10OnchainMetrics = {
     ja: {
       title: 'ビットコイン・オンチェーン指標(MVRV・NUPL・取引所残高)実践入門',
       shortTitle: 'ビットコイン・オンチェーン指標入門',
-      description: '実現時価総額(Realized Cap)の原理からMVRV・NUPL・取引所残高の計算式、過熱/割安ゲージ、3指標の組み合わせ判読法、現物ETFカストディ移動の誤読防止と長期積立チェックリストまで解説します。',
+      description: '実現時価総額(Realized Cap)の原理からMVRV・NUPL・取引所残高の計算式、過熱/割安ゲージ、3指標の組み合わせ判読法、現物ビットコインETFカストディ移動の誤読防止と長期DCAチェックリストまで解説します。',
       categoryLabel: '指標・心理',
       eyebrow: 'SatsPulse 深掘りガイド #10',
       heroAlt: 'ビットコインのオンチェーンUTXOデータからMVRV・NUPLバリュエーションと取引所残高の流れを可視化したSatsPulse代表イラスト',
@@ -288,7 +288,7 @@ export const guide10OnchainMetrics = {
         '実現時価総額（Realized Cap）は全BTCを「最後にオンチェーン移動した時点の価格」で合算したネットワーク全体の平均取得原価です。',
         'MVRV（時価総額 ÷ 実現時価総額）1.0未満は歴史的割安圏（降伏）、3.0〜3.5以上は過熱・利確警戒圏として機能してきました。',
         'NUPLは市場全体の未実現損益率を-1〜+1で正規化し、降伏から陶酔までの心理サイクルを可視化します。',
-        '取引所残高の減少は売り玉減少のシグナルですが、現物ETFカストディの内部移動を誤読しないよう開示データと照合が必要です。',
+        '取引所残高の減少は売り玉減少のシグナルですが、現物ビットコインETFカストディの内部移動を誤読しないよう開示データと照合が必要です。',
       ],
       formula: {
         label: 'MVRV・NUPL オンチェーン基本公式',
@@ -309,8 +309,8 @@ export const guide10OnchainMetrics = {
             value: 52,
             valueLabel: '中立拡大圏の例 (MVRV ~2.0)',
             zones: [
-              { range: 'MVRV < 1.0', title: '歴史的割安・降伏圏', desc: '市場平均が含み損の状態。長期DCAの積立比率を高める好機になりやすい領域です。', tone: 'green' },
-              { range: '1.0 ~ 2.0', title: '健全な回復・初期拡大', desc: '平均原価を上回りトレンドが形成される領域。定期積立を淡々と継続します。', tone: 'blue' },
+              { range: 'MVRV < 1.0', title: '歴史的割安・降伏圏', desc: '市場平均が含み損の状態。長期DCAの比率を高める好機になりやすい領域です。', tone: 'green' },
+              { range: '1.0 ~ 2.0', title: '健全な回復・初期拡大', desc: '平均原価を上回りトレンドが形成される領域。ドルコスト平均法 (DCA) を淡々と継続します。', tone: 'blue' },
               { range: '2.0 ~ 3.0', title: '強気加速・利益拡大', desc: '含み益が膨らみ長期保有者の段階的利確が出始める領域です。', tone: 'orange' },
               { range: 'MVRV 3.0+', title: '過熱・分割利確警戒', desc: '過大な評価益が蓄積。一括追随買いを止め、段階的リスク縮小を検討します。', tone: 'red' },
             ],
@@ -358,12 +358,12 @@ export const guide10OnchainMetrics = {
         },
         {
           id: 'etf-custody-illusion-and-checklist',
-          heading: '4. 現物ETFカストディ誤読防止と長期積立チェックリスト',
+          heading: '4. 現物ビットコインETFカストディ誤読防止と長期DCAチェックリスト',
           paragraphs: [
             'Coinbase Custody等のETFカストディアンが内部ウォレットを再編すると、一部の分析ツールが取引所大量流入・流出と誤判定することがあります。急変時は必ずETF公式フローと照合してください。',
           ],
           bullets: [
-            '割安蓄積帯 (MVRV < 1.2 · NUPL < 0.15)：定期DCAを継続し、余力範囲で1.2〜1.5倍の増額積立を検討します。',
+            '割安蓄積帯 (MVRV < 1.2 · NUPL < 0.15)：ドルコスト平均法 (DCA) を継続し、余力範囲で1.2〜1.5倍の増額を検討します。',
             '中立拡大帯 (MVRV 1.2 ~ 2.5)：感情を挟まず機械的にDCAを継続し、キムチプレミアム過熱のみ回避します。',
             '過熱警戒帯 (MVRV > 3.0 · NUPL > 0.65)：新規一括追随を止め、10〜20%ずつの段階的利確で現金余力を確保します。',
             'カストディ照合：1日で数万BTC規模の残高変動が出た際はETFフロー公表値と突き合わせます。',
@@ -394,21 +394,21 @@ export const guide10OnchainMetrics = {
         },
       ],
       cta: {
-        title: 'サイクルを通じた長期DCA積立リターンを過去データで検証',
-        desc: 'SatsPulse DCAバックテスト計算機で実際の過去価格に基づく積立成果と調和平均単価を確認できます。',
-        btnLabel: 'DCA積立計算機を開く →',
+        title: 'サイクルを通じた長期DCAリターンを過去データで検証',
+        desc: 'SatsPulse DCAバックテスト計算機で実際の過去価格に基づく成果と調和平均単価を確認できます。',
+        btnLabel: 'DCAバックテストを開く →',
       },
       relatedCards: [
-        { tag: 'ライブツール', title: 'DCA積立バックテスト計算機', desc: '過去価格ベースの積立リターンと平均取得単価をシミュレーション', href: '/tools/dca/' },
-        { tag: '単位・戦略', title: 'DCA積立 vs 一括バックテスト', desc: '調和平均の原理と変動相場での単価低減戦略', href: '/guides/dca-backtest-strategy/' },
-        { tag: 'バリュエーション', title: '米国ビットコイン現物ETF資金フロー', desc: 'ETFカストディ移動と機関吸収倍率の解説', href: '/guides/us-spot-bitcoin-etf-flows/' },
-        { tag: 'セキュリティ・実践', title: 'ビットコイン自己保管の保安原則', desc: '取引所リスク回避とハードウェアウォレット・金属シード保管の原則', href: '/guides/bitcoin-self-custody-guide/' },
+        { tag: 'ライブツール', title: 'ドルコスト平均法 (DCA) バックテスト', desc: '過去価格ベースのDCAリターンと調和平均取得単価をシミュレーション', href: '/tools/dca/' },
+        { tag: '単位・戦略', title: 'ドルコスト平均法 (DCA) vs 一括投資', desc: '調和平均の原理と変動相場での単価低減戦略', href: '/guides/dca-backtest-strategy/' },
+        { tag: 'バリュエーション', title: '米国現物ビットコインETF資金フロー', desc: 'ETFカストディ移動と機関吸収倍率の解説', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: 'セキュリティ・実践', title: 'ビットコイン・セルフカストディ保安原則', desc: '取引所リスク回避とハードウェアウォレット・金属シード保管の原則', href: '/guides/bitcoin-self-custody-guide/' },
       ],
     },
     zh: {
       title: '比特币链上核心指标(MVRV · NUPL · 交易所余额)实战入门',
       shortTitle: '比特币链上核心指标入门',
-      description: '从已实现市值(Realized Cap)原理出发，系统讲解 MVRV、NUPL 与交易所余额三大链上指标公式、估值仪表盘、组合判读法、现货 ETF 托管地址误读防范及长期定投止盈清单。',
+      description: '从已实现市值(Realized Cap)原理出发，系统讲解 MVRV、NUPL 与交易所余额三大链上指标公式、估值仪表盘、组合判读法、比特币现货ETF 托管地址误读防范及长期定投止盈清单。',
       categoryLabel: '指标与情绪',
       eyebrow: 'SatsPulse 深度指南 #10',
       heroAlt: '展示比特币链上 UTXO 数据、MVRV 与 NUPL 估值区间及交易所余额流向的 SatsPulse 代表插画',
@@ -417,7 +417,7 @@ export const guide10OnchainMetrics = {
         '已实现市值（Realized Cap）按每枚 BTC 最后一次链上移动时的价格求和，代表整个比特币网络的群体平均持仓成本。',
         'MVRV（总市值 ÷ 已实现市值）低于 1.0 表示全网平均浮亏的历史低估区，高于 3.0–3.5 则进入过热与止盈警戒区。',
         'NUPL 将全网未实现净盈亏比例归一化至 -1 到 +1，直观呈现从投降（Capitulation）到狂热（Euphoria）的情绪周期。',
-        '交易所余额下降通常意味着筹码锁定，但需结合现货 ETF 托管钱包（如 Coinbase Custody）内部整理记录，避免误判异动。',
+        '交易所余额下降通常意味着筹码锁定，但需结合比特币现货ETF 托管钱包（如 Coinbase Custody）内部整理记录，避免误判异动。',
       ],
       formula: {
         label: 'MVRV · NUPL 核心链上公式',
@@ -439,8 +439,8 @@ export const guide10OnchainMetrics = {
             value: 52,
             valueLabel: '中性扩张区示例 (MVRV ~2.0)',
             zones: [
-              { range: 'MVRV < 1.0', title: '历史低估 · 投降区', desc: '全网平均处于浮亏状态，是历史上加大长期定投（DCA）力度的黄金底部区。', tone: 'green' },
-              { range: '1.0 – 2.0', title: '健康复苏 · 初期扩张', desc: '价格站稳群体成本线之上，适合按既定节奏平稳执行定投。', tone: 'blue' },
+              { range: 'MVRV < 1.0', title: '历史低估 · 投降区', desc: '全网平均处于浮亏状态，是历史上加大长期定投 (DCA) 力度的黄金底部区。', tone: 'green' },
+              { range: '1.0 – 2.0', title: '健康复苏 · 初期扩张', desc: '价格站稳群体成本线之上，适合按既定节奏平稳执行定投 (DCA)。', tone: 'blue' },
               { range: '2.0 – 3.0', title: '牛市加速 · 盈利扩张', desc: '长期持有者浮盈扩大，部分获利盘开始逐步兑现。', tone: 'orange' },
               { range: 'MVRV 3.0+', title: '极端过热 · 分批止盈警戒', desc: '全网浮盈高度堆积，应停止一次性追高并分批锁定利润。', tone: 'red' },
             ],
@@ -488,13 +488,13 @@ export const guide10OnchainMetrics = {
         },
         {
           id: 'etf-custody-illusion-and-checklist',
-          heading: '4. 防范现货 ETF 托管地址误读与长期定投止盈清单',
+          heading: '4. 防范比特币现货ETF 托管地址误读与长期定投止盈清单',
           paragraphs: [
-            '美国现货 ETF 上市后，Coinbase Custody 等托管机构的常规冷钱包归集偶被数据平台误标为“巨额交易所流入/流出”。遇到单日数万枚异动时，务必对照当日 ETF 申赎公告交叉核实。',
+            '美国比特币现货ETF 上市后，Coinbase Custody 等托管机构的常规冷钱包归集偶被数据平台误标为“巨额交易所流入/流出”。遇到单日数万枚异动时，务必对照当日 ETF 申赎公告交叉核实。',
           ],
           bullets: [
-            '低估累积区 (MVRV < 1.2 · NUPL < 0.15)：保持定期定投并在现金预算内适度加码至 1.2–1.5 倍。',
-            '中性扩张区 (MVRV 1.2–2.5)：机械执行定额 DCA，仅过滤极端泡菜溢价（+5%+）干扰。',
+            '低估累积区 (MVRV < 1.2 · NUPL < 0.15)：保持定投 (DCA) 并在现金预算内适度加码至 1.2–1.5 倍。',
+            '中性扩张区 (MVRV 1.2–2.5)：机械执行定投 (DCA)，仅过滤极端泡菜溢价（+5%+）干扰。',
             '过热警戒区 (MVRV > 3.0 · NUPL > 0.65)：停止追高买入，分批减仓 10%–20% 储备现金弹药。',
             '托管异动核验：交易所余额突发异常时，先核查 ETF 净流向与交易所钱包迁移公告再作判断。',
           ],
@@ -524,14 +524,14 @@ export const guide10OnchainMetrics = {
         },
       ],
       cta: {
-        title: '用历史数据回测穿越周期的长期 DCA 定投收益',
-        desc: '在 SatsPulse DCA 定投回测计算器中亲手验证调和平均成本与长期定投回报。',
-        btnLabel: '打开 DCA 定投计算器 →',
+        title: '用历史数据回测穿越周期的长期定投 (DCA) 收益',
+        desc: '在 SatsPulse 定投 (DCA) 回测计算器中亲手验证调和平均成本与长期定投回报。',
+        btnLabel: '打开定投 (DCA) 计算器 →',
       },
       relatedCards: [
-        { tag: '实时工具', title: 'DCA 定投回测计算器', desc: '基于历史行情测算定期定额收益与调和平均成本', href: '/tools/dca/' },
-        { tag: '单位与策略', title: 'DCA 定投 vs 一次性买入回测', desc: '调和平均数学原理与波动行情降本策略', href: '/guides/dca-backtest-strategy/' },
-        { tag: '估值分析', title: '美国比特币现货 ETF 资金流向', desc: '解析 ETF 托管迁移与机构吸筹倍数逻辑', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: '实时工具', title: '定投 (DCA) 回测计算器', desc: '基于历史行情测算定投 (DCA) 收益与调和平均成本', href: '/tools/dca/' },
+        { tag: '单位与策略', title: '定投 (DCA) vs 一次性买入回测', desc: '调和平均数学原理与波动行情降本策略', href: '/guides/dca-backtest-strategy/' },
+        { tag: '估值分析', title: '美国比特币现货ETF 资金流向', desc: '解析 ETF 托管迁移与机构吸筹倍数逻辑', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: '安全与实务', title: '比特币自托管安全原则', desc: '告别交易所托管风险，掌握硬件冷钱包与金属助记词四级安全架构', href: '/guides/bitcoin-self-custody-guide/' },
       ],
     },

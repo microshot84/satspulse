@@ -130,17 +130,17 @@ export const guide02Satoshi = {
       ],
     },
     en: {
-      title: 'Satoshi (Sats) Units & Unit Bias — A Practical Stacking Framework for the 100M-Sat Era',
-      shortTitle: 'Satoshi Units & Stacking Sats',
-      description: 'Understand how 1 BTC divides into 100,000,000 satoshis, how to overcome unit bias, how to structure 100k–10M Sat milestones, and why sat/vB fees and Lightning matter.',
+      title: 'Satoshi (Sats) Units & Unit Bias — A Practical Stacking Guide',
+      shortTitle: 'Satoshi (Sats) Units & Stacking',
+      description: 'Learn how 1 BTC divides into 100,000,000 satoshis, how to overcome unit bias with 100k–10M Sat milestones, and why sat/vB fees and Lightning matter.',
       categoryLabel: 'Units & Strategy',
       eyebrow: 'SatsPulse Deep-Dive #02',
       heroAlt: 'SatsPulse illustration showing 1 Bitcoin dividing into 100 million satoshis for small-increment accumulation',
-      heroCaption: 'Thinking in satoshis instead of whole-coin decimals removes unit bias and turns long-term Bitcoin saving into a measurable routine.',
+      heroCaption: 'Denominating balances in Satoshi (Sats) instead of whole-coin decimals removes unit bias and turns long-term Bitcoin saving into a measurable habit.',
       summaryBullets: [
         'Bitcoin’s protocol divides every BTC into 100,000,000 base integer units called satoshis (1 Sat = 0.00000001 BTC).',
-        'Unit bias tricks investors into thinking whole-coin BTC is “too expensive,” pushing them toward low-unit-price altcoins with far weaker scarcity.',
-        'Breaking goals into 100k, 1M, and 10M Sats milestones makes small recurring purchases intuitive and sustainable.',
+        'Unit bias leads investors to view whole-coin BTC as “too expensive,” nudging them toward low-unit-price altcoins with far weaker scarcity.',
+        'Structuring goals around 100k, 1M, and 10M Sats milestones makes small recurring purchases intuitive and sustainable.',
         'Understanding on-chain fees (sat/vB), UTXO consolidation, and Lightning micro-payments prevents unnecessary fee drag on small withdrawals.',
       ],
       formula: {
@@ -151,10 +151,10 @@ export const guide02Satoshi = {
       sections: [
         {
           id: 'protocol-and-unit-hierarchy',
-          heading: '1. Bitcoin’s 8-Decimal Design and Satoshi Unit Hierarchy',
+          heading: '1. Bitcoin’s 8-Decimal Design and Satoshi (Sats) Hierarchy',
           paragraphs: [
-            'Named after Bitcoin’s pseudonymous creator Satoshi Nakamoto, a satoshi (sat) is the smallest on-chain unit supported by the Bitcoin protocol. Inside Bitcoin Core’s ledger and transaction scripts, balances are never stored as floating-point BTC—every output is recorded strictly as an integer count of satoshis.',
-            'With the 21 million BTC supply cap equaling exactly 2.1 quadrillion satoshis, quoting small purchases as 0.00075 BTC introduces decimal fatigue and fat-finger input errors. Expressing the exact same balance as 75,000 Sats restores everyday numerical clarity.',
+            'Named after Bitcoin’s pseudonymous creator Satoshi Nakamoto, a Satoshi (Sat) is the smallest on-chain unit supported by the Bitcoin protocol. Inside Bitcoin Core’s ledger and transaction scripts, balances are never stored as floating-point BTC—every output is recorded strictly as an integer count of satoshis.',
+            'With the 21 million BTC supply cap equaling exactly 2.1 quadrillion satoshis, quoting small purchases as 0.00075 BTC invites decimal fatigue and input errors. Expressing the exact same balance as 75,000 Sats restores everyday numerical clarity.',
           ],
           table: {
             headers: ['Unit Label', 'BTC Equivalent', 'Sats Equivalent', 'Value at $92,000/BTC', 'Everyday Benchmark'],
@@ -172,9 +172,9 @@ export const guide02Satoshi = {
           id: 'overcoming-unit-bias',
           heading: '2. The Psychology of Unit Bias and the Low-Price Coin Trap',
           paragraphs: [
-            'In behavioral economics, unit bias describes the cognitive preference for owning one “whole” item rather than a fractional slice of a higher-priced asset. In crypto markets, it fuels the common fallacy that Bitcoin is too expensive at five or six figures while a $0.50 token has “more room to run.”',
-            'In reality, upside potential depends on market capitalization (price × circulating supply) and monetary scarcity, never the sticker price of a single coin. A $0.50 token with 100 billion circulating units already carries a $50 billion valuation. Meanwhile, a $50 Bitcoin allocation earns the exact same percentage return as a 1 BTC position.',
-            'Reframing your balance from “only 0.0038 BTC” to “380,000 Sats stacked this month” turns fractional hesitation into tangible progress—helping investors stay consistent through volatile cycles.',
+            'Unit bias—a well-documented behavioral economics fallacy—describes the preference for owning one “whole” unit rather than a fractional slice of a higher-priced asset. In crypto markets, it fuels the misconception that Bitcoin is too expensive at five or six figures while a $0.50 token has “more room to run.”',
+            'In practice, upside potential hinges on market capitalization (price × circulating supply) and monetary scarcity, never the sticker price of a single coin. A $0.50 token with 100 billion circulating units already carries a $50 billion valuation, whereas a $50 Bitcoin allocation earns the exact same percentage return as a 1 BTC position.',
+            'Reframing a balance from “only 0.0038 BTC” to “380,000 Sats stacked this month” turns fractional hesitation into tangible progress, helping long-term savers stay disciplined through volatile cycles.',
           ],
           callout: {
             tone: 'tip',
@@ -195,9 +195,9 @@ export const guide02Satoshi = {
             cols: 4,
             steps: [
               { badge: 'Stage 1 · Starter', title: '100,000 Sats', value: '0.001 BTC', desc: 'Build your first recurring buy habit and learn exchange order types and basic wallet hygiene.' },
-              { badge: 'Stage 2 · Global Parity+', title: '1,000,000 Sats', value: '0.01 BTC', desc: 'Roughly 4× the theoretical global per-capita share. Ideal threshold to begin self-custody and UTXO planning.' },
+              { badge: 'Stage 2 · Global Parity+', title: '1,000,000 Sats', value: '0.01 BTC', desc: 'Roughly 4× the theoretical global per-capita share. Ideal threshold to begin Self-Custody and UTXO planning.' },
               { badge: 'Stage 3 · Core Reserve', title: '10,000,000 Sats', value: '0.1 BTC', desc: 'Meaningful portfolio sleeve where hardware-wallet storage and verified seed backups become essential.' },
-              { badge: 'Stage 4 · Whole Coiner', title: '100,000,000 Sats', value: '1.0 BTC', desc: 'Scarce allocation under the 21M cap; consider multisig custody and inheritance planning.' },
+              { badge: 'Stage 4 · Whole Coiner', title: '100,000,000 Sats', value: '1.0 BTC', desc: 'Scarce allocation under the 21M cap; consider multisig Self-Custody and inheritance planning.' },
             ],
             caption: 'Set milestone pace strictly within disposable income and personal risk tolerance.',
           },
@@ -207,8 +207,8 @@ export const guide02Satoshi = {
           heading: '4. Lightning Network and On-Chain Fees (sat/vB) in Practice',
           paragraphs: [
             'Thinking in satoshis is also practical because Bitcoin on-chain transaction fees are priced in sat/vB (satoshis per virtual byte). A typical single-input SegWit transaction weighs around 140–220 vBytes, meaning a 15 sat/vB fee environment costs roughly 2,100–3,300 Sats.',
-            'If a small DCA buyer withdraws $30–$50 worth of Bitcoin every single week to a personal wallet, those tiny deposits create dozens of separate UTXOs (unspent transaction outputs). During future fee spikes (100+ sat/vB), spending dozens of small UTXOs together can consume a painful share of their value—known as the dust trap.',
-            'A cleaner practice is to accumulate on a trusted exchange up to a sensible batch threshold (such as 1,000,000 Sats / 0.01 BTC) before withdrawing during calm fee windows. For instant small-value payments or micro-tips, Bitcoin’s Layer-2 Lightning Network settles in millisatoshis (0.001 Sat) at near-zero cost.',
+            'If a small DCA buyer withdraws $30–$50 worth of Bitcoin every week to a personal wallet, those tiny deposits create dozens of fragmented UTXOs (unspent transaction outputs). During future fee spikes (100+ sat/vB), spending dozens of small UTXOs together can consume a steep share of their value—known as the dust trap.',
+            'A cleaner workflow is to accumulate on a vetted exchange up to a sensible batch threshold (such as 1,000,000 Sats / 0.01 BTC) before withdrawing during calm fee windows. For instant small-value payments or micro-tips, Bitcoin’s Layer-2 Lightning Network settles in millisatoshis (0.001 Sat) at near-zero cost.',
           ],
           callout: {
             tone: 'info',
@@ -232,7 +232,7 @@ export const guide02Satoshi = {
         },
         {
           q: 'Should I withdraw every small weekly buy to cold storage immediately?',
-          a: 'Withdrawing tiny amounts too frequently creates high fixed withdrawal fee drag and fragmented UTXOs. Accumulating to a clean batch size (e.g., 1M Sats) before withdrawing strikes the best balance between security and fee efficiency.',
+          a: 'Withdrawing tiny amounts too frequently creates high fixed withdrawal fee drag and fragmented UTXOs. Accumulating to a clean batch size (e.g., 1M Sats) before withdrawing strikes a strong balance between security and fee efficiency.',
         },
       ],
       cta: {
@@ -248,8 +248,8 @@ export const guide02Satoshi = {
       ],
     },
     ja: {
-      title: 'サトシ（Sats）単位と単位バイアス — 1 BTC＝1億Sats時代の少額積立フレームワーク',
-      shortTitle: 'サトシ（Sats）単位と少額積立',
+      title: 'サトシ (Sats) 単位と単位バイアス — 1 BTC＝1億Sats時代の積立設計',
+      shortTitle: 'サトシ (Sats) 単位と少額積立',
       description: '1 BTC＝1億Satsのプロトコル設計原理から、単位バイアスの心理克服、10万・100万・1,000万Satsの段階マイルストーン、ライトニング決済とオンチェーン手数料（sat/vB）の実務まで解説します。',
       categoryLabel: '単位・戦略',
       eyebrow: 'SatsPulse 深掘りガイド #02',
@@ -352,25 +352,25 @@ export const guide02Satoshi = {
         },
       ],
       cta: {
-        title: '円・ドル・ウォンをサトシ（Sats）へ今すぐ双方向換算',
+        title: '円・ドル・ウォンをサトシ (Sats) へ今すぐ双方向換算',
         desc: 'リアルタイム価格をもとに、毎日のコーヒー代や毎月の積立額が何Satsに相当するか即座に確認できます。',
         btnLabel: 'Sats換算ツールを開く →',
       },
       relatedCards: [
         { tag: 'ライブツール', title: 'Sats換算ツール', desc: 'KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算', href: '/tools/sats/' },
-        { tag: '単位・戦略', title: 'DCA積立 vs 一括投資バックテスト', desc: '調和平均の取得単価原理と変動相場での積立戦略', href: '/guides/dca-backtest-strategy/' },
+        { tag: '単位・戦略', title: 'ドルコスト平均法 (DCA) vs 一括投資', desc: '調和平均の取得単価原理と変動相場での積立戦略', href: '/guides/dca-backtest-strategy/' },
         { tag: '指標・心理', title: 'キムチプレミアム解説と対応', desc: 'Upbit・Binance乖離率の算出式と90日バンド活用法', href: '/guides/kimchi-premium-guide/' },
         { tag: 'セキュリティ・実践', title: 'オンチェーン手数料・メンプール・UTXO管理', desc: 'sat/vB手数料計算式とダストUTXO防止・低混雑統合の実践', href: '/guides/bitcoin-mempool-utxo-fees/' },
       ],
     },
     zh: {
-      title: '聪（Sats）单位与单位偏见 — 1 BTC = 1亿 Sats 时代的小额囤币框架',
-      shortTitle: '聪（Sats）单位与小额囤币',
+      title: '聪 (Sats) 单位与单位偏见 — 1 BTC = 1亿 Sats 时代的小额囤币框架',
+      shortTitle: '聪 (Sats) 单位与小额囤币',
       description: '从 1 BTC = 1 亿 Sats 的底层协议设计，到克服单位偏见心理、10万/100万/1,000万 Sats 阶段里程碑，以及闪电网络与链上手续费（sat/vB）实战意义全面解析。',
       categoryLabel: '单位与策略',
       eyebrow: 'SatsPulse 深度指南 #02',
-      heroAlt: '展示 1 枚比特币拆分为 1 亿聪（Sats）的层级结构与小额定投理念的 SatsPulse 主图',
-      heroCaption: '用“聪（Sats）”而非整枚 BTC 来思考与记账，能够打破单位偏见，让长期小额囤币成为可量化的习惯。',
+      heroAlt: '展示 1 枚比特币拆分为 1 亿聪 (Sats) 的层级结构与小额定投理念的 SatsPulse 主图',
+      heroCaption: '用“聪 (Sats)”而非整枚 BTC 来思考与记账，能够打破单位偏见，让长期小额囤币成为可量化的习惯。',
       summaryBullets: [
         '比特币协议支持精确到小数点后 8 位，最小链上单位 1 聪（Sat）等于 0.00000001 BTC。',
         '单位偏见（Unit Bias）让人误以为整枚 BTC 太贵，从而转向低单价但缺乏稀缺性的山寨币。',
@@ -385,9 +385,9 @@ export const guide02Satoshi = {
       sections: [
         {
           id: 'protocol-and-unit-hierarchy',
-          heading: '1. 比特币 8 位小数设计与聪（Sats）单位层级',
+          heading: '1. 比特币 8 位小数设计与聪 (Sats) 单位层级',
           paragraphs: [
-            '以比特币创始人中本聪（Satoshi Nakamoto）命名的“聪（Sat / Sats）”，是比特币链上协议支持的最小货币单位。在比特币核心代码与区块账本底层，所有余额与转账都直接以整数形式的聪来记录，而非浮点小数。',
+            '以比特币创始人中本聪（Satoshi Nakamoto）命名的“聪 (Sats)”，是比特币链上协议支持的最小货币单位。在比特币核心代码与区块账本底层，所有余额与转账都直接以整数形式的聪来记录，而非浮点小数。',
             '2,100 万枚 BTC 总上限精确对应 2,100 万亿 Sats。当单枚 BTC 价格突破数万美元后，0.00075 BTC 这样的长小数既不直观又容易输错位数；改用 75,000 Sats 表达，就像日常法币金额一样一目了然。',
           ],
           table: {
@@ -428,9 +428,9 @@ export const guide02Satoshi = {
             cols: 4,
             steps: [
               { badge: '第1阶段 · 入门', title: '100,000 Sats', value: '0.001 BTC', desc: '建立首次定期买入习惯，熟悉交易所下单与基础安全设置。' },
-              { badge: '第2阶段 · 超越人均', title: '1,000,000 Sats', value: '0.01 BTC', desc: '约为全球理论人均份额（~26万 Sats）的 4 倍，适合开始规划冷钱包与 UTXO 管理。' },
+              { badge: '第2阶段 · 超越人均', title: '1,000,000 Sats', value: '0.01 BTC', desc: '约为全球理论人均份额（~26万 Sats）的 4 倍，适合开始规划冷钱包自托管与 UTXO 管理。' },
               { badge: '第3阶段 · 中期枢纽', title: '10,000,000 Sats', value: '0.1 BTC', desc: '在个人组合中形成独立资产仓位，需落实硬件钱包隔离与助记词备份演练。' },
-              { badge: '第4阶段 · 整币持有', title: '100,000,000 Sats', value: '1.0 BTC', desc: '2,100 万枚总量下的极稀缺份额，建议评估多签（Multisig）与长期安全架构。' },
+              { badge: '第4阶段 · 整币持有', title: '100,000,000 Sats', value: '1.0 BTC', desc: '2,100 万枚总量下的极稀缺份额，建议评估多签（Multisig）与长期自托管架构。' },
             ],
             caption: '※ 阶段目标应严格控制在闲置资金与个人风险承受能力之内。',
           },
@@ -468,13 +468,13 @@ export const guide02Satoshi = {
         },
       ],
       cta: {
-        title: '实时双向换算法币与聪（Sats）',
+        title: '实时双向换算法币与聪 (Sats)',
         desc: '按最新行情即时测算一杯咖啡或每月定投预算能换取多少 Sats，轻松规划囤聪进度。',
         btnLabel: '打开 Sats 单位换算器 →',
       },
       relatedCards: [
         { tag: '实时工具', title: 'Sats 单位换算器', desc: 'KRW、USD、JPY 法币与 Sats、BTC 实时双向换算', href: '/tools/sats/' },
-        { tag: '单位与策略', title: '比特币定投 DCA vs 单笔回测', desc: '调和平均成本原理与高波动行情下的定投策略', href: '/guides/dca-backtest-strategy/' },
+        { tag: '单位与策略', title: '比特币定投 (DCA) vs 单笔回测', desc: '调和平均成本原理与高波动行情下的定投策略', href: '/guides/dca-backtest-strategy/' },
         { tag: '指标与情绪', title: '泡菜溢价解析与策略', desc: 'Upbit 与 Binance 价差公式与 90 日区间应对', href: '/guides/kimchi-premium-guide/' },
         { tag: '安全与实务', title: '链上手续费、内存池与 UTXO 管理', desc: '掌握 sat/vB 费率公式、防粉尘 UTXO 与周末合并策略', href: '/guides/bitcoin-mempool-utxo-fees/' },
       ],

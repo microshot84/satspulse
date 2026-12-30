@@ -146,7 +146,7 @@ export const guide14MacroLiquidityM2 = {
     en: {
       title: 'Fed Rates, Global Liquidity (M2), DXY & Bitcoin Correlation Explained',
       shortTitle: 'Global Liquidity (M2), Rates & BTC',
-      description: 'Understand the Real Yield formula (10Y Nominal − 10Y BEI), how Fed QT/QE, Global M2, and DXY transmit to Bitcoin with an ~8–12 week lag, cross-asset liquidity sensitivity, and how to separate CPI/FOMC noise from macro liquidity trends.',
+      description: 'Master Real Yield (10Y Nominal − 10Y BEI), how Fed QT/QE, Global M2, and DXY impact Bitcoin on an 8–12 week lag, and how to filter CPI/FOMC noise.',
       categoryLabel: 'Macroeconomics',
       eyebrow: 'SatsPulse Deep-Dive #14',
       heroAlt: 'SatsPulse macro guide illustration showing the transmission path from Fed rates, Global M2 liquidity, and DXY to Bitcoin',
@@ -167,7 +167,7 @@ export const guide14MacroLiquidityM2 = {
           id: 'macro-transmission-channel-m2-lag',
           heading: '1. Four-Stage Liquidity Transmission from Fed Policy to Bitcoin',
           paragraphs: [
-            'As Bitcoin matured into a multi-trillion-dollar asset with US spot ETFs, its macro sensitivity deepened. Because Bitcoin issuance is code-fixed, shifts in the global fiat liquidity pool (Global M2) heavily influence marginal demand.',
+            'As Bitcoin matured into a multi-trillion-dollar asset with US Spot Bitcoin ETFs, its macro sensitivity deepened. Because Bitcoin issuance is code-fixed, shifts in the global fiat liquidity pool (Global M2) heavily influence marginal demand.',
             'Central bank rate cuts, slower quantitative tightening (QT), or fiscal liquidity injections do not hit Bitcoin instantaneously. Liquidity flows through banking credit, dollar funding (DXY), and real yields before reaching risk assets—producing a recurring ~8–12 week empirical lag between Global M2 turns and Bitcoin trend shifts.',
           ],
           diagram: {
@@ -236,18 +236,18 @@ export const guide14MacroLiquidityM2 = {
           callout: {
             tone: 'tip',
             title: 'Monthly Macro Checklist',
-            body: '① Check upcoming CPI & FOMC countdowns on SatsPulse → ② Track 3-month direction of 10Y real yields & DXY → ③ Confirm Global M2 alignment with spot ETF net flows → ④ Benchmark valuation in Market Cap Simulator.',
+            body: '① Check upcoming CPI & FOMC countdowns on SatsPulse → ② Track 3-month direction of 10Y real yields & DXY → ③ Confirm Global M2 alignment with Spot Bitcoin ETF net flows → ④ Benchmark valuation in Market Cap Simulator.',
           },
         },
       ],
       faqs: [
         {
-          q: 'Does a Fed rate cut guarantee an immediate Bitcoin rally?',
+          q: 'Does a Fed rate cut trigger an immediate Bitcoin rally?',
           a: 'No. Soft-landing cuts support liquidity, whereas emergency cuts during credit crunches often bring an initial risk-off selloff before sustained liquidity injections lift prices.',
         },
         {
           q: 'Is the 8–12 week Global M2 lag exact?',
-          a: 'It is a historical tendency, not a rigid clock. Major crypto catalysts like spot ETF launches or exchange shocks can temporarily lead or override the lag.',
+          a: 'It is a historical tendency, not a rigid clock. Major crypto catalysts like Spot Bitcoin ETF launches or exchange shocks can temporarily lead or override the lag.',
         },
         {
           q: 'Is Bitcoin "digital gold" or a "high-beta tech stock"?',
@@ -255,7 +255,7 @@ export const guide14MacroLiquidityM2 = {
         },
         {
           q: 'When can DXY and Bitcoin rise at the same time?',
-          a: 'During regional banking stress or when non-US currencies weaken sharply while US spot ETF inflows remain strong.',
+          a: 'During regional banking stress or when non-US currencies weaken sharply while US Spot Bitcoin ETF inflows remain strong.',
         },
       ],
       cta: {
@@ -273,7 +273,7 @@ export const guide14MacroLiquidityM2 = {
     ja: {
       title: '米FRB金利・グローバル流動性(M2)・ドル指数(DXY)とビットコインの相関関係',
       shortTitle: 'マクロ流動性(M2)・金利・DXYとBTC',
-      description: '実質金利公式(名目10年債−期待インフレ)からFRBのQT/QE・グローバルM2・DXYが約8〜12週遅れでビットコインへ波及する経路、資産別感応度、4大指標マトリクスとCPI/FOMC短期ノイズの見分け方を解説。',
+      description: '実質金利公式(名目10年債−期待インフレ)からFRBのQT/QE・グローバルM2・DXYが約8〜12週遅れでビットコインへ波及する経路、資産別感応度、4大指標マトリクスとCPI/FOMC短期ノイズの見分け方を解説します。',
       categoryLabel: 'マクロ経済',
       eyebrow: 'SatsPulse 深掘りガイド #14',
       heroAlt: '米FRB金利・グローバルM2流動性・ドル指数(DXY)からビットコインへの波及経路を図解したSatsPulseイラスト',
@@ -294,7 +294,7 @@ export const guide14MacroLiquidityM2 = {
           id: 'macro-transmission-channel-m2-lag',
           heading: '1. FRB金利・QT/QEからビットコインへの4段階波及経路',
           paragraphs: [
-            '米国現物ETFの登場以降、ビットコインはグローバル流動性(Global Liquidity)への感応度を一層高めています。供給がコードで固定されているため、主要中央銀行が供給する法定通貨M2の増減が価格トレンドを大きく左右します。',
+            '米国現物ビットコインETFの登場以降、ビットコインはグローバル流動性(Global Liquidity)への感応度を一層高めています。供給がコードで固定されているため、主要中央銀行が供給する法定通貨M2の増減が価格トレンドを大きく左右します。',
             '中央銀行の緩和やQT減速は信用市場・ドル相場(DXY)・実質金利を経由してリスク資産へ伝わるため、グローバルM2の転換点とビットコイン相場の間に約8〜12週のタイムラグが観測されやすいのが特徴です。',
           ],
           diagram: {
@@ -357,12 +357,12 @@ export const guide14MacroLiquidityM2 = {
           id: 'macro-valuation-integration',
           heading: '4. マクロ環境認識と時価総額バリュエーションの統合',
           paragraphs: [
-            '流動性拡大期はSatsPulse時価総額シミュレーターで金や主要資産対比の目標レンジを確認し、引き締め期はレバレッジを排してDCA積立と現金余力を守る運用が合理的です。',
+            '流動性拡大期はSatsPulse時価総額シミュレーターで金や主要資産対比の目標レンジを確認し、引き締め期はレバレッジを排してドルコスト平均法 (DCA) と現金余力を守る運用が合理的です。',
           ],
           callout: {
             tone: 'tip',
             title: '毎月のマクロ点検チェックリスト',
-            body: '① SatsPulseでCPI・FOMC予定を確認 → ② 10年実質金利とDXYの3カ月トレンド点検 → ③ グローバルM2と現物ETFフローの同調確認 → ④ 時価総額シミュレーターで長期位置を確認。',
+            body: '① SatsPulseでCPI・FOMC予定を確認 → ② 10年実質金利とDXYの3カ月トレンド点検 → ③ グローバルM2と現物ビットコインETFフローの同調確認 → ④ 時価総額シミュレーターで長期位置を確認。',
           },
         },
       ],
@@ -373,7 +373,7 @@ export const guide14MacroLiquidityM2 = {
         },
         {
           q: 'グローバルM2の8〜12週ラグは毎回正確に一致しますか？',
-          a: '歴史的な平均傾向であり固定法則ではありません。現物ETF承認や大型破綻など固有イベントがある場合は前後します。',
+          a: '歴史的な平均傾向であり固定法則ではありません。現物ビットコインETF承認や大型破綻など固有イベントがある場合は前後します。',
         },
         {
           q: 'ビットコインは安全資産(デジタルゴールド)ですか、リスク資産ですか？',
@@ -381,7 +381,7 @@ export const guide14MacroLiquidityM2 = {
         },
         {
           q: 'DXYとビットコインが同時に上がるのはどんな時ですか？',
-          a: '銀行システム不安が浮上した局面や、欧州・日本通貨安でDXYが上がる一方、米国現物ETFへ資金が集中流入する局面で一時的に起こります。',
+          a: '銀行システム不安が浮上した局面や、欧州・日本通貨安でDXYが上がる一方、米国現物ビットコインETFへ資金が集中流入する局面で一時的に起こります。',
         },
       ],
       cta: {
@@ -392,7 +392,7 @@ export const guide14MacroLiquidityM2 = {
       relatedCards: [
         { tag: 'バリュエーション', title: 'ビットコイン時価総額 vs 金・大手企業', desc: '主要資産クラス対比の長期再評価レンジを分析', href: '/guides/bitcoin-marketcap-valuation/' },
         { tag: 'バリュエーション', title: 'ビットコイン半減期と供給ショック', desc: '固定供給とグローバルM2拡大が交差する構造', href: '/guides/bitcoin-halving-cycle/' },
-        { tag: 'バリュエーション', title: '米国ビットコイン現物ETF資金フロー', desc: 'マクロ流動性が機関ETF経由でBTCへ流入する経路', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: 'バリュエーション', title: '米国現物ビットコインETF資金フロー', desc: 'マクロ流動性が機関ETF経由でBTCへ流入する経路', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: 'ライブツール', title: '時価総額シミュレーター', desc: '金・銀・主要企業対比の目標価格シミュレーション', href: '/tools/marketcap/' },
       ],
     },
@@ -420,7 +420,7 @@ export const guide14MacroLiquidityM2 = {
           id: 'macro-transmission-channel-m2-lag',
           heading: '1. 从美联储政策到比特币的四阶段流动性传导路径',
           paragraphs: [
-            '随着比特币市值迈入万亿美元量级并接入美国现货 ETF，它已成为对全球宏观流动性(Global Liquidity)最敏感的资产之一。由于供应上限被代码锁定，驱动长期估值中枢的核心外力便是全球法币流动性的扩张与收缩。',
+            '随着比特币市值迈入万亿美元量级并接入美国比特币现货ETF，它已成为对全球宏观流动性(Global Liquidity)最敏感的资产之一。由于供应上限被代码锁定，驱动长期估值中枢的核心外力便是全球法币流动性的扩张与收缩。',
             '央行降息、放缓缩表(QT)或财政投放并非瞬间直达加密市场，而是依次经由银行信贷、美元汇率(DXY)与实际利率传导至风险资产。历史实证显示，全球 M2 增速拐点与比特币趋势切换之间常存在约 8~12 周的滞后期。',
           ],
           diagram: {
@@ -432,9 +432,9 @@ export const guide14MacroLiquidityM2 = {
               { badge: '第1阶段 · 政策', title: '美联储利率与 QT/QE', value: '流动性总闸', desc: 'FOMC 利率路径与放缓/停止缩表(QT)是全球美元流动性的源头开关。' },
               { badge: '第2阶段 · 货币量', title: '全球 M2 拐头扩张', value: '美欧日中合计', desc: '按美元计价的四大经济体 M2 总量筑底回升，广义流动性重回扩张。' },
               { badge: '第3阶段 · 定价锚', title: 'DXY 与实际利率回落', value: '机会成本下降', desc: '美元指数走弱、10年期实际利率下行，全球金融条件(FCI)显著宽松。' },
-              { badge: '第4阶段 · 资产映射', title: '比特币滞后共振', value: '约 8~12 周滞后', desc: '供给刚性的比特币经现货 ETF 与全球风险偏好承接增量资金，弹性居首。' },
+              { badge: '第4阶段 · 资产映射', title: '比特币滞后共振', value: '约 8~12 周滞后', desc: '供给刚性的比特币经比特币现货ETF与全球风险偏好承接增量资金，弹性居首。' },
             ],
-            caption: '※ 8~12 周为历史经验均值，若遇现货 ETF 大额申赎或信用冲击，传导节奏可能提前或延迟。',
+            caption: '※ 8~12 周为历史经验均值，若遇比特币现货ETF大额申赎或信用冲击，传导节奏可能提前或延迟。',
           },
         },
         {
@@ -483,12 +483,12 @@ export const guide14MacroLiquidityM2 = {
           id: 'macro-valuation-integration',
           heading: '4. 将宏观周期与长期估值、仓位管理结合',
           paragraphs: [
-            '宏观分析的价值在于判断天气——宽松顺风期可用 SatsPulse 市值对比模拟器测算比特币对标黄金与全球巨头的估值空间；紧缩逆风期则彻底远离杠杆，依靠定投(DCA)与现金缓冲稳渡波动。',
+            '宏观分析的价值在于判断天气——宽松顺风期可用 SatsPulse 市值对比模拟器测算比特币对标黄金与全球巨头的估值空间；紧缩逆风期则彻底远离杠杆，依靠定投 (DCA) 与现金缓冲稳渡波动。',
           ],
           callout: {
             tone: 'tip',
             title: '月度宏观复盘清单',
-            body: '① 在 SatsPulse 首页核对 CPI 与 FOMC 倒计时 → ② 检查 10 年期实际利率与 DXY 的季度趋势 → ③ 交叉验证全球 M2 与现货 ETF 净流入方向 → ④ 用市值模拟器评估长期估值坐标。',
+            body: '① 在 SatsPulse 首页核对 CPI 与 FOMC 倒计时 → ② 检查 10 年期实际利率与 DXY 的季度趋势 → ③ 交叉验证全球 M2 与比特币现货ETF净流入方向 → ④ 用市值模拟器评估长期估值坐标。',
           },
         },
       ],
@@ -499,7 +499,7 @@ export const guide14MacroLiquidityM2 = {
         },
         {
           q: '全球 M2 领先比特币 8~12 周的规律每次都准确吗？',
-          a: '这是统计层面的经验规律而非绝对时钟。遇到现货 ETF 获批或头部机构暴雷等行业事件时，节奏可能明显提前或偏离。',
+          a: '这是统计层面的经验规律而非绝对时钟。遇到比特币现货ETF获批或头部机构暴雷等行业事件时，节奏可能明显提前或偏离。',
         },
         {
           q: '比特币究竟是“数字黄金”还是“高波动科技股”？',
@@ -507,7 +507,7 @@ export const guide14MacroLiquidityM2 = {
         },
         {
           q: '什么情况下 DXY 与比特币会出现同涨？',
-          a: '当传统银行体系信用受质疑，或欧日货币走弱推高 DXY 的同时美国比特币现货 ETF 持续吸金时，两者可短期同向走强。',
+          a: '当传统银行体系信用受质疑，或欧日货币走弱推高 DXY 的同时美国比特币现货ETF持续吸金时，两者可短期同向走强。',
         },
       ],
       cta: {
@@ -518,7 +518,7 @@ export const guide14MacroLiquidityM2 = {
       relatedCards: [
         { tag: '估值分析', title: '比特币市值 vs 黄金与科技巨头', desc: '以全球大类资产市值标尺推演比特币估值天花板', href: '/guides/bitcoin-marketcap-valuation/' },
         { tag: '估值分析', title: '比特币减半周期与供应冲击', desc: '固定供给收缩与全球 M2 流动性扩张如何形成合力', href: '/guides/bitcoin-halving-cycle/' },
-        { tag: '估值分析', title: '美国比特币现货 ETF 资金流向', desc: '解析宏观流动性借道华尔街 ETF 流入比特币的机制', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: '估值分析', title: '美国比特币现货ETF资金流向', desc: '解析宏观流动性借道华尔街 ETF 流入比特币的机制', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: '实时工具', title: '市值对比模拟器', desc: '对标黄金、白银与全球核心资产模拟比特币目标单价', href: '/tools/marketcap/' },
       ],
     },

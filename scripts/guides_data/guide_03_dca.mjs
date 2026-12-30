@@ -134,18 +134,18 @@ export const guide03Dca = {
       ],
     },
     en: {
-      title: 'Bitcoin DCA vs. Lump-Sum — Harmonic Mean Mechanics & Volatility Backtest Strategy',
+      title: 'Bitcoin DCA vs. Lump-Sum — Harmonic Mean & Backtest Strategy',
       shortTitle: 'Bitcoin DCA vs. Lump-Sum',
-      description: 'Discover why fixed-amount Dollar-Cost Averaging mathematically achieves a harmonic mean cost basis, how it compares to lump-sum across market regimes, and how to optimize cadence and fees.',
+      description: 'See why Dollar-Cost Averaging (DCA) mathematically achieves a harmonic-mean cost basis, how it compares to lump-sum across cycles, and how to cut fee drag.',
       categoryLabel: 'Units & Strategy',
       eyebrow: 'SatsPulse Deep-Dive #03',
       heroAlt: 'SatsPulse illustration depicting how recurring Dollar-Cost Averaging smooths average entry price across Bitcoin volatility',
-      heroCaption: 'Dollar-Cost Averaging trades away timing guesswork in exchange for a mathematical harmonic-mean edge during volatile cycles.',
+      heroCaption: 'Dollar-Cost Averaging (DCA) replaces market-timing guesswork with a mathematical harmonic-mean edge across volatile Bitcoin cycles.',
       summaryBullets: [
-        'Fixed-dollar DCA achieves a harmonic mean purchase price, which is mathematically always lower than or equal to the simple arithmetic average price.',
-        'Lump-sum investing often wins in immediate bull markets, but DCA drastically lowers maximum drawdown anxiety and capitulation risk across 30%–70% Bitcoin corrections.',
+        'Fixed-amount Dollar-Cost Averaging (DCA) yields a harmonic mean purchase price, which is mathematically always lower than or equal to the simple arithmetic average price.',
+        'Lump-sum investing often outperforms in immediate bull markets, but DCA meaningfully lowers Maximum Drawdown (MDD) anxiety and capitulation risk across 30%–70% Bitcoin corrections.',
         'Long-term return differences among daily, weekly, and monthly cadences are minor; execution consistency and low exchange fees matter far more.',
-        'Pairing scheduled DCA with a simple overheating filter (such as extreme Kimchi Premium or extreme Greed) reduces top-chasing drag without breaking discipline.',
+        'Pairing scheduled DCA with a simple overheating filter (such as elevated Kimchi Premium or Extreme Greed) reduces top-chasing drag without breaking discipline.',
       ],
       formula: {
         label: 'Harmonic Mean Cost Basis Formula',
@@ -157,8 +157,8 @@ export const guide03Dca = {
           id: 'harmonic-mean-mechanics',
           heading: '1. Why DCA Turns Volatility Into an Ally: The Harmonic Mean',
           paragraphs: [
-            'Dollar-Cost Averaging (DCA) means investing a fixed fiat amount at regular intervals regardless of market headlines. While often praised purely as a behavioral habit, fixed-amount buying actually embeds a built-in mathematical edge known as the harmonic mean advantage.',
-            'Because each tranche spends the same currency amount, you automatically buy fewer satoshis when prices spike and significantly more satoshis when prices drop. Your accumulated balance naturally tilts toward lower price levels, guaranteeing that your realized average cost is always less than or equal to the simple arithmetic mean of the period’s prices.',
+            'Dollar-Cost Averaging (DCA) allocates a fixed fiat amount at regular intervals regardless of market headlines. Often praised purely as a behavioral habit, fixed-amount buying actually embeds a built-in mathematical edge known as the harmonic mean advantage.',
+            'Because each tranche deploys the same currency amount, you automatically acquire fewer satoshis when prices spike and far more satoshis when prices drop. Your accumulated balance naturally tilts toward lower price levels, ensuring your realized average cost is always less than or equal to the simple arithmetic mean of the period’s prices.',
             'Consider a V-shaped path where Bitcoin moves $100k → $50k → $100k. A $3,000 lump sum on day one finishes flat at 0%. Investing $1,000 at each step acquires 0.01 + 0.02 + 0.01 = 0.04 BTC, worth $4,000 (+33.3%) at the exact same ending price.',
           ],
           diagram: {
@@ -179,8 +179,8 @@ export const guide03Dca = {
           id: 'dca-vs-lump-sum-regimes',
           heading: '2. DCA vs. Lump-Sum Across Four Market Regimes',
           paragraphs: [
-            'Historical backtests show an important nuance: if you already hold idle cash and enter right before a sustained uptrend, lump-sum investing wins roughly 60%–68% of the time because it maximizes time in the market.',
-            'Yet DCA remains the gold standard for Bitcoin accumulators for two reasons: most investors build wealth from recurring salary cash flow rather than windfalls, and Bitcoin’s recurring 50%–75% cycle drawdowns make lump-sum top entries psychologically punishing—often triggering panic selling right near cycle lows.',
+            'Historical backtests reveal an important nuance: if you already hold idle cash and enter right before a sustained uptrend, lump-sum investing wins roughly 60%–68% of the time because it maximizes time in the market.',
+            'Yet Dollar-Cost Averaging (DCA) remains the practical standard for Bitcoin accumulators for two reasons: most savers build positions from recurring salary cash flow rather than windfalls, and Bitcoin’s recurring 50%–75% cycle drawdowns make lump-sum top entries psychologically punishing—often triggering panic selling near cycle lows.',
           ],
           table: {
             headers: ['Market Regime', 'Dollar-Cost Averaging (DCA)', 'Lump-Sum Investing', 'Best-Fit Profile'],
@@ -202,10 +202,10 @@ export const guide03Dca = {
           heading: '3. Choosing Daily, Weekly, or Monthly Cadence Without Fee Drag',
           paragraphs: [
             'Across multi-year Bitcoin backtests, daily, weekly, and monthly DCA typically finish within ±1%–3% of each other. No single interval dominates every cycle.',
-            'What meaningfully impacts net wealth is fee efficiency and uninterrupted execution. Many one-click “instant recurring buy” apps hide 0.5%–1.5% spreads compared to 0.05%–0.1% spot order-book fees. Over a 4-year cycle, avoiding high-spread auto-buy fees compounds far more than debating Tuesday vs. Friday purchases.',
+            'What meaningfully shapes net wealth is fee efficiency and uninterrupted execution. Many one-click “instant recurring buy” apps hide 0.5%–1.5% spreads compared to 0.05%–0.1% spot order-book fees. Over a 4-year cycle, eliminating high-spread auto-buy fees compounds far more than debating Tuesday vs. Friday purchases.',
           ],
           bullets: [
-            'Monthly: Aligns cleanly with paycheck dates and keeps tax/record-keeping simple.',
+            'Monthly: Aligns cleanly with paycheck dates and keeps tax and record-keeping simple.',
             'Weekly: Smooths intra-month volatility spikes while staying easy to automate.',
             'Daily: Maximizes dip coverage psychologically, provided order-book fees and minimum order sizes remain low.',
           ],
@@ -248,25 +248,25 @@ export const guide03Dca = {
         btnLabel: 'Open DCA Backtest Simulator →',
       },
       relatedCards: [
-        { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Historical dollar-cost averaging return and harmonic average cost', href: '/tools/dca/' },
-        { tag: 'Units & Strategy', title: 'Satoshi Units & Stacking Sats', desc: 'Overcoming unit bias with 100k–10M Sat accumulation milestones', href: '/guides/satoshi-unit-guide/' },
+        { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Historical Dollar-Cost Averaging (DCA) returns and harmonic average cost', href: '/tools/dca/' },
+        { tag: 'Units & Strategy', title: 'Satoshi (Sats) Units & Stacking', desc: 'Overcoming unit bias with 100k–10M Sat accumulation milestones', href: '/guides/satoshi-unit-guide/' },
         { tag: 'Indicators & Sentiment', title: 'Fear & Greed Index Strategy', desc: 'Using extreme fear zones to weight long-term accumulation', href: '/guides/fear-greed-index-guide/' },
         { tag: 'Units & Strategy', title: 'Bitcoin MDD & Rebalancing', desc: 'Navigate -30% to -75% drawdowns with disciplined portfolio rebalancing', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
       ],
     },
     ja: {
-      title: 'ビットコイン積立（DCA）vs 一括投資 — 調和平均の原理と変動相場バックテスト戦略',
-      shortTitle: 'DCA積立 vs 一括投資バックテスト',
-      description: '定額積立（DCA）がなぜ算術平均より低い調和平均単価を実現するのか。強気相場・急落反発・レンジ相場の比較表、買付周期・手数料・過熱回避チェックリストまで実戦解説。',
+      title: 'ビットコインのドルコスト平均法 (DCA) vs 一括投資 — 調和平均と検証戦略',
+      shortTitle: 'ドルコスト平均法 (DCA) vs 一括投資',
+      description: 'ドルコスト平均法 (DCA) がなぜ算術平均より低い調和平均単価を実現するのか。強気相場・急落反発・レンジ相場の比較表、買付周期・手数料・過熱回避チェックリストまで実戦解説します。',
       categoryLabel: '単位・戦略',
       eyebrow: 'SatsPulse 深掘りガイド #03',
-      heroAlt: '変動相場において定期積立（DCA）が平均取得単価を低減させるメカニズムを示すSatsPulse代表イラスト',
-      heroCaption: '積立投資（DCA）は相場予測を手放す代わりに、激しいボラティリティを調和平均の単価低減効果へと変える規律戦略です。',
+      heroAlt: '変動相場においてドルコスト平均法 (DCA) が平均取得単価を低減させるメカニズムを示すSatsPulse代表イラスト',
+      heroCaption: 'ドルコスト平均法 (DCA) は相場予測を手放す代わりに、激しいボラティリティを調和平均の単価低減効果へと変える規律戦略です。',
       summaryBullets: [
-        '毎回同額を投じるDCAの平均取得単価は単純平均ではなく、常にそれ以下となる「調和平均（Harmonic Mean）」に収束します。',
-        '一本調子の上昇相場では一括投資が有利ですが、30〜70%の急落を伴うビットコイン相場ではDCAが最大ドローダウンと途中離脱リスクを大きく抑えます。',
+        '毎回同額を投じるドルコスト平均法 (DCA) の平均取得単価は単純平均ではなく、常にそれ以下となる「調和平均（Harmonic Mean）」に収束します。',
+        '一本調子の上昇相場では一括投資が有利ですが、30〜70%の急落を伴うビットコイン相場ではDCAが最大ドローダウン (MDD) と途中離脱リスクを大きく抑えます。',
         '毎日・毎週・毎月の長期リターン差は±1〜3%程度に収まりやすく、継続性と取引所手数料の低さが成績を左右します。',
-        '積立日に過熱シグナル（極端な強欲や高キムチプレミアム）が点灯した際だけ分割調整する簡易ルールで高値掴みを軽減できます。',
+        '買付日に過熱シグナル（極端な強欲や高キムチプレミアム）が点灯した際だけ分割調整する簡易ルールで高値掴みを軽減できます。',
       ],
       formula: {
         label: '調和平均（Harmonic Mean）取得単価式',
@@ -276,10 +276,10 @@ export const guide03Dca = {
       sections: [
         {
           id: 'harmonic-mean-mechanics',
-          heading: '1. 積立（DCA）がボラティリティを味方にする調和平均の仕組み',
+          heading: '1. ドルコスト平均法 (DCA) がボラティリティを味方にする調和平均の仕組み',
           paragraphs: [
-            'ドルコスト平均法（DCA）は価格の上下に関わらず一定周期で同額を買い続ける手法です。単なるメンタル安定策と思われがちですが、背景には「調和平均」という明確な数学的優位性が働いています。',
-            '価格が高い局面では少ない数量しか買わず、急落局面では同じ資金で多くのサトシを自動取得するため、保有数量の重みが安値圏へ偏ります。たとえば1,000万円→500万円→1,000万円とV字推移した相場では、初日一括投資の損益は0%ですが、各局面で同額を投じたDCAは平均単価750万円となり、元の価格に戻っただけで+33.3%の含み益が生まれます。',
+            'ドルコスト平均法 (DCA) は価格の上下に関わらず一定周期で同額を買い続ける手法です。単なるメンタル安定策と思われがちですが、背景には「調和平均」という明確な数学的優位性が働いています。',
+            '価格が高い局面では少ない数量しか買わず、急落局面では同じ資金で多くのサトシ (Sats) を自動取得するため、保有数量の重みが安値圏へ偏ります。たとえば1,000万円→500万円→1,000万円とV字推移した相場では、初日一括投資の損益は0%ですが、各局面で同額を投じたDCAは平均単価750万円となり、元の価格に戻っただけで+33.3%の含み益が生まれます。',
           ],
           diagram: {
             type: 'step-cards',
@@ -290,20 +290,20 @@ export const guide03Dca = {
               { badge: '1回目・基準値', title: '1,000万円', value: '0.010 BTC', desc: '10万円で100万Sats取得。高値掴みになっても資金の1/3しか晒されません。' },
               { badge: '2回目・50%急落', title: '500万円', value: '0.020 BTC', desc: '同じ10万円で1回目のちょうど2倍となる200万Satsを自動取得します。' },
               { badge: '3回目・元の水準', title: '1,000万円回復', value: '0.010 BTC', desc: '追加10万円で累計保有量は0.040 BTC（400万Sats）へ到達します。' },
-              { badge: '最終結果', title: '平均単価 750万円', value: '+33.3% 収益', desc: '算術平均（833万円）より10%低い単価を実現し、横ばい回帰でも+10万円の評価益。' },
+              { badge: '最終結果', title: '平均単価 750万円', value: '+33.3% 収益', desc: '算術平均（833万円）より10%低い単価を実現し、横ばい回帰でも+10万円の評価益となります。' },
             ],
             caption: '※手数料・税金を除いた原理説明例です。最終的な価格回復が前提となります。',
           },
         },
         {
           id: 'dca-vs-lump-sum-regimes',
-          heading: '2. 相場局面別：DCA vs 一括投資（Lump-Sum）のパフォーマンス比較',
+          heading: '2. 相場局面別：ドルコスト平均法 (DCA) vs 一括投資（Lump-Sum）の比較',
           paragraphs: [
             '過去のバックテストを冷静に見ると、まとまった余剰資金がある状態で直後に強い上昇トレンドが始まる場合、初日に全額投下する一括投資が約60〜68%の期間で絶対リターンを上回ります。',
-            'それでもビットコインでDCAが標準戦略とされるのは、多くの個人が毎月の給与キャッシュフローから投資する現実と、サイクルごとに50〜75%下落する局面で一括投資の含み損に耐えきれず底値で手放す行動リスクを大幅に抑えられるためです。',
+            'それでもビットコインでドルコスト平均法 (DCA) が標準戦略とされるのは、多くの個人が毎月の給与キャッシュフローから投資する現実と、サイクルごとに50〜75%下落する局面で一括投資の含み損に耐えきれず底値で手放す行動リスクを大幅に抑えられるためです。',
           ],
           table: {
-            headers: ['相場局面', 'DCA（定期積立）', '一括投資（Lump-Sum）', '向いている投資家'],
+            headers: ['相場局面', 'ドルコスト平均法 (DCA)', '一括投資（Lump-Sum）', '向いている投資家'],
             rows: [
               ['一本調子の上昇相場', '平均単価が徐々に上がり、一括より収益率はやや控えめ', '初日安値からフル参加でき絶対リターン最大化', '底値圏でまとまった資金を投じられる高リスク許容層'],
               ['高値圏突入→急落反発', '下落局面の大量買付で損益分岐点への回復が速い', '元の高値まで長期の大幅含み損（-40〜70%）を抱える', '心理負荷を抑えて長期保有したい大多数の個人'],
@@ -334,18 +334,18 @@ export const guide03Dca = {
           id: 'smart-dca-checklist',
           heading: '4. スマートDCAの応用ルールと下落相場で止めないための鉄則',
           paragraphs: [
-            '基本の定期積立を軸に、恐怖・強欲指数が25以下の極端な恐怖圏では待機資金を少し厚めに投じ、過熱圏では通常枠のみに留める「軽量スマートDCA」は実戦的です。ただし条件を複雑にしすぎると結局タイミング予想に戻ってしまうため、ルールは1〜2個に絞るのが鉄則です。',
+            '基本のドルコスト平均法 (DCA) を軸に、恐怖・強欲指数が25以下の極端な恐怖圏では待機資金を少し厚めに投じ、過熱圏では通常枠のみに留める「軽量スマートDCA」は実戦的です。ただし条件を複雑にしすぎると結局タイミング予想に戻ってしまうため、ルールは1〜2個に絞るのが鉄則です。',
           ],
           callout: {
             tone: 'warn',
-            title: 'DCAが失敗する最大の要因：暴落時の積立停止',
-            body: 'DCAの長期リターンの大部分は「最も恐怖が強い下落相場で仕込んだ数量」から生まれます。価格が40%下がった時に怖くなって積立を止めると、高値圏の玉だけが残り優位性が失われます。',
+            title: 'DCAが失敗する最大の要因：暴落時の継続停止',
+            body: 'DCAの長期リターンの大部分は「最も恐怖が強い下落相場で仕込んだ数量」から生まれます。価格が40%下がった時に怖くなって買付を止めると、高値圏の玉だけが残り優位性が失われます。',
           },
         },
       ],
       faqs: [
         {
-          q: 'ビットコインDCAは何年以上続けると効果が出やすいですか？',
+          q: 'ビットコインのドルコスト平均法 (DCA) は何年以上続けると効果が出やすいですか？',
           a: 'ビットコインは約4年周期の半減期と流動性サイクルで大きく上下します。3〜6か月の短期は開始時期の運に左右されますが、歴史的には3〜4年以上継続することで下落時の買増し効果が明確に表れています。',
         },
         {
@@ -353,37 +353,37 @@ export const guide03Dca = {
           a: 'どの周期も長期では1〜3%程度の差に収まります。最も重要なのは手数料の低さと、自分のキャッシュフローに合って暴落時でも止めずに続けられる周期を選ぶことです。',
         },
         {
-          q: '暴落時でも積立を止めないための適正金額は？',
+          q: '暴落時でも買付を止めないための適正金額は？',
           a: '生活防衛資金を除いた余剰キャッシュフローの10〜20%以内が目安です。評価額が一時的に半減しても生活やメンタルに支障が出ない金額に抑えることが継続の鍵です。',
         },
         {
-          q: '積立購入は指値と成行のどちらが有利ですか？',
+          q: '定期買付は指値と成行のどちらが有利ですか？',
           a: '流動性の厚い主要現物板であれば少額の成行と最良指値の差はわずかです。ただしMaker（指値）手数料優遇が大きい取引所では指値注文の方が長期コストを抑えられます。',
         },
       ],
       cta: {
         title: '過去のビットコイン実勢データで自分のDCA戦略を検証',
-        desc: '期間・周期・積立額を入力し、累計取得Sats、調和平均取得単価、一括投資との収益比較を今すぐシミュレートできます。',
-        btnLabel: 'DCA積立バックテストを開く →',
+        desc: '期間・周期・投資額を入力し、累計取得Sats、調和平均取得単価、一括投資との収益比較を今すぐシミュレートできます。',
+        btnLabel: 'DCAバックテストを開く →',
       },
       relatedCards: [
-        { tag: 'ライブツール', title: 'DCA積立バックテスト', desc: '過去の実勢価格に基づく積立リターン・平均取得単価シミュレーション', href: '/tools/dca/' },
-        { tag: '単位・戦略', title: 'サトシ（Sats）単位と少額積立', desc: '単位バイアス克服と10万〜1,000万Satsの段階目標設計', href: '/guides/satoshi-unit-guide/' },
-        { tag: '指標・心理', title: '恐怖・強欲指数と逆張り戦略', desc: '極端な恐怖圏での積立加重と過熱警戒ラインの活用', href: '/guides/fear-greed-index-guide/' },
-        { tag: '単位・戦略', title: 'ビットコインMDDとリバランス戦略', desc: '歴代最大ドローダウン推移と定期・バンド型リバランス防御法', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
+        { tag: 'ライブツール', title: 'ドルコスト平均法 (DCA) バックテスト', desc: '過去の実勢価格に基づくDCAリターン・調和平均取得単価シミュレーション', href: '/tools/dca/' },
+        { tag: '単位・戦略', title: 'サトシ (Sats) 単位と少額積立', desc: '単位バイアス克服と10万〜1,000万Satsの段階目標設計', href: '/guides/satoshi-unit-guide/' },
+        { tag: '指標・心理', title: '恐怖・強欲指数と逆張り戦略', desc: '極端な恐怖圏での買付加重と過熱警戒ラインの活用', href: '/guides/fear-greed-index-guide/' },
+        { tag: '単位・戦略', title: 'ビットコイン最大ドローダウン (MDD) とリバランス', desc: '歴代最大ドローダウン推移と定期・バンド型リバランス防御法', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
       ],
     },
     zh: {
-      title: '比特币定投（DCA）vs 单笔投入 — 调和平均原理与高波动行情回测策略',
-      shortTitle: '比特币定投 DCA vs 单笔回测',
-      description: '深入解析定期定额（DCA）为何能在数学上获得低于算术均价的调和平均成本，对比牛市、急跌反弹与震荡市的表现，并提供周期选择、手续费与溢价过滤实战清单。',
+      title: '比特币定投 (DCA) vs 单笔投入 — 调和平均原理与高波动回测策略',
+      shortTitle: '比特币定投 (DCA) vs 单笔回测',
+      description: '深入解析定投 (DCA) 为何能在数学上获得低于算术均价的调和平均成本，对比牛市、急跌反弹与震荡市表现，并提供周期选择、手续费与溢价过滤实战清单。',
       categoryLabel: '单位与策略',
       eyebrow: 'SatsPulse 深度指南 #03',
-      heroAlt: '展示高波动行情下定期定额（DCA）平滑持仓均价曲线的 SatsPulse 定投策略主图',
-      heroCaption: '定投（DCA）放弃精准择时幻想，而是通过调和平均机制将剧烈波动转化为长期摊低成本的盟友。',
+      heroAlt: '展示高波动行情下定投 (DCA) 平滑持仓均价曲线的 SatsPulse 定投策略主图',
+      heroCaption: '定投 (DCA) 放弃精准择时幻想，通过调和平均机制将剧烈波动转化为长期摊低成本的盟友。',
       summaryBullets: [
-        '每期投入固定金额的 DCA，最终平均买入成本遵循调和平均数（Harmonic Mean），在数学上必然小于或等于简单算术均价。',
-        '单边大牛市中首日单笔投入收益更高，但在伴随 30%~70% 回撤的比特币周期里，DCA 能显著降低最大回撤焦虑与割肉概率。',
+        '每期投入固定金额的定投 (DCA)，最终平均买入成本遵循调和平均数（Harmonic Mean），在数学上必然小于或等于简单算术均价。',
+        '单边大牛市中首日单笔投入收益更高，但在伴随 30%~70% 回撤的比特币周期里，定投 (DCA) 能显著降低最大回撤 (MDD) 焦虑与割肉概率。',
         '日投、周投、月投的长期收益差异通常仅在 ±1%~3% 之内，坚持执行与低手续费远比纠结频率重要。',
         '结合极端溢价或恐惧贪婪指数做轻量权重调节，可在不破坏定投纪律的前提下减少追高损耗。',
       ],
@@ -395,10 +395,10 @@ export const guide03Dca = {
       sections: [
         {
           id: 'harmonic-mean-mechanics',
-          heading: '1. 定投（DCA）化波动为盟友的调和平均原理',
+          heading: '1. 定投 (DCA) 化波动为盟友的调和平均原理',
           paragraphs: [
-            '定期定额（Dollar-Cost Averaging，DCA）指不论市场涨跌，在固定周期投入相同法币金额买入比特币。它并非单纯的心理安慰，背后存在坚实的数学优势——调和平均效应。',
-            '因为每期投入金额固定，高价时买入的聪数更少，大跌时同样资金自动买入更多聪，持仓权重自然向低价区倾斜。举例而言，若 BTC 经历 $100k → $50k → $100k 的 V 形走势，首日单笔投入 $3,000 最终收益为 0%；而分三期各投 $1,000 的 DCA 共购得 0.04 BTC，币价回到原点时账面已盈利 +33.3%。',
+            '定投 (DCA，Dollar-Cost Averaging) 指不论市场涨跌，在固定周期投入相同法币金额买入比特币。它并非单纯的心理安慰，背后存在坚实的数学优势——调和平均效应。',
+            '因为每期投入金额固定，高价时买入的聪 (Sats) 更少，大跌时同样资金自动买入更多聪，持仓权重自然向低价区倾斜。举例而言，若 BTC 经历 $100k → $50k → $100k 的 V 形走势，首日单笔投入 $3,000 最终收益为 0%；而分三期各投 $1,000 的定投 (DCA) 共购得 0.04 BTC，币价回到原点时账面已盈利 +33.3%。',
           ],
           diagram: {
             type: 'step-cards',
@@ -416,13 +416,13 @@ export const guide03Dca = {
         },
         {
           id: 'dca-vs-lump-sum-regimes',
-          heading: '2. 不同行情下 DCA 与单笔投入（Lump-Sum）客观对比',
+          heading: '2. 不同行情下定投 (DCA) 与单笔投入（Lump-Sum）客观对比',
           paragraphs: [
             '客观回测数据显示，如果你手头已有大笔闲置资金且市场随即进入单边上涨，首日单笔满仓在约 60%~68% 的统计窗口中收益高于分批定投，因为资金更早享受到复利暴露。',
-            '但对大多数比特币投资者而言，DCA 依然是核心策略：一是绝大多数人依靠月度工资等持续现金流投资，二是比特币周期常伴随 50%~75% 深度回调，高位单笔重仓极易因承受不住剧烈浮亏而在底部恐慌离场。',
+            '但对大多数比特币投资者而言，定投 (DCA) 依然是核心策略：一是绝大多数人依靠月度工资等持续现金流投资，二是比特币周期常伴随 50%~75% 深度回调，高位单笔重仓极易因承受不住剧烈浮亏而在底部恐慌离场。',
           ],
           table: {
-            headers: ['市场行情', 'DCA（定期定额）', '单笔投入（Lump-Sum）', '适用人群'],
+            headers: ['市场行情', '定投 (DCA)', '单笔投入（Lump-Sum）', '适用人群'],
             rows: [
               ['单边主升牛市', '均价随行情上移，绝对收益略逊于首日满仓', '第一时间吃满涨幅，收益弹性最大', '低估区手握充裕现金且能承受剧烈波动者'],
               ['高位入场后急跌反弹', '低位大量吸筹，回本与翻正速度远快于单笔', '长期承受 -40%~-70% 深度浮亏煎熬', '追求心态稳健、长期持币的大多数个人'],
@@ -483,13 +483,13 @@ export const guide03Dca = {
       cta: {
         title: '用真实历史行情回测你的比特币定投策略',
         desc: '自定义起止日期、定投频率与每期金额，一键测算累计聪数、调和平均成本及对比单笔投入的收益表现。',
-        btnLabel: '打开 DCA 定投回测 →',
+        btnLabel: '打开定投 (DCA) 回测 →',
       },
       relatedCards: [
-        { tag: '实时工具', title: 'DCA 定投回测', desc: '基于历史行情测算定期定额收益与调和平均成本', href: '/tools/dca/' },
-        { tag: '单位与策略', title: '聪（Sats）单位与小额囤币', desc: '克服单位偏见与 10万~1,000万 Sats 阶段目标', href: '/guides/satoshi-unit-guide/' },
+        { tag: '实时工具', title: '定投 (DCA) 回测计算器', desc: '基于历史行情测算定投 (DCA) 收益与调和平均成本', href: '/tools/dca/' },
+        { tag: '单位与策略', title: '聪 (Sats) 单位与小额囤币', desc: '克服单位偏见与 10万~1,000万 Sats 阶段目标', href: '/guides/satoshi-unit-guide/' },
         { tag: '指标与情绪', title: '恐惧与贪婪指数逆向策略', desc: '结合极端恐惧区间优化长期定投权重', href: '/guides/fear-greed-index-guide/' },
-        { tag: '单位与策略', title: '比特币 MDD 与再平衡策略', desc: '掌握历代周期最大回撤规律与定期/带宽再平衡风控纪律', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
+        { tag: '单位与策略', title: '比特币最大回撤 (MDD) 与再平衡策略', desc: '掌握历代周期最大回撤规律与定期/带宽再平衡风控纪律', href: '/guides/bitcoin-mdd-risk-rebalancing/' },
       ],
     },
   },

@@ -145,18 +145,18 @@ export const guide04FearGreed = {
       ],
     },
     en: {
-      title: 'Crypto Fear & Greed Index — Methodology, 6 Weights & Contrarian Execution Guide',
+      title: 'Crypto Fear & Greed Index — 6 Weights & Contrarian Strategy',
       shortTitle: 'Fear & Greed Index Strategy',
-      description: 'Break down the 6 weighted inputs behind the 0–100 Crypto Fear & Greed Index, master the 5 sentiment regimes, avoid the prolonged-fear trap, and cross-check with macro signals.',
+      description: 'Break down the 6 weighted inputs of the Crypto Fear & Greed Index, master the 5 sentiment zones, avoid prolonged-fear traps, and verify with macro data.',
       categoryLabel: 'Indicators & Sentiment',
       eyebrow: 'SatsPulse Deep-Dive #04',
       heroAlt: 'SatsPulse illustration visualizing the 0 to 100 Crypto Fear and Greed sentiment gauge and market psychology zones',
       heroCaption: 'Quantifying crowd emotion from 0 to 100 helps disciplined investors resist FOMO chasing and capitulation selling.',
       summaryBullets: [
-        'The index blends six weighted inputs: Volatility (25%), Market Momentum/Volume (25%), Social Media (15%), Surveys (15%), BTC Dominance (10%), and Search Trends (10%).',
+        'The index blends six weighted inputs: Volatility (25%), Market Momentum/Volume (25%), Social Media (15%), Surveys (15%), Bitcoin Dominance (BTC.D, 10%), and Search Trends (10%).',
         'Readings of 0–24 (Extreme Fear) highlight oversold accumulation zones, while 75–100 (Extreme Greed) warn of crowded leverage and elevated pullback risk.',
         'Extreme Fear can persist for weeks during deep bear markets, so contrarian buyers must scale in gradually rather than deploying all cash at once.',
-        'Cross-checking sentiment against Kimchi Premium, USD liquidity (DXY), and spot ETF flows dramatically filters out false signals.',
+        'Cross-checking sentiment against Kimchi Premium, USD liquidity (DXY), and Spot Bitcoin ETF flows dramatically filters out false signals.',
       ],
       formula: {
         label: 'Weighted Composite Formula (0–100)',
@@ -169,7 +169,7 @@ export const guide04FearGreed = {
           heading: '1. Inside the 6 Weighted Components of the Fear & Greed Index',
           paragraphs: [
             'The Crypto Fear & Greed Index compresses Bitcoin market psychology into a daily 0–100 score. Contrary to popular belief, it is not just a sentiment poll: hard market data—price volatility and trading volume—accounts for half (50%) of the entire calculation.',
-            'Volatility (25%) compares current drawdowns against 30- and 90-day averages, flagging unusual downside spikes as fear. Momentum and volume (25%) measure buying pressure relative to recent norms. Social sentiment (15%), investor surveys (15%), Bitcoin dominance shifts (10%—capital rotating from altcoins into BTC signals defensive fear), and search query spikes (10%) round out the composite.',
+            'Volatility (25%) compares current drawdowns against 30- and 90-day averages, flagging unusual downside spikes as fear. Momentum and volume (25%) measure buying pressure relative to recent norms. Social sentiment (15%), investor surveys (15%), Bitcoin Dominance (BTC.D) shifts (10%—capital rotating from altcoins into BTC signals defensive fear), and search query spikes (10%) round out the composite.',
           ],
           diagram: {
             type: 'stacked-bar',
@@ -180,7 +180,7 @@ export const guide04FearGreed = {
               { label: 'Momentum & Volume', value: '25%', pct: 25, colorClass: 'sem-blue' },
               { label: 'Social Sentiment', value: '15%', pct: 15, colorClass: 'sem-emerald' },
               { label: 'Market Surveys', value: '15%', pct: 15, colorClass: 'sem-purple' },
-              { label: 'BTC Dominance', value: '10%', pct: 10, colorClass: 'sem-btc' },
+              { label: 'Bitcoin Dominance', value: '10%', pct: 10, colorClass: 'sem-btc' },
               { label: 'Search Trends', value: '10%', pct: 10, colorClass: 'sem-cyan' },
             ],
             caption: 'Because 50% tracks live volatility and volume, sharp daily candles can swing the index by 15–20 points overnight.',
@@ -284,10 +284,10 @@ export const guide04FearGreed = {
       heroAlt: '0から100までの極端な恐怖と強欲ゾーンを半円ゲージで視覚化したSatsPulse恐怖・強欲指数代表イラスト',
       heroCaption: '恐怖・強欲指数は市場心理の偏りを0〜100で数値化し、高値追いやパニック売りを抑止する逆張り温度計です。',
       summaryBullets: [
-        '恐怖・強欲指数はボラティリティ（25%）、モメンタム・出来高（25%）、SNS（15%）、アンケート（15%）、BTCドミナンス（10%）、検索トレンド（10%）の6要素で構成されます。',
+        '恐怖・強欲指数はボラティリティ（25%）、モメンタム・出来高（25%）、SNS（15%）、アンケート（15%）、ビットコイン・ドミナンス（10%）、検索トレンド（10%）の6要素で構成されます。',
         '0〜24（極端な恐怖）は売られ過ぎ・分割仕込みの注目帯、75〜100（極端な強欲）は過熱・リバランス点検帯として機能します。',
         '極端な恐怖は弱気相場で数週間続くこともあるため、一括逆張りではなく時間分散の分割ルールが必須です。',
-        'キムチプレミアムや米ドル指数（DXY）・現物ETFフローと併用することでダマシを大きく減らせます。',
+        'キムチプレミアムや米ドル指数（DXY）・現物ビットコインETFフローと併用することでダマシを大きく減らせます。',
       ],
       formula: {
         label: '加重平均算出式（0〜100）',
@@ -300,7 +300,7 @@ export const guide04FearGreed = {
           heading: '1. 恐怖・強欲指数を構成する6大指標とウェイト構造',
           paragraphs: [
             '暗号資産の恐怖・強欲指数は、市場参加者の集団心理を0（極端な恐怖）〜100（極端な強欲）で示す代表的なセンチメント指標です。単なる人気投票ではなく、価格変動率（ボラティリティ）とモメンタム・出来高という定量データが全体の50%を占めています。',
-            '残りの50%はSNSセンチメント、市場アンケート、ビットコインドミナンス（恐怖局面ではアルトからBTCへ資金が退避し上昇）、Google検索トレンドで構成され、定量と定性の両面から市場温度を測ります。',
+            '残りの50%はSNSセンチメント、市場アンケート、ビットコイン・ドミナンス (BTC.D)（恐怖局面ではアルトからBTCへ資金が退避し上昇）、Google検索トレンドで構成され、定量と定性の両面から市場温度を測ります。',
           ],
           diagram: {
             type: 'stacked-bar',
@@ -311,7 +311,7 @@ export const guide04FearGreed = {
               { label: 'モメンタム・出来高', value: '25%', pct: 25, colorClass: 'sem-blue' },
               { label: 'SNSセンチメント', value: '15%', pct: 15, colorClass: 'sem-emerald' },
               { label: '市場アンケート', value: '15%', pct: 15, colorClass: 'sem-purple' },
-              { label: 'BTCドミナンス', value: '10%', pct: 10, colorClass: 'sem-btc' },
+              { label: 'ビットコイン・ドミナンス', value: '10%', pct: 10, colorClass: 'sem-btc' },
               { label: 'Google検索トレンド', value: '10%', pct: 10, colorClass: 'sem-cyan' },
             ],
             caption: '※価格と出来高が半分を占めるため、急騰落の翌日には指数が15〜20ポイント急変することがあります。',
@@ -331,7 +331,7 @@ export const guide04FearGreed = {
             valueLabel: '中立ゾーンの例（46）',
             zones: [
               { range: '0 〜 24', title: '極端な恐怖 (Extreme Fear)', desc: '強制ロスカットと悲観報道が集中。余力を残しつつ時間分散で買増しを検討します。', tone: 'red' },
-              { range: '25 〜 44', title: '恐怖 (Fear)', desc: '警戒感が残る調整・保ち合い帯。通常の定期積立（DCA）を淡々と継続します。', tone: 'orange' },
+              { range: '25 〜 44', title: '恐怖 (Fear)', desc: '警戒感が残る調整・保ち合い帯。通常のドルコスト平均法 (DCA) を淡々と継続します。', tone: 'orange' },
               { range: '45 〜 54', title: '中立 (Neutral)', desc: '需給均衡の方向感待ち。大きな比率変更は避け、マクロとオンチェーンを監視します。', tone: 'amber' },
               { range: '55 〜 74', title: '強欲 (Greed)', desc: '上昇トレンド加速と個人資金流入が拡大する局面。保有は維持しつつ大口一括の高値追いを警戒します。', tone: 'green' },
               { range: '75 〜 100', title: '極端な強欲 (Extreme Greed)', desc: 'FOMOとレバレッジ過熱帯。新規の高値追いを止め、段階的なリバランスを点検します。', tone: 'emerald' },
@@ -342,7 +342,7 @@ export const guide04FearGreed = {
             headers: ['指数帯', '心理状態', '典型的な相場現象', '推奨アクション'],
             rows: [
               ['0 〜 24', '極端な恐怖', '大規模ロング清算、悲観ニュース集中、投げ売り', '複数週に分けた分割買増し、レバレッジ厳禁'],
-              ['25 〜 44', '恐怖', '反発への懐疑、出来高低下と様子見', '基本の定期積立を維持、現金比率の均衡保持'],
+              ['25 〜 44', '恐怖', '反発への懐疑、出来高低下と様子見', '基本のドルコスト平均法 (DCA) を維持、現金比率の均衡保持'],
               ['45 〜 54', '中立', 'レンジ推移、売り買い拮抗', '既存ルール継続、ノイズでの過剰売買を回避'],
               ['55 〜 74', '強欲', '上昇トレンド加速、個人流入とアルト循環', '保有維持しつつ大口一括の高値追いは警戒'],
               ['75 〜 100', '極端な強欲', '資金調達率急騰、SNS利益報告の急増', '追随買い停止、目標比率超過分の段階リバランス'],
@@ -367,7 +367,7 @@ export const guide04FearGreed = {
           heading: '4. マクロ指標・キムチプレミアムとの交差検証',
           paragraphs: [
             'センチメント指標の精度を高めるには独立した指標との併用が有効です。恐怖・強欲指数が25以下かつキムチプレミアムが逆プレミアム（マイナス）、さらに先物資金調達率がマイナスへ転じた局面は短期売られ過ぎの信頼度が高まります。',
-            'あわせて米国債利回りやDXY（ドル指数）、現物ETFフローを確認し、7日移動平均で「恐怖が深化中か、底打ち反転中か」を見極める習慣をつけましょう。',
+            'あわせて米国債利回りやDXY（ドル指数）、現物ビットコインETFフローを確認し、7日移動平均で「恐怖が深化中か、底打ち反転中か」を見極める習慣をつけましょう。',
           ],
           callout: {
             tone: 'tip',
@@ -402,7 +402,7 @@ export const guide04FearGreed = {
       relatedCards: [
         { tag: 'ライブ画面', title: 'SatsPulse ライブダッシュボード', desc: 'リアルタイムBTC価格・恐怖強欲指数・キムチプレミアム・市況解説', href: '/' },
         { tag: '指標・心理', title: 'キムチプレミアム解説と対応', desc: 'グローバル心理と交差検証する韓国市場の需給乖離分析', href: '/guides/kimchi-premium-guide/' },
-        { tag: '単位・戦略', title: 'DCA積立 vs 一括投資バックテスト', desc: '極端な恐怖帯での買増し加重を組み込んだ積立戦略', href: '/guides/dca-backtest-strategy/' },
+        { tag: '単位・戦略', title: 'ドルコスト平均法 (DCA) vs 一括投資', desc: '極端な恐怖帯での買増し加重を組み込んだDCA戦略', href: '/guides/dca-backtest-strategy/' },
         { tag: 'バリュエーション', title: 'ビットコイン時価総額 vs 金・ビッグテック', desc: '短期心理を超えて長期価値の基準軸を掴む時価総額分析', href: '/guides/bitcoin-marketcap-valuation/' },
       ],
     },
@@ -415,10 +415,10 @@ export const guide04FearGreed = {
       heroAlt: '以半圆仪表盘展示 0 至 100 极端恐惧与贪婪情绪区间的 SatsPulse 主图',
       heroCaption: '恐惧与贪婪指数将群体情绪量化为 0~100 分值，是帮助投资者克服追涨杀跌的逆向温度计。',
       summaryBullets: [
-        '指数由六大因子加权构成：波动率（25%）、市场动量/成交量（25%）、社交媒体（15%）、调查（15%）、BTC 市占率（10%）与搜索趋势（10%）。',
+        '指数由六大因子加权构成：波动率（25%）、市场动量/成交量（25%）、社交媒体（15%）、调查（15%）、比特币市占率 (BTC.D，10%) 与搜索趋势（10%）。',
         '0~24（极端恐惧）对应超卖分批吸筹关注区，75~100（极端贪婪）提示杠杆拥挤与阶段再平衡窗口。',
         '深熊期间极端恐惧可能持续数周以上，逆向买入必须分批拉长时间，切忌首日满仓抄底。',
-        '将情绪指数与泡菜溢价、美元指数（DXY）及现货 ETF 净流入交叉验证，可大幅过滤假信号。',
+        '将情绪指数与泡菜溢价、美元指数（DXY）及比特币现货ETF 净流入交叉验证，可大幅过滤假信号。',
       ],
       formula: {
         label: '加权综合计算公式（0~100）',
@@ -431,7 +431,7 @@ export const guide04FearGreed = {
           heading: '1. 恐惧与贪婪指数的六大构成因子与权重解析',
           paragraphs: [
             '加密恐惧与贪婪指数将高波动的比特币市场情绪浓缩为每日 0（极端恐惧）至 100（极端贪婪）的单一读数。与许多人的直觉相反，它并非简单的情绪投票——真实的价格波动率与成交量动量合计占据了整整 50% 的权重。',
-            '其余 50% 融合了社交媒体情绪（15%）、投资者调查（15%）、比特币市占率变化（10%——恐慌时资金从山寨币回流 BTC 会推升市占率）以及谷歌搜索趋势（10%），从量化与行为双维度刻画市场温度。',
+            '其余 50% 融合了社交媒体情绪（15%）、投资者调查（15%）、比特币市占率 (BTC.D) 变化（10%——恐慌时资金从山寨币回流 BTC 会推升市占率）以及谷歌搜索趋势（10%），从量化与行为双维度刻画市场温度。',
           ],
           diagram: {
             type: 'stacked-bar',
@@ -442,7 +442,7 @@ export const guide04FearGreed = {
               { label: '动量与成交量', value: '25%', pct: 25, colorClass: 'sem-blue' },
               { label: '社交媒体情绪', value: '15%', pct: 15, colorClass: 'sem-emerald' },
               { label: '市场问卷调查', value: '15%', pct: 15, colorClass: 'sem-purple' },
-              { label: 'BTC 市占率', value: '10%', pct: 10, colorClass: 'sem-btc' },
+              { label: '比特币市占率', value: '10%', pct: 10, colorClass: 'sem-btc' },
               { label: '谷歌搜索趋势', value: '10%', pct: 10, colorClass: 'sem-cyan' },
             ],
             caption: '※ 因 50% 权重来自实时波动与量能，单日剧烈涨跌后指数可能隔日跳变 15~20 分。',
@@ -462,7 +462,7 @@ export const guide04FearGreed = {
             valueLabel: '中性区间示例 (46)',
             zones: [
               { range: '0 ~ 24', title: '极端恐惧 (Extreme Fear)', desc: '爆仓与悲观头条集中。适合拉长周期分批加码定投，同时保留应对二次探底的现金。', tone: 'red' },
-              { range: '25 ~ 44', title: '恐惧 (Fear)', desc: '市场谨慎观望与缩量盘整阶段。维持既定定期定额买入节奏。', tone: 'orange' },
+              { range: '25 ~ 44', title: '恐惧 (Fear)', desc: '市场谨慎观望与缩量盘整阶段。维持既定定投 (DCA) 买入节奏。', tone: 'orange' },
               { range: '45 ~ 54', title: '中性 (Neutral)', desc: '多空力量均衡，等待宏观或技术催化。维持基准配置，减少无效操作。', tone: 'amber' },
               { range: '55 ~ 74', title: '贪婪 (Greed)', desc: '上升趋势加速且场外资金与山寨轮动活跃。顺势持有核心仓位，克制大额追涨。', tone: 'green' },
               { range: '75 ~ 100', title: '极端贪婪 (Extreme Greed)', desc: 'FOMO 与高杠杆堆积。停止追高，评估将超配盈利部分分批再平衡。', tone: 'emerald' },
@@ -473,7 +473,7 @@ export const guide04FearGreed = {
             headers: ['分值区间', '情绪状态', '典型市场特征', '建议执行原则'],
             rows: [
               ['0 ~ 24', '极端恐惧', '多头连环清算、恐慌抛压集中', '多周分批吸筹（智能定投加权），严禁杠杆'],
-              ['25 ~ 44', '恐惧', '反弹犹豫、成交缩量与观望情绪', '坚持常规周期定投，保持现金平衡'],
+              ['25 ~ 44', '恐惧', '反弹犹豫、成交缩量与观望情绪', '坚持常规周期定投 (DCA)，保持现金平衡'],
               ['45 ~ 54', '中性', '箱体震荡、多空博弈均衡', '按原计划持有，避免追逐短线噪音'],
               ['55 ~ 74', '贪婪', '趋势加速、场外资金与山寨轮动', '顺势持有核心仓位，克制大额追涨'],
               ['75 ~ 100', '极端贪婪', '资金费率飙升、社交晒单暴增', '暂停追买，对超出目标仓位部分分批减仓再平衡'],
@@ -498,7 +498,7 @@ export const guide04FearGreed = {
           heading: '4. 结合宏观流动性与泡菜溢价做交叉验证',
           paragraphs: [
             '单一情绪指标容易受短期噪音干扰。若 7 日平均恐惧与贪婪指数低于 25，同时伴随韩国泡菜溢价转负以及永续合约资金费率转负，往往构成高胜率的短期超卖共振区。',
-            '同时应结合美债收益率、美元指数（DXY）与现货 ETF 净流入方向判断宏观背景：流动性平稳下的去杠杆恐慌往往修复迅速，而紧缩周期初段的恐慌则需要更长耐心。',
+            '同时应结合美债收益率、美元指数（DXY）与比特币现货ETF 净流入方向判断宏观背景：流动性平稳下的去杠杆恐慌往往修复迅速，而紧缩周期初段的恐慌则需要更长耐心。',
           ],
           callout: {
             tone: 'tip',
@@ -533,7 +533,7 @@ export const guide04FearGreed = {
       relatedCards: [
         { tag: '实时仪表盘', title: 'SatsPulse 实时仪表盘', desc: '实时比特币价格、恐惧贪婪指数、泡菜溢价与 AI 市场简报', href: '/' },
         { tag: '指标与情绪', title: '泡菜溢价解析与策略', desc: '结合韩国本土溢价与全球情绪进行交叉验证', href: '/guides/kimchi-premium-guide/' },
-        { tag: '单位与策略', title: '比特币定投 DCA vs 单笔回测', desc: '将极端恐惧加权规则融入长期定期定额策略', href: '/guides/dca-backtest-strategy/' },
+        { tag: '单位与策略', title: '比特币定投 (DCA) vs 单笔回测', desc: '将极端恐惧加权规则融入长期定投 (DCA) 策略', href: '/guides/dca-backtest-strategy/' },
         { tag: '估值分析', title: '比特币市值 vs 黄金与科技巨头', desc: '超越短期情绪波动，锚定长期市值估值坐标', href: '/guides/bitcoin-marketcap-valuation/' },
       ],
     },

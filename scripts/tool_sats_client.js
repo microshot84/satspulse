@@ -49,8 +49,12 @@ const st = {
 
 function T(k) { const d = SD[curLang] || SD.ko; return d[k] != null ? d[k] : (SD.ko[k] || ''); }
 function fInt(n) { return Math.round(n).toLocaleString('en-US'); }
+function curSym(cur) {
+  if (cur === 'JPY' && curLang === 'zh') return 'JP¥';
+  return CUR_SYM[cur] || '$';
+}
 function fCur(val, cur, dec) {
-  const sym = CUR_SYM[cur] || '$';
+  const sym = curSym(cur);
   const d = dec != null ? dec : (cur === 'USD' ? 2 : 0);
   return sym + Number(val).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 }
