@@ -74,8 +74,12 @@ function fmtTpl(k, map) {
   Object.keys(map).forEach((key) => { s = s.replace(`{${key}}`, String(map[key])); });
   return s;
 }
+function curSym(cur) {
+  if (cur === 'JPY' && curLang === 'zh') return 'JP¥';
+  return CUR_SYM[cur] || '$';
+}
 function fCur(val, cur, dec) {
-  const sym = CUR_SYM[cur] || '$';
+  const sym = curSym(cur);
   const d = dec != null ? dec : (cur === 'USD' ? 0 : 0);
   return sym + Number(val).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 }
@@ -83,19 +87,25 @@ function fUsd(val) {
   return '$' + Math.round(val).toLocaleString('en-US');
 }
 function fCompact(val, cur) {
-  const sym = CUR_SYM[cur] || '$';
+  const sym = curSym(cur);
   const abs = Math.abs(val);
   const sign = val < 0 ? '-' : '';
-  if (cur === 'KRW') {
+  if ((cur === 'KRW' || cur === 'JPY') && curLang === 'ko') {
     if (abs >= 1e8) return sign + sym + (abs / 1e8).toFixed(1) + '억';
     if (abs >= 1e4) return sign + sym + Math.round(abs / 1e4).toLocaleString('en-US') + '만';
     return sign + sym + Math.round(abs).toLocaleString('en-US');
   }
-  if (cur === 'JPY') {
+  if ((cur === 'KRW' || cur === 'JPY') && curLang === 'ja') {
     if (abs >= 1e8) return sign + sym + (abs / 1e8).toFixed(1) + '億';
     if (abs >= 1e4) return sign + sym + Math.round(abs / 1e4).toLocaleString('en-US') + '万';
     return sign + sym + Math.round(abs).toLocaleString('en-US');
   }
+  if ((cur === 'KRW' || cur === 'JPY') && curLang === 'zh') {
+    if (abs >= 1e8) return sign + sym + (abs / 1e8).toFixed(1) + '亿';
+    if (abs >= 1e4) return sign + sym + Math.round(abs / 1e4).toLocaleString('en-US') + '万';
+    return sign + sym + Math.round(abs).toLocaleString('en-US');
+  }
+  if (abs >= 1e9) return sign + sym + (abs / 1e9).toFixed(1) + 'B';
   if (abs >= 1e6) return sign + sym + (abs / 1e6).toFixed(1) + 'M';
   if (abs >= 1e3) return sign + sym + (abs / 1e3).toFixed(0) + 'k';
   return sign + sym + Math.round(abs).toLocaleString('en-US');

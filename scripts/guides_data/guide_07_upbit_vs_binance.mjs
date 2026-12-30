@@ -150,7 +150,7 @@ export const guide07UpbitVsBinance = {
     en: {
       title: 'Upbit vs. Binance Price Structure — USD/KRW FX & Exchange Liquidity',
       shortTitle: 'Upbit vs. Binance Price & Liquidity',
-      description: 'Compare Upbit KRW and Binance USDT across base currencies, order-book depth, slippage, and USD/KRW FX linkage—plus the all-in KRW execution formula and split-order tactics.',
+      description: 'Compare Upbit KRW and Binance USDT across base currencies, order-book depth, slippage, and USD/KRW FX—plus the all-in KRW cost formula and split orders.',
       categoryLabel: 'Indicators & Sentiment',
       eyebrow: 'SatsPulse Deep-Dive #07',
       heroAlt: 'SatsPulse illustration comparing Upbit KRW spot books and Binance global USDT liquidity bridged by USD/KRW FX',
@@ -191,7 +191,7 @@ export const guide07UpbitVsBinance = {
           id: 'liquidity-and-price-discovery',
           heading: '2. Global USDT Liquidity vs. KRW Spot Liquidity',
           paragraphs: [
-            'Global Bitcoin price discovery is anchored by Binance (USDT spot + derivatives) and Coinbase (US institutional spot and ETF custody flows). Korean KRW venues typically represent 3%–10% of global spot volume, punching above their weight during Asian sessions and retail altcoin surges.',
+            'Global Bitcoin price discovery is anchored by Binance (USDT spot + derivatives) and Coinbase (US institutional spot and Spot Bitcoin ETF custody flows). Korean KRW venues typically represent 3%–10% of global spot volume, punching above their weight during Asian sessions and retail altcoin surges.',
             'For small tickets, book depth differences are minor, but during sudden macro sell-offs or large lump-sum market buys, thinner local order books can inflict noticeable slippage.',
           ],
           diagram: {
@@ -276,7 +276,7 @@ export const guide07UpbitVsBinance = {
       relatedCards: [
         { tag: 'Live Tool', title: 'Kimchi Premium Calculator', desc: 'Live Upbit vs. Binance spread and FX-adjusted breakdown', href: '/kimchi-premium/' },
         { tag: 'Indicators', title: 'Kimchi Premium Guide & Strategy', desc: '5 spread regimes, 90-day bands, and 4 arbitrage barriers', href: '/guides/kimchi-premium-guide/' },
-        { tag: 'Indicators', title: 'BTC Dominance & Altcoin Rotation', desc: '4-quadrant BTC.D matrix and capital rotation phases', href: '/guides/btc-dominance-rotation/' },
+        { tag: 'Indicators', title: 'Bitcoin Dominance (BTC.D) & Rotation', desc: '4-quadrant BTC.D matrix and capital rotation phases', href: '/guides/btc-dominance-rotation/' },
         { tag: 'Security & Practice', title: 'Global Sessions & CME Gaps', desc: '24/7 Asia-Europe-US liquidity relay and CME futures weekend gap reality', href: '/guides/crypto-trading-sessions-cme-gap/' },
       ],
     },
@@ -314,7 +314,7 @@ export const guide07UpbitVsBinance = {
             cols: 3,
             steps: [
               { badge: '構造軸 01', title: '基軸通貨・決済網', value: 'KRW実名口座 vs グローバルUSDT', desc: 'Upbitは韓国銀行実名口座ベースの現物市場、Binanceは24時間グローバルなステーブルコイン決済網を持ちます。' },
-              { badge: '構造軸 02', title: '板の厚み・スリッページ', value: '±2%オーダーブック流動性差', desc: 'Binanceは世界規模のマーケットメイカーと無期限先物ヘッジにより大口注文でもスプレッドが極めて狭いです。' },
+              { badge: '構造軸 02', title: '板の厚み・スリッページ', value: '±2%オーダーブック流動性差', desc: 'Binanceは世界規模のマーケットメイカーと無期限先物ヘッジにより、大口注文でもスプレッドが極めて狭く抑えられます。' },
               { badge: '構造軸 03', title: '為替・プレミアム接続', value: 'USD/KRW × (1 + 乖離率)', desc: '外為規制とトラベルルールにより即時裁定が遮断され、為替と国内需給の差が価格に表れます。' },
             ],
             caption: '実践ではグローバルUSD/USDTチャートでトレンドを判断し、KRW側では乖離率と約定コストを管理するのが合理的です。',
@@ -324,7 +324,7 @@ export const guide07UpbitVsBinance = {
           id: 'liquidity-and-price-discovery',
           heading: '2. グローバルUSDT流動性 vs KRW現物流動性の価格発見力',
           paragraphs: [
-            'ビットコインのグローバル価格発見はBinance（USDT現物・先物）とCoinbase（米国機関・ETF決済）が二大軸を担います。韓国KRW市場は世界現物出来高の約3〜10%を占め、アジア時間帯のモメンタムを左右します。',
+            'ビットコインのグローバル価格発見はBinance（USDT現物・先物）とCoinbase（米国機関・現物ビットコインETF決済）が二大軸を担います。韓国KRW市場は世界現物出来高の約3〜10%を占め、アジア時間帯のモメンタムを左右します。',
             '小額注文では差が目立ちにくいものの、急落・急騰時の大口成行注文では板の厚みの差がそのままスリッページコストに跳ね返ります。',
           ],
           diagram: {
@@ -333,7 +333,7 @@ export const guide07UpbitVsBinance = {
             subtitle: '主要マーケットハブごとの板の厚みと基準価格形成への影響度',
             items: [
               { label: 'グローバルUSDT現物・先物ハブ (Binance等)', value: '24時間価格発見を主導・最厚オーダーブック', badge: '世界基準軸', pct: 100, colorClass: 'sem-btc' },
-              { label: '米国USD現物・ETFハブ (Coinbase等)', value: '機関需給・現物ETF決済ベンチマーク', badge: '機関基準軸', pct: 68, colorClass: 'sem-equities' },
+              { label: '米国USD現物・ETFハブ (Coinbase等)', value: '機関需給・現物ビットコインETF決済基準', badge: '機関基準軸', pct: 68, colorClass: 'sem-equities' },
               { label: '韓国KRW現物市場 (Upbit等)', value: '世界現物の約3〜10%・アジア個人の中核', badge: 'ローカル需給', pct: 28, colorClass: 'sem-emerald' },
               { label: 'その他地域法定通貨 (JPY・EUR等)', value: '地域別現物流動性に分散', badge: '補助流動性', pct: 18, colorClass: 'sem-silver' },
             ],
@@ -408,7 +408,7 @@ export const guide07UpbitVsBinance = {
       relatedCards: [
         { tag: 'ライブツール', title: 'キムチプレミアム計算機', desc: 'Upbit・Binance乖離率と為替・手数料反映のリアルタイム算出', href: '/kimchi-premium/' },
         { tag: '指標・心理', title: 'キムチプレミアム解釈と対応戦略', desc: '90日バンド5段階区間と裁定取引の4大障壁', href: '/guides/kimchi-premium-guide/' },
-        { tag: '指標・心理', title: 'BTCドミナンスとアルト循環', desc: '4象限マトリクスで読む資金ローテーション', href: '/guides/btc-dominance-rotation/' },
+        { tag: '指標・心理', title: 'ビットコイン・ドミナンスとアルト循環', desc: '4象限マトリクスで読む資金ローテーション', href: '/guides/btc-dominance-rotation/' },
         { tag: 'セキュリティ・実践', title: 'グローバルセッションとCMEギャップ', desc: 'アジア・欧米24時間流動性リレーと週末CME先物ギャップの実践解釈', href: '/guides/crypto-trading-sessions-cme-gap/' },
       ],
     },
@@ -456,7 +456,7 @@ export const guide07UpbitVsBinance = {
           id: 'liquidity-and-price-discovery',
           heading: '2. 全球 USDT 流动性 vs 韩元现货流动性与价格发现权重',
           paragraphs: [
-            '全球比特币价格发现由 Binance（USDT 现货与衍生品）和 Coinbase（美国机构与现货 ETF 托管基准）共同主导。韩国 KRW 现货通常占全球现货成交量的 3%–10%，在亚洲时段及山寨行情中对短线情绪影响显著。',
+            '全球比特币价格发现由 Binance（USDT 现货与衍生品）和 Coinbase（美国机构与比特币现货ETF 托管基准）共同主导。韩国 KRW 现货通常占全球现货成交量的 3%–10%，在亚洲时段及山寨行情中对短线情绪影响显著。',
             '小额买单对盘口厚度感知有限，但在急跌急涨或大额市价买入时，较薄的本地盘口会迅速放大滑点损耗。',
           ],
           diagram: {
@@ -465,7 +465,7 @@ export const guide07UpbitVsBinance = {
             subtitle: '各主要市场枢纽的订单簿深度与基准定价权重',
             items: [
               { label: '全球 USDT 现货与合约枢纽 (Binance 等)', value: '主导 24 小时价格发现 · 最深盘口', badge: '全球核心', pct: 100, colorClass: 'sem-btc' },
-              { label: '美国 USD 现货与 ETF 枢纽 (Coinbase 等)', value: '机构资金与现货 ETF 结算基准', badge: '机构核心', pct: 68, colorClass: 'sem-equities' },
+              { label: '美国 USD 现货与 ETF 枢纽 (Coinbase 等)', value: '机构资金与比特币现货ETF 结算基准', badge: '机构核心', pct: 68, colorClass: 'sem-equities' },
               { label: '韩国 KRW 现货市场 (Upbit 等)', value: '约占全球现货 3%–10% · 亚洲散户核心', badge: '本土供需', pct: 28, colorClass: 'sem-emerald' },
               { label: '其他区域法币市场 (JPY / EUR 等)', value: '区域现货流动性分散', badge: '辅助流动性', pct: 18, colorClass: 'sem-silver' },
             ],
@@ -540,7 +540,7 @@ export const guide07UpbitVsBinance = {
       relatedCards: [
         { tag: '实时工具', title: '泡菜溢价计算器', desc: '实时追踪 Upbit 与 Binance 价差及汇率折算净差', href: '/kimchi-premium/' },
         { tag: '指标与情绪', title: '泡菜溢价深度解读与应对', desc: '90 日区间五阶段策略与套利四大结构壁垒', href: '/guides/kimchi-premium-guide/' },
-        { tag: '指标与情绪', title: 'BTC 市占率与山寨资金轮动', desc: 'BTC.D 四象限矩阵与资金轮动阶段判读', href: '/guides/btc-dominance-rotation/' },
+        { tag: '指标与情绪', title: '比特币市占率 (BTC.D) 与山寨轮动', desc: 'BTC.D 四象限矩阵与资金轮动阶段判读', href: '/guides/btc-dominance-rotation/' },
         { tag: '安全与实务', title: '全球交易时段与 CME 缺口', desc: '亚欧美 24 小时流动性接力与 CME 比特币期货周末缺口实战解读', href: '/guides/crypto-trading-sessions-cme-gap/' },
       ],
     },

@@ -159,7 +159,7 @@ export const guide13MempoolUtxoFees = {
     en: {
       title: 'Bitcoin On-Chain Fees (sat/vB), Mempool & UTXO Consolidation Guide',
       shortTitle: 'Mempool, UTXO & On-Chain Fees',
-      description: 'Learn the Bitcoin fee formula (vB × sat/vB), mempool block space auctions, Native SegWit vs. Taproot vByte savings, the UTXO count × fee-rate cost matrix, dust prevention, RBF/CPFP fee bumping, and weekend UTXO consolidation best practices.',
+      description: 'Master the Bitcoin fee formula (vB × sat/vB), Native SegWit vs. Taproot vByte savings, UTXO cost matrices, RBF/CPFP rescue, and low-fee consolidation.',
       categoryLabel: 'Security & Practice',
       eyebrow: 'SatsPulse Deep-Dive #13',
       heroAlt: 'SatsPulse illustration explaining Bitcoin mempool fee auctions and consolidating fragmented UTXOs during low-fee windows',
@@ -220,7 +220,7 @@ export const guide13MempoolUtxoFees = {
             rows: [
               ['Legacy (P2PKH)', '1...', '~148 vB', '~34 vB', '100% (legacy)', 'Avoid for new wallets (highest fees)'],
               ['Nested SegWit (P2SH)', '3...', '~91 vB', '~32 vB', 'Very High', 'Legacy compatibility bridge only'],
-              ['Native SegWit (P2WPKH)', 'bc1q...', '~68 vB', '~31 vB', 'Universal modern standard', 'Primary standard for personal custody'],
+              ['Native SegWit (P2WPKH)', 'bc1q...', '~68 vB', '~31 vB', 'Universal modern standard', 'Primary standard for personal Self-Custody'],
               ['Taproot (P2TR)', 'bc1p...', '~57.5 vB', '~43 vB', 'Broad & growing', 'Ideal for multi-input & modern multisig'],
             ],
             note: '※ Native SegWit (bc1q) offers the best blend of universal exchange withdrawal compatibility and low fees today.',
@@ -261,7 +261,7 @@ export const guide13MempoolUtxoFees = {
           callout: {
             tone: 'warn',
             title: 'Exchange Withdrawal Fees vs. Live On-Chain sat/vB',
-            body: 'Flat exchange withdrawal fees reflect platform batching and operational markup and differ from the live sat/vB market rate you set in a self-custody wallet.',
+            body: 'Flat exchange withdrawal fees reflect platform batching and operational markup and differ from the live sat/vB market rate you set in a Self-Custody wallet.',
           },
         },
       ],
@@ -298,7 +298,7 @@ export const guide13MempoolUtxoFees = {
     ja: {
       title: 'ビットコインオンチェーン手数料(sat/vB)・メンプール・UTXO統合管理実践ガイド',
       shortTitle: 'オンチェーン手数料・メンプール・UTXO管理',
-      description: '手数料公式(vB×sat/vB)とメンプール競売、Legacy/SegWit/Taprootの入力サイズ削減率、UTXO数×手数料率コストマトリクス、ダスト防止・RBF/CPFP対処・週末低混雑統合3原則を実践解説。',
+      description: '手数料公式(vB×sat/vB)とメンプール競売、Legacy/SegWit/Taprootの入力サイズ削減率、UTXO数×手数料率コストマトリクス、ダスト防止・RBF/CPFP対処・週末低混雑統合3原則を実践的に解説します。',
       categoryLabel: 'セキュリティ・実践',
       eyebrow: 'SatsPulse 深掘りガイド #13',
       heroAlt: 'ビットコインのメンプール待機列と低手数料帯でのUTXO統合プロセスを図解したSatsPulseイラスト',
@@ -359,7 +359,7 @@ export const guide13MempoolUtxoFees = {
             rows: [
               ['Legacy (P2PKH)', '1...', '約148 vB', '約34 vB', '100% (旧規格)', '新規利用非推奨(高コスト)'],
               ['Nested SegWit (P2SH)', '3...', '約91 vB', '約32 vB', '非常に高い', '旧システム互換用途'],
-              ['Native SegWit (P2WPKH)', 'bc1q...', '約68 vB', '約31 vB', '主要取引所標準', '個人自己保管の最優先標準'],
+              ['Native SegWit (P2WPKH)', 'bc1q...', '約68 vB', '約31 vB', '主要取引所標準', '個人セルフカストディの最優先標準'],
               ['Taproot (P2TR)', 'bc1p...', '約57.5 vB', '約43 vB', '順次拡大中', '多数入力統合・次世代マルチシグ'],
             ],
             note: '※ 取引所互換性と手数料効率のバランスから、現在はNative SegWit(bc1q)が最も実用的です。',
@@ -393,9 +393,9 @@ export const guide13MempoolUtxoFees = {
             '手数料不足で送金が滞留した場合は、送信側が手数料を上乗せ再送するRBF(Replace-By-Fee)、または受信側が未承認出力を高手数料で使うCPFP(Child-Pays-For-Parent)で承認を加速できます。',
           ],
           bullets: [
-            '原則1・週末低混雑帯を狙う：5〜10 sat/vB以下へ低下した週末に自分の新bc1qアドレスへ自己送金して統合。',
-            '原則2・KYC/非KYC分離：本人確認済み取引所出金分と非KYC資金を同一トランザクションに混ぜず、Coin Controlでラベル管理。',
-            '原則3・単一巨大UTXO回避：全資産を1本にまとめず、決済時の残高露出を防ぐため適度な複数サイズで保持。',
+            '原則1・週末低混雑帯を狙う：5〜10 sat/vB以下へ低下した週末に自分の新bc1qアドレスへ自己送金して統合します。',
+            '原則2・KYC/非KYC分離：本人確認済み取引所出金分と非KYC資金を同一トランザクションに混ぜず、Coin Controlでラベル管理します。',
+            '原則3・単一巨大UTXO回避：全資産を1本にまとめず、決済時の残高露出を防ぐため適度な複数サイズで保持します。',
           ],
           callout: {
             tone: 'warn',
@@ -428,8 +428,8 @@ export const guide13MempoolUtxoFees = {
         btnLabel: 'Sats換算ツールを開く →',
       },
       relatedCards: [
-        { tag: 'セキュリティ・実践', title: 'ビットコイン自己保管の保安原則', desc: 'ハードウェアウォレット・金属シードと安全な出金手順', href: '/guides/bitcoin-self-custody-guide/' },
-        { tag: '単位・戦略', title: 'サトシ(Sats)単位と2,100万BTC', desc: 'sat/vB手数料の基準となる1億Sats体系を理解', href: '/guides/satoshi-unit-guide/' },
+        { tag: 'セキュリティ・実践', title: 'ビットコイン・セルフカストディの保安原則', desc: 'ハードウェアウォレット・金属シードと安全な出金手順', href: '/guides/bitcoin-self-custody-guide/' },
+        { tag: '単位・戦略', title: 'サトシ (Sats) 単位と2,100万BTC', desc: 'sat/vB手数料の基準となる1億Sats体系を理解', href: '/guides/satoshi-unit-guide/' },
         { tag: 'バリュエーション', title: 'ビットコイン半減期と供給ショック', desc: 'ブロック補助金減少後に高まるオンチェーン手数料市場の役割', href: '/guides/bitcoin-halving-cycle/' },
         { tag: 'ライブツール', title: 'Sats換算ツール', desc: 'KRW・USD・JPY法定通貨とSats・BTCの双方向リアルタイム換算', href: '/tools/sats/' },
       ],
@@ -568,7 +568,7 @@ export const guide13MempoolUtxoFees = {
       },
       relatedCards: [
         { tag: '安全与实务', title: '比特币自托管安全原则', desc: '硬件钱包、金属助记词备份与安全提币核查清单', href: '/guides/bitcoin-self-custody-guide/' },
-        { tag: '单位与策略', title: '聪(Sats)单位与 2,100 万上限', desc: '掌握 sat/vB 计费体系背后的 1 亿 Sats 换算基础', href: '/guides/satoshi-unit-guide/' },
+        { tag: '单位与策略', title: '聪 (Sats) 单位与 2,100 万上限', desc: '掌握 sat/vB 计费体系背后的 1 亿 Sats 换算基础', href: '/guides/satoshi-unit-guide/' },
         { tag: '估值分析', title: '比特币减半周期与供应冲击', desc: '区块补贴递减后链上手续费市场如何承担长期安全预算', href: '/guides/bitcoin-halving-cycle/' },
         { tag: '实时工具', title: 'Sats 单位换算器', desc: 'KRW、USD、JPY 法币与 Sats、BTC 实时双向换算', href: '/tools/sats/' },
       ],

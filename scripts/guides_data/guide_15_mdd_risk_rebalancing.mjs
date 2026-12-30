@@ -156,9 +156,9 @@ export const guide15MddRiskRebalancing = {
       ],
     },
     en: {
-      title: 'Bitcoin Historical Cycle MDD, Risk Management & Portfolio Rebalancing Strategy',
+      title: 'Bitcoin Cycle MDD, Risk Management & Rebalancing Strategy',
       shortTitle: 'Bitcoin MDD & Rebalancing',
-      description: 'Master Maximum Drawdown (MDD) and loss asymmetry math, Bitcoin cycle drawdown compression from 2011 to today, calendar vs. threshold rebalancing across 5%–50% BTC allocations, and why avoiding leverage preserves long-term compounding.',
+      description: 'Learn Maximum Drawdown (MDD) and loss asymmetry math, Bitcoin cycle drawdown compression, calendar vs. band rebalancing, and leverage avoidance.',
       categoryLabel: 'Units & Strategy',
       eyebrow: 'SatsPulse Deep-Dive #15',
       heroAlt: 'SatsPulse strategy guide illustrating Bitcoin historical cycle MDD moderation and a disciplined four-step rebalancing loop',
@@ -180,7 +180,7 @@ export const guide15MddRiskRebalancing = {
           heading: '1. Bitcoin Cycle MDD History & Loss Asymmetry Math',
           paragraphs: [
             'Maximum Drawdown (MDD) measures the deepest peak-to-trough drop over a period. Even an asset with exceptional long-term CAGR fails any investor who capitulates during a -70% drawdown.',
-            'Bitcoin bear-market troughs have gradually moderated from -93.7% (2011) to -85% (2014), -84% (2018), and -77.6% (2022) as market cap and institutional ETF liquidity expanded. Still, -25% to -35% bull-market corrections occur routinely, making survival-first position sizing essential.',
+            'Bitcoin bear-market troughs have gradually moderated from -93.7% (2011) to -85% (2014), -84% (2018), and -77.6% (2022) as market cap and Spot Bitcoin ETF liquidity expanded. Still, -25% to -35% bull-market corrections occur routinely, making survival-first position sizing essential.',
           ],
           diagram: {
             type: 'semantic-bars',
@@ -193,7 +193,7 @@ export const guide15MddRiskRebalancing = {
               { label: '2022 Bear Market (Tightening/FTX)', value: '-77.6%', badge: 'Macro + Credit', pct: 78, colorClass: 'sem-cyan' },
               { label: 'Current Cycle Mid-Bull Pullbacks', value: '-25% to -35%', badge: 'Routine Volatility', pct: 32, colorClass: 'sem-btc' },
             ],
-            caption: '※ Past moderation is not a floor guarantee; stress-test portfolios for at least a -50% to -70% BTC scenario.',
+            caption: '※ Past moderation is not a hard floor; stress-test portfolios for at least a -50% to -70% BTC scenario.',
           },
           table: {
             headers: ['Drawdown', '$10,000 Value Left', 'Gain Needed to Break Even', 'Behavioral Impact'],
@@ -273,29 +273,29 @@ export const guide15MddRiskRebalancing = {
         },
         {
           q: 'Could Bitcoin still drop 70–80% in a future bear market?',
-          a: 'Institutional ETF liquidity has moderated extreme crashes, but severe global credit crunches can still produce -50%+ drawdowns—always stress-test conservatively.',
+          a: 'Spot Bitcoin ETF liquidity has moderated extreme crashes, but severe global credit crunches can still produce -50%+ drawdowns—always stress-test conservatively.',
         },
         {
           q: 'How do DCA and rebalancing work together?',
-          a: 'Run steady periodic DCA to accumulate sats, and deploy reserve cash via band rebalancing only when major drawdowns push BTC weight well below target.',
+          a: 'Run steady periodic Dollar-Cost Averaging (DCA) to accumulate sats, and deploy reserve cash via band rebalancing only when major drawdowns push BTC weight well below target.',
         },
       ],
       cta: {
         title: 'Backtest DCA Performance Through Historic -77% Drawdowns',
-        desc: 'Simulate how disciplined dollar-cost averaging performs across real Bitcoin boom-and-bust cycles in the SatsPulse DCA Backtest Simulator.',
+        desc: 'Simulate how disciplined Dollar-Cost Averaging (DCA) performs across real Bitcoin boom-and-bust cycles in the SatsPulse DCA Backtest Simulator.',
         btnLabel: 'Open DCA Backtest Simulator →',
       },
       relatedCards: [
-        { tag: 'Units & Strategy', title: 'Bitcoin DCA Investment Strategy', desc: 'Why harmonic averaging thrives through volatile drawdowns', href: '/guides/dca-backtest-strategy/' },
+        { tag: 'Units & Strategy', title: 'Bitcoin Dollar-Cost Averaging (DCA) Strategy', desc: 'Why harmonic averaging thrives through volatile drawdowns', href: '/guides/dca-backtest-strategy/' },
         { tag: 'Indicators & Sentiment', title: 'Crypto Fear & Greed Index', desc: 'Pair extreme fear and euphoria readings with rebalancing zones', href: '/guides/fear-greed-index-guide/' },
-        { tag: 'Indicators & Sentiment', title: 'BTC Dominance & Capital Rotation', desc: 'Understand Bitcoin relative resilience during market pullbacks', href: '/guides/btc-dominance-rotation/' },
-        { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Historical dollar-cost averaging return and harmonic average cost', href: '/tools/dca/' },
+        { tag: 'Indicators & Sentiment', title: 'Bitcoin Dominance (BTC.D) & Capital Rotation', desc: 'Understand Bitcoin relative resilience during market pullbacks', href: '/guides/btc-dominance-rotation/' },
+        { tag: 'Live Tool', title: 'DCA Backtest Simulator', desc: 'Historical Dollar-Cost Averaging (DCA) return and harmonic average cost', href: '/tools/dca/' },
       ],
     },
     ja: {
-      title: 'ビットコイン歴代サイクル最大ドローダウン(MDD)と長期保有者のリスク管理・リバランス戦略',
+      title: 'ビットコイン歴代サイクル最大ドローダウン (MDD) とリスク管理・リバランス戦略',
       shortTitle: 'ビットコインMDDとリバランス戦略',
-      description: '最大ドローダウン(MDD)と損失非対称性の元本回復公式、2011年〜現在のMDD緩和推移、BTC比率別(5%・10%・20%・50%)の定期型vsバンド型リバランス比較、レバレッジ清算回避と現金余力原則を徹底解説。',
+      description: '最大ドローダウン (MDD) と損失非対称性の元本回復公式、2011年〜現在のMDD緩和推移、BTC比率別(5%・10%・20%・50%)の定期型vsバンド型リバランス比較、レバレッジ清算回避と現金余力原則を徹底解説します。',
       categoryLabel: '単位・戦略',
       eyebrow: 'SatsPulse 深掘りガイド #15',
       heroAlt: 'ビットコイン歴代サイクル最大ドローダウン(MDD)緩和推移とポートフォリオリバランス循環を図解したSatsPulseイラスト',
@@ -307,21 +307,21 @@ export const guide15MddRiskRebalancing = {
         '現物無レバレッジと生活費6〜12カ月分の現金分離が、弱気相場の底での狼狽売りを防ぐ最大の盾になります。',
       ],
       formula: {
-        label: '最大ドローダウン(MDD)と元本回復必要リターン公式',
+        label: '最大ドローダウン (MDD) と元本回復必要リターン公式',
         expr: 'MDD(%) = (最安値 − 直前高値) ÷ 直前高値 × 100  |  回復必要上昇率 = 下落率 ÷ (1 − 下落率)',
         note: '例：-50%(0.5)下落 → +100%必要 ・ -80%(0.8)下落 → +400%必要（損失の非対称性）',
       },
       sections: [
         {
           id: 'historical-mdd-trend-and-asymmetry',
-          heading: '1. 歴代サイクル最大ドローダウン(MDD)推移と損失非対称性',
+          heading: '1. 歴代サイクル最大ドローダウン (MDD) 推移と損失非対称性',
           paragraphs: [
-            '最大ドローダウン(MDD)は直前高値から最安値までの最大下落率を示します。ビットコインは機関流動性の拡大とともに極端な暴落幅が-93.7%(2011)から-77.6%(2022)へ徐々に緩和していますが、上昇相場でも-25〜-35%の押し目は何度も発生します。',
+            '最大ドローダウン (MDD) は直前高値から最安値までのピーク比下落幅を示します。ビットコインは機関流動性の拡大とともに極端な暴落幅が-93.7%(2011)から-77.6%(2022)へ徐々に緩和していますが、上昇相場でも-25〜-35%の押し目は何度も発生します。',
           ],
           diagram: {
             type: 'semantic-bars',
-            title: 'ビットコイン歴代サイクル別 最大ドローダウン(MDD)推移',
-            subtitle: '時価総額拡大と現物ETF定着に伴い極端な下落幅は緩やかに縮小傾向',
+            title: 'ビットコイン歴代サイクル別 最大ドローダウン (MDD) 推移',
+            subtitle: '時価総額拡大と現物ビットコインETF定着に伴い極端な下落幅は緩やかに縮小傾向',
             items: [
               { label: '2011年サイクル弱気相場 (黎明期)', value: '-93.7%', badge: '極小流動性', pct: 94, colorClass: 'sem-red' },
               { label: '2014〜2015年弱気相場 (Mt.Gox)', value: '-85.0%', badge: '取引所リスク', pct: 85, colorClass: 'sem-purple' },
@@ -329,7 +329,7 @@ export const guide15MddRiskRebalancing = {
               { label: '2022年弱気相場 (利上げ・FTX)', value: '-77.6%', badge: 'マクロ・信用', pct: 78, colorClass: 'sem-cyan' },
               { label: '現サイクル上昇局面の中間調整', value: '-25%〜-35%', badge: '日常変動', pct: 32, colorClass: 'sem-btc' },
             ],
-            caption: '※ 将来の下限を保証するものではないため、最低-50〜-70%のストレステストを推奨します。',
+            caption: '※ 将来の下限が固定されるわけではないため、最低-50〜-70%のストレステストを推奨します。',
           },
           table: {
             headers: ['下落率', '100万円投資時の残高', '元本回復必要上昇率', '投資家心理と影響'],
@@ -409,55 +409,55 @@ export const guide15MddRiskRebalancing = {
         },
         {
           q: '今後も-70%級の暴落は起こり得ますか？',
-          a: 'ETF普及で極端な崩壊は緩和傾向ですが、世界的な信用収縮時には-50%超の下落が再発し得るため保守的な前提で設計すべきです。',
+          a: '現物ビットコインETFの普及で極端な崩壊は緩和傾向ですが、世界的な信用収縮時には-50%超の下落が再発し得るため保守的な前提で設計すべきです。',
         },
         {
-          q: 'DCA積立とリバランスはどう併用しますか？',
-          a: '通常時はDCAで定額積立を継続し、急落でBTC比率がバンド下限を割った局面のみ現金バッファから追加補充するのが効果的です。',
+          q: 'ドルコスト平均法 (DCA) とリバランスはどう併用しますか？',
+          a: '通常時はドルコスト平均法 (DCA) を継続し、急落でBTC比率がバンド下限を割った局面のみ現金バッファから追加補充するのが効果的です。',
         },
       ],
       cta: {
-        title: '歴代-77%下落を通過したDCA積立リターンを検証',
-        desc: 'SatsPulse DCAバックテスト計算機で過去の暴落局面を含む積立成績をシミュレーションできます。',
+        title: '歴代-77%下落を通過したドルコスト平均法 (DCA) のリターンを検証',
+        desc: 'SatsPulse DCAバックテスト計算機で過去の暴落局面を含む運用成績をシミュレーションできます。',
         btnLabel: 'DCAバックテストを開く →',
       },
       relatedCards: [
-        { tag: '単位・戦略', title: 'ビットコインDCA積立投資戦略', desc: '調和平均の仕組みと変動相場における定額積立の強み', href: '/guides/dca-backtest-strategy/' },
+        { tag: '単位・戦略', title: 'ビットコインのドルコスト平均法 (DCA) 戦略', desc: '調和平均の仕組みと変動相場におけるドルコスト平均法の強み', href: '/guides/dca-backtest-strategy/' },
         { tag: '指標・心理', title: '暗号資産 恐怖・強欲指数の見方', desc: '極度の恐怖(補充)と強欲(縮小)をリバランス判断へ活用', href: '/guides/fear-greed-index-guide/' },
-        { tag: '指標・心理', title: 'BTCドミナンスと資金循環', desc: '調整局面でのアルト対比BTC防御力と比率管理', href: '/guides/btc-dominance-rotation/' },
-        { tag: 'ライブツール', title: 'DCA積立バックテスト', desc: '過去データに基づく積立リターン・平均取得単価検証', href: '/tools/dca/' },
+        { tag: '指標・心理', title: 'ビットコイン・ドミナンス (BTC.D) と資金循環', desc: '調整局面でのアルト対比BTC防御力と比率管理', href: '/guides/btc-dominance-rotation/' },
+        { tag: 'ライブツール', title: 'DCAバックテスト', desc: '過去データに基づくドルコスト平均法 (DCA) のリターン・平均取得単価検証', href: '/tools/dca/' },
       ],
     },
     zh: {
-      title: '比特币历代周期最大回撤(MDD)与长期持有者风控、再平衡策略',
+      title: '比特币历代周期最大回撤 (MDD) 与长期持有者风控、再平衡策略',
       shortTitle: '比特币 MDD 与再平衡策略',
-      description: '深入解析最大回撤(MDD)与亏损不对称回本公式、2011年至今历代周期 MDD 缓和趋势、不同 BTC 仓位(5%/10%/20%/50%)的定期 vs 阈值再平衡防御对比，以及杜绝杠杆强平与现金缓冲管理原则。',
+      description: '深入解析最大回撤 (MDD) 与亏损不对称回本公式、2011年至今历代周期 MDD 缓和趋势、不同 BTC 仓位(5%/10%/20%/50%)的定期 vs 阈值再平衡防御对比，以及杜绝杠杆强平与现金缓冲管理原则。',
       categoryLabel: '单位与策略',
       eyebrow: 'SatsPulse 深度指南 #15',
       heroAlt: '展示比特币历代周期最大回撤(MDD)缓和趋势与四步投资组合再平衡闭环的 SatsPulse 指南插图',
       heroCaption: '比特币长期复利的关键不在于精准逃顶，而在于通过合理仓位与再平衡纪律，确保在 -30%~-75% 回撤中永不被迫出局。',
       summaryBullets: [
         '亏损存在严格的数学不对称性：下跌 -50% 需要上涨 +100% 才能回本，下跌 -80% 则需暴涨 +400%。',
-        '随着市值壮大与现货 ETF 机构化，比特币熊市最大回撤由 2011 年 -93.7% 逐步收窄至 2022 年 -77.6%，但牛市途中 -25%~-35% 回调依然常态化。',
+        '随着市值壮大与比特币现货ETF机构化，比特币熊市最大回撤由 2011 年 -93.7% 逐步收窄至 2022 年 -77.6%，但牛市途中 -25%~-35% 回调依然常态化。',
         '预设 BTC 目标占比(5%/10%/20%/50%)并执行定期(季度/半年)或带宽(±5%p)再平衡，可在狂热期自动止盈、恐慌期自动抄底。',
         '坚持零杠杆现货持仓，并独立预留 6~12 个月生活应急现金，是避免在熊市底部被迫割肉的根本防线。',
       ],
       formula: {
-        label: '最大回撤(MDD)与回本所需涨幅公式',
+        label: '最大回撤 (MDD) 与回本所需涨幅公式',
         expr: 'MDD(%) = (阶段最低点 − 前期最高点) ÷ 前期最高点 × 100  |  回本所需涨幅 = 回撤幅度 ÷ (1 − 回撤幅度)',
         note: '示例：下跌 -50%(0.5) 需涨 +100% 回本 · 下跌 -80%(0.8) 需涨 +400% 回本（亏损不对称性）',
       },
       sections: [
         {
           id: 'historical-mdd-trend-and-asymmetry',
-          heading: '1. 比特币历代周期最大回撤(MDD)演变与亏损不对称性',
+          heading: '1. 比特币历代周期最大回撤 (MDD) 演变与亏损不对称性',
           paragraphs: [
-            '最大回撤(MDD)衡量从前期高点到随后低点的最大跌幅。比特币虽长期年化回报出众，但每轮周期都伴随剧烈回撤：从 2011 年的 -93.7%、2014 年 -85%、2018 年 -84% 到 2022 年 -77.6%，随着机构流动性加深，极端崩盘幅度呈缓和趋势，而牛市中途 -25%~-35% 的深度洗盘仍反复上演。',
+            '最大回撤 (MDD) 衡量从前期高点到随后低点的最大回撤幅度。比特币虽长期年化回报出众，但每轮周期都伴随剧烈回撤：从 2011 年的 -93.7%、2014 年 -85%、2018 年 -84% 到 2022 年 -77.6%，随着机构流动性加深，极端崩盘幅度呈缓和趋势，而牛市中途 -25%~-35% 的深度洗盘仍反复上演。',
           ],
           diagram: {
             type: 'semantic-bars',
-            title: '比特币历代周期最大回撤(MDD)缓和趋势 (2011~至今)',
-            subtitle: '市值扩张与现货 ETF 机构化推动极端熊市回撤逐步收窄',
+            title: '比特币历代周期最大回撤 (MDD) 缓和趋势 (2011~至今)',
+            subtitle: '市值扩张与比特币现货ETF机构化推动极端熊市回撤逐步收窄',
             items: [
               { label: '2011年第一轮熊市 (极早期)', value: '-93.7%', badge: '极浅流动性', pct: 94, colorClass: 'sem-red' },
               { label: '2014~2015年熊市 (Mt.Gox)', value: '-85.0%', badge: '交易所危机', pct: 85, colorClass: 'sem-purple' },
@@ -525,7 +525,7 @@ export const guide15MddRiskRebalancing = {
           id: 'leverage-liquidation-and-cash-buffer',
           heading: '4. 杜绝杠杆强平与应急现金缓冲原则',
           paragraphs: [
-            '现货持有者遭遇 -50% 回撤时手里比特币数量丝毫未减，仍可等待下轮周期修复；而 5 倍杠杆在一次常规 -20% 洗盘中就会瞬间强平归零。坚持无杠杆现货、隔离 6~12 个月生活应急金，并搭配定投(DCA)纪律，方能稳健穿越完整牛熊周期。',
+            '现货持有者遭遇 -50% 回撤时手里比特币数量丝毫未减，仍可等待下轮周期修复；而 5 倍杠杆在一次常规 -20% 洗盘中就会瞬间强平归零。坚持无杠杆现货、隔离 6~12 个月生活应急金，并搭配定投 (DCA) 纪律，方能稳健穿越完整牛熊周期。',
           ],
           callout: {
             tone: 'warn',
@@ -545,23 +545,23 @@ export const guide15MddRiskRebalancing = {
         },
         {
           q: '未来熊市比特币还会再跌 70%~80% 吗？',
-          a: '现货 ETF 与机构流动性确实令极端跌幅趋缓，但在全球信用危机或严重衰退下，-50% 以上的深度回撤仍可能发生，仓位设计务必留足安全边际。',
+          a: '比特币现货ETF与机构流动性确实令极端回撤趋缓，但在全球信用危机或严重衰退下，-50% 以上的深度回撤仍可能发生，仓位设计务必留足安全边际。',
         },
         {
-          q: 'DCA 定投与再平衡应该如何配合使用？',
-          a: '日常用固定金额 DCA 稳步累积 Sats；仅当深跌令 BTC 占比跌破目标带宽下限(如 -5%p)时，再从现金缓冲池额外补仓拉低均价。',
+          q: '定投 (DCA) 与再平衡应该如何配合使用？',
+          a: '日常用固定金额定投 (DCA) 稳步累积 Sats；仅当深跌令 BTC 占比跌破目标带宽下限(如 -5%p)时，再从现金缓冲池额外补仓拉低均价。',
         },
       ],
       cta: {
-        title: '用历史行情回测穿越 -77% 回撤的 DCA 定投表现',
-        desc: '在 SatsPulse DCA 定投回测模拟器中，亲手验证经历历史大跌后的调和平均成本与长期复利曲线。',
-        btnLabel: '打开 DCA 定投回测 →',
+        title: '用历史行情回测穿越 -77% 回撤的定投 (DCA) 表现',
+        desc: '在 SatsPulse 定投 (DCA) 回测模拟器中，亲手验证经历历史大跌后的调和平均成本与长期复利曲线。',
+        btnLabel: '打开定投 (DCA) 回测 →',
       },
       relatedCards: [
-        { tag: '单位与策略', title: '比特币 DCA 定投投资策略', desc: '解析调和平均原理及定投在剧烈波动市中的数学优势', href: '/guides/dca-backtest-strategy/' },
+        { tag: '单位与策略', title: '比特币定投 (DCA) 投资策略', desc: '解析调和平均原理及定投在剧烈波动市中的数学优势', href: '/guides/dca-backtest-strategy/' },
         { tag: '指标与情绪', title: '加密恐惧与贪婪指数解读', desc: '将极度恐惧与极度贪婪区间转化为再平衡参考坐标', href: '/guides/fear-greed-index-guide/' },
-        { tag: '指标与情绪', title: 'BTC 市占率与资金轮动', desc: '理解回调与熊市期间比特币相对山寨币的防御特征', href: '/guides/btc-dominance-rotation/' },
-        { tag: '实时工具', title: 'DCA 定投回测模拟器', desc: '基于历史行情测算定期定额收益与调和平均成本', href: '/tools/dca/' },
+        { tag: '指标与情绪', title: '比特币市占率 (BTC.D) 与资金轮动', desc: '理解回调与熊市期间比特币相对山寨币的防御特征', href: '/guides/btc-dominance-rotation/' },
+        { tag: '实时工具', title: '定投 (DCA) 回测模拟器', desc: '基于历史行情测算定投 (DCA) 收益与调和平均成本', href: '/tools/dca/' },
       ],
     },
   },

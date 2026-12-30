@@ -94,7 +94,7 @@ export const guide01KimchiPremium = {
             subtitle: '가격 괴리가 발생해도 자본 순환이 지연되는 핵심 원인',
             cols: 4,
             steps: [
-              { badge: '장벽 01', title: '외국환거래법 한도', value: '연간 $50,000~$100,000', desc: '증빙 없는 개인 해외 송금 한도가 제한되어 대규모 자금의 반복 회전이 원천적으로 어렵습니다.' },
+              { badge: '장벽 01', title: '외국환거래법 한도', value: '연간 $50,000 ~ $100,000', desc: '증빙 없는 개인 해외 송금 한도가 제한되어 대규모 자금의 반복 회전이 원천적으로 어렵습니다.' },
               { badge: '장벽 02', title: '외국인·법인 계좌 제한', value: '실명확인 입출금계정', desc: '국내 원화 거래소는 내국인 개인 실명계좌 중심으로 운영되어 글로벌 마켓메이커의 직접 차익 진입이 제한됩니다.' },
               { badge: '장벽 03', title: '트래블룰 및 입출금 지연', value: '10~40분+ 심사', desc: '100만 원 이상 전송 시 송·수신인 정보 검증이 필요하며, 급변동장에서는 입금 지연 중 시세가 급변합니다.' },
               { badge: '장벽 04', title: '복합 거래 비용', value: '약 1.0%~2.2%', desc: '은행 전신환 스프레드, 양 거래소 수수료, 네트워크 전송비, 호가 슬리피지를 합산하면 소폭 김프는 수익이 남지 않습니다.' },
@@ -148,13 +148,13 @@ export const guide01KimchiPremium = {
       ],
     },
     en: {
-      title: 'Kimchi Premium Explained — Formula, 90-Day Bands, FX Effects & Overheating Strategy',
+      title: 'Kimchi Premium Explained — Formula, 90-Day Bands & FX Strategy',
       shortTitle: 'Kimchi Premium Guide & Strategy',
-      description: 'Learn how the Korea-vs-global Bitcoin spread is calculated, how to read 5 risk zones and 90-day bands, why arbitrage stalls, and how USD/KRW moves distort KRW returns.',
+      description: 'Master the Kimchi Premium formula, 5 risk zones, 90-day bands, structural arbitrage barriers, and how USD/KRW moves impact KRW Bitcoin returns.',
       categoryLabel: 'Indicators & Sentiment',
       eyebrow: 'SatsPulse Deep-Dive #01',
       heroAlt: 'SatsPulse illustration depicting Bitcoin price spread between Korean KRW exchanges and global USD markets with FX linkage',
-      heroCaption: 'The Kimchi Premium reflects retail demand intensity in Korea, capital-control friction, and USD/KRW exchange-rate dynamics all at once.',
+      heroCaption: 'The Kimchi Premium captures Korean retail demand intensity, cross-border capital friction, and USD/KRW FX dynamics in a single spread.',
       summaryBullets: [
         'Kimchi Premium measures the percentage gap between Upbit KRW Bitcoin prices and global USD prices multiplied by the live USD/KRW rate.',
         '0% to +2% represents normal liquidity, +5% and above signals local overheating, and negative readings (reverse premium) indicate local discount or capitulation.',
@@ -172,7 +172,7 @@ export const guide01KimchiPremium = {
           heading: '1. How the Kimchi Premium Is Calculated and Benchmarked',
           paragraphs: [
             'The Kimchi Premium is the percentage price spread between Bitcoin trading on South Korean won (KRW) exchanges and the global USD-denominated price converted at the live USD/KRW exchange rate. Industry benchmarks typically pair Upbit (Korea’s deepest KRW spot venue) against Binance BTC/USDT or Coinbase BTC/USD.',
-            'What makes the indicator valuable beyond raw arbitrage tracking is South Korea’s distinct market microstructure. Domestic crypto venues are overwhelmingly driven by retail participants with instant 24/7 KRW banking rails. During early bull expansions or major catalysts, Korean retail demand frequently accelerates faster than global spot markets, widening the premium.',
+            'Beyond raw arbitrage tracking, the indicator derives its signal from South Korea’s distinct market microstructure. Domestic crypto venues are overwhelmingly driven by retail participants with instant 24/7 KRW banking rails. During early bull expansions or major catalysts, Korean retail demand frequently accelerates faster than global spot markets, widening the premium.',
             'Conversely, during sharp macro sell-offs or domestic regulatory headlines, Korean order books can sell down faster than global venues, pushing the spread below zero into a reverse premium. Tracking this oscillation offers a clean window into local retail sentiment and short-term supply-demand imbalances.',
           ],
           bullets: [
@@ -182,15 +182,15 @@ export const guide01KimchiPremium = {
           callout: {
             tone: 'info',
             title: 'Practical Check: Local Spike vs. Global Breakout',
-            body: 'If Upbit KRW jumps 3% while global USD Bitcoin stays flat and the Kimchi Premium widens from +2% to +5%, the move is local retail froth rather than a confirmed global trend breakout.',
+            body: 'If Upbit KRW jumps 3% while global USD Bitcoin stays flat and the Kimchi Premium widens from +2% to +5%, the move reflects local retail froth rather than a confirmed global trend breakout.',
           },
         },
         {
           id: 'five-zones-and-90d-band',
           heading: '2. Reading the 5 Spread Zones and 90-Day Moving Bands',
           paragraphs: [
-            'Absolute premium numbers work best when framed against a rolling 90-day mean and standard-deviation band. In sustained bull cycles, a +2% to +3% spread can persist for weeks as baseline demand, whereas in choppy bear regimes even +2.5% can mark a local exhaustion top.',
-            'For repeatable execution, traders and long-term accumulators divide the spread into five regimes—from reverse premium to extreme overheating—adjusting lump-sum restraint and DCA cadence accordingly.',
+            'Absolute premium readings work best when framed against a rolling 90-day mean and standard-deviation band. In sustained bull cycles, a +2% to +3% spread can persist for weeks as baseline demand, whereas in choppy bear regimes even +2.5% can mark a local exhaustion top.',
+            'For repeatable execution, traders and long-term accumulators divide the spread into five regimes—from reverse premium to extreme overheating—adjusting lump-sum restraint and Dollar-Cost Averaging (DCA) cadence accordingly.',
           ],
           table: {
             headers: ['Regime', 'Spread Range', 'Market Characteristics', 'Practical Response'],
@@ -210,7 +210,7 @@ export const guide01KimchiPremium = {
             valueLabel: 'Normal–Watch Border Example (+1.8%)',
             zones: [
               { range: '< 0%', title: 'Reverse Premium (Discount)', desc: 'Korean spot trades below global parity, often aligning with short-term panic lows.', tone: 'green' },
-              { range: '0% – +2%', title: 'Normal Liquidity Band', desc: 'Balanced cross-border pricing suitable for routine dollar-cost averaging.', tone: 'blue' },
+              { range: '0% – +2%', title: 'Normal Liquidity Band', desc: 'Balanced cross-border pricing suitable for routine Dollar-Cost Averaging (DCA).', tone: 'blue' },
               { range: '+2% – +5%', title: 'Elevated Demand Watch', desc: 'Domestic bids are outpacing global spot; space out entries and check USD/KRW.', tone: 'orange' },
               { range: '> +5%', title: 'Overheated Reversion Zone', desc: 'Even flat global BTC can inflict sharp KRW losses if the local spread compresses.', tone: 'red' },
             ],
@@ -255,7 +255,7 @@ export const guide01KimchiPremium = {
       ],
       faqs: [
         {
-          q: 'Does a high Kimchi Premium guarantee an immediate Bitcoin crash?',
+          q: 'Does a high Kimchi Premium always signal an immediate Bitcoin crash?',
           a: 'No. During strong early bull markets, Korean retail demand can hold the premium at +3% to +6% for weeks while global BTC keeps climbing. However, readings above +7% to +10% have historically coincided with steep short-term pullbacks or rapid spread compression.',
         },
         {
@@ -263,7 +263,7 @@ export const guide01KimchiPremium = {
           a: 'Binance BTC/USDT is the standard liquidity benchmark used by most Korean traders. Because USDT can occasionally trade slightly off its $1.00 peg, cross-checking Coinbase BTC/USD with the official USD/KRW rate provides the cleanest pure-fiat parity check.',
         },
         {
-          q: 'Is a reverse premium (negative Kimchi Premium) always a guaranteed bottom?',
+          q: 'Is a reverse premium (negative Kimchi Premium) always a reliable market bottom?',
           a: 'A negative spread lets you acquire more satoshis per KRW than global parity, making it attractive for staged accumulation. Still, during acute macro panics or local regulatory shocks, a reverse premium can deepen for several days, so scaling in gradually remains safer than going all-in.',
         },
         {
@@ -284,7 +284,7 @@ export const guide01KimchiPremium = {
       ],
     },
     ja: {
-      title: 'キムチプレミアム完全解説 — 算出式・90日バンド・為替連動と過熱/逆ブレ対応戦略',
+      title: 'キムチプレミアム完全解説 — 算出式・90日バンド・為替連動と過熱対策',
       shortTitle: 'キムチプレミアム解説と対応',
       description: 'UpbitのKRW価格とBinanceのUSD換算価格の乖離率の仕組みから、90日バンド・5段階ゾーン別の対応、為替錯覚、裁定取引が機能しにくい構造的要因まで実戦目線で解説します。',
       categoryLabel: '指標・心理',
@@ -326,13 +326,13 @@ export const guide01KimchiPremium = {
           heading: '2. 5段階ゾーン解釈と90日移動バンドの実戦活用',
           paragraphs: [
             'キムチプレミアムは絶対値だけで判断するより、直近90日平均と標準偏差バンド内での相対位置を確認すると精度が大きく向上します。強気相場では+2〜3%が数週間定着する一方、調整相場では+2.5%でも短期天井の合図になり得るためです。',
-            '実務では逆プレミアムから極端過熱まで5段階に区分し、積立投資（DCA）のペースや一括購入の抑制基準を明確化しておくと感情的な高値掴みを防げます。',
+            '実務では逆プレミアムから極端過熱まで5段階に区分し、ドルコスト平均法 (DCA) のペースや一括購入の抑制基準を明確化しておくと感情的な高値掴みを防げます。',
           ],
           table: {
             headers: ['ゾーン段階', 'プレミアム帯', '市場需給の特徴', '実戦対応ルール'],
             rows: [
-              ['第1段階・逆プレミアム', '0%未満', '国内心理の冷え込み、投げ売り集中または海外急騰の織り込み遅延', '長期積立（DCA）に有利な割安帯、段階的な買増し検討'],
-              ['第2段階・正常流動性', '0% 〜 +2.0%', '国内外の価格均衡、通常のクロスボーダー摩擦範囲', '通常の定期積立を継続、特別な過熱警戒は不要'],
+              ['第1段階・逆プレミアム', '0%未満', '国内心理の冷え込み、投げ売り集中または海外急騰の織り込み遅延', 'ドルコスト平均法 (DCA) に有利な割安帯、段階的な買増し検討'],
+              ['第2段階・正常流動性', '0% 〜 +2.0%', '国内外の価格均衡、通常のクロスボーダー摩擦範囲', '通常のドルコスト平均法 (DCA) を継続、過熱警戒は不要'],
               ['第3段階・注意（拡大）', '+2.0% 〜 +5.0%', '国内個人資金の流入加速、短期追随買いの増加', '一括の高値追いを控え、90日平均からの乖離を点検'],
               ['第4段階・過熱警戒', '+5.0% 〜 +10.0%', 'FOMO拡散、アルトコイン急騰と待機資金の集中', '新規KRW一括購入を停止し、分割利確や現金比率確保を検討'],
               ['第5段階・極端過熱', '+10.0%以上', '歴史的サイクル天井圏（2018・2021年等）、急反落リスク大', 'プレミアム縮小だけで10%前後の損失リスク、新規参入回避'],
@@ -345,8 +345,8 @@ export const guide01KimchiPremium = {
             value: 34,
             valueLabel: '正常〜注意境界の例（+1.8%）',
             zones: [
-              { range: '< 0%', title: '逆プレミアム（割安）', desc: '国内価格が海外換算を下回る帯域。パニック売り直後の短期底と重なりやすい傾向です。', tone: 'green' },
-              { range: '0% 〜 +2%', title: '正常流動性バンド', desc: '国内外の需給が均衡しており、定期積立（DCA）を無理なく継続できる領域です。', tone: 'blue' },
+              { range: '< 0%', title: '逆プレミアム（割安）', desc: '国内価格が海外換算を下回る帯域です。パニック売り直後の短期底と重なりやすい傾向があります。', tone: 'green' },
+              { range: '0% 〜 +2%', title: '正常流動性バンド', desc: '国内外の需給が均衡しており、ドルコスト平均法 (DCA) を無理なく継続できる領域です。', tone: 'blue' },
               { range: '+2% 〜 +5%', title: '需給過熱の注意帯', desc: '国内の買いが先行し始めています。分割間隔を広げ、為替変動も併せて確認してください。', tone: 'orange' },
               { range: '+5%以上', title: '過熱・縮小反落リスク', desc: '海外BTCが横ばいでも、プレミアム正常化だけでKRW評価額が急落する危険帯です。', tone: 'red' },
             ],
@@ -380,7 +380,7 @@ export const guide01KimchiPremium = {
           paragraphs: [
             'キムチプレミアム分析で最も見落とされやすいのがUSD/KRW為替レートの影響です。国内BTC価格は「グローバルUSD価格 × USD/KRW × (1 + プレミアム)」の積で決まるため、為替が7%上昇すれば海外BTCが動かなくてもウォン建て価格は上昇します。',
             '高プレミアム（+7%超）とウォン安が重なった局面で一括購入すると、海外BTCが5%調整しただけでも同時にプレミアムが+1%へ剥落し、ウォン建て口座では10%を超える「二重ドローダウン」が発生します。',
-            '積立投資家であれば、買付予定日にプレミアムが+5%以上へ急拡大している場合は買付日を分散するか投入額を一時的に抑えるルールを設けることで、平均取得単価の悪化を防げます。',
+            'ドルコスト平均法 (DCA) の実践者であれば、買付予定日にプレミアムが+5%以上へ急拡大している場合は買付日を分散するか投入額を一時的に抑えるルールを設けることで、平均取得単価の悪化を防げます。',
           ],
           callout: {
             tone: 'warn',
@@ -400,7 +400,7 @@ export const guide01KimchiPremium = {
         },
         {
           q: '逆プレミアム（マイナス）は常に買い場ですか？',
-          a: '海外換算より割安にサトシを購入できる有利な条件ですが、急落初動や規制ニュース直後はマイナス幅が数日間さらに拡大することもあります。一括ではなく分割買いの増額シグナルとして使うのが堅実です。',
+          a: '海外換算より割安にサトシ (Sats) を購入できる有利な条件ですが、急落初動や規制ニュース直後はマイナス幅が数日間さらに拡大することもあります。一括ではなく分割買いの増額シグナルとして使うのが堅実です。',
         },
         {
           q: '海外取引所で安く買ってUpbitで売れば簡単に稼げますか？',
@@ -415,7 +415,7 @@ export const guide01KimchiPremium = {
       relatedCards: [
         { tag: 'ライブツール', title: 'キムチプレミアム計算機', desc: 'Upbit・Binanceリアルタイム乖離率と為替・手数料シミュレーション', href: '/kimchi-premium/' },
         { tag: '指標・心理', title: '恐怖・強欲指数と逆張り戦略', desc: '6大構成ウェイトと5段階心理ゾーン別の分割対応基準', href: '/guides/fear-greed-index-guide/' },
-        { tag: '単位・戦略', title: 'DCA積立 vs 一括投資バックテスト', desc: '調和平均の原理と変動相場での平均取得単価低減戦略', href: '/guides/dca-backtest-strategy/' },
+        { tag: '単位・戦略', title: 'ドルコスト平均法 (DCA) vs 一括投資', desc: '調和平均の原理と変動相場での平均取得単価低減戦略', href: '/guides/dca-backtest-strategy/' },
         { tag: 'バリュエーション', title: 'ビットコイン時価総額 vs 金・ビッグテック', desc: '流通量ベースの目標価格算出と資金流入乗数効果の分析', href: '/guides/bitcoin-marketcap-valuation/' },
       ],
     },
@@ -462,13 +462,13 @@ export const guide01KimchiPremium = {
           heading: '2. 五阶段区间判读与 90 日移动带宽用法',
           paragraphs: [
             '单纯看溢价绝对值容易误判，将其放入近 90 日均值与标准差带宽中定位，准确度会显著提升。在持续牛市中，+2%~+3% 的溢价可能维持数周；而在震荡熊市里，+2.5% 就可能触发短期回落。',
-            '实战中可将泡菜溢价划分为负溢价、正常流动性、警惕扩大、过热预警与极端过热五个阶段，以此动态调节定投节奏与单笔追高纪律。',
+            '实战中可将泡菜溢价划分为负溢价、正常流动性、警惕扩大、过热预警与极端过热五个阶段，以此动态调节定投 (DCA) 节奏与单笔追高纪律。',
           ],
           table: {
             headers: ['区间阶段', '溢价范围', '市场供需特征', '实战应对原则'],
             rows: [
-              ['第1阶段 · 负溢价', '低于 0%', '本土情绪低迷、恐慌抛售集中或未及时跟涨海外', '长期定投（DCA）友好区间，同等韩元可换取更多聪'],
-              ['第2阶段 · 正常流动性', '0% ~ +2.0%', '国内外盘口均衡，处于常规跨境摩擦范围内', '维持正常定投节奏，无需额外规避溢价'],
+              ['第1阶段 · 负溢价', '低于 0%', '本土情绪低迷、恐慌抛售集中或未及时跟涨海外', '长期定投 (DCA) 友好区间，同等韩元可换取更多聪 (Sats)'],
+              ['第2阶段 · 正常流动性', '0% ~ +2.0%', '国内外盘口均衡，处于常规跨境摩擦范围内', '维持正常定投 (DCA) 节奏，无需额外规避溢价'],
               ['第3阶段 · 警惕扩大', '+2.0% ~ +5.0%', '韩国散户资金加速入场，短线追涨增多', '克制大额单笔追高，关注相对 90 日均值的偏离度'],
               ['第4阶段 · 过热预警', '+5.0% ~ +10.0%', 'FOMO 蔓延、山寨币共振上涨与场外资金涌入', '暂停韩元单笔追买，考虑分批止盈或保留现金仓位'],
               ['第5阶段 · 极端过热', '+10.0% 以上', '历史周期顶部区域（2018、2021年等），均值回归风险极高', '仅溢价回落即可造成约 10% 回撤，严格回避新仓追入'],
@@ -482,7 +482,7 @@ export const guide01KimchiPremium = {
             valueLabel: '正常~警惕边界示例 (+1.8%)',
             zones: [
               { range: '< 0%', title: '负溢价（折价区）', desc: '韩国现货低于全球折算价，常与短期恐慌低点重合，利于分批吸筹。', tone: 'green' },
-              { range: '0% ~ +2%', title: '正常流动性带宽', desc: '国内外供需均衡，适合按既定计划执行定期定额买入。', tone: 'blue' },
+              { range: '0% ~ +2%', title: '正常流动性带宽', desc: '国内外供需均衡，适合按既定计划执行定投 (DCA) 买入。', tone: 'blue' },
               { range: '+2% ~ +5%', title: '需求升温警惕区', desc: '本土买盘开始领先全球，建议拉长分批间隔并核对汇率变化。', tone: 'orange' },
               { range: '+5% 以上', title: '过热与回归风险区', desc: '即使全球 BTC 横盘，仅靠溢价收窄就可能引发韩元账户显著回撤。', tone: 'red' },
             ],
@@ -536,7 +536,7 @@ export const guide01KimchiPremium = {
         },
         {
           q: '出现负溢价是否一定是抄底机会？',
-          a: '负溢价意味着韩国现货低于海外折算价，同等韩元可换得更多聪，对定投有利。但在急跌初期或本土政策冲击时，负溢价可能持续数日加深，因此分批加仓比单笔重仓更稳妥。',
+          a: '负溢价意味着韩国现货低于海外折算价，同等韩元可换得更多聪 (Sats)，对定投有利。但在急跌初期或本土政策冲击时，负溢价可能持续数日加深，因此分批加仓比单笔重仓更稳妥。',
         },
         {
           q: '普通个人能否通过海外低买、Upbit 高卖轻松套利？',
@@ -551,7 +551,7 @@ export const guide01KimchiPremium = {
       relatedCards: [
         { tag: '实时工具', title: '泡菜溢价计算器', desc: 'Upbit 与 Binance 实时价差及汇率、手续费折算模拟', href: '/kimchi-premium/' },
         { tag: '指标与情绪', title: '恐惧与贪婪指数逆向策略', desc: '六大构成权重与五阶段情绪区间的分批应对规则', href: '/guides/fear-greed-index-guide/' },
-        { tag: '单位与策略', title: '比特币定投 DCA vs 单笔回测', desc: '调和平均成本原理与高波动行情下的定投纪律', href: '/guides/dca-backtest-strategy/' },
+        { tag: '单位与策略', title: '比特币定投 (DCA) vs 单笔回测', desc: '调和平均成本原理与高波动行情下的定投纪律', href: '/guides/dca-backtest-strategy/' },
         { tag: '估值分析', title: '比特币市值 vs 黄金与科技巨头', desc: '流通量目标单价公式与资金流入乘数效应解析', href: '/guides/bitcoin-marketcap-valuation/' },
       ],
     },

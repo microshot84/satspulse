@@ -145,33 +145,33 @@ export const guide09SpotBitcoinEtf = {
     en: {
       title: 'US Spot Bitcoin ETF Flows (IBIT, FBTC) & Institutional Demand Guide',
       shortTitle: 'US Spot Bitcoin ETF Flows Guide',
-      description: 'Learn how US Spot Bitcoin ETF net inflows absorb multiples of the 450 BTC daily mining supply, how AP cash creation and custody work, compare IBIT/FBTC/BITB/ARKB/GBTC, and avoid data-lag and basis-trade illusions.',
+      description: 'See how US Spot Bitcoin ETF net inflows absorb 450 BTC/day mining supply, how AP cash creation works, compare IBIT/FBTC/GBTC, and spot CME basis trades.',
       categoryLabel: 'Valuation',
       eyebrow: 'SatsPulse Deep-Dive #09',
       heroAlt: 'SatsPulse illustration of US Spot Bitcoin ETF institutional inflows (IBIT, FBTC) vs. daily 450 BTC mining supply',
       heroCaption: 'US Spot Bitcoin ETFs connect trillions in traditional brokerage and retirement accounts directly to regulated cold-storage BTC.',
       summaryBullets: [
-        'With daily mining capped at 450 BTC post-4th halving, strong Spot ETF inflow days (3,000–10,000+ BTC) absorb multiples of new supply.',
+        'With daily mining capped at 450 BTC post-4th halving, strong Spot Bitcoin ETF inflow days (3,000–10,000+ BTC) absorb multiples of new supply.',
         'ETF buying translates into spot BTC custody via Authorized Participants (APs), cash creation baskets, and regulated cold-wallet settlement (T+1).',
         'Low-fee leaders like BlackRock IBIT (0.25%) and Fidelity FBTC (0.25%) dominate inflows, while legacy GBTC (1.50%) saw structural fee-driven outflows.',
-        'Not all ETF inflows are pure directional longs—hedge-fund basis trades (long Spot ETF + short CME futures) must be separated from long-term allocation.',
+        'Not all ETF inflows are pure directional longs—hedge-fund basis trades (long Spot Bitcoin ETF + short CME futures) must be separated from long-term allocation.',
       ],
       formula: {
-        label: 'Spot ETF Supply Absorption Multiple',
+        label: 'Spot Bitcoin ETF Supply Absorption Multiple',
         expr: 'Absorption Multiple = Daily US Spot ETF Net Inflow (BTC) ÷ Daily New Mining Supply (450 BTC)',
         note: 'Example: $270M net inflow (~2,700 BTC at $100k) ÷ 450 BTC = 6.0x daily new mining issuance',
       },
       sections: [
         {
           id: 'etf-supply-absorption',
-          heading: '1. Daily Mining Supply (450 BTC) vs. Spot ETF Absorption',
+          heading: '1. Daily Mining Supply (450 BTC) vs. Spot Bitcoin ETF Absorption',
           paragraphs: [
             'Since US Spot Bitcoin ETFs launched in January 2024, pension funds, RIAs, corporate treasuries, and retirement accounts gained one-click regulated access to spot Bitcoin. Paired with the April 2024 halving capping new issuance at 450 BTC/day, even a modest $200M–$300M inflow day absorbs 4x to 7x newly mined supply.',
             'Because miners cannot increase output, sustained ETF demand must bid prices higher until existing long-term holders willingly release supply.',
           ],
           diagram: {
             type: 'semantic-bars',
-            title: 'US Spot ETF Daily Net Inflows vs. Fixed Daily Mining Supply (450 BTC)',
+            title: 'US Spot Bitcoin ETF Daily Net Inflows vs. Fixed Daily Mining Supply (450 BTC)',
             subtitle: 'Illustrative absorption multiples at $100,000 per BTC',
             items: [
               { label: 'Peak Bull Inflow Day ($900M–$1.1B)', value: '~9,000 – 11,000 BTC', badge: '20x+ Mining', pct: 100, colorClass: 'sem-btc' },
@@ -206,13 +206,13 @@ export const guide09SpotBitcoinEtf = {
           id: 'top-five-us-spot-etfs',
           heading: '3. Top 5 US Spot Bitcoin ETFs Compared (IBIT, FBTC, BITB, ARKB, GBTC)',
           paragraphs: [
-            'Asset concentration favors low-fee, deep-liquidity leaders. BlackRock’s IBIT became the institutional liquidity standard, while Fidelity’s FBTC stands out for in-house self-custody.',
+            'Asset concentration favors low-fee, deep-liquidity leaders. BlackRock’s IBIT became the institutional liquidity standard, while Fidelity’s FBTC stands out for in-house Self-Custody.',
           ],
           table: {
             headers: ['Ticker (Issuer)', 'Expense Ratio', 'Primary Custodian', 'Profile & Flow Dynamics'],
             rows: [
               ['IBIT (BlackRock)', '0.25%', 'Coinbase Custody', 'Largest AUM, deepest share/options liquidity, institutional benchmark'],
-              ['FBTC (Fidelity)', '0.25%', 'Fidelity Digital Assets', 'In-house self-custody model; strong advisor and retail sticky flows'],
+              ['FBTC (Fidelity)', '0.25%', 'Fidelity Digital Assets', 'In-house Self-Custody model; strong advisor and retail sticky flows'],
               ['BITB (Bitwise)', '0.20%', 'Coinbase Custody', 'Low fee + publicly verifiable on-chain wallet addresses'],
               ['ARKB (ARK / 21Shares)', '0.21%', 'Coinbase Custody', 'Competitive fee; popular with innovation-focused allocators'],
               ['GBTC (Grayscale)', '1.50%', 'Coinbase Custody', 'Converted legacy trust; high fee drove structural rotation outflows'],
@@ -228,7 +228,7 @@ export const guide09SpotBitcoinEtf = {
           id: 'lag-and-basis-trade-caution',
           heading: '4. Reporting Lag and the CME Basis-Trade Illusion',
           paragraphs: [
-            'Daily ETF flow tables publish hours after the US market close, meaning headlines reflect price action that largely occurred during the prior US session. Moreover, when CME futures trade at a steep annualized premium, hedge funds execute delta-neutral basis trades (long Spot ETF + short CME futures), inflating headline ETF inflows without adding net directional demand.',
+            'Daily ETF flow tables publish hours after the US market close, meaning headlines reflect price action that largely occurred during the prior US session. Moreover, when CME futures trade at a steep annualized premium, hedge funds execute delta-neutral basis trades (long Spot Bitcoin ETF + short CME futures), inflating headline ETF inflows without adding net directional demand.',
             'Track rolling 5-day and 20-day net flows alongside CME open interest rather than chasing single-day headlines.',
           ],
           callout: {
@@ -244,15 +244,15 @@ export const guide09SpotBitcoinEtf = {
           a: 'Yes. Regulated issuers hold physical BTC 1:1 in segregated cold-storage accounts audited daily against Net Asset Value (NAV).',
         },
         {
-          q: 'Can Bitcoin fall on a day with +$300M in Spot ETF inflows?',
+          q: 'Can Bitcoin fall on a day with +$300M in Spot Bitcoin ETF inflows?',
           a: 'Yes. ETFs are one component of global flow; if long-term holder profit-taking, miner sales, or derivatives liquidations exceed $300M, spot price can still decline.',
         },
         {
           q: 'Why do basis trades matter when reading ETF flow data?',
-          a: 'When hedge funds buy Spot ETFs while simultaneously shorting CME futures to capture yield, the trade is market-neutral. Unwinding that trade during dips can trigger abrupt ETF outflows.',
+          a: 'When hedge funds buy Spot Bitcoin ETFs while simultaneously shorting CME futures to capture yield, the trade is market-neutral. Unwinding that trade during dips can trigger abrupt ETF outflows.',
         },
         {
-          q: 'How do Spot ETFs affect Bitcoin’s long-term valuation?',
+          q: 'How do Spot Bitcoin ETFs affect Bitcoin’s long-term valuation?',
           a: 'Much like gold ETFs unlocked institutional portfolio allocations after 2004, Spot Bitcoin ETFs create a persistent, regulated channel for 1%–3% multi-asset portfolio allocations.',
         },
       ],
@@ -269,34 +269,34 @@ export const guide09SpotBitcoinEtf = {
       ],
     },
     ja: {
-      title: '米国ビットコイン現物ETF資金フロー(IBIT・FBTC)と機関需給の読み方',
-      shortTitle: '米国ビットコイン現物ETF資金フロー',
-      description: '日次新規採掘量450 BTCに対する現物ETF吸収倍率の計算式、指定参加者(AP)・現金設定・カストディ保管の4段階、IBIT・FBTC等5大ETF比較、データ時差とベーシストレードの注意点まで解説します。',
+      title: '米国現物ビットコインETF資金フロー (IBIT・FBTC) と機関需給の読み方',
+      shortTitle: '米国現物ビットコインETF資金フロー',
+      description: '日次新規採掘量450 BTCに対する現物ビットコインETF吸収倍率の計算式、指定参加者(AP)・現金設定・カストディ保管の4段階、IBIT・FBTC等5大ETF比較、データ時差とベーシストレードの注意点まで解説します。',
       categoryLabel: 'バリュエーション',
       eyebrow: 'SatsPulse 深掘りガイド #09',
-      heroAlt: '米国ビットコイン現物ETF（IBIT・FBTC）の機関資金流入と日次450 BTC採掘量の吸収倍率を描いたSatsPulse代表イラスト',
-      heroCaption: '米国現物ETFは伝統金融口座の巨大な資金を規制下の実物BTCカストディへ直結させる構造的需要パイプラインです。',
+      heroAlt: '米国現物ビットコインETF（IBIT・FBTC）の機関資金流入と日次450 BTC採掘量の吸収倍率を描いたSatsPulse代表イラスト',
+      heroCaption: '米国現物ビットコインETFは伝統金融口座の巨大な資金を規制下の実物BTCカストディへ直結させる構造的需要パイプラインです。',
       summaryBullets: [
-        '第4次半減期後の日次新規供給が450 BTCに固定される中、現物ETFは好調日に3,000〜10,000+ BTCを吸収します。',
+        '第4次半減期後の日次新規供給が450 BTCに固定される中、現物ビットコインETFは好調日に3,000〜10,000+ BTCを吸収します。',
         '投資家のETF買付は、指定参加者（AP）の現金設定とカストディアン（Coinbase Custody・Fidelity等）のコールドウォレット保管へ連動します。',
         '低コストなIBIT（0.25%）とFBTC（0.25%）に資金が集中する一方、高コストなGBTC（1.50%）の乗り換え流出が初期フローを相殺する場面もあります。',
-        'ヘッジファンドのベーシストレード（現物ETFロング＋CME先物ショート）が混ざるため、単日数値より5日・20日累計推移とCME建玉を併用すべきです。',
+        'ヘッジファンドのベーシストレード（現物ビットコインETFロング＋CME先物ショート）が混ざるため、単日数値より5日・20日累計推移とCME建玉を併用すべきです。',
       ],
       formula: {
-        label: '現物ETF需給吸収倍率の公式',
+        label: '現物ビットコインETF需給吸収倍率の公式',
         expr: '需給吸収倍率 = 日次米国現物ETF純流入(BTC) ÷ 日次新規採掘量(450 BTC)',
         note: '例: 日次純流入 $2.7億（約2,700 BTC、$100k換算）÷ 450 BTC = 6.0倍（新規採掘の6倍を吸収）',
       },
       sections: [
         {
           id: 'etf-supply-absorption',
-          heading: '1. 日次採掘量450 BTC vs 現物ETF純流入の吸収倍率',
+          heading: '1. 日次採掘量450 BTC vs 現物ビットコインETF純流入の吸収倍率',
           paragraphs: [
-            '2024年1月の米国現物ETF承認により、年金基金・RIA・個人退職口座から株式感覚で実物BTCへ投資できる経路が確立しました。日次新規供給が450 BTCに制限される中、2〜3億ドルの純流入だけで日次採掘量の4〜7倍を吸収します。',
+            '2024年1月の米国現物ビットコインETF承認により、年金基金・RIA・個人退職口座から株式感覚で実物BTCへ投資できる経路が確立しました。日次新規供給が450 BTCに制限される中、2〜3億ドルの純流入だけで日次採掘量の4〜7倍を吸収します。',
           ],
           diagram: {
             type: 'semantic-bars',
-            title: '日次新規採掘量(450 BTC) vs 米国現物ETF純流入規模比較',
+            title: '日次新規採掘量(450 BTC) vs 米国現物ビットコインETF純流入規模比較',
             subtitle: '1 BTC = $100,000換算時の機関需給吸収インパクト',
             items: [
               { label: '強気相場ピーク純流入 ($9億〜$11億)', value: '~9,000 ~ 11,000 BTC', badge: '採掘の20倍+', pct: 100, colorClass: 'sem-btc' },
@@ -309,13 +309,13 @@ export const guide09SpotBitcoinEtf = {
         },
         {
           id: 'etf-creation-redemption-mechanism',
-          heading: '2. 現物ETFの設定・償還（AP・現金設定・カストディ）4段階',
+          heading: '2. 現物ビットコインETFの設定・償還（AP・現金設定・カストディ）4段階',
           paragraphs: [
             '米国の現金設定モデルでは、場中のETF買い注文に対して指定参加者（AP）が発行体へ現金を拠出し、流動性パートナーがOTC・現物市場で実物BTCを調達、T+1で分別コールドウォレットへ保管します。',
           ],
           diagram: {
             type: 'step-cards',
-            title: '現物ETF買付からコールドウォレット保管までの4段階',
+            title: '現物ビットコインETF買付からコールドウォレット保管までの4段階',
             subtitle: '証券口座の注文が実物BTC需要へ変わる決済フロー',
             cols: 4,
             steps: [
@@ -329,7 +329,7 @@ export const guide09SpotBitcoinEtf = {
         },
         {
           id: 'top-five-us-spot-etfs',
-          heading: '3. 米国5大ビットコイン現物ETF比較表',
+          heading: '3. 米国5大現物ビットコインETF比較表',
           paragraphs: [
             '運用資産と出来高は低コストの上位銘柄に集中しています。ブラックロックIBITが機関流動性の標準となり、フィデリティFBTCは自社カストディで差別化しています。',
           ],
@@ -353,7 +353,7 @@ export const guide09SpotBitcoinEtf = {
           id: 'lag-and-basis-trade-caution',
           heading: '4. 公表時差とCMEベーシストレードの注意点',
           paragraphs: [
-            'ETFフロー集計は米国市場終了後に公表される遅行データです。またCME先物プレミアムが高い局面では、ヘッジファンドが「現物ETF買い＋CME先物売り」の裁定取引を行うため、純流入がそのまま純粋な強気買いとは限りません。5日・20日移動合計とCME建玉を併せて確認してください。',
+            'ETFフロー集計は米国市場終了後に公表される遅行データです。またCME先物プレミアムが高い局面では、ヘッジファンドが「現物ビットコインETF買い＋CME先物売り」の裁定取引を行うため、純流入がそのまま純粋な強気買いとは限りません。5日・20日移動合計とCME建玉を併せて確認してください。',
           ],
           callout: {
             tone: 'warn',
@@ -364,7 +364,7 @@ export const guide09SpotBitcoinEtf = {
       ],
       faqs: [
         {
-          q: '現物ETFは本当に実物ビットコインを1:1で保有していますか？',
+          q: '現物ビットコインETFは本当に実物ビットコインを1:1で保有していますか？',
           a: 'はい。先物ではなく実物BTCを規制カストディアンの分別コールドウォレットに1:1で保管し、日々NAV監査が行われます。',
         },
         {
@@ -373,7 +373,7 @@ export const guide09SpotBitcoinEtf = {
         },
         {
           q: 'ベーシストレードは市場にどんな影響を与えますか？',
-          a: '現物ETF買いとCME先物売りを同時に行うため方向性中立ですが、先物プレミアム縮小時に一斉解消されると一時的なETF純流出を招きます。',
+          a: '現物ビットコインETF買いとCME先物売りを同時に行うため方向性中立ですが、先物プレミアム縮小時に一斉解消されると一時的なETF純流出を招きます。',
         },
         {
           q: '長期バリュエーション面での意義は？',
@@ -393,34 +393,34 @@ export const guide09SpotBitcoinEtf = {
       ],
     },
     zh: {
-      title: '美国比特币现货 ETF 资金流向(IBIT·FBTC)与机构供需解读',
-      shortTitle: '美国比特币现货 ETF 资金流向',
-      description: '从日均 450 BTC 新增产出与现货 ETF 吸收倍数公式出发，拆解授权参与者(AP)现金申购与托管机制、IBIT/FBTC/BITB/ARKB/GBTC 五大 ETF 对比、数据滞后及基差套利误判警示。',
+      title: '美国比特币现货ETF 资金流向 (IBIT·FBTC) 与机构供需解读',
+      shortTitle: '美国比特币现货ETF 资金流向',
+      description: '从日均 450 BTC 新增产出与比特币现货ETF 吸收倍数公式出发，拆解授权参与者(AP)现金申购与托管机制、IBIT/FBTC/BITB/ARKB/GBTC 五大 ETF 对比、数据滞后及基差套利误判警示。',
       categoryLabel: '估值分析',
       eyebrow: 'SatsPulse 深度指南 #09',
-      heroAlt: '展示美国比特币现货 ETF（IBIT、FBTC）机构资金流入与日均 450 BTC 挖矿产出吸收倍数的 SatsPulse 插画',
-      heroCaption: '美国比特币现货 ETF 打通了传统券商与退休账户资金直达合规冷钱包托管现货的结构性管道。',
+      heroAlt: '展示美国比特币现货ETF（IBIT、FBTC）机构资金流入与日均 450 BTC 挖矿产出吸收倍数的 SatsPulse 插画',
+      heroCaption: '美国比特币现货ETF 打通了传统券商与退休账户资金直达合规冷钱包托管现货的结构性管道。',
       summaryBullets: [
-        '第 4 次减半后日均新增产出锁定为 450 BTC，而美国现货 ETF 在强流入日单日可吸收 3,000–10,000+ BTC，形成数倍供需缺口。',
+        '第 4 次减半后日均新增产出锁定为 450 BTC，而美国比特币现货ETF 在强流入日单日可吸收 3,000–10,000+ BTC，形成数倍供需缺口。',
         '投资者的 ETF 买单经由授权参与者（AP）现金申购与托管机构（Coinbase Custody、Fidelity 等）T+1 冷钱包入库转化为真实现货买盘。',
         '低费率龙头 IBIT（0.25%）与 FBTC（0.25%）虹吸主力资金，而高费率 GBTC（1.50%）的结构性换仓流出常在阶段内抵消净流入。',
-        '切忌把 ETF 净流入等同于 100% 长期看多买盘，需结合 CME 期货持仓排查对冲基金“现货 ETF 多头 + CME 期货空头”基差套利占比。',
+        '切忌把 ETF 净流入等同于 100% 长期看多买盘，需结合 CME 期货持仓排查对冲基金“比特币现货ETF 多头 + CME 期货空头”基差套利占比。',
       ],
       formula: {
-        label: '现货 ETF 供需吸收倍数公式',
-        expr: '供需吸收倍数 = 单日美国现货 ETF 净流入(BTC) ÷ 日均新增挖矿产出(450 BTC)',
+        label: '比特币现货ETF 供需吸收倍数公式',
+        expr: '供需吸收倍数 = 单日美国比特币现货ETF净流入(BTC) ÷ 日均新增挖矿产出(450 BTC)',
         note: '示例：单日净流入 $2.7 亿（按 $100k 计约 2,700 BTC）÷ 450 BTC = 6.0 倍（吸收日产量的 6 倍）',
       },
       sections: [
         {
           id: 'etf-supply-absorption',
-          heading: '1. 日产 450 BTC vs 现货 ETF 净流入吸收倍数',
+          heading: '1. 日产 450 BTC vs 比特币现货ETF 净流入吸收倍数',
           paragraphs: [
-            '2024 年 1 月美国现货 ETF 获批后，养老金、理财顾问（RIA）与传统股票账户得以一键配置比特币现货。叠加 2024 年 4 月减半将日产锁死在 450 BTC，单日仅需 2–3 亿美元净流入即可吸收新增挖矿供应的 4 至 7 倍，迫使市场通过价格上涨从长期持有者手中换取筹码。',
+            '2024 年 1 月美国比特币现货ETF 获批后，养老金、理财顾问（RIA）与传统股票账户得以一键配置比特币现货。叠加 2024 年 4 月减半将日产锁死在 450 BTC，单日仅需 2–3 亿美元净流入即可吸收新增挖矿供应的 4 至 7 倍，迫使市场通过价格上涨从长期持有者手中换取筹码。',
           ],
           diagram: {
             type: 'semantic-bars',
-            title: '日均新增产出(450 BTC) vs 美国现货 ETF 净流入规模对比',
+            title: '日均新增产出(450 BTC) vs 美国比特币现货ETF 净流入规模对比',
             subtitle: '按 1 BTC = $100,000 估算的机构吸筹倍数对比',
             items: [
               { label: '牛市峰值单日净流入 ($9亿–$11亿)', value: '~9,000 – 11,000 BTC', badge: '日产 20 倍+', pct: 100, colorClass: 'sem-btc' },
@@ -433,13 +433,13 @@ export const guide09SpotBitcoinEtf = {
         },
         {
           id: 'etf-creation-redemption-mechanism',
-          heading: '2. 现货 ETF 申购赎回（AP · 现金申购 · 托管入库）四步机制',
+          heading: '2. 比特币现货ETF 申购赎回（AP · 现金申购 · 托管入库）四步机制',
           paragraphs: [
             '在美国现金申购机制下，盘中 ETF 买盘促使授权参与者（AP）向发行商缴付现金并申购新份额，流动性合作方通过 OTC 与现货市场采购真实 BTC，并于 T+1 存入独立合规冷钱包。',
           ],
           diagram: {
             type: 'step-cards',
-            title: '现货 ETF 资金流入转化为冷钱包 BTC 的四个步骤',
+            title: '比特币现货ETF 资金流入转化为冷钱包 BTC 的四个步骤',
             subtitle: '从证券账户下单到 T+1 合规托管结算的完整链路',
             cols: 4,
             steps: [
@@ -453,7 +453,7 @@ export const guide09SpotBitcoinEtf = {
         },
         {
           id: 'top-five-us-spot-etfs',
-          heading: '3. 美国五大比特币现货 ETF（IBIT·FBTC·BITB·ARKB·GBTC）对比',
+          heading: '3. 美国五大比特币现货ETF（IBIT·FBTC·BITB·ARKB·GBTC）对比',
           paragraphs: [
             '资金高度向低费率、高流动性龙头集中。贝莱德 IBIT 成为机构流动性标杆，富达 FBTC 则凭借自托管安全架构稳居第二梯队领头羊。',
           ],
@@ -477,7 +477,7 @@ export const guide09SpotBitcoinEtf = {
           id: 'lag-and-basis-trade-caution',
           heading: '4. 数据滞后与 CME 基差套利错觉警示',
           paragraphs: [
-            'ETF 净流入数据在美股收盘数小时后公布，属滞后指标。此外当 CME 期货升水较高时，对冲基金通过“买现货 ETF + 空 CME 期货”套取基差收益，该部分流入并非方向性看涨买盘。建议以 5 日及 20 日滚动累计流向结合 CME 持仓变化综合研判。',
+            'ETF 净流入数据在美股收盘数小时后公布，属滞后指标。此外当 CME 期货升水较高时，对冲基金通过“买比特币现货ETF + 空 CME 期货”套取基差收益，该部分流入并非方向性看涨买盘。建议以 5 日及 20 日滚动累计流向结合 CME 持仓变化综合研判。',
           ],
           callout: {
             tone: 'warn',
@@ -488,7 +488,7 @@ export const guide09SpotBitcoinEtf = {
       ],
       faqs: [
         {
-          q: '美国比特币现货 ETF 真的 1:1 持有链上真实比特币吗？',
+          q: '美国比特币现货ETF 真的 1:1 持有链上真实比特币吗？',
           a: '是的。发行商必须通过合规托管机构在隔离冷钱包中 1:1 持有真实 BTC，并每日进行净值审计披露。',
         },
         {
@@ -497,11 +497,11 @@ export const guide09SpotBitcoinEtf = {
         },
         {
           q: '基差套利（Basis Trade）如何影响 ETF 流向解读？',
-          a: '对冲基金同时做多现货 ETF 与做空 CME 期货属市场中性策略；当期货升水收窄平仓时，会触发阶段性 ETF 净流出。',
+          a: '对冲基金同时做多比特币现货ETF 与做空 CME 期货属市场中性策略；当期货升水收窄平仓时，会触发阶段性 ETF 净流出。',
         },
         {
-          q: '现货 ETF 对比特币长期估值有何意义？',
-          a: '类似 2004 年黄金 ETF 开启传统资产配置浪潮，现货 ETF 为全球多资产组合配置 1%–3% 比特币提供了长期合规通道。',
+          q: '比特币现货ETF 对比特币长期估值有何意义？',
+          a: '类似 2004 年黄金 ETF 开启传统资产配置浪潮，比特币现货ETF 为全球多资产组合配置 1%–3% 比特币提供了长期合规通道。',
         },
       ],
       cta: {

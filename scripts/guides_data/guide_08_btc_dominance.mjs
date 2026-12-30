@@ -145,8 +145,8 @@ export const guide08BtcDominance = {
     },
     en: {
       title: 'Bitcoin Dominance (BTC.D) & Altcoin Capital Rotation Explained',
-      shortTitle: 'BTC Dominance & Altcoin Rotation',
-      description: 'Master the BTC.D formula, 4 dominance zones, the 4-phase capital rotation cycle, the BTC price × BTC.D 4-quadrant matrix, stablecoin denominator traps, and disciplined portfolio rebalancing.',
+      shortTitle: 'Bitcoin Dominance & Altcoin Rotation',
+      description: 'Master the Bitcoin Dominance (BTC.D) formula, 4 zones, 4-phase rotation cycle, BTC price × BTC.D matrix, stablecoin denominator traps, and rebalancing.',
       categoryLabel: 'Indicators & Sentiment',
       eyebrow: 'SatsPulse Deep-Dive #08',
       heroAlt: 'SatsPulse illustration of Bitcoin Dominance gauge and capital rotation flow from BTC into large and small altcoins',
@@ -179,8 +179,8 @@ export const guide08BtcDominance = {
             zones: [
               { range: '≤ 40%', title: 'Extreme Alt Froth', desc: 'Speculative capital floods small caps and memes—historically near cycle tops.', tone: 'red' },
               { range: '40% – 50%', title: 'Altcoin Expansion', desc: 'Broad liquidity rotation into major Layer-1s and thematic sectors.', tone: 'orange' },
-              { range: '50% – 60%', title: 'BTC-Led Balance', desc: 'Healthy BTC leadership backed by spot ETF and institutional inflows.', tone: 'blue' },
-              { range: '60%+', title: 'BTC Dominance / Risk-Off', desc: 'Early bull accumulation or bear-market flight to quality in Bitcoin.', tone: 'green' },
+              { range: '50% – 60%', title: 'BTC-Led Balance', desc: 'Healthy BTC leadership backed by Spot Bitcoin ETF and institutional inflows.', tone: 'blue' },
+              { range: '60%+', title: 'Bitcoin Dominance / Risk-Off', desc: 'Early bull accumulation or bear-market flight to quality in Bitcoin.', tone: 'green' },
             ],
             caption: 'Structural ETF inflows that stay locked in brokerage accounts may keep BTC.D higher than in pre-ETF cycles.',
           },
@@ -189,7 +189,7 @@ export const guide08BtcDominance = {
           id: 'capital-rotation-four-phases',
           heading: '2. The Four-Phase Crypto Capital Rotation Cycle',
           paragraphs: [
-            'Liquidity typically enters through the deepest, most trusted asset—Bitcoin—before cascading into higher-beta assets. However, in the US Spot ETF era, institutional brokerage capital cannot seamlessly rotate into on-chain altcoins, often extending Phase 1 longer than historical norms.',
+            'Liquidity typically enters through the deepest, most trusted asset—Bitcoin—before cascading into higher-beta assets. However, in the US Spot Bitcoin ETF era, institutional brokerage capital cannot seamlessly rotate into on-chain altcoins, often extending Phase 1 longer than historical norms.',
           ],
           diagram: {
             type: 'step-cards',
@@ -199,10 +199,10 @@ export const guide08BtcDominance = {
             steps: [
               { badge: 'Phase 1 · BTC Solo', title: 'Bitcoin Leads Rally', value: 'BTC ↑ · BTC.D ↑', desc: 'Fresh fiat and ETF inflows concentrate in BTC while altcoins lag in BTC pairs.' },
               { badge: 'Phase 2 · Majors', title: 'Large-Cap Rotation', value: 'BTC Flat · Majors ↑', desc: 'As BTC consolidates near highs, risk appetite spills into top-tier Layer-1 assets.' },
-              { badge: 'Phase 3 · Alt Froth', title: 'Mid/Small-Cap Surge', value: 'BTC.D ↓ · High Volatility', desc: 'Retail FOMO peaks across smaller tokens—highest risk of sharp mean reversion.' },
+              { badge: 'Phase 3 · Alt Froth', title: 'Mid/Small-Cap Surge', value: 'BTC.D ↓ · High Vol', desc: 'Retail FOMO peaks across smaller tokens—highest risk of sharp mean reversion.' },
               { badge: 'Phase 4 · Risk-Off', title: 'Flight Back to BTC', value: 'Market ↓ · BTC.D ↑', desc: 'Macro shocks or leverage flushes hit altcoins hardest as capital retreats to BTC/cash.' },
             ],
-            caption: 'Spot ETF capital stays inside traditional accounts, making selective rotation more likely than indiscriminate alt surges.',
+            caption: 'Spot Bitcoin ETF capital stays inside traditional accounts, making selective rotation more likely than indiscriminate alt surges.',
           },
         },
         {
@@ -242,7 +242,7 @@ export const guide08BtcDominance = {
       ],
       faqs: [
         {
-          q: 'Does BTC.D crossing 60% automatically guarantee an upcoming altcoin season?',
+          q: 'Does BTC.D crossing 60% automatically signal an upcoming altcoin season?',
           a: 'No. Rising dominance above 60% can reflect either early bull BTC leadership or bear-market flight to quality. Wait for BTC price stability and a clear downward turn in BTC.D before assuming altcoin rotation.',
         },
         {
@@ -254,38 +254,38 @@ export const guide08BtcDominance = {
           a: 'Extreme Fear (<25) paired with rising BTC.D often signals defensive bottoming, while Extreme Greed (>75) paired with plunging BTC.D warns of late-cycle speculative froth.',
         },
         {
-          q: 'Where can I track live BTC Dominance on SatsPulse?',
-          a: 'SatsPulse displays live Bitcoin price, BTC Dominance, Fear & Greed Index, and Kimchi Premium together on the main dashboard.',
+          q: 'Where can I track live Bitcoin Dominance (BTC.D) on SatsPulse?',
+          a: 'SatsPulse displays live Bitcoin price, Bitcoin Dominance (BTC.D), Fear & Greed Index, and Kimchi Premium together on the main dashboard.',
         },
       ],
       cta: {
-        title: 'Monitor Live BTC Dominance & Market Sentiment Together',
+        title: 'Monitor Live Bitcoin Dominance & Market Sentiment Together',
         desc: 'Track real-time Bitcoin price, BTC.D, Fear & Greed Index, and Kimchi Premium in one dashboard on SatsPulse.',
         btnLabel: 'Open Live Dashboard →',
       },
       relatedCards: [
         { tag: 'Live Dashboard', title: 'SatsPulse Live Bitcoin Dashboard', desc: 'Track live BTC price, dominance, Fear & Greed, and global market cap', href: '/' },
         { tag: 'Indicators', title: 'Fear & Greed Index Strategy', desc: 'Combine BTC.D with 6 sentiment components for contrarian sizing', href: '/guides/fear-greed-index-guide/' },
-        { tag: 'Valuation', title: 'US Spot Bitcoin ETF Flows Guide', desc: 'Why institutional ETF inflows structurally elevate BTC dominance', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: 'Valuation', title: 'US Spot Bitcoin ETF Flows Guide', desc: 'Why institutional ETF inflows structurally elevate Bitcoin Dominance', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: 'Indicators', title: 'Upbit vs. Binance Price & Liquidity', desc: 'Compare domestic altcoin retail flow with global USD price discovery', href: '/guides/upbit-vs-binance-liquidity/' },
       ],
     },
     ja: {
-      title: 'ビットコインドミナンス(BTC.D)とアルトコイン資金循環の読み方',
-      shortTitle: 'BTCドミナンスとアルト資金循環',
-      description: 'BTC.D計算式から4段階の市場レンジ、資金ローテーション4局面、BTC価格×BTC.Dの4象限マトリクス、ステーブルコイン時価総額による錯覚とリバランス原則まで体系的に解説します。',
+      title: 'ビットコイン・ドミナンス (BTC.D) とアルトコイン資金循環の読み方',
+      shortTitle: 'ビットコイン・ドミナンスと資金循環',
+      description: 'ビットコイン・ドミナンス (BTC.D) 計算式から4段階の市場レンジ、資金ローテーション4局面、BTC価格×BTC.Dの4象限マトリクス、ステーブルコイン時価総額による錯覚とリバランス原則まで体系的に解説します。',
       categoryLabel: '指標・心理',
       eyebrow: 'SatsPulse 深掘りガイド #08',
-      heroAlt: 'ビットコインドミナンスのゲージとBTCから大型・中小型アルトコインへの資金循環を描いたSatsPulse代表イラスト',
-      heroCaption: 'BTCドミナンスは暗号資産市場のリスク選好度を測る羅針盤であり、必ずBTC価格の方向と組み合わせて4象限で読み解きます。',
+      heroAlt: 'ビットコイン・ドミナンスのゲージとBTCから大型・中小型アルトコインへの資金循環を描いたSatsPulse代表イラスト',
+      heroCaption: 'ビットコイン・ドミナンス (BTC.D) は暗号資産市場のリスク選好度を測る羅針盤であり、必ずBTC価格の方向と組み合わせて4象限で読み解きます。',
       summaryBullets: [
-        'BTC.Dは暗号資産全体の時価総額に占めるビットコインの比率であり、リスクオン・リスクオフの資金移動を捉えます。',
+        'ビットコイン・ドミナンス (BTC.D) は暗号資産全体の時価総額に占めるビットコインの比率であり、リスクオン・リスクオフの資金移動を捉えます。',
         'BTC.D単独では強気・弱気を判断できず、「BTC価格方向 × BTC.D方向」の4象限マトリクスで判定することが不可欠です。',
         '典型的な資金循環は、BTC独走 → 大型アルト → 中小型アルト過熱 → リスクオフ回帰の4局面をたどります。',
         'USDT・USDCなどステーブルコイン時価総額の急増は分母を膨らませ、アルト高騰なしにBTC.Dを押し下げる錯覚を生みます。',
       ],
       formula: {
-        label: 'ビットコインドミナンス(BTC.D)計算式',
+        label: 'ビットコイン・ドミナンス (BTC.D) 計算式',
         expr: 'BTC.D (%) = (ビットコイン時価総額 ÷ 暗号資産全体の時価総額) × 100',
         note: '例: BTC時価総額 $1.90T ÷ 全体 $3.25T × 100 = 58.46%（ステーブルコイン含有有無の確認が重要）',
       },
@@ -294,28 +294,28 @@ export const guide08BtcDominance = {
           id: 'what-is-btc-dominance',
           heading: '1. BTC.Dの基本概念と4段階レンジの読み方',
           paragraphs: [
-            'ビットコインドミナンス（BTC.D）は暗号資産市場全体に占めるBTCのシェアを示します。マクロ不安や下落局面では流動性の高いBTCへ資金が退避して上昇し、強気相場の後半ではより高いベータを求める資金がアルトコインへ流れて低下する傾向があります。',
+            'ビットコイン・ドミナンス (BTC.D) は暗号資産市場全体に占めるBTCのシェアを示します。マクロ不安や下落局面では流動性の高いBTCへ資金が退避して上昇し、強気相場の後半ではより高いベータを求める資金がアルトコインへ流れて低下する傾向があります。',
           ],
           diagram: {
             type: 'gauge-zones',
-            title: 'ビットコインドミナンス(BTC.D) 4段階レンジゲージ',
+            title: 'ビットコイン・ドミナンス (BTC.D) 4段階レンジゲージ',
             subtitle: '40%以下のアルト過熱圏から60%以上のBTC集中圏までのリスク選好スペクトル',
             value: 58,
             valueLabel: 'BTC主導・機関相場の例 (58%)',
             zones: [
               { range: '40% 以下', title: 'アルト過熱・天井警戒', desc: '中小型アルトやミームまで投機資金が拡散。急落リスクが最も高い領域です。', tone: 'red' },
               { range: '40% ~ 50%', title: 'アルトコイン拡散圏', desc: '主要レイヤー1やテーマ銘柄へ活発に資金が循環する局面です。', tone: 'orange' },
-              { range: '50% ~ 60%', title: 'BTC優位・均衡圏', desc: '現物ETFなど機関資金がBTCを中心に市場を牽引する健全な領域です。', tone: 'blue' },
+              { range: '50% ~ 60%', title: 'BTC優位・均衡圏', desc: '現物ビットコインETFなど機関資金がBTCを中心に市場を牽引する健全な領域です。', tone: 'blue' },
               { range: '60% 以上', title: 'BTC独走・防御圏', desc: '強気初動または下落局面の逃避先としてBTCが圧倒的優位を示す領域です。', tone: 'green' },
             ],
-            caption: '※現物ETF時代は機関資金が証券口座内のBTCに滞留しやすく、過去より下限が切り上がる傾向があります。',
+            caption: '※現物ビットコインETF時代は機関資金が証券口座内のBTCに滞留しやすく、過去より下限が切り上がる傾向があります。',
           },
         },
         {
           id: 'capital-rotation-four-phases',
           heading: '2. 資金循環（ローテーション）の4局面',
           paragraphs: [
-            '市場資金は最も流動性が厚いBTCから入り、段階的に大型・中小型アルトへ波及します。ただし現物ETF経由の資金はオンチェーンアルトへ直接流れにくいため、第1局面（BTC独走）が過去より長期化しやすい点に留意が必要です。',
+            '市場資金は最も流動性が厚いBTCから入り、段階的に大型・中小型アルトへ波及します。ただし現物ビットコインETF経由の資金はオンチェーンアルトへ直接流れにくいため、第1局面（BTC独走）が過去より長期化しやすい点に留意が必要です。',
           ],
           diagram: {
             type: 'step-cards',
@@ -328,7 +328,7 @@ export const guide08BtcDominance = {
               { badge: '第3局面 · 中小型過熱', title: 'アルトシーズン', value: 'BTC.D急落 · 高変動', desc: '個人FOMOが最高潮に達し中小型銘柄が急騰。最もリスク管理が重要です。' },
               { badge: '第4局面 · リスクオフ', title: 'BTC・現金へ回帰', value: '相場下落 · BTC.D反発', desc: 'レバレッジ清算やマクロ悪化でアルトが急落し、資金がBTC・現金へ戻ります。' },
             ],
-            caption: '現物ETF時代の資金構造により、全面高よりも選別的な循環が強まりやすい傾向があります。',
+            caption: '現物ビットコインETF時代の資金構造により、全面高よりも選別的な循環が強まりやすい傾向があります。',
           },
         },
         {
@@ -371,7 +371,7 @@ export const guide08BtcDominance = {
           a: 'いいえ。弱気相場のリスクオフでも60%を超えます。BTC価格が安定し、BTC.Dが高値から明確に下降転換するまでは先走り禁物です。',
         },
         {
-          q: '現物ETFの影響でアルト循環のパターンは変わりましたか？',
+          q: '現物ビットコインETFの影響でアルト循環のパターンは変わりましたか？',
           a: 'はい。伝統証券口座に滞留するETF資金はオンチェーンアルトへ直接流れないため、BTC主導期が長くなり選別的な循環が強まっています。',
         },
         {
@@ -379,38 +379,38 @@ export const guide08BtcDominance = {
           a: '極度の恐怖（25以下）×BTC.D上昇は底値圏の防御パターン、極度の強欲（75以上）×BTC.D急落は過熱天井の警戒シグナルとして機能します。',
         },
         {
-          q: 'SatsPulseでBTC.Dはどこで確認できますか？',
-          a: 'SatsPulseのメインダッシュボード上部でBTC価格・ドミナンス・恐怖強欲指数・キムチプレミアムを一覧表示しています。',
+          q: 'SatsPulseでビットコイン・ドミナンスはどこで確認できますか？',
+          a: 'SatsPulseのメインダッシュボード上部でBTC価格・ビットコイン・ドミナンス・恐怖強欲指数・キムチプレミアムを一覧表示しています。',
         },
       ],
       cta: {
-        title: 'リアルタイムのBTCドミナンスと市場心理を一覧確認',
+        title: 'リアルタイムのビットコイン・ドミナンスと市場心理を確認',
         desc: 'SatsPulseメインダッシュボードでBTC価格・BTC.D・恐怖強欲指数・キムチプレミアムを同時にチェックできます。',
         btnLabel: 'ライブダッシュボードを開く →',
       },
       relatedCards: [
-        { tag: 'ライブダッシュボード', title: 'SatsPulse リアルタイムダッシュボード', desc: 'BTC価格・ドミナンス・恐怖強欲・世界時価総額を一画面で確認', href: '/' },
+        { tag: 'ライブダッシュボード', title: 'SatsPulse リアルタイムダッシュボード', desc: 'BTC価格・ビットコイン・ドミナンス・恐怖強欲・世界時価総額を一画面で確認', href: '/' },
         { tag: '指標・心理', title: '恐怖・強欲指数の解釈と逆張り戦略', desc: 'BTC.Dと併用する6大心理指標の活用法', href: '/guides/fear-greed-index-guide/' },
-        { tag: 'バリュエーション', title: '米国ビットコイン現物ETF資金フロー', desc: '機関資金がBTCドミナンス下限を押し上げる構造', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: 'バリュエーション', title: '米国現物ビットコインETF資金フロー', desc: '機関資金がビットコイン・ドミナンス下限を押し上げる構造', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: '指標・心理', title: 'Upbit vs Binance 価格・流動性構造', desc: 'ローカル需給とグローバル価格発見の違いを比較', href: '/guides/upbit-vs-binance-liquidity/' },
       ],
     },
     zh: {
-      title: '比特币市占率(BTC.D)与山寨币资金轮动(Rotation)解读指南',
-      shortTitle: 'BTC 市占率与山寨资金轮动',
-      description: '从 BTC.D 计算公式出发，系统拆解 4 阶段市占率区间、资金轮动 4 阶段、BTC 价格×BTC.D 四象限矩阵、稳定币市值分母陷阱及投资组合再平衡纪律。',
+      title: '比特币市占率 (BTC.D) 与山寨币资金轮动解读指南',
+      shortTitle: '比特币市占率与山寨资金轮动',
+      description: '从比特币市占率 (BTC.D) 计算公式出发，系统拆解 4 阶段市占率区间、资金轮动 4 阶段、BTC 价格×BTC.D 四象限矩阵、稳定币市值分母陷阱及投资组合再平衡纪律。',
       categoryLabel: '指标与情绪',
       eyebrow: 'SatsPulse 深度指南 #08',
-      heroAlt: '展示比特币市占率(BTC.D)仪表盘及资金从 BTC 向大盘与中小盘山寨币轮动路径的 SatsPulse 插画',
-      heroCaption: '比特币市占率是加密市场风险偏好的指南针，必须与比特币价格方向结合成四象限共同判读。',
+      heroAlt: '展示比特币市占率 (BTC.D) 仪表盘及资金从 BTC 向大盘与中小盘山寨币轮动路径的 SatsPulse 插画',
+      heroCaption: '比特币市占率 (BTC.D) 是加密市场风险偏好的指南针，必须与比特币价格方向结合成四象限共同判读。',
       summaryBullets: [
-        '比特币市占率（BTC.D）衡量 BTC 占整个加密市场总市值的百分比，直观反映风险偏好与避险资金流向。',
+        '比特币市占率 (BTC.D) 衡量 BTC 占整个加密市场总市值的百分比，直观反映风险偏好与避险资金流向。',
         '单看 BTC.D 涨跌无法区分牛熊，必须结合 [BTC 价格方向 × BTC.D 方向] 的四象限矩阵进行解读。',
         '经典资金轮动遵循：BTC 独涨 → 大盘山寨扩散 → 中小山寨过热 → 避险回流 BTC 与现金四个阶段。',
         'USDT、USDC 等稳定币增发会扩大总市值分母，可能在并无山寨牛市时人为拉低 BTC.D。',
       ],
       formula: {
-        label: '比特币市占率(BTC.D)核心公式',
+        label: '比特币市占率 (BTC.D) 核心公式',
         expr: 'BTC.D (%) = (比特币总市值 ÷ 加密市场总市值) × 100',
         note: '示例：$1.90T BTC ÷ $3.25T 加密总市值 × 100 = 58.46%（需确认分母是否包含稳定币）',
       },
@@ -419,28 +419,28 @@ export const guide08BtcDominance = {
           id: 'what-is-btc-dominance',
           heading: '1. BTC.D 核心逻辑与四阶段区间判读',
           paragraphs: [
-            'BTC.D 反映市场资金更偏好高流动性核心资产（BTC）还是高弹性投机标的（山寨币）。宏观承压或熊市初期，资金回流 BTC 推升 BTC.D；牛市中后期比特币企稳后，获利盘往往外溢至主流及中小山寨币，带动 BTC.D 回落。',
+            '比特币市占率 (BTC.D) 反映市场资金更偏好高流动性核心资产（BTC）还是高弹性投机标的（山寨币）。宏观承压或熊市初期，资金回流 BTC 推升 BTC.D；牛市中后期比特币企稳后，获利盘往往外溢至主流及中小山寨币，带动 BTC.D 回落。',
           ],
           diagram: {
             type: 'gauge-zones',
-            title: '比特币市占率(BTC.D) 四阶段风险偏好仪表盘',
+            title: '比特币市占率 (BTC.D) 四阶段风险偏好仪表盘',
             subtitle: '从 ≤40% 山寨过热区到 60%+ BTC 防御主导区的完整光谱',
             value: 58,
             valueLabel: 'BTC 机构主导示例 (58%)',
             zones: [
               { range: '40% 以下', title: '极端山寨过热', desc: '投机情绪扩散至中小盘与 Meme 币，历史上常临近周期见顶与大幅回撤。', tone: 'red' },
               { range: '40% – 50%', title: '山寨扩散区间', desc: '流动性向以太坊等主流公链与核心赛道活跃轮动。', tone: 'orange' },
-              { range: '50% – 60%', title: 'BTC 主导均衡区', desc: '现货 ETF 等机构资金率先夯实 BTC 底座的健康主导阶段。', tone: 'blue' },
+              { range: '50% – 60%', title: 'BTC 主导均衡区', desc: '比特币现货ETF 等机构资金率先夯实 BTC 底座的健康主导阶段。', tone: 'blue' },
               { range: '60% 以上', title: 'BTC 独秀 / 避险区', desc: '牛市极初期或熊市避险期，BTC 相对山寨币保持压倒性强势。', tone: 'green' },
             ],
-            caption: '※ 现货 ETF 时代机构资金沉淀在传统券商账户中，BTC.D 中枢可能高于历史周期。',
+            caption: '※ 比特币现货ETF 时代机构资金沉淀在传统券商账户中，BTC.D 中枢可能高于历史周期。',
           },
         },
         {
           id: 'capital-rotation-four-phases',
           heading: '2. 加密市场资金轮动四阶段机制',
           paragraphs: [
-            '增量资金通常从流动性最深的比特币进入，再逐级向下传导。但现货 ETF 资金停留在传统金融体系内无法直接切换至链上山寨币，因此第 1 阶段（BTC 独涨）往往比以往更持久。',
+            '增量资金通常从流动性最深的比特币进入，再逐级向下传导。但比特币现货ETF 资金停留在传统金融体系内无法直接切换至链上山寨币，因此第 1 阶段（BTC 独涨）往往比以往更持久。',
           ],
           diagram: {
             type: 'step-cards',
@@ -496,7 +496,7 @@ export const guide08BtcDominance = {
           a: '不一定。熊市避险或 ETF 单边吸筹同样会推高 BTC.D 超过 60%。需待 BTC 企稳且 BTC.D 明确高位拐头下行后，再确认轮动信号。',
         },
         {
-          q: '美国现货 ETF 是否改变了传统的山寨轮动节奏？',
+          q: '美国比特币现货ETF 是否改变了传统的山寨轮动节奏？',
           a: '是的。传统券商账户中的 ETF 资金难以直接流向链上小盘山寨币，导致 BTC 主导周期拉长、山寨行情更趋分化。',
         },
         {
@@ -504,19 +504,19 @@ export const guide08BtcDominance = {
           a: '极度恐惧（<25）叠加 BTC.D 走高常对应防御筑底；极度贪婪（>75）叠加 BTC.D 急跌则往往预警阶段性过热见顶。',
         },
         {
-          q: '在 SatsPulse 哪里可以查看实时 BTC 市占率？',
-          a: '在 SatsPulse 首页实时仪表盘顶部即可同屏查看 BTC 价格、市占率（BTC.D）、恐惧贪婪指数与泡菜溢价。',
+          q: '在 SatsPulse 哪里可以查看实时比特币市占率 (BTC.D)？',
+          a: '在 SatsPulse 首页实时仪表盘顶部即可同屏查看 BTC 价格、比特币市占率 (BTC.D)、恐惧贪婪指数与泡菜溢价。',
         },
       ],
       cta: {
-        title: '在 SatsPulse 仪表盘实时追踪 BTC 市占率与市场情绪',
+        title: '在 SatsPulse 仪表盘实时追踪比特币市占率与市场情绪',
         desc: '同屏监测比特币价格、BTC.D、恐惧贪婪指数与实时泡菜溢价，把握资金轮动节奏。',
         btnLabel: '打开实时仪表盘 →',
       },
       relatedCards: [
         { tag: '实时仪表盘', title: 'SatsPulse 比特币实时仪表盘', desc: '同屏查看 BTC 价格、市占率、恐惧贪婪与全球市值', href: '/' },
         { tag: '指标与情绪', title: '恐惧贪婪指数解读与逆向策略', desc: '结合 BTC.D 运用六大情绪维度进行仓位管理', href: '/guides/fear-greed-index-guide/' },
-        { tag: '估值分析', title: '美国比特币现货 ETF 资金流向', desc: '解析机构资金抬升 BTC 市占率中枢的结构动因', href: '/guides/us-spot-bitcoin-etf-flows/' },
+        { tag: '估值分析', title: '美国比特币现货ETF 资金流向', desc: '解析机构资金抬升比特币市占率中枢的结构动因', href: '/guides/us-spot-bitcoin-etf-flows/' },
         { tag: '指标与情绪', title: 'Upbit vs Binance 价格与流动性', desc: '对比韩国本土散户与全球美元定价结构差异', href: '/guides/upbit-vs-binance-liquidity/' },
       ],
     },
