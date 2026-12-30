@@ -1,6 +1,135 @@
 {
-  "updatedAt": "2026-12-30T11:25:42.412Z",
+  "updatedAt": "2026-12-30T17:28:34.411Z",
   "briefings": [
+    {
+      "id": "2026-12-31-0228",
+      "slug": "2026-12-31-0228",
+      "permalink": "/briefings/2026-12-31-0228/",
+      "publishedAt": "2026-12-30T17:28:34.411Z",
+      "date": "2026-12-31",
+      "timeKst": "02:28 KST",
+      "session": {
+        "en": "US Close Briefing",
+        "ko": "미국장 마감 브리핑",
+        "ja": "米国市場クローズ速報",
+        "zh": "美股收盘简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 48687,
+        "change24h": 0.92,
+        "low24h": 47703,
+        "high24h": 49250,
+        "fngVal": 10,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 49250,
+        "resistance1": 49000,
+        "support1": 47703,
+        "support2": 47000
+      },
+      "sources": [
+        {
+          "source": "Cointelegraph",
+          "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+          "url": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "category": "btc"
+        },
+        {
+          "source": "Decrypt",
+          "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+          "url": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+          "category": "etf"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Finance",
+          "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+          "category": "macro"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+          "url": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+          "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+          "category": "macro"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 4만 8천 달러 공방전: 연준 의사록 대기 및 거시경제 긴축 우려",
+          "summary": "비트코인이 48,687달러 선에서 등락을 거듭하는 가운데, 공포탐욕지수는 10으로 극단적 공포를 나타내고 있습니다. 가속화되는 코어 인플레이션과 연준의 통화 정책 불확실성이 시장을 압박하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 24시간 동안 47,703달러와 49,250달러 사이에서 움직이며 49,000달러 저항선 테스트를 진행 중입니다. 코인베이스의 비트코인 무기한 선물 청산소 이슈와 CFTC의 주식 퍼프 판결 등 규제적 불확실성도 공존하고 있습니다.",
+            "macroLink": "미국 연준의 선호 물가 지표인 코어 인플레이션이 3년 만에 최고치로 가속화되었고, 글로벌 중앙은행들의 금리 인상 기조가 이어지고 있습니다. 트럼프 전 대통령이 연준을 비판하며 금리 인하를 촉구하는 등 정치적 마찰도 거시 변동성을 키우고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 공개될 연준 의사록과 47,703달러 지지선 방어 여부를 면밀히 주시해야 합니다. 극단적 공포 상태(지수 10)에서의 추가 매물 출회 및 규제 동향에 따른 변동성 확대를 경계해야 합니다."
+          },
+          "highlights": [
+            "비트코인 24시간 고가 49,250달러, 저가 47,703달러 기록",
+            "공포탐욕지수 10으로 극단적 공포 상태 지속",
+            "미국 코어 인플레이션 3년 만에 최고치 기록 및 연준 의사록 대기"
+          ],
+          "outlook": "거시경제 긴축 압박과 규제 이슈가 맞물려 단기 변동성이 높게 유지될 것으로 예상됩니다. 주요 지지선 방어 여부와 연준 관련 지표에 따른 시장 반응을 객관적으로 모니터링해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Tests $49K Amid Sticky Inflation and Fed Minutes Watch",
+          "summary": "Bitcoin hovers around $48,687 with the Fear & Greed Index at 10, signaling extreme fear. Stubbornly high core inflation and upcoming Fed minutes continue to dictate market sentiment.",
+          "analysis": {
+            "keyEvents": "Bitcoin tested the $49K threshold, trading within a 24-hour range of $47,703 to $49,250. Regulatory and structural developments, including debates over Coinbase's perpetuals clearinghouse and CFTC rulings, remain in focus.",
+            "macroLink": "The Fed's preferred inflation measure showed core inflation accelerating to a three-year high, while global central banks grapple with rising rates and stagnant growth in regions like China and Japan. Political pressure on the Fed further complicates the macroeconomic backdrop.",
+            "watchPoints": "Monitor the $47,703 support level and the reaction to the upcoming Fed minutes over the next 6 to 24 hours. The extreme fear sentiment (10/100) requires caution regarding potential liquidity crunches and regulatory headlines."
+          },
+          "highlights": [
+            "BTC spot trading at $48,687 with a 0.92% 24h gain",
+            "Fear & Greed Index firmly at 10 (Extreme Fear)",
+            "Core inflation hits 3-year high as markets await Fed minutes"
+          ],
+          "outlook": "Macroeconomic headwinds and regulatory scrutiny suggest continued volatility in the near term. Sustaining key support levels will be critical for avoiding deeper retracements."
+        },
+        "ja": {
+          "title": "ビットコイン4万8千ドル近辺での攻防：米インフレ加速とFOMC議事録控え",
+          "summary": "ビットコインは48,687ドル前後で推移し、恐怖貪欲指数は10の極度の恐怖を示しています。コアインフレの加速と米連銀の動向が市場の重しとなっています。",
+          "analysis": {
+            "keyEvents": "ビットコインは24時間レンジで47,703ドルから49,250の間で推移し、49,000ドルのレジスタンスをテストしています。コインベースの無期限先物清算所やCFTCの裁定を巡る規制問題も意識されています。",
+            "macroLink": "米国のコアインフレ率が3年ぶり高水準に加速し、グローバルな金融引き締めや景気停滞懸念が交錯しています。トランプ氏によるFRBへの利下げ要求など、政治的圧力もマクロ環境の不確実性を高めています。",
+            "watchPoints": "今後6〜24時間は、発表を控える米連銀の議事録と47,703ドルのサポートラインの維持に注目が必要です。極度の恐怖心理（10/100）の中でのボラティリティ拡大に警戒が求められます。"
+          },
+          "highlights": [
+            "BTCスポット価格は48,687ドル、24時間変動率は0.92%",
+            "恐怖貪欲指数は10（極度の恐怖）を維持",
+            "コアインフレ率が3年ぶり高水準を記録、連銀議事録に注目"
+          ],
+          "outlook": "マクロ経済の逆風と規制関連のニュースが相場の重荷となっており、短期的には慎重な値動きが予想されます。主要サポートの防衛を確認することが重要です。"
+        },
+        "zh": {
+          "title": "比特币测试4.9万美元阻碍：核心通胀加速与美联储会议纪要 焦点",
+          "summary": "比特币在48,687美元附近震荡，恐惧与贪婪指数跌至10的极度恐惧水平。核心通胀加速上升以及美联储政策走向持续主导市场情绪。",
+          "analysis": {
+            "keyEvents": "比特币在24小时内交投于47,703美元至49,250美元之间，正对4.9万美元关口进行测试。同时，关于Coinbase永续合约清算所以及CFTC监管裁决等结构性议题持续引发市场关注。",
+            "macroLink": "美国美联储青睐的核心通胀指标加速至三年新高，全球央行面临复杂的利率环境。政界对美联储施压降息进一步加剧了宏观经济的不确定性与资产波动。",
+            "watchPoints": "未来6至24小时需密切关注47,703美元支撑位的有效性以及即将公布的美联储会议纪要。在极度恐惧情绪（10/100）下，防范潜在的流动性波动与监管消息风险至关重要。"
+          },
+          "highlights": [
+            "比特币现货报48,687美元，24小时涨幅0.92%",
+            "恐惧与贪婪指数维持在10的极度恐惧状态",
+            "美国核心通胀创三年新高，市场正严阵以待美联储会议纪要"
+          ],
+          "outlook": "宏观经济逆风与监管审查预计将使短期市场维持高波动性。能否守住关键支撑位将是判断短期方向的核心依据。"
+        }
+      }
+    },
     {
       "id": "2026-12-30-2025",
       "slug": "2026-12-30-2025",
