@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-30T17:28:34.411Z",
-  "totalCount": 49,
+  "updatedAt": "2026-12-30T23:18:49.852Z",
+  "totalCount": 50,
   "briefing": {
-    "id": "2026-12-31-0228",
-    "slug": "2026-12-31-0228",
-    "permalink": "/briefings/2026-12-31-0228/",
-    "publishedAt": "2026-12-30T17:28:34.411Z",
+    "id": "2026-12-31-0818",
+    "slug": "2026-12-31-0818",
+    "permalink": "/briefings/2026-12-31-0818/",
+    "publishedAt": "2026-12-30T23:18:49.852Z",
     "date": "2026-12-31",
-    "timeKst": "02:28 KST",
+    "timeKst": "08:18 KST",
     "session": {
-      "en": "US Close Briefing",
-      "ko": "미국장 마감 브리핑",
-      "ja": "米国市場クローズ速報",
-      "zh": "美股收盘简报"
+      "en": "Asia Morning Briefing",
+      "ko": "아시아 오전 브리핑",
+      "ja": "アジア午前ブリーフィング",
+      "zh": "亚洲早盘简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 48687,
-      "change24h": 0.92,
+      "priceUsd": 49861,
+      "change24h": 3.5,
       "low24h": 47703,
-      "high24h": 49250,
+      "high24h": 49999,
       "fngVal": 10,
       "fngClass": "Extreme Fear"
     },
     "keyLevels": {
-      "resistance2": 49250,
-      "resistance1": 49000,
-      "support1": 47703,
-      "support2": 47000
+      "resistance2": 51500,
+      "resistance1": 50000,
+      "support1": 47700,
+      "support2": 46200
     },
     "sources": [
       {
-        "source": "Cointelegraph",
-        "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
-        "url": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "source": "CoinDesk",
+        "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+        "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
         "category": "btc"
       },
       {
@@ -50,83 +50,83 @@
       },
       {
         "source": "CNBC Finance",
-        "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-        "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+        "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+        "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+        "category": "macro"
+      },
+      {
+        "source": "CoinDesk",
+        "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
+        "url": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
         "category": "macro"
       },
       {
         "source": "Cointelegraph",
-        "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
-        "url": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "category": "macro"
-      },
-      {
-        "source": "CNBC Markets",
-        "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-        "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+        "title": "Fed officials float larger rate hikes as inflation progress stalls",
+        "url": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "category": "macro"
       }
     ],
     "content": {
       "ko": {
-        "title": "비트코인 4만 8천 달러 공방전: 연준 의사록 대기 및 거시경제 긴축 우려",
-        "summary": "비트코인이 48,687달러 선에서 등락을 거듭하는 가운데, 공포탐욕지수는 10으로 극단적 공포를 나타내고 있습니다. 가속화되는 코어 인플레이션과 연준의 통화 정책 불확실성이 시장을 압박하고 있습니다.",
+        "title": "비트코인 5만 달러 공방전: 연준 긴축 공포 속 극단적 공포 지속",
+        "summary": "비트코인이 24시간 동안 3.5% 반등하며 49,861달러를 기록했으나 심리 지수는 10(극단적 공포)에 머물러 있습니다. 연준의 추가 금리 인상 시사와 핵심 인플레이션 가속화, 법원의 파생상품 제동 등 거시 및 규제 역풍이 상단을 강하게 제약하고 있습니다.",
         "analysis": {
-          "keyEvents": "비트코인은 24시간 동안 47,703달러와 49,250달러 사이에서 움직이며 49,000달러 저항선 테스트를 진행 중입니다. 코인베이스의 비트코인 무기한 선물 청산소 이슈와 CFTC의 주식 퍼프 판결 등 규제적 불확실성도 공존하고 있습니다.",
-          "macroLink": "미국 연준의 선호 물가 지표인 코어 인플레이션이 3년 만에 최고치로 가속화되었고, 글로벌 중앙은행들의 금리 인상 기조가 이어지고 있습니다. 트럼프 전 대통령이 연준을 비판하며 금리 인하를 촉구하는 등 정치적 마찰도 거시 변동성을 키우고 있습니다.",
-          "watchPoints": "향후 6~24시간 동안 공개될 연준 의사록과 47,703달러 지지선 방어 여부를 면밀히 주시해야 합니다. 극단적 공포 상태(지수 10)에서의 추가 매물 출회 및 규제 동향에 따른 변동성 확대를 경계해야 합니다."
+          "keyEvents": "비트코인은 일중 저점인 47,703달러에서 기술적 반등을 시도하며 49,999달러까지 도달했으나 50,000달러 저항선 안착에는 실패했습니다. 개발자 진영에서 양자 내성 업그레이드(Waystone) 합의 진전 소식이 전해졌으나, 법원이 CFTC의 주식 무기한 선물 승인에 제동을 걸며 코인베이스 등 주요 거래소의 파생상품 운영 리스크가 불거졌습니다.",
+          "macroLink": "미국 근원 인플레이션이 3년 만에 최고치로 치솟고 FOMC 의사록을 통해 매파적 금리 인상 가능성이 재확인되면서 나스닥이 급락하고 유동성 긴축 우려가 극대화되었습니다. 여기에 일본은행(BOJ)의 31년 만의 최고 기준금리 인상과 중국의 경기 침체 우려가 겹치며 글로벌 리스크 오프 기조와 암호화폐 ETF 자금 유출세가 가속화되고 있습니다.",
+          "watchPoints": "단기적으로는 직전 고점인 50,000달러 돌파 및 지지 여부가 핵심이며, 실패 시 일중 저점인 47,700달러 재시험 가능성이 높습니다. 향후 6~24시간 동안 추가 금리 인상 경로에 따른 미 국채 금리 움직임과 코인베이스 청산소 관련 규제 후속 조치를 주시해야 합니다."
         },
         "highlights": [
-          "비트코인 24시간 고가 49,250달러, 저가 47,703달러 기록",
-          "공포탐욕지수 10으로 극단적 공포 상태 지속",
-          "미국 코어 인플레이션 3년 만에 최고치 기록 및 연준 의사록 대기"
+          "비트코인 $49,861 기록하며 24시간 3.5% 반등, 그러나 공포탐욕지수는 10(극단적 공포) 유지",
+          "미 근원 인플레이션 급등 및 연준 매파 기조(추가 인상 시사)로 나스닥 급락 및 긴축 압박 가중",
+          "법원의 주식 무기한 선물 규제 제동 및 일본 금리 인상 등 글로벌 거시 역풍 지속"
         ],
-        "outlook": "거시경제 긴축 압박과 규제 이슈가 맞물려 단기 변동성이 높게 유지될 것으로 예상됩니다. 주요 지지선 방어 여부와 연준 관련 지표에 따른 시장 반응을 객관적으로 모니터링해야 합니다."
+        "outlook": "거시경제적 긴축 기조와 규제 불확실성이 겹치며 시장의 매수세 유입이 제한적입니다. 50,000달러 심리적 저항선을 확실히 회복하지 못할 경우 47,700달러 지지선 하향 이탈을 방어하는 방어적 장세가 이어질 전망입니다."
       },
       "en": {
-        "title": "Bitcoin Tests $49K Amid Sticky Inflation and Fed Minutes Watch",
-        "summary": "Bitcoin hovers around $48,687 with the Fear & Greed Index at 10, signaling extreme fear. Stubbornly high core inflation and upcoming Fed minutes continue to dictate market sentiment.",
+        "title": "Bitcoin Tests $50K Amid Fed Hawkish Shift and Extreme Fear",
+        "summary": "Bitcoin rebounded 3.5% over the past 24 hours to trade at $49,861, yet sentiment remains frozen at an Extreme Fear level of 10. Accelerating core inflation, FOMC signals pointing toward aggressive rate hikes, and regulatory clampdowns on perpetuals continue to cap upward momentum.",
         "analysis": {
-          "keyEvents": "Bitcoin tested the $49K threshold, trading within a 24-hour range of $47,703 to $49,250. Regulatory and structural developments, including debates over Coinbase's perpetuals clearinghouse and CFTC rulings, remain in focus.",
-          "macroLink": "The Fed's preferred inflation measure showed core inflation accelerating to a three-year high, while global central banks grapple with rising rates and stagnant growth in regions like China and Japan. Political pressure on the Fed further complicates the macroeconomic backdrop.",
-          "watchPoints": "Monitor the $47,703 support level and the reaction to the upcoming Fed minutes over the next 6 to 24 hours. The extreme fear sentiment (10/100) requires caution regarding potential liquidity crunches and regulatory headlines."
+          "keyEvents": "Bitcoin staged a technical recovery from a 24-hour low of $47,703, briefly tagging $49,999 before facing immediate rejection below key psychological resistance. While developer progress on the Waystone quantum upgrade proposal offered long-term network clarity, court rulings halting equity perps for platforms like Coinbase introduced near-term structural uncertainty.",
+          "macroLink": "Macro conditions turned intensely hostile as the Fed's preferred core inflation gauge hit a three-year high, prompting FOMC minutes to reflect openness to larger interest rate hikes and pushing the Nasdaq sharply lower. Combined with the Bank of Japan hiking rates to a 31-year high and mounting global growth concerns, institutional capital outflows from crypto products remain pronounced.",
+          "watchPoints": "Market participants must closely monitor whether BTC can reclaim and hold the pivotal $50,000 level over the next 6 to 24 hours. A failure to build momentum above this threshold exposes the primary support at $47,700, with further downside risk toward $46,200 if Treasury yields extend their advance."
         },
         "highlights": [
-          "BTC spot trading at $48,687 with a 0.92% 24h gain",
-          "Fear & Greed Index firmly at 10 (Extreme Fear)",
-          "Core inflation hits 3-year high as markets await Fed minutes"
+          "BTC trades at $49,861 after 3.5% rebound; Fear & Greed index remains pinned at 10 (Extreme Fear)",
+          "Core inflation hits 3-year high as FOMC minutes signal potential for larger interest rate hikes",
+          "Court ruling halts stock perps, adding structural headwinds for crypto exchange clearinghouses"
         ],
-        "outlook": "Macroeconomic headwinds and regulatory scrutiny suggest continued volatility in the near term. Sustaining key support levels will be critical for avoiding deeper retracements."
+        "outlook": "Despite a brief relief bounce, aggressive global monetary tightening and regulatory challenges present severe headwinds. The broader trend remains heavily tilted toward defensive positioning until Bitcoin firmly reclaims the $50,000 threshold with substantial volume."
       },
       "ja": {
-        "title": "ビットコイン4万8千ドル近辺での攻防：米インフレ加速とFOMC議事録控え",
-        "summary": "ビットコインは48,687ドル前後で推移し、恐怖貪欲指数は10の極度の恐怖を示しています。コアインフレの加速と米連銀の動向が市場の重しとなっています。",
+        "title": "ビットコイン5万ドル攻防戦：FRB利上げ観測と極度の恐怖が重石",
+        "summary": "ビットコインは過去24時間で3.5%反発し49,861ドルを記録しましたが、センチメント指数は10（極度の恐怖）に沈んでいます。米コアインフレの再加速やFOMC議事要旨でのタカ派姿勢、デリバティブ規制が上値を強く抑え込んでいます。",
         "analysis": {
-          "keyEvents": "ビットコインは24時間レンジで47,703ドルから49,250の間で推移し、49,000ドルのレジスタンスをテストしています。コインベースの無期限先物清算所やCFTCの裁定を巡る規制問題も意識されています。",
-          "macroLink": "米国のコアインフレ率が3年ぶり高水準に加速し、グローバルな金融引き締めや景気停滞懸念が交錯しています。トランプ氏によるFRBへの利下げ要求など、政治的圧力もマクロ環境の不確実性を高めています。",
-          "watchPoints": "今後6〜24時間は、発表を控える米連銀の議事録と47,703ドルのサポートラインの維持に注目が必要です。極度の恐怖心理（10/100）の中でのボラティリティ拡大に警戒が求められます。"
+          "keyEvents": "BTC価格は日中安値47,703ドルから49,999ドルまで買い戻されたものの、節目となる50,000ドル手前で強い戻り売りに直面しました。量子耐性アップグレード（Waystone）に向けた開発合意の進展という好材料がある一方、裁判所が株式型無期限先物の承認を取り消したことで取引所インフラへの不透明感が台頭しています。",
+          "macroLink": "FRBが重視する米コアインフレ率が3年ぶりの高水準に達し、FOMC議事要旨で追加利上げや大幅利上げの可能性が示唆されたことでナスダックが急落しました。日銀による31年ぶり高水準への利上げも重なり、世界的なリスクオフと暗号資産ETFからの資金流出が継続しています。",
+          "watchPoints": "今後6〜24時間は50,000ドルのレジスタンス突破および定着が可能かどうかが焦点です。上値ブレイクに失敗した場合、直近安値の47,700ドルや下位サポートである46,200ドルの再テストを警戒する必要があります。"
         },
         "highlights": [
-          "BTCスポット価格は48,687ドル、24時間変動率は0.92%",
-          "恐怖貪欲指数は10（極度の恐怖）を維持",
-          "コアインフレ率が3年ぶり高水準を記録、連銀議事録に注目"
+          "ビットコインは49,861ドルへ3.5%反発も、恐怖・強欲指数は「極度の恐怖(10)」で膠着",
+          "米コアインフレ加速とFOMCタカ派姿勢でナスダック急落、金融引き締め懸念が再燃",
+          "日銀の追加利上げと米デリバティブ規制強化が暗号資産の上値を制約"
         ],
-        "outlook": "マクロ経済の逆風と規制関連のニュースが相場の重荷となっており、短期的には慎重な値動きが予想されます。主要サポートの防衛を確認することが重要です。"
+        "outlook": "利上げ長期化と世界的な流動性引き締め圧力により、自律反発の勢いは限定的にとどまる公算が高いです。50,000ドルの明確な奪還が確認されるまでは、下値支持帯を意識した慎重な推移が続く見込みです。"
       },
       "zh": {
-        "title": "比特币测试4.9万美元阻碍：核心通胀加速与美联储会议纪要 焦点",
-        "summary": "比特币在48,687美元附近震荡，恐惧与贪婪指数跌至10的极度恐惧水平。核心通胀加速上升以及美联储政策走向持续主导市场情绪。",
+        "title": "比特币争夺5万美元关口：美联储鹰派加息预期重压市场",
+        "summary": "比特币过去24小时反弹3.5%至49,861美元，但恐慌与贪婪指数仍深陷10（极度恐慌）。美国核心通胀创三年新高、美联储会议纪要释放强硬加息信号，加之监管叫停永续合约创新，令市场承压明显。",
         "analysis": {
-          "keyEvents": "比特币在24小时内交投于47,703美元至49,250美元之间，正对4.9万美元关口进行测试。同时，关于Coinbase永续合约清算所以及CFTC监管裁决等结构性议题持续引发市场关注。",
-          "macroLink": "美国美联储青睐的核心通胀指标加速至三年新高，全球央行面临复杂的利率环境。政界对美联储施压降息进一步加剧了宏观经济的不确定性与资产波动。",
-          "watchPoints": "未来6至24小时需密切关注47,703美元支撑位的有效性以及即将公布的美联储会议纪要。在极度恐惧情绪（10/100）下，防范潜在的流动性波动与监管消息风险至关重要。"
+          "keyEvents": "比特币从日内低点47,703美元回升，最高触及49,999美元，但在50,000美元整数阻力位受阻。尽管Waystone抗量子升级提案在开发者社区取得共识进展，但法院裁定CFTC越权并暂停股票永续合约，对Coinbase等平台的衍生品清算结构构成现实挑战。",
+          "macroLink": "宏观层面，美联储偏好的核心通胀指标加速攀升，FOMC纪要显示官员对更大幅度加息持开放态度，直接导致纳斯达克下挫。同时，日本央行将利率上调至31年新高，全球流动性持续收紧，加剧了加密ETF的净流出与避险抛压。",
+          "watchPoints": "未来6至24小时需重点观察50,000美元阻力位的争夺情况。若未能有效站稳该点位，BTC或将再次向下测试47,700美元支撑位，若宏观抛压扩大，下行防线或下移至46,200美元。"
         },
         "highlights": [
-          "比特币现货报48,687美元，24小时涨幅0.92%",
-          "恐惧与贪婪指数维持在10的极度恐惧状态",
-          "美国核心通胀创三年新高，市场正严阵以待美联储会议纪要"
+          "BTC报49,861美元（24小时涨3.5%），恐慌与贪婪指数处于10（极度恐慌）",
+          "美国核心通胀创三年新高，美联储鹰派纪要引发纳指下挫与流动性收紧",
+          "司法裁决叫停股票永续合约，日本加息至31年新高加大全球宏观下行压力"
         ],
-        "outlook": "宏观经济逆风与监管审查预计将使短期市场维持高波动性。能否守住关键支撑位将是判断短期方向的核心依据。"
+        "outlook": "受制于全球紧缩加剧与衍生品监管不确定性，短期反弹动能相对有限。在未能有效带量突破50,000美元心理关口前，市场整体仍偏向防御性震荡走势。"
       }
     }
   }
