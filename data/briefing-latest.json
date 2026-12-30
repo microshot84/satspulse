@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-29T23:16:40.785Z",
-  "totalCount": 46,
+  "updatedAt": "2026-12-30T05:37:50.898Z",
+  "totalCount": 47,
   "briefing": {
-    "id": "2026-12-30-0816",
-    "slug": "2026-12-30-0816",
-    "permalink": "/briefings/2026-12-30-0816/",
-    "publishedAt": "2026-12-29T23:16:40.785Z",
+    "id": "2026-12-30-1437",
+    "slug": "2026-12-30-1437",
+    "permalink": "/briefings/2026-12-30-1437/",
+    "publishedAt": "2026-12-30T05:37:50.898Z",
     "date": "2026-12-30",
-    "timeKst": "08:16 KST",
+    "timeKst": "14:37 KST",
     "session": {
-      "en": "Asia Morning Briefing",
-      "ko": "아시아 오전 브리핑",
-      "ja": "アジア午前ブリーフィング",
-      "zh": "亚洲早盘简报"
+      "en": "Europe Open Briefing",
+      "ko": "유럽장 개장 브리핑",
+      "ja": "欧州市場オープン速報",
+      "zh": "欧盘开盘简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 48187,
-      "change24h": -1.09,
-      "low24h": 47736,
-      "high24h": 49300,
-      "fngVal": 12,
+      "priceUsd": 48553,
+      "change24h": -1.46,
+      "low24h": 47703,
+      "high24h": 49282,
+      "fngVal": 10,
       "fngClass": "Extreme Fear"
     },
     "keyLevels": {
-      "resistance2": 49300,
-      "resistance1": 48500,
-      "support1": 47736,
+      "resistance2": 49282,
+      "resistance1": 48553,
+      "support1": 47703,
       "support2": 47000
     },
     "sources": [
       {
-        "source": "Cointelegraph",
-        "title": "21Shares to shutter 9 US crypto ETFs in January",
-        "url": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "category": "etf"
+        "source": "CoinDesk",
+        "title": "Bitcoin and gold slide as Cuba fears lift yields, ZEC jumps 7%",
+        "url": "https://www.coindesk.com/markets/2026/12/30/bitcoin-slips-under-usd48-000-with-gold-as-cuba-fears-lift-yields-zec-jumps-7",
+        "category": "macro"
       },
       {
         "source": "CNBC Markets",
@@ -49,10 +49,10 @@
         "category": "macro"
       },
       {
-        "source": "CoinDesk",
-        "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
-        "url": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
-        "category": "btc"
+        "source": "Cointelegraph",
+        "title": "21Shares to shutter 9 US crypto ETFs in January",
+        "url": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "category": "etf"
       },
       {
         "source": "Decrypt",
@@ -69,64 +69,64 @@
     ],
     "content": {
       "ko": {
-        "title": "비트코인 4만8천달러선 테스트…공포 심리 속 거시 악재 겹쳐",
-        "summary": "비트코인이 4만8,187달러선에서 1% 하락세를 보이며 극단적 공포(12/100) 국면에 진입했습니다. 미국의 핵심 인플레이션 가속화와 21Shares의 ETF 청산 소식이 시장에 부담을 주고 있습니다.",
+        "title": "비트코인 48,550달러 하락세, 극단적 공포 속 매크로 압박 직면",
+        "summary": "비트코인은 쿠바발 우려로 인한 국채 금리 상승과 코어 인플레이션 압박 속에서 48,553달러로 하락했습니다. 시장 공포 지수는 10/100을 기록하며 극단적 공포 상태를 이어가고 있습니다.",
         "analysis": {
-          "keyEvents": "비트코인은 24시간 동안 4만7,736달러에서 4만9,300달러 사이를 오가며 1.09% 하락한 4만8,187달러를 기록 중입니다. 이와 함께 21Shares의 미국 내 암호화폐 ETF 9종 청산 발표와 MicroStrategy의 주식당 비트코인 보유량 희석(5% 감소) 등이 투자 심리를 압박하고 있습니다.",
-          "macroLink": "미 연준이 선호하는 핵심 인플레이션 지표가 3년 만에 최고치로 가속화된 가운데, 트럼프 전 대통령은 연준을 비판하며 금리 인하를 촉구했습니다. 또한 일본의 31년 만의 금리 인상과 중국의 역대 최저 국채 금리 등 글로벌 긴축 및 경기 침체 우려가 자산 시장 전반의 변동성을 키우고 있습니다.",
-          "watchPoints": "향후 6~24시간 동안 24시간 저점인 4만7,736달러와 심리적 지지선인 4만7,000달러의 방어 여부를 주시해야 합니다. 상단으로는 4만8,500달러와 24시간 고점인 4만9,300달러 돌파 여부가 단기 추세 전환의 핵심 관전 포인트입니다."
+          "keyEvents": "비트코인은 지난 24시간 동안 47,703달러에서 49,282달러 사이에서 거래되며 1.46% 하락한 48,553달러를 기록했습니다. 공포탐욕지수는 10으로 극단적 심리 위축을 나타내고 있으며, 21Shares의 미국 암호화폐 ETF 9개 폐쇄 및 규제 불확실성 등이 투자 심리를 압박했습니다.",
+          "macroLink": "미국 코어 인플레이션이 3년 최고치로 가속화되고 쿠바발 우려로 국채 금리가 상승하면서 위험자산 전반에 하향 압력이 가해졌습니다. 트럼프 전 대통령의 연준 비판과 맞물려 매크로 변동성이 확대되는 가운데, USDT 점유율 상승은 자금의 위험 회피 경향을 뚜렷하게 보여줍니다.",
+          "watchPoints": "향후 6~24시간 동안 47,703달러의 24시간 저점 지지력 테스트가 필수적입니다. 추가 하락 시 유동성 경색 및 규제 뉴스가 시장에 미치는 파급 효과를 지속 모니터링해야 합니다."
         },
         "highlights": [
-          "비트코인 48,187달러 기록, 24시간 기준 1.09% 하락",
-          "공포탐욕지수 12/100 '극단적 공포' 지속",
-          "미국 핵심 인플레이션 가속화 및 21Shares ETF 청산 악재 겹쳐"
+          "비트코인 48,553달러 기록, 24시간 기준 1.46% 하락",
+          "공포탐욕지수 10/100으로 극단적 공포 지속",
+          "인플레이션 가속화 및 국채 금리 상승 등 매크로 악재 겹쳐"
         ],
-        "outlook": "거시 경제의 인플레이션 압박과 규제 불확실성이 맞물려 단기적으로 신중한 접근이 요구됩니다. 주요 지지선 이탈 여부와 기관 자금 유출입 동향을 면밀히 모니터링해야 합니다."
+        "outlook": "거시경제적 인플레이션 압박과 규제 이슈가 공존하는 가운데, 단기적으로는 47,703달러 지지선 사수 여부가 향후 방향성을 결정할 핵심 변수가 될 것입니다."
       },
       "en": {
-        "title": "Bitcoin Tests $48K Amid Extreme Fear and Macro Pressures",
-        "summary": "Bitcoin trades down 1.09% at $48,187 as the Fear & Greed Index plunges to 12/100. Sticky core inflation and product closures from 21Shares weigh heavily on institutional sentiment.",
+        "title": "Bitcoin Slips to $48,553 Amid Extreme Fear and Macro Pressures",
+        "summary": "Bitcoin retreated to $48,553 amid rising Treasury yields from Cuba fears and accelerating core inflation. The Fear & Greed Index remains locked at 10/100, reflecting extreme market pessimism.",
         "analysis": {
-          "keyEvents": "Bitcoin hovered between $47,736 and $49,300 over the past 24 hours, currently changing hands at $48,187. Compounding the downside pressure, 21Shares announced the shuttering of nine US crypto ETFs in January, while MicroStrategy saw its Bitcoin holdings per share decline by 5% despite adding 2,500 BTC.",
-          "macroLink": "The Fed's preferred inflation measure showed core inflation accelerating to a three-year high, complicating the rate outlook while Trump labeled the central bank the 'most dangerous enemy' of the U.S. Meanwhile, Japan hiked rates to a 31-year high, adding global macro headwinds to risk assets.",
-          "watchPoints": "Over the next 6-24 hours, traders should monitor the 24-hour low at $47,736 and psychological support at $47,000. On the upside, reclaiming $48,500 and the 24-hour high of $49,300 is necessary to alleviate immediate bearish momentum."
+          "keyEvents": "Bitcoin traded down 1.46% over the past 24 hours, ranging between $47,703 and $49,282 to sit at $48,553. Sentiment remains deeply depressed with the Fear & Greed Index at 10, compounded by 21Shares shuttering 9 U.S. crypto ETFs and ongoing regulatory headwinds.",
+          "macroLink": "Core inflation accelerating to a three-year high and rising yields driven by Cuba fears have tightened global liquidity, weighing heavily on risk assets. Meanwhile, rising USDT dominance underscores a persistent flight to safety among market participants.",
+          "watchPoints": "Monitor the 24-hour low support level at $47,703 over the next 6 to 24 hours. A failure to hold this zone could trigger accelerated liquidations amid broader regulatory and macroeconomic uncertainty."
         },
         "highlights": [
-          "BTC spot trading at $48,187 with a 24-hour drop of 1.09%",
-          "Fear & Greed Index remains deeply depressed at 12/100",
-          "21Shares to close 9 US crypto ETFs, adding to structural headwinds"
+          "Bitcoin trades at $48,553, down 1.46% in 24 hours",
+          "Fear & Greed Index holds at 10/100 (Extreme Fear)",
+          "Macro headwinds include 3-year high core inflation and rising yields"
         ],
-        "outlook": "Macro inflation pressures and product rationalization point to continued range-bound or defensive trading. Market participants should watch key technical supports for signs of capitulation or stabilization."
+        "outlook": "With macroeconomic pressures and tightening liquidity weighing on sentiment, market direction in the immediate term will depend on the defense of the $47,703 support level."
       },
       "ja": {
-        "title": "ビットコイン4万8千ドル台へ下落、極端な恐怖とマクロ経済の重し",
-        "summary": "ビットコインは4万8,187ドル付近で推移し、恐怖強欲指数は12の「極端な恐怖」を記録。米国のコアインフレ加速やETF清算の動きが市場心理を冷え込ませています。",
+        "title": "ビットコイン48,553ドルへ下落、極度の恐怖とマクロ経済の重圧",
+        "summary": "キューバを巡る懸念による利回り上昇やコアインフレの加速を受け、ビットコインは48,553ドルへと下落しました。恐怖貪欲指数は10/100の極度の恐怖を示しています。",
         "analysis": {
-          "keyEvents": "過去24時間のビットコインは4万7,736ドルから4万9,300ドルのレンジで推移し、1.09%安の4万8,187ドルを記録しました。加えて、21Sharesによる米国暗号資産ETF9本の1月清算発表や、MicroStrategyの1株当たり保有量低下が下押し圧力となっています。",
-          "macroLink": "FRBが重視するコアインフレ率が3年ぶり高水準に加速し、金融政策の先行き不透明感が増しています。また、日本が31年ぶりの利上げを実施するなど、グローバルなマクロ環境の緊張がリスク資産全体の重しとなっています。",
-          "watchPoints": "今後6〜24時間においては、24時間安値の4万7,736ドルおよび心理的節目である4万7,000ドルの防衛が最重要となります。上値では4万8,500ドルと高値の4万9,300ドルの回復が短期的な強気転換の鍵となります。"
+          "keyEvents": "過去24時間のビットコインは4,7703ドルから49,282ドルのレンジで推移し、1.46%下落の48,553ドルを記録しました。21Sharesによる米国暗号資産ETF9本の閉鎖や規制の不確実性が、極度の恐怖指数（10）と相まって市場心理を圧迫しています。",
+          "macroLink": "コアインフレ率が3年ぶりの高水準に加速し、キューバの懸念に起因する利回り上昇がリスク資産全体に下押し圧力をかけています。USDTの市場シェア拡大は、市場における明確な安全資産への逃避を示唆しています。",
+          "watchPoints": "今後6〜24時間は、24時間安値である47,703ドルのサポートライン維持が最重要となります。流動性引き締めと規制関連ニュースの動向に警戒が必要です。"
         },
         "highlights": [
-          "BTC現物価格は4万8,187ドル、24時間で1.09%下落",
-          "恐怖強欲指数は12/100の極端な恐怖状態を維持",
-          "21SharesのETF9本清算など構造的な逆風が継続"
+          "ビットコインは48,553ドル、24時間比1.46%下落",
+          "恐怖貪欲指数は10/100の極度の恐怖を維持",
+          "インフレ加速と利回り上昇がマクロ環境を圧迫"
         ],
-        "outlook": "インフレ高進とマクロ環境の引き締め懸念を受け、短期的な慎重姿勢が不可欠です。主要サポートラインの維持と資本動向に警戒が必要です。"
+        "outlook": "マクロ経済の重圧とリスク回避姿勢が強まる中、短期的な値動きは47,703ドルのサポート防衛に注目が集まります。"
       },
       "zh": {
-        "title": "比特币回测4.8万美元 极度恐慌情绪与宏观逆风交织",
-        "summary": "比特币现报48,187美元，24小时下跌1.09%，恐惧贪婪指数降至12的极度恐慌区。美国核心通胀加速及21Shares清算多只ETF对市场构成压力。",
+        "title": "比特币跌至48,553美元，极度恐慌情绪与宏观压力交织",
+        "summary": "受古巴局势担忧引发收益率上升以及核心通货膨胀加速的影响，比特币回落至48,553美元。恐惧与贪婪指数维持在10/100的极度恐慌水平。",
         "analysis": {
-          "keyEvents": "过去24小时内，比特币在47,736美元至49,300美元区间震荡，现货报48,187美元。与此同时，21Shares计划于1月关闭9只美国加密ETF，加上MicroStrategy每股比特币持仓量下降5%，进一步加剧了市场的谨慎情绪。",
-          "macroLink": "美联储首选的核心通胀指标加速至三年新高，而日本则将利率上调至31年来的最高水平。全球宏观经济环境的收紧与通胀黏性，持续对风险资产形成跨市场压制。",
-          "watchPoints": "在未来6至24小时内，需密切关注24小时低点47,736美元以及47,000美元整数关口的支撑力度。上方阻力则看48,500美元及24小时高点49,300美元能否被有效收复。"
+          "keyEvents": "在过去的24小时内，比特币在47,703美元至49,282美元区间波动，下跌1.46%至48,553美元。21Shares关闭9只美国加密ETF以及监管层面的不确定性，令市场情绪持续低迷，恐惧贪婪指数报10。",
+          "macroLink": "核心通胀率加速至三年高位，加上古巴担忧情绪推高国债收益率，对风险资产构成了广泛的下行压力。同时，USDT市场份额的上升凸显了资金明显的避险倾向。",
+          "watchPoints": "未来6至24小时内，需密切关注47,703美元的24小时低点支撑力度。若跌破该防线，需警惕流动性收紧与监管消息带来的进一步抛压。"
         },
         "highlights": [
-          "BTC现货报48,187美元，24小时跌幅1.09%",
-          "恐惧贪婪指数维持在12/100的极度恐慌水平",
-          "21Shares关闭9只美国加密ETF引发结构性调整"
+          "比特币报48,553美元，24小时下跌1.46%",
+          "恐惧与贪婪指数维持在10/100极度恐慌",
+          "核心通胀加速与收益率上升形成宏观压制"
         ],
-        "outlook": "受宏观通胀压力与产品精简潮影响，市场短期内或将延续防御走势。投资者应重点关注关键支撑位的得失及资金流向变化。"
+        "outlook": "在宏观逆风与极度恐慌情绪的笼罩下，短期内市场走势高度依赖47,703美元关键支撑位的有效性。"
       }
     }
   }
