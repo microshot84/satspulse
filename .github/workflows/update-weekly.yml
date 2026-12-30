@@ -9,24 +9,35 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publish-weekly
+  cancel-in-progress: false
+
 jobs:
   publish-weekly:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
+          package-manager-cache: false
 
       - name: Generate 4-language weekly deep-dive report & sitemap
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/generate_weekly.mjs
+        run: |
+          if ! node scripts/generate_weekly.mjs; then
+            echo "First run failed; waiting 90s before final retry..."
+            sleep 90
+            node scripts/generate_weekly.mjs
+          fi
 
       - name: Commit and push weekly digest
         run: |

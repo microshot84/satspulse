@@ -51,8 +51,11 @@ function extractJson(text) {
   return JSON.parse(cleaned.slice(start, end + 1));
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function callGemini(prompt) {
   let lastErr = null;
+  const retryableStatuses = new Set([429, 500, 502, 503, 504]);
   for (const model of MODELS) {
     try {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
@@ -60,36 +63,47 @@ async function callGemini(prompt) {
       const timer = setTimeout(() => ctrl.abort(), 90000);
       let res;
       try {
-        res = await fetch(endpoint, { signal: ctrl.signal,
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.4,
-            responseMimeType: 'application/json',
-            maxOutputTokens: 8192,
-          },
-        }),
+        res = await fetch(endpoint, {
+          signal: ctrl.signal,
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.4,
+              responseMimeType: 'application/json',
+              maxOutputTokens: 16384,
+            },
+          }),
         });
       } finally {
         clearTimeout(timer);
       }
       if (!res.ok) {
-        lastErr = new Error(`${model}: HTTP ${res.status} ${await res.text()}`);
+        const errSnippet = (await res.text()).slice(0, 300);
+        lastErr = new Error(`${model}: HTTP ${res.status} ${errSnippet}`);
+        console.warn(`[generate_weekly] Fallback after ${lastErr.message}`);
+        if (retryableStatuses.has(res.status)) await sleep(2000);
         continue;
       }
       const data = await res.json();
-      const parts = Array.isArray(data?.candidates?.[0]?.content?.parts) ? data.candidates[0].content.parts : [];
+      const candidate = data?.candidates?.[0];
+      const finishReason = candidate?.finishReason;
+      const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
       const rawText = parts.filter((p) => !p.thought && typeof p.text === 'string').map((p) => p.text).join('');
+      if (!rawText) {
+        throw new Error(`${model}: Empty response (finishReason=${finishReason || 'unknown'})`);
+      }
       const parsed = extractJson(rawText);
       if (!parsed?.content?.ko?.title || !parsed?.content?.en?.title) {
-        throw new Error(`${model}: Incomplete weekly JSON schema`);
+        throw new Error(`${model}: Incomplete weekly JSON schema (finishReason=${finishReason || 'unknown'})`);
       }
-      console.log(`[generate_weekly] Generated successfully via ${model}`);
+      console.log(`[generate_weekly] Generated successfully via ${model} (finishReason=${finishReason || 'STOP'})`);
       return parsed;
     } catch (err) {
       lastErr = err;
+      console.warn(`[generate_weekly] Error on ${model}: ${err?.message || err}`);
+      await sleep(1500);
     }
   }
   throw lastErr || new Error('All Gemini models failed');
