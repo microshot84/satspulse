@@ -171,7 +171,7 @@ const guidesHubLinksInSec = (guideSectionHtml.match(/href="\/guides\/"/g) || [])
 check(guidesHubLinksInSec >= 3, `[GATE 1] Expected >= 3 links to /guides/ in #guide section (header CTA + bottom banner + FAQ more), found ${guidesHubLinksInSec}`);
 
 // 1e. FAQ refined to 5 items & 100% synced with FAQPage JSON-LD
-const faqMatches = [...guideSectionHtml.matchAll(/<details class="faq-acc"[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<div class="faq-acc-body">([\s\S]*?)<\/div>\s*<\/details>/g)];
+const faqMatches = [...guideSectionHtml.matchAll(/<div class="faq-item[^"]*"[^>]*>\s*<button[^>]*class="faq-q"[^>]*>\s*<span class="faq-q-text">([\s\S]*?)<\/span>[\s\S]*?<\/button>\s*<div class="faq-a"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/g)];
 check(faqMatches.length === 5, `[GATE 1] Expected 5 static FAQs in index.html, found ${faqMatches.length}`);
 
 const jsonLdBlocks = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)].map((m) => JSON.parse(m[1]));
@@ -337,7 +337,10 @@ check(satsBad && satsBad.cur === 'KRW' && satsBad.mode === 'fiat' && satsBad.val
 
 // Pure Canvas 2D PNG generator smoke test (dark & light)
 const shareSrc = fs.readFileSync(path.join(ROOT, 'scripts/tools_share_client.js'), 'utf8');
-check(!shareSrc.includes('new Image') && !shareSrc.includes('drawImage'), '[GATE 2] tools_share_client.js must not load external images (zero tainted canvas risk)');
+check(
+  shareSrc.includes("'/brand-icon-dark.png'") && shareSrc.includes("'/brand-icon-light.png'") && !/https?:\/\/[^\s'"]+\.(png|jpg|jpeg|webp|svg)/i.test(shareSrc),
+  '[GATE 2] tools_share_client.js must load only same-origin official brand-icon PNGs (zero cross-origin tainted canvas risk)'
+);
 
 for (const theme of ['dark', 'light']) {
   const downloads = [];
@@ -358,6 +361,7 @@ for (const theme of ['dark', 'light']) {
     save() {},
     restore() {},
     clip() {},
+    drawImage() {},
     fillText() {},
     measureText(s) { return { width: String(s || '').length * 10 }; },
   };
