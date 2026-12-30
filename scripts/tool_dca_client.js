@@ -477,8 +477,144 @@ function renderAll() {
     $('dca-status').textContent = fmtTpl(sk, { src: st.sourceName, n: buysCount });
   }
 
+  st.lastSnap = {
+    cur: st.cur,
+    amount: amtLocal,
+    freq: st.freq,
+    horizon: st.horizon,
+    buysCount,
+    totalCostLocal,
+    finalValLocal,
+    profitLocal,
+    roiPct,
+    mult,
+    cagr,
+    avgCostUsd,
+    avgCostLocal,
+    liveUsd,
+    avgGapPct,
+    totalBtc,
+    totalSats,
+    diffLump,
+    dcaWins,
+    rangeText: fmtYmd(buyPoints[0].ts) + ' ~ ' + fmtYmd(Date.now()),
+  };
+
   renderChart(timeline);
 }
+
+const DCA_AMT_LIMITS = {
+  KRW: { min: 1000, max: 10000000000 },
+  USD: { min: 1, max: 10000000 },
+  JPY: { min: 100, max: 1000000000 },
+};
+const DCA_VALID_FREQS = ['weekly', 'biweekly', 'monthly'];
+const DCA_VALID_PERIODS = ['6M', '1Y', '3Y', '5Y'];
+
+function parseDcaQuery(searchStr, defaultCur) {
+  const fbCur = DCA_AMT_LIMITS[defaultCur] ? defaultCur : 'KRW';
+  const out = {
+    hasQuery: false,
+    cur: fbCur,
+    amount: DEFAULT_AMT[fbCur] || 100000,
+    freq: 'weekly',
+    horizon: '3Y',
+  };
+  try {
+    const sp = new URLSearchParams(searchStr || '');
+    const rawCur = sp.get('cur');
+    const rawAmt = sp.get('amt');
+    const rawFreq = sp.get('freq');
+    const rawPeriod = sp.get('period') || sp.get('horizon');
+    if (rawCur == null && rawAmt == null && rawFreq == null && rawPeriod == null) return out;
+    out.hasQuery = true;
+
+    if (rawCur) {
+      const c = rawCur.trim().toUpperCase();
+      if (DCA_AMT_LIMITS[c]) out.cur = c;
+    }
+    const lim = DCA_AMT_LIMITS[out.cur] || DCA_AMT_LIMITS.USD;
+    out.amount = DEFAULT_AMT[out.cur] || lim.min;
+
+    if (rawAmt != null && rawAmt.trim() !== '') {
+      const n = Number(rawAmt.trim());
+      if (Number.isFinite(n) && n > 0) {
+        const clamped = Math.min(lim.max, Math.max(lim.min, n));
+        out.amount = out.cur === 'USD' ? Math.round(clamped * 100) / 100 : Math.round(clamped);
+      }
+    }
+    if (rawFreq) {
+      const f = rawFreq.trim().toLowerCase();
+      if (DCA_VALID_FREQS.includes(f)) out.freq = f;
+    }
+    if (rawPeriod) {
+      const p = rawPeriod.trim().toUpperCase();
+      if (DCA_VALID_PERIODS.includes(p)) out.horizon = p;
+    }
+  } catch (e) {}
+  return out;
+}
+
+function buildDcaShareUrl() {
+  const base = window.location.origin + window.location.pathname;
+  const sp = new URLSearchParams();
+  sp.set('amt', String(st.amount));
+  sp.set('freq', st.freq);
+  sp.set('period', st.horizon);
+  sp.set('cur', st.cur);
+  return base + '?' + sp.toString();
+}
+
+function buildDcaCardSpec() {
+  const s = st.lastSnap;
+  if (!s) return null;
+  const freqKey = s.freq === 'biweekly' ? 'freqBiweekly' : (s.freq === 'monthly' ? 'freqMonthly' : 'freqWeekly');
+  const roiSign = s.roiPct >= 0 ? '+' : '';
+  const profitStr = (s.profitLocal >= 0 ? '+' : '-') + fCur(Math.abs(s.profitLocal), s.cur, 0);
+  const gapStr = (s.avgGapPct >= 0 ? '+' : '') + s.avgGapPct.toFixed(1) + '%';
+  const avgValStr = s.cur === 'USD' ? fUsd(s.avgCostUsd) : fCur(s.avgCostLocal, s.cur, 0);
+  const diffStr = (s.diffLump >= 0 ? '+' : '-') + fCur(Math.abs(s.diffLump), s.cur, 0);
+  return {
+    toolKey: 'dca',
+    toolTitle: T('crumb'),
+    chips: [
+      { label: fCur(s.amount, s.cur, 0) + ' / ' + T(freqKey), accent: true },
+      { label: s.horizon + ' · ' + fmtTpl('buysFmt', { n: s.buysCount }) },
+      { label: s.rangeText },
+    ],
+    heroLabel: T('kValue'),
+    heroValue: fCur(s.finalValLocal, s.cur, 0),
+    heroBadge: roiSign + s.roiPct.toFixed(1) + '% (' + s.mult.toFixed(2) + 'x)',
+    heroTone: s.roiPct >= 0 ? 'green' : 'red',
+    heroSub: fmtTpl('profitFmt', { v: profitStr }) + ' · ' + fmtTpl('cagrFmt', { v: (s.cagr >= 0 ? '+' : '') + s.cagr.toFixed(1) }),
+    heroSubTone: s.profitLocal >= 0 ? 'green' : 'red',
+    cards: [
+      {
+        label: T('kInvested'),
+        value: fCur(s.totalCostLocal, s.cur, 0),
+        sub: fmtTpl('buysFmt', { n: s.buysCount }),
+        sub2: s.totalBtc.toFixed(4) + ' BTC',
+      },
+      {
+        label: T('kAvgCost'),
+        value: avgValStr,
+        sub: fmtTpl('avgGapFmt', { v: gapStr }),
+        sub2: s.cur === 'USD' ? ('Live ' + fUsd(s.liveUsd)) : (fUsd(s.avgCostUsd) + ' · Live ' + fUsd(s.liveUsd)),
+      },
+      {
+        label: T('cmpSatsLabel'),
+        value: s.totalSats.toLocaleString('en-US') + ' Sats',
+        tone: 'orange',
+        sub: T('cmpLumpLabel') + ': ' + diffStr,
+        sub2: s.dcaWins ? T('betterDca') : T('betterLump'),
+      },
+    ],
+    watermarkUrl: 'satspulse.net/tools/dca/',
+    disclaimer: T('shareDisclaimer'),
+  };
+}
+
+let preserveUrlOnInit = false;
 
 function applyLang(lang) {
   if (!DD[lang]) lang = 'ko';
@@ -488,10 +624,12 @@ function applyLang(lang) {
   syncShellNav(lang);
   if (st.lastLang !== lang) {
     st.lastLang = lang;
-    const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
-    st.cur = nextCur;
-    st.amount = DEFAULT_AMT[nextCur] || 100;
-    if ($('dca-amount')) $('dca-amount').value = String(st.amount);
+    if (!preserveUrlOnInit) {
+      const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
+      st.cur = nextCur;
+      st.amount = DEFAULT_AMT[nextCur] || 100;
+      if ($('dca-amount')) $('dca-amount').value = String(st.amount);
+    }
   }
   const d = DD[lang] || DD.ko;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -526,7 +664,25 @@ $('dca-amount').addEventListener('input', () => {
     renderAll();
   }
 });
-document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang'))));
+if ($('btn-share-link')) {
+  $('btn-share-link').addEventListener('click', async () => {
+    const url = buildDcaShareUrl();
+    const ok = await spCopyText(url);
+    spShowShareToast(ok ? T('shareCopied') : T('shareCopyFail'), !ok);
+  });
+}
+if ($('btn-share-png')) {
+  $('btn-share-png').addEventListener('click', async () => {
+    const spec = buildDcaCardSpec();
+    if (!spec) { spShowShareToast(T('sharePngFail'), true); return; }
+    const ok = await spRenderShareCardPng(spec);
+    spShowShareToast(ok ? T('sharePngSaved') : T('sharePngFail'), !ok);
+  });
+}
+document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => {
+  preserveUrlOnInit = false;
+  applyLang(b.getAttribute('data-lang'));
+}));
 
 const themeBtn = $('theme-toggle');
 if (themeBtn) themeBtn.addEventListener('click', () => setTimeout(renderAll, 20));
@@ -536,5 +692,15 @@ window.addEventListener('resize', () => {
   resizeTimer = setTimeout(renderAll, 120);
 });
 
+const parsedUrl = parseDcaQuery(window.location.search, LANG_DEFAULT_CUR[curLang] || 'KRW');
+if (parsedUrl.hasQuery) {
+  preserveUrlOnInit = true;
+  st.cur = parsedUrl.cur;
+  st.amount = parsedUrl.amount;
+  st.freq = parsedUrl.freq;
+  st.horizon = parsedUrl.horizon;
+  if ($('dca-amount')) $('dca-amount').value = String(st.amount);
+}
 applyLang(curLang);
+preserveUrlOnInit = false;
 loadData();

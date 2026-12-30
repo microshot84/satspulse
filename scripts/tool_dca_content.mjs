@@ -117,6 +117,13 @@ export const DCA_DICT = {
     relKimp: '실시간 김치프리미엄 분석',
     relKimpD: '90일·1년 김프 밴드와 적립 매수 구간 점검',
 
+    shareLinkBtn: '결과 링크 복사',
+    sharePngBtn: '결과 카드 저장 (PNG)',
+    shareCopied: '링크가 복사되었습니다',
+    shareCopyFail: '링크 복사에 실패했습니다',
+    sharePngSaved: 'PNG 결과 카드가 저장되었습니다',
+    sharePngFail: 'PNG 생성에 실패했습니다',
+    shareDisclaimer: '정보 제공 목적 · 과거 시세 참고용 · 투자 권유 아님',
     disc: '본 페이지의 적립식(DCA) 백테스트 결과는 공개된 과거 BTC/USD 시세와 현재 환율을 바탕으로 산출한 교육·참고용 시뮬레이션이며, 거래 수수료·세금·과거 환율 변동은 미반영되었습니다. 과거 성과는 미래 수익을 보장하지 않으며, 모든 투자 판단의 책임은 이용자 본인에게 있습니다.',
   },
   en: {
@@ -220,6 +227,13 @@ export const DCA_DICT = {
     relKimp: 'Live Kimchi Premium Tracker',
     relKimpD: 'Check 90D/1Y KRW premium bands before buying',
 
+    shareLinkBtn: 'Copy Result Link',
+    sharePngBtn: 'Save Result Card (PNG)',
+    shareCopied: 'Result link copied!',
+    shareCopyFail: 'Failed to copy link',
+    sharePngSaved: 'PNG result card saved!',
+    sharePngFail: 'Failed to generate PNG',
+    shareDisclaimer: 'Informational only · Historical simulation · Not financial advice',
     disc: 'Backtest outputs are educational simulations based on historical BTC/USD prices and current FX rates, excluding trading fees, taxes, and historical FX shifts. Past performance does not guarantee future results and nothing here is financial advice.',
   },
   ja: {
@@ -323,6 +337,13 @@ export const DCA_DICT = {
     relKimp: 'リアルタイム キムチプレミアム分析',
     relKimpD: '90日・1年プレミアム帯と積立環境を確認',
 
+    shareLinkBtn: '結果リンクをコピー',
+    sharePngBtn: '結果カードを保存 (PNG)',
+    shareCopied: 'リンクをコピーしました',
+    shareCopyFail: 'リンクのコピーに失敗しました',
+    sharePngSaved: 'PNG結果カードを保存しました',
+    sharePngFail: 'PNG生成に失敗しました',
+    shareDisclaimer: '情報提供目的 · 過去相場参考 · 投資助言ではありません',
     disc: '本ページの積立(DCA)バックテストは公開過去BTC/USD相場と現在為替レートに基づく参考シミュレーションであり、手数料・税金・過去為替変動は反映されていません。過去実績は将来成果を保証せず、投資判断は自己責任で行ってください。',
   },
   zh: {
@@ -426,6 +447,13 @@ export const DCA_DICT = {
     relKimp: '实时泡菜溢价追踪',
     relKimpD: '查看 90天/1年溢价区间辅助定投评估',
 
+    shareLinkBtn: '复制结果链接',
+    sharePngBtn: '保存结果卡片 (PNG)',
+    shareCopied: '结果链接已复制',
+    shareCopyFail: '复制链接失败',
+    sharePngSaved: 'PNG 结果卡片已保存',
+    sharePngFail: 'PNG 生成失败',
+    shareDisclaimer: '仅供参考 · 历史行情模拟 · 非投资建议',
     disc: '本页定投(DCA)回测结果基于公开历史 BTC/USD 行情与当前汇率生成，仅供教育与信息参考，未计入手续费、税费及历史汇率波动。历史表现不代表未来收益，投资决策请自行审慎判断。',
   },
 };

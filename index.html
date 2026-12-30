@@ -66,74 +66,42 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "미국 CPI 발표와 FOMC 금리 결정은 비트코인 가격에 어떤 영향을 미치나요?",
+        "name": "SatsPulse의 실시간 시세 데이터 출처와 연동 구조는 무엇인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "일반적으로 미국 CPI가 시장 예상치를 하회하거나 FOMC가 금리 인하·완화적 기조를 시사하면 미 국채금리와 달러(DXY)가 약세를 보이며 비트코인 등 위험자산에 우호적으로 작용하는 경향이 있습니다. 반대로 인플레이션이 예상치를 상회하거나 매파적 기조가 강화되면 단기 변동성과 조정 압력이 커질 수 있습니다."
+          "text": "실시간 시세·환율은 무상태 Cloudflare Workers 엣지 캐시 프록시(/api/market-live, 15초 캐싱)를 통해 글로벌 다중 거래소(Binance·Coinbase·Bitstamp·Kraken), 국내 거래소(업비트·빗썸), 글로벌 환율(open.er-api.com)을 우선 중계하며, 지연·장애 시 브라우저가 공개 API(Binance·CoinGecko·업비트·빗썸·ECB·Alternative.me·mempool.space)로 자동 폴백합니다."
         }
       },
       {
         "@type": "Question",
-        "name": "FOMC 회의에서 점도표(SEP)가 공개되는 날이 왜 더 중요한가요?",
+        "name": "6시간 시장 브리핑과 주간 리포트는 언제 발행되며 어떻게 구성되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 당일 금리 결정뿐 아니라 연준 위원들의 향후 1~3년 금리 전망치인 점도표(SEP)가 함께 공개됩니다. 시장은 현재 금리 자체보다 향후 금리 인하 횟수와 최종 금리 경로 변화에 더 민감하게 반응합니다."
+          "text": "6시간 시장 브리핑은 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트' 3단계 구조로 종합·정리해 매일 02시 · 08시 · 14시 · 20시대(KST)에 발행됩니다. 지난 7일간의 브리핑을 통합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 독립 아카이브로 발행됩니다."
         }
       },
       {
         "@type": "Question",
-        "name": "다음 비트코인 반감기(5차 반감기)는 언제이며 무엇이 달라지나요?",
+        "name": "모바일에서 SatsPulse를 앱처럼(PWA) 사용할 수 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "제5차 비트코인 반감기는 블록 높이 1,050,000 도달 시점(2028년 4월경 추정)에 발생하며, 채굴 블록 보상이 3.125 BTC에서 1.5625 BTC로 절반 줄어 일일 신규 공급량이 약 450 BTC에서 225 BTC로 감소합니다."
+          "text": "네. iOS Safari나 Android Chrome의 '홈 화면에 추가' 기능을 이용하면 주소창 없는 독립 웹 앱(Standalone) 모드로 실행되며, 라이트·다크 상태바 동기화와 화면 상단을 아래로 당겨 새로고침(Pull-to-Refresh)하는 제스처를 지원합니다."
         }
       },
       {
         "@type": "Question",
-        "name": "김치프리미엄과 최근 90일 구간 백분위는 어떻게 해석해야 하나요?",
+        "name": "미국 CPI 발표와 FOMC 점도표(SEP)는 비트코인 가격에 어떤 영향을 미치나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "김치프리미엄은 국내 거래소(업비트·빗썸) 원화 가격과 글로벌 달러 환산가의 괴리율이며, 보통 0~2.5%는 안정 구간, 5% 이상은 단기 국내 매수 과열 신호로 해석됩니다. SatsPulse는 최근 90일 업비트·바이낸스 일봉과 ECB 실측 원/달러 환율 분포에서 현재 김치프리미엄이 상위 몇 % 구간인지 함께 제공해 과열·저평가 맥락을 파악할 수 있습니다."
+          "text": "미국 CPI는 연준의 금리 경로에 직접적인 근거가 되어 시장 예상치와 0.1%p만 어긋나도 미 국채금리와 달러 인덱스(DXY)가 급변합니다. 특히 3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 향후 1~3년 금리 전망인 점도표(SEP)가 함께 공개되어 비트코인 변동성에 큰 영향을 미칩니다."
         }
       },
       {
         "@type": "Question",
-        "name": "1 Sats(사토시)는 얼마이며 왜 Sats 단위를 사용하나요?",
+        "name": "제5차 비트코인 반감기 날짜가 조금씩 변동되는 이유는 무엇인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "1 BTC는 1억 사토시(100,000,000 Sats)로 나뉘는 비트코인의 최소 단위입니다. 소수점 단위의 BTC 대신 정수 단위의 Sats로 환산하면 일상 물가나 소액 적립식 투자 금액을 훨씬 직관적으로 체감할 수 있습니다."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "비트코인 시가총액이 금이나 빅테크 기업을 추월할 때의 목표가는 어떻게 계산되나요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "목표 자산의 시가총액에 도달 비율(%)을 곱한 뒤 mempool.space 실시간 블록 높이 기반 비트코인 누적 발행량(유통량)으로 나누면 1 BTC당 이론 목표가가 산출됩니다. 예를 들어 금 시총($18.2T)의 50%에 도달하면 비트코인 시총은 약 $9.1T가 됩니다."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "비트코인 적립식 매수(DCA) 백테스트는 어떻게 계산되나요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "적립식 매수(DCA)는 비트코인 가격 등락과 무관하게 매일·매주·격주·매월 일정 금액을 꾸준히 매수하는 전략입니다. SatsPulse DCA 백테스트 계산기는 바이낸스 실제 과거 BTC/USD 시세와 실시간 현재가를 바탕으로 누적 투자 원금, 보유량(BTC/Sats), 평균 매수 단가, 누적 수익률 및 동일 금액 일시불 거치식 대비 성과를 자동 계산합니다."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "SatsPulse의 실시간 시세 연동 구조와 6시간 시장 브리핑 발행 기준은 무엇인가요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "실시간 시세·환율은 Cloudflare Workers 엣지 캐시 프록시(/api/market-live, 15초 캐싱)를 통해 글로벌 다중 거래소(Binance·Coinbase·Bitstamp·Kraken), 국내 거래소(업비트·빗썸), 글로벌 환율(open.er-api.com)을 우선 중계하며, 프록시 지연 시 브라우저가 공개 API(Binance·CoinGecko·업비트·빗썸·ECB·Alternative.me·mempool.space)로 직접 폴백합니다. 6시간 시장 브리핑은 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리해 매일 02시 · 08시 · 14시 · 20시대(KST) 및 매주 일요일 밤 주간 결산으로 발행됩니다."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "모바일에서 SatsPulse를 앱처럼 사용할 수 있나요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "네. iOS Safari나 Android Chrome의 '홈 화면에 추가' 기능을 사용하면 주소창 없는 독립 웹 앱(Standalone) 모드로 실행되며, 라이트·다크 상태바 동기화와 화면 상단을 아래로 당겨 새로고침(Pull-to-Refresh)하는 제스처를 지원합니다."
+          "text": "비트코인 반감기는 특정 날짜가 아니라 정확히 블록 높이 1,050,000 도달 시(보상 3.125 → 1.5625 BTC) 실행됩니다. 네트워크 해시레이트 변화에 따라 평균 블록 생성 시간(약 10분)이 미세하게 달라지므로, SatsPulse는 mempool.space 실시간 블록 높이를 반영해 예상 일자를 자동 계산합니다."
         }
       }
     ]
@@ -553,6 +521,88 @@
     }
     .kv-row span:first-child { color: var(--text-muted); }
     .kv-row.sep { padding-top: 5px; border-top: 1px solid var(--border-soft); }
+
+    /* ==================== BTC ATH DRAWDOWN CONTEXT BAR ==================== */
+    .ath-context-bar {
+      margin-top: 14px;
+      padding: 13px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto minmax(180px, 1fr) auto;
+      align-items: center;
+      gap: 12px 18px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .ath-ctx-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .ath-ctx-mid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .ath-ctx-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .ath-ctx-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .ath-dd-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .ath-dd-val.is-ath { color: var(--green); }
+    .ath-dd-val.is-warn { color: var(--btc-deep); }
+    .ath-dd-val.is-deep { color: var(--red); }
+    .ath-ctx-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--btc-deep);
+      background: var(--btc-tint);
+      border: 1px solid var(--btc-border);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .ath-ctx-link:hover {
+      background: var(--btc);
+      color: #FFFFFF;
+    }
+    @media (max-width: 860px) {
+      .ath-context-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px 16px;
+      }
+      .ath-ctx-right {
+        justify-content: space-between;
+      }
+    }
 
     /* ==================== REGIONAL LOCALIZED PULSE STRIP ==================== */
     .regional-panel {
@@ -1515,27 +1565,23 @@
     /* ==================== EVERGREEN INDICATOR GUIDE & FAQ HUB ==================== */
     .guide-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
     .guide-card {
-      padding: 18px;
+      padding: 15px 16px;
       border-radius: var(--radius-md);
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      min-width: 0;
       scroll-margin-top: 90px;
       transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
     .guide-card:hover { border-color: var(--btc-border); }
-    .guide-card#guide-dca {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--btc-tint) 100%);
-      border-color: var(--btc-border);
-    }
     @keyframes guideHighlight {
       0% { box-shadow: 0 0 0 3px var(--btc); background: var(--btc-tint); }
       100% { box-shadow: 0 0 0 0 transparent; background: var(--bg-subtle); }
@@ -1546,28 +1592,29 @@
     }
     .guide-card h3 {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
+      line-height: 1.4;
       letter-spacing: -0.015em;
     }
     .guide-card p {
       margin: 0;
       font-size: 12.5px;
       color: var(--text-muted);
-      line-height: 1.62;
+      line-height: 1.58;
     }
-    .guide-tip {
-      font-size: 12px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--bg-card);
-      border-left: 2.5px solid var(--btc);
-      color: var(--text);
-      line-height: 1.5;
+    .guide-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      flex-wrap: wrap;
     }
     .guide-jump {
-      margin-top: auto;
-      padding-top: 6px;
+      min-height: 32px;
       font-size: 12px;
       font-weight: 700;
       color: var(--btc-deep);
@@ -1575,7 +1622,67 @@
       align-items: center;
       gap: 4px;
     }
+    .guide-jump.is-muted {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
     .guide-jump:hover { text-decoration: underline; }
+    .guide-archive-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      border-radius: var(--radius-md);
+      background: var(--btc-tint);
+      border: 1px solid var(--btc-border);
+    }
+    .guide-archive-bar p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.55;
+      flex: 1 1 260px;
+    }
+    .guide-archive-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--btc);
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+    .guide-archive-cta:hover { background: var(--btc-deep); }
+    .faq-more-bar {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .faq-more-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--btc-deep);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .faq-more-link:hover {
+      border-color: var(--btc-border);
+      background: var(--btc-tint);
+    }
 
     .faq-grid {
       display: grid;
@@ -1870,62 +1977,9 @@
     }
     .briefing-related-link:hover { border-color: var(--btc); }
 
-    /* ==================== DEEP GUIDE HUB & E-E-A-T ABOUT SECTION ==================== */
-    .guide-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .guide-card#guide-dca {
-      grid-column: auto;
-      background: var(--bg-subtle);
-      border-color: var(--border);
-    }
-    .guide-deep {
-      margin-top: 4px;
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-    }
-    .guide-deep summary {
-      list-style: none;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px 0;
-    }
-    .guide-deep summary::-webkit-details-marker { display: none; }
-    .guide-deep summary::after {
-      content: '▾';
-      color: var(--btc-deep);
-      font-size: 12px;
-    }
-    .guide-deep[open] summary::after { content: '▴'; }
-    .guide-deep-body {
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12.2px;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-    .guide-deep-body p {
-      margin: 0;
-      font-size: 12.2px;
-      line-height: 1.65;
-    }
-    .guide-foot {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+    /* ==================== E-E-A-T ABOUT SECTION ==================== */
+    @media (max-width: 1120px) {
+      .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .about-grid {
       display: grid;
@@ -2453,6 +2507,27 @@
           </div>
         </div>
 
+        <!-- BTC ALL-TIME HIGH (ATH) DRAWDOWN CONTEXT BAR -->
+        <div id="btc-ath-context" class="ath-context-bar" aria-label="Bitcoin ATH Drawdown">
+          <div class="ath-ctx-left">
+            <span class="kpi-label" data-i18n="athLabel">ATH 대비 낙폭</span>
+            <span class="pill pill-gray tabular" id="btc-ath-state">--</span>
+          </div>
+          <div class="ath-ctx-mid">
+            <div class="bar-track" style="height: 8px;">
+              <div class="bar-fill" id="btc-ath-bar" style="width: 0%;"></div>
+            </div>
+            <div class="ath-ctx-meta tabular">
+              <span id="btc-ath-ref">ATH $126,198</span>
+              <span id="btc-ath-pct">--</span>
+            </div>
+          </div>
+          <div class="ath-ctx-right tabular">
+            <strong class="ath-dd-val" id="btc-ath-dd">--</strong>
+            <a href="/guides/bitcoin-mdd-risk-rebalancing/" class="ath-ctx-link" data-i18n="athGuideLink">MDD 가이드 →</a>
+          </div>
+        </div>
+
         <!-- REGIONAL LOCALIZED PULSE STRIP (Tailored per Language: KO / EN / JA / ZH) -->
         <div id="regional-pulse" class="regional-panel" aria-label="Localized Market Indicators">
           <div class="regional-head">
@@ -2780,216 +2855,146 @@
         </div>
       </section>
 
-      <!-- SECTION 5: EVERGREEN INDICATOR GUIDE & FAQ HUB (STATIC PRE-RENDERED FOR SEO) -->
+      <!-- SECTION 5: COMPACT INDICATOR GATEWAY & FAQ HUB (STATIC PRE-RENDERED FOR SEO) -->
       <section id="guide" class="card card-pad" style="scroll-margin-top: 80px;" aria-label="Indicator Guide and FAQ Hub">
         <div class="section-head">
           <div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <h2 class="section-title" data-i18n="guideTitle">비트코인 핵심 지표 심층 가이드 · FAQ 허브</h2>
+              <h2 class="section-title" data-i18n="guideTitle">비트코인 핵심 지표 해설 · FAQ 허브</h2>
               <span class="pill pill-blue" data-i18n="guideBadge">Evergreen Guide</span>
             </div>
-            <p class="section-sub" data-i18n="guideSubtitle">김치프리미엄, 공포·탐욕 지수, DXY·FOMC, 시총 목표가, Sats 단위, DCA 적립식 전략의 계산 원리와 실전 해석법을 정리했습니다.</p>
+            <p class="section-sub" data-i18n="guideSubtitle">대시보드 핵심 지표 8종의 요약 해설을 확인하고 15편 심층 가이드 아카이브로 바로 이동하세요.</p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <a href="/guides/" class="btn-outline" style="padding:6px 12px;font-size:12px;border-color:var(--btc-border);color:var(--btc-deep);background:var(--btc-tint);font-weight:700;" data-i18n="guideHubBtn">전체 심층 가이드 허브 보기 →</a>
+            <a href="/guides/" class="btn-outline" style="padding:6px 12px;font-size:12px;border-color:var(--btc-border);color:var(--btc-deep);background:var(--btc-tint);font-weight:700;" data-i18n="guideHubBtn">심층 가이드 15편 전체 보기 →</a>
             <a href="#overview" class="btn-outline" style="padding:6px 12px;font-size:12px;" data-i18n="guideTopBtn">↑ 대시보드로 이동</a>
           </div>
         </div>
 
         <div class="filter-row" id="guide-filters">
-          <button type="button" class="filter-pill active" aria-pressed="true" data-guide-cat="all" data-i18n="gCatAll">전체 가이드 (8)</button>
+          <button type="button" class="filter-pill active" aria-pressed="true" data-guide-cat="all" data-i18n="gCatAll">대시보드 핵심 지표 (8)</button>
           <button type="button" class="filter-pill" aria-pressed="false" data-guide-cat="indicator" data-i18n="gCatIndicator">시장 · 심리 지표</button>
           <button type="button" class="filter-pill" aria-pressed="false" data-guide-cat="strategy" data-i18n="gCatStrategy">투자 전략 · 계산기</button>
           <button type="button" class="filter-pill" aria-pressed="false" data-guide-cat="macro" data-i18n="gCatMacro">거시경제 · 반감기</button>
         </div>
 
         <div class="guide-grid" id="guide-grid">
-          <article class="guide-card" id="guide-kimp">
-            <div><span class="pill pill-orange">한국 특화 · 시장 지표</span></div>
-            <h3>김치프리미엄(Kimchi Premium)과 90일 구간 해석법</h3>
-            <p>국내 원화 거래소(업비트·빗썸)의 비트코인 시세와 글로벌 달러 시세(바이낸스)에 실시간 원/달러 환율을 곱한 환산가 사이의 괴리율입니다.</p>
-            <div class="guide-tip">실전 팁: 단순 수치보다 최근 90일 분포에서 상위 20% 과열 구간인지, 평균 대비 어느 위치인지 함께 점검하는 것이 중요합니다.</div>
-            <details class="guide-deep" data-guide-id="guide-kimp">
-              <summary aria-expanded="false">심층 해설 더 읽기 (공식 · 발생 원인 · 주의점)</summary>
-              <div class="guide-deep-body">
-                <p><strong>계산 공식:</strong> ((국내 원화 시세 ÷ (글로벌 달러 시세 × USD/KRW 환율)) − 1) × 100으로 산출됩니다.</p>
-                <p><strong>발생 배경:</strong> 외국환거래법상 해외 송금 및 차익거래(아비트라지) 제약으로 인해 국내 개인 투자자 매수세가 급증할 때 국내 가격이 글로벌 시세보다 높게 형성됩니다.</p>
-                <p><strong>리스크 관리:</strong> 김치프리미엄이 +5% 이상 과열된 구간에서 추격 매수하면 글로벌 비트코인 가격이 횡보하더라도 프리미엄 축소만으로 원화 기준 손실이 발생할 수 있습니다.</p>
-              </div>
-            </details>
-            <div class="guide-foot" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;">
-              <a href="/guides/kimchi-premium-guide/" class="guide-jump">심층 가이드 읽기 →</a>
-              <a href="/kimchi-premium/" class="guide-jump">지금 바로 김프 허브 보기 →</a>
-            </div>
-          </article>
-
           <article class="guide-card" id="guide-fng">
             <div><span class="pill pill-orange">심리 지표</span></div>
-            <h3>공포 · 탐욕 지수 (Crypto Fear &amp; Greed Index)</h3>
-            <p>시장 변동성(25%), 거래량·모멘텀(25%), 소셜 미디어 여론, 비트코인 도미넌스, 검색 트렌드를 종합해 투자 심리를 0~100 점수로 수치화한 지표입니다.</p>
-            <div class="guide-tip">실전 팁: 20 이하 극단적 공포 구간은 장기 분할 매집 관점에서, 80 이상 극단적 탐욕 구간은 단기 레버리지 과열 경계 신호로 참고합니다.</div>
-            <details class="guide-deep" data-guide-id="guide-fng">
-              <summary aria-expanded="false">심층 해설 더 읽기 (구간별 의미 · 역발상 활용)</summary>
-              <div class="guide-deep-body">
-                <p><strong>구간 해석:</strong> 0~24 극단적 공포(Extreme Fear), 25~49 공포(Fear), 50 중립(Neutral), 51~74 탐욕(Greed), 75~100 극단적 탐욕(Extreme Greed)으로 분류됩니다.</p>
-                <p><strong>활용 원칙:</strong> 단일 시점 점수보다 7일~30일 추세와 현물 거래량·김치프리미엄을 교차 확인하면 거짓 신호를 줄일 수 있습니다.</p>
-              </div>
-            </details>
-            <div class="guide-foot" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;">
+            <h3>공포 · 탐욕 지수 (Fear &amp; Greed)</h3>
+            <p>변동성·거래량·모멘텀·도미넌스 등을 종합해 시장 투자 심리를 0~100 점수로 수치화한 역발상 참고 지표입니다.</p>
+            <div class="guide-foot">
               <a href="/guides/fear-greed-index-guide/" class="guide-jump">심층 가이드 읽기 →</a>
-              <a href="#overview" class="guide-jump">실시간 공포·탐욕 지수 보기 ↑</a>
+              <a href="#overview" class="guide-jump is-muted" aria-label="실시간 지수 보기">↑</a>
             </div>
           </article>
 
-          <article class="guide-card" id="guide-dca">
-            <div><span class="pill pill-orange">투자 전략 · 계산기</span></div>
-            <h3>비트코인 적립식 매수(DCA) vs 거치식 비교 원리</h3>
-            <p>가격 등락을 예측하지 않고 매일·매주·격주·매월 일정 금액을 꾸준히 분할 매수해 평균 매수 단가를 평준화하는 대표적 장기 투자 전략입니다.</p>
-            <div class="guide-tip">실전 팁: 하락장에서 같은 금액으로 더 많은 사토시(Sats)를 자동 확보해 반등 시 손익분기점을 빠르게 낮추는 효과가 있습니다.</div>
-            <details class="guide-deep" data-guide-id="guide-dca">
-              <summary aria-expanded="false">심층 해설 더 읽기 (변동성 완화 · 백테스트 해석)</summary>
-              <div class="guide-deep-body">
-                <p><strong>거치식(Lump Sum)과의 차이:</strong> 대세 상승장 초입에서는 첫날 일시불 투자가 유리할 수 있으나, 고점 진입 타이밍 리스크가 큽니다. DCA는 고점 매수 리스크를 분산해 심리적 지속 가능성을 높입니다.</p>
-                <p><strong>백테스트 활용:</strong> 6개월~5년 구간을 바꿔가며 내 평단가가 현재 시세 대비 얼마나 낮은지, 총 확보 사토시(Sats)가 얼마나 쌓였는지 직접 검증해 보세요.</p>
-              </div>
-            </details>
-            <div class="guide-foot" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;">
-              <a href="/guides/dca-backtest-strategy/" class="guide-jump">심층 가이드 읽기 →</a>
-              <a href="/tools/dca/" class="guide-jump">지금 바로 SatsPulse DCA 백테스트 해보기 →</a>
-            </div>
-          </article>
-
-          <article class="guide-card" id="guide-mcap">
-            <div><span class="pill pill-orange">밸류에이션 · 시뮬레이터</span></div>
-            <h3>글로벌 자산 시가총액 비교와 목표가 계산 원리</h3>
-            <p>비트코인 실시간 시가총액(유통량 × 현재가)을 금($18.2T), 은, 애플·엔비디아·마이크로소프트 등 글로벌 대표 자산과 비교해 성장 여력을 가늠합니다.</p>
-            <div class="guide-tip">실전 팁: 시총 비교 표에서 원하는 자산을 클릭하면 목표가 시뮬레이터에 자동 연동되어 도달 비율별 1 BTC 예상 가격을 즉시 계산할 수 있습니다.</div>
-            <details class="guide-deep" data-guide-id="guide-mcap">
-              <summary aria-expanded="false">심층 해설 더 읽기 (이론 목표가 공식 · 디지털 금 프레임)</summary>
-              <div class="guide-deep-body">
-                <p><strong>목표가 산출 공식:</strong> (비교 자산 시가총액 × 목표 도달 비율) ÷ 실시간 블록 높이 기반 비트코인 유통량으로 1 BTC 예상 가격을 역산합니다.</p>
-                <p><strong>비교 맥락:</strong> 비트코인은 희소성과 휴대성을 갖춘 디지털 가치저장 수단으로 평가받으며, 금 시총의 25%·50%·100% 도달 시나리오가 기관 밸류에이션 모델에서 자주 인용됩니다.</p>
-              </div>
-            </details>
-            <div class="guide-foot" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;">
-              <a href="/guides/bitcoin-marketcap-valuation/" class="guide-jump">심층 가이드 읽기 →</a>
-              <a href="/tools/marketcap/" class="guide-jump">지금 바로 시총 목표가 시뮬레이터 열기 →</a>
-            </div>
-          </article>
-
-          <article class="guide-card" id="guide-sats">
-            <div><span class="pill pill-orange">단위 이해 · 계산기</span></div>
-            <h3>Sats(사토시) 단위 계산법과 단위 편향(Unit Bias)</h3>
-            <p>1 BTC는 1억 사토시(100,000,000 Sats)로 나뉘는 비트코인의 최소 단위입니다. 소수점 대신 정수로 환산하면 일상 소비와 적립 규모가 훨씬 직관적입니다.</p>
-            <div class="guide-tip">실전 팁: '비트코인 1개는 너무 비싸다'는 심리적 장벽(단위 편향)을 벗어나, 10만 원으로 오늘 몇 Sats를 모을 수 있는지 확인해 보세요.</div>
-            <details class="guide-deep" data-guide-id="guide-sats">
-              <summary aria-expanded="false">심층 해설 더 읽기 (환산 공식 · 라이트닝 결제)</summary>
-              <div class="guide-deep-body">
-                <p><strong>환산 공식:</strong> 보유 사토시 = (투자 금액 ÷ 1 BTC 현지 가격) × 100,000,000입니다. 반대로 0.01 BTC는 정확히 1,000,000 Sats(100만 사토시)에 해당합니다.</p>
-                <p><strong>실용성:</strong> 글로벌 라이트닝 네트워크 소액 결제와 적립식 스택킹(Stacking Sats) 문화에서는 이미 Sats 단위가 표준으로 자리 잡고 있습니다.</p>
-              </div>
-            </details>
-            <div class="guide-foot" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;">
-              <a href="/guides/satoshi-unit-guide/" class="guide-jump">심층 가이드 읽기 →</a>
-              <a href="/tools/sats/" class="guide-jump">지금 바로 Sats 변환기 계산해보기 →</a>
+          <article class="guide-card" id="guide-kimp">
+            <div><span class="pill pill-orange">한국 특화</span></div>
+            <h3>김치프리미엄 (Kimchi Premium)</h3>
+            <p>국내 거래소 원화 시세와 글로벌 달러 환산가의 괴리율로, 90일 분포 내 국내 매수 과열·저평가 구간을 진단합니다.</p>
+            <div class="guide-foot">
+              <a href="/guides/kimchi-premium-guide/" class="guide-jump">심층 가이드 읽기 →</a>
+              <a href="/kimchi-premium/" class="guide-jump is-muted" aria-label="김프 분석 보기">↑</a>
             </div>
           </article>
 
           <article class="guide-card" id="guide-dxy">
-            <div><span class="pill pill-orange">거시경제 · 금리</span></div>
-            <h3>달러 인덱스(DXY) · 미국 CPI · FOMC와 비트코인 상관관계</h3>
-            <p>DXY는 유로·엔·파운드 등 주요 6개국 통화 대비 미국 달러의 상대 강도를 나타내며, 미국 소비자물가지수(CPI)와 연준(FOMC) 금리 경로가 그 방향을 좌우합니다.</p>
-            <div class="guide-tip">실전 팁: 일반적으로 DXY 하락(약달러)과 실질금리 안정은 글로벌 유동성 확장 신호로 해석되어 비트코인 중기 추세에 우호적입니다.</div>
-            <details class="guide-deep" data-guide-id="guide-dxy">
-              <summary aria-expanded="false">심층 해설 더 읽기 (ICE 가중치 · 이벤트 변동성)</summary>
-              <div class="guide-deep-body">
-                <p><strong>ICE DXY 구성:</strong> 유로(57.6%), 일본 엔(13.6%), 영국 파운드(11.9%), 캐나다 달러(9.1%), 스웨덴 크로나(4.2%), 스위스 프랑(3.6%)의 기하평균으로 산출됩니다.</p>
-                <p><strong>발표일 대응:</strong> CPI와 점도표(SEP) 포함 FOMC 발표 직후 30분은 선물 레버리지 청산으로 양방향 급변동이 잦아 현물 중심 분할 접근이 안전합니다.</p>
-              </div>
-            </details>
+            <div><span class="pill pill-orange">거시경제</span></div>
+            <h3>달러 인덱스(DXY) &amp; 금리·CPI</h3>
+            <p>주요 6개국 통화 대비 달러 강도(DXY)와 미 CPI·FOMC 실질금리 경로가 글로벌 유동성과 비트코인 추세에 미치는 영향을 읽습니다.</p>
             <div class="guide-foot">
-              <a href="#events" class="guide-jump">FOMC · CPI 카운트다운 일정 보기 ↑</a>
+              <a href="/guides/macro-liquidity-m2-dxy-bitcoin/" class="guide-jump">심층 가이드 읽기 →</a>
+              <a href="#events" class="guide-jump is-muted" aria-label="FOMC·CPI 일정 보기">↑</a>
+            </div>
+          </article>
+
+          <article class="guide-card" id="guide-mcap">
+            <div><span class="pill pill-orange">밸류에이션</span></div>
+            <h3>글로벌 자산 시가총액 비교</h3>
+            <p>실시간 유통량 기반 BTC 시총을 금($18.2T)·은·빅테크와 비교해 디지털 가치저장 수단의 목표가를 역산합니다.</p>
+            <div class="guide-foot">
+              <a href="/guides/bitcoin-marketcap-valuation/" class="guide-jump">심층 가이드 읽기 →</a>
+              <a href="#marketcap" class="guide-jump is-muted" aria-label="시총 순위표 보기">↑</a>
+            </div>
+          </article>
+
+          <article class="guide-card" id="guide-sats">
+            <div><span class="pill pill-orange">단위 이해</span></div>
+            <h3>Sats(사토시) 단위와 체감 가치</h3>
+            <p>1 BTC = 1억 Sats 최소 단위로 환산해 단위 편향(Unit Bias)을 낮추고 일상 물가와 소액 적립 규모를 직관적으로 파악합니다.</p>
+            <div class="guide-foot">
+              <a href="/guides/satoshi-unit-guide/" class="guide-jump">심층 가이드 읽기 →</a>
+              <a href="/tools/sats/" class="guide-jump is-muted" aria-label="Sats 변환기 열기">↑</a>
             </div>
           </article>
 
           <article class="guide-card" id="guide-halving">
-            <div><span class="pill pill-orange">토크노믹스 · 사이클</span></div>
-            <h3>비트코인 반감기(5차 반감기)와 2,100만 개 발행 한도</h3>
-            <p>약 4년(210,000블록)마다 신규 채굴 보상이 절반으로 줄어드는 비트코인 프로토콜의 핵심 공급 축소 메커니즘입니다.</p>
-            <div class="guide-tip">실전 팁: 2028년 제5차 반감기(블록 1,050,000) 이후 보상은 3.125→1.5625 BTC로 줄어 연간 신규 공급률이 0.4% 미만으로 떨어집니다.</div>
-            <details class="guide-deep" data-guide-id="guide-halving">
-              <summary aria-expanded="false">심층 해설 더 읽기 (역대 반감기 · 희소성 비교)</summary>
-              <div class="guide-deep-body">
-                <p><strong>공급 충격 구조:</strong> 1차(2012년 50→25 BTC), 2차(2016년 12.5 BTC), 3차(2020년 6.25 BTC), 4차(2024년 3.125 BTC)를 거쳐 2028년 5차 반감기에는 일일 신규 발행량이 약 225 BTC로 축소됩니다.</p>
-                <p><strong>사이클 해석:</strong> 반감기 직후 단기 재료 소멸성 변동성이 나타날 수 있으나, 누적된 공급 감소 효과는 통상 6~18개월에 걸쳐 글로벌 유동성 사이클과 맞물려 반영되었습니다.</p>
-              </div>
-            </details>
+            <div><span class="pill pill-orange">토크노믹스</span></div>
+            <h3>비트코인 반감기 &amp; 2,100만 개 한도</h3>
+            <p>210,000블록(약 4년)마다 채굴 보상이 절반으로 줄어드는 공급 축소 구조로, 2028년 5차 반감기(블록 1,050,000)에 1.5625 BTC로 감소합니다.</p>
             <div class="guide-foot">
-              <a href="#events" class="guide-jump">실시간 블록 기반 반감기 카운트다운 ↑</a>
+              <a href="/guides/bitcoin-halving-cycle/" class="guide-jump">심층 가이드 읽기 →</a>
+              <a href="#events" class="guide-jump is-muted" aria-label="반감기 카운트다운 보기">↑</a>
+            </div>
+          </article>
+
+          <article class="guide-card" id="guide-dca">
+            <div><span class="pill pill-orange">투자 전략</span></div>
+            <h3>적립식 매수 (DCA · 정액분할투자)</h3>
+            <p>일정 주기로 동일 금액을 분할 매수해 하락장에서 더 많은 Sats를 확보하고 평균 매수 단가를 평준화하는 장기 전략입니다.</p>
+            <div class="guide-foot">
+              <a href="/guides/dca-backtest-strategy/" class="guide-jump">심층 가이드 읽기 →</a>
+              <a href="/tools/dca/" class="guide-jump is-muted" aria-label="DCA 백테스트 열기">↑</a>
             </div>
           </article>
 
           <article class="guide-card" id="guide-dom">
-            <div><span class="pill pill-orange">시장 구조 · 유동성</span></div>
-            <h3>비트코인 도미넌스(BTC.D)와 글로벌 현물 유동성 흐름</h3>
-            <p>전체 가상자산 시가총액 중 비트코인이 차지하는 비중(BTC.D)과 24시간 현물 거래량은 자금이 안전자산 성격의 BTC로 쏠리는지 알트코인으로 순환하는지 보여줍니다.</p>
-            <div class="guide-tip">실전 팁: 현물 ETF 자금 유입기나 거시 불확실성 구간에서는 BTC.D가 상승하며 비트코인 중심의 독주 장세가 강화되는 경향이 있습니다.</div>
-            <details class="guide-deep" data-guide-id="guide-dom">
-              <summary aria-expanded="false">심층 해설 더 읽기 (도미넌스 상승·하락 시나리오)</summary>
-              <div class="guide-deep-body">
-                <p><strong>BTC 상승 + 도미넌스 상승:</strong> 기관·현물 ETF 주도의 건전한 상승 초기 국면에서 자주 나타나며, 비트코인이 시장 유동성을 먼저 흡수합니다.</p>
-                <p><strong>BTC 횡보 + 도미넌스 하락:</strong> 단기 위험 선호가 높아지며 메이저 알트코인으로 유동성이 순환하는 구간으로, 변동성 확대에 유의해야 합니다.</p>
-              </div>
-            </details>
+            <div><span class="pill pill-orange">시장 구조</span></div>
+            <h3>비트코인 도미넌스(BTC.D) &amp; 유동성</h3>
+            <p>전체 가상자산 시총 중 BTC 비중과 현물 거래량을 통해 기관·ETF 자금 집중과 알트코인 순환매 국면을 구분합니다.</p>
             <div class="guide-foot">
-              <a href="#overview" class="guide-jump">대시보드 유동성 지표 확인하기 ↑</a>
+              <a href="/guides/btc-dominance-rotation/" class="guide-jump">심층 가이드 읽기 →</a>
+              <a href="#overview" class="guide-jump is-muted" aria-label="대시보드 유동성 지표 보기">↑</a>
             </div>
           </article>
+        </div>
+
+        <div class="guide-archive-bar" id="guide-archive-bar">
+          <p data-i18n="guideArchiveHint">대시보드 핵심 지표 8종 외에 온체인·현물 ETF·셀프 커스터디·MDD 리밸런싱·UTXO 수수료 등 총 15편의 심층 가이드를 제공합니다.</p>
+          <a href="/guides/" class="guide-archive-cta" data-i18n="guideHubBtn">심층 가이드 15편 전체 보기 →</a>
         </div>
 
         <div class="section-head" style="margin-top: 8px; margin-bottom: 12px;">
           <div>
             <h3 class="section-title" style="font-size: 16px;" data-i18n="faqTitle">자주 묻는 질문 (FAQ)</h3>
-            <p class="section-sub" data-i18n="faqSubtitle">비트코인 시황·김치프리미엄·거시지표·반감기·Sats·DCA에 대해 가장 많이 검색되는 핵심 질문</p>
+            <p class="section-sub" data-i18n="faqSubtitle">SatsPulse 시세 연동·브리핑 발행·PWA 사용법 및 핵심 거시·반감기 원리 요약</p>
           </div>
         </div>
         <div class="faq-grid" id="faq-grid">
           <details class="faq-acc" data-faq-idx="0" open>
-            <summary aria-expanded="true">미국 CPI 발표 직후 비트코인이 급등락하는 이유는 무엇인가요?</summary>
-            <div class="faq-acc-body">CPI(소비자물가지수)는 미 연준의 금리 결정에 직접적인 근거가 되기 때문입니다. 발표 수치가 시장 컨센서스와 0.1%p만 어긋나도 미 국채금리와 달러 인덱스(DXY)가 수 초 만에 급변하며 비트코인 현·선물 시장에 즉각 반영됩니다.</div>
+            <summary aria-expanded="true">SatsPulse의 실시간 시세 데이터 출처와 연동 구조는 무엇인가요?</summary>
+            <div class="faq-acc-body">실시간 시세·환율은 무상태 Cloudflare Workers 엣지 캐시 프록시(/api/market-live, 15초 캐싱)를 통해 글로벌 다중 거래소(Binance·Coinbase·Bitstamp·Kraken), 국내 거래소(업비트·빗썸), 글로벌 환율(open.er-api.com)을 우선 중계하며, 지연·장애 시 브라우저가 공개 API(Binance·CoinGecko·업비트·빗썸·ECB·Alternative.me·mempool.space)로 자동 폴백합니다.</div>
           </details>
-          <details class="faq-acc" data-faq-idx="1" open>
-            <summary aria-expanded="true">FOMC 회의에서 점도표(SEP)가 있는 날이 왜 더 중요한가요?</summary>
-            <div class="faq-acc-body">3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 당일 금리 결정뿐 아니라 연준 위원들의 향후 1~3년 금리 전망(점도표)이 함께 공개됩니다. 시장은 현재 금리보다 향후 금리 인하 횟수 변화에 더 크게 반응합니다.</div>
+          <details class="faq-acc" data-faq-idx="1">
+            <summary aria-expanded="false">6시간 시장 브리핑과 주간 리포트는 언제 발행되며 어떻게 구성되나요?</summary>
+            <div class="faq-acc-body">6시간 시장 브리핑은 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트' 3단계 구조로 종합·정리해 매일 02시 · 08시 · 14시 · 20시대(KST)에 발행됩니다. 지난 7일간의 브리핑을 통합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 독립 아카이브로 발행됩니다.</div>
           </details>
           <details class="faq-acc" data-faq-idx="2">
-            <summary aria-expanded="false">김치프리미엄 90일 구간 백분위는 어떻게 해석하면 좋나요?</summary>
-            <div class="faq-acc-body">절대 수치(+2% 등)만 보면 당시 시장 분위기를 놓치기 쉽습니다. SatsPulse의 90일 역사적 밴드는 최근 90일 일봉·환율 분포에서 현재 김치프리미엄이 상위 몇 % 위치인지 시각화하여, 평균 대비 과열 여부나 역프리미엄 저평가 구간을 한눈에 판단하도록 돕습니다.</div>
+            <summary aria-expanded="false">모바일에서 SatsPulse를 앱처럼(PWA) 사용할 수 있나요?</summary>
+            <div class="faq-acc-body">네. iOS Safari나 Android Chrome의 '홈 화면에 추가' 기능을 이용하면 주소창 없는 독립 웹 앱(Standalone) 모드로 실행되며, 라이트·다크 상태바 동기화와 화면 상단을 아래로 당겨 새로고침(Pull-to-Refresh)하는 제스처를 지원합니다.</div>
           </details>
           <details class="faq-acc" data-faq-idx="3">
-            <summary aria-expanded="false">제5차 비트코인 반감기 날짜가 조금씩 바뀌는 이유는 무엇인가요?</summary>
-            <div class="faq-acc-body">반감기는 특정 날짜가 아니라 정확히 블록 높이 1,050,000에 도달할 때 실행됩니다. 네트워크 해시레이트 변화에 따라 평균 블록 생성 시간(약 10분)이 미세하게 달라지므로, SatsPulse는 실시간 블록 높이를 반영해 예상 일자를 자동 계산합니다.</div>
+            <summary aria-expanded="false">미국 CPI 발표와 FOMC 점도표(SEP)는 비트코인 가격에 어떤 영향을 미치나요?</summary>
+            <div class="faq-acc-body">미국 CPI는 연준의 금리 경로에 직접적인 근거가 되어 시장 예상치와 0.1%p만 어긋나도 미 국채금리와 달러 인덱스(DXY)가 급변합니다. 특히 3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 향후 1~3년 금리 전망인 점도표(SEP)가 함께 공개되어 비트코인 변동성에 큰 영향을 미칩니다.</div>
           </details>
           <details class="faq-acc" data-faq-idx="4">
-            <summary aria-expanded="false">1 Sats(사토시)는 얼마이며 왜 Sats 단위를 사용하나요?</summary>
-            <div class="faq-acc-body">1 BTC는 1억 사토시(100,000,000 Sats)로 나뉘는 비트코인의 최소 단위입니다. 소수점 단위의 BTC 대신 정수 단위의 Sats로 환산하면 일상 물가나 소액 적립식 투자 금액을 훨씬 직관적으로 체감할 수 있습니다.</div>
+            <summary aria-expanded="false">제5차 비트코인 반감기 날짜가 조금씩 변동되는 이유는 무엇인가요?</summary>
+            <div class="faq-acc-body">비트코인 반감기는 특정 날짜가 아니라 정확히 블록 높이 1,050,000 도달 시(보상 3.125 → 1.5625 BTC) 실행됩니다. 네트워크 해시레이트 변화에 따라 평균 블록 생성 시간(약 10분)이 미세하게 달라지므로, SatsPulse는 mempool.space 실시간 블록 높이를 반영해 예상 일자를 자동 계산합니다.</div>
           </details>
-          <details class="faq-acc" data-faq-idx="5">
-            <summary aria-expanded="false">비트코인 시총 기반 목표가 시뮬레이터는 어떤 원리로 계산되나요?</summary>
-            <div class="faq-acc-body">금($18.2T), 애플, 엔비디아 등 비교 자산의 시가총액에 사용자가 설정한 도달 비율(%)을 곱한 뒤 실시간 블록 높이 기반 비트코인 누적 발행량(유통량)으로 나누어 1 BTC당 이론 목표가와 내 보유량 예상 가치를 계산합니다.</div>
-          </details>
-          <details class="faq-acc" data-faq-idx="6">
-            <summary aria-expanded="false">비트코인 적립식 매수(DCA) 백테스트 결과는 실제 과거 시세 기준인가요?</summary>
-            <div class="faq-acc-body">네. SatsPulse DCA 백테스트 계산기는 바이낸스 실제 과거 BTC/USD 주봉·일봉 데이터와 실시간 현재가를 연동해 누적 투자 원금, 평균 매수 단가, 확보 사토시(Sats), 동일 금액 첫날 일시불 투자 대비 성과를 자동 산출합니다.</div>
-          </details>
-          <details class="faq-acc" data-faq-idx="7">
-            <summary aria-expanded="false">SatsPulse의 실시간 시세 연동 구조와 6시간 시장 브리핑은 어떻게 운영되나요?</summary>
-            <div class="faq-acc-body">실시간 시세·환율은 무상태 Cloudflare Workers 엣지 캐시 프록시(/api/market-live, 15초 캐싱)를 통해 다중 거래소(Binance·Coinbase·Bitstamp·Kraken 및 업비트·빗썸)를 우선 중계하고 장애 시 브라우저 직접 호출로 자동 폴백합니다. 6시간 시장 브리핑은 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트' 3단계 구조로 종합·정리해 매일 02시 · 08시 · 14시 · 20시대(KST) 및 매주 일요일 밤(22:00 KST) 주간 결산으로 발행됩니다.</div>
-          </details>
-          <details class="faq-acc" data-faq-idx="8">
-            <summary aria-expanded="false">모바일에서 SatsPulse를 앱처럼 사용할 수 있나요?</summary>
-            <div class="faq-acc-body">네. iOS Safari나 Android Chrome의 '홈 화면에 추가' 기능을 이용하면 주소창 없는 독립 웹 앱(Standalone) 모드로 실행되며, 라이트·다크 상태바 동기화와 화면 상단을 당겨 새로고침(Pull-to-Refresh)하는 제스처를 지원합니다.</div>
-          </details>
+        </div>
+        <div class="faq-more-bar">
+          <a href="/guides/" class="faq-more-link" data-i18n="faqMoreLink">더 많은 지표·전략 FAQ는 15편 심층 가이드에서 확인 →</a>
         </div>
       </section>
 
@@ -3065,6 +3070,7 @@
     'use strict';
 
     const FALLBACK_BTC_SUPPLY = 19960000;
+    const FALLBACK_BTC_ATH_USD = 126198;
     function getCirculatingSupply(blockHeight, fallback = FALLBACK_BTC_SUPPLY) {
       if (!Number.isFinite(blockHeight) || blockHeight <= 0) return fallback;
       let remaining = Math.floor(blockHeight);
@@ -3133,22 +3139,21 @@
           }
         },
         guides: [
-          { id: 'guide-fng', tag: '심리 지표', title: '공포 · 탐욕 지수 (Fear & Greed)', desc: '시장 변동성(25%), 거래량·모멘텀(25%), 소셜 미디어, 도미넌스, 검색 트렌드를 종합해 0~100 점수로 환산합니다.', tip: '실전 팁: 20 이하 극단적 공포 구간은 분할 매집 관점에서, 80 이상 극단적 탐욕 구간은 레버리지 과열 경계 신호로 참고합니다.', targetHref: '#overview', targetLabel: '실시간 지수 보기 ↑' },
-          { id: 'guide-kimp', tag: '한국 특화', title: '김치프리미엄 (Kimchi Premium)', desc: '업비트·빗썸의 원화 시세와 바이낸스 달러 시세 × 원/달러 환율 간의 괴리율입니다. 국내 자금 유입 강도를 즉각 반영합니다.', tip: '실전 팁: +5% 이상 과열 시 글로벌 가격이 횡보해도 김프 축소만으로 원화 손실이 발생할 수 있어 주의가 필요합니다.', targetHref: '/kimchi-premium/', targetLabel: '김프 분석 보기 →' },
-          { id: 'guide-dxy', tag: '거시경제', title: '달러 인덱스(DXY) & 금리·CPI', desc: '유로·엔·파운드 등 6개 통화 대비 달러의 상대 강도입니다. 미 CPI와 FOMC 금리 경로가 DXY 방향을 결정합니다.', tip: '실전 팁: 비트코인은 글로벌 달러 유동성에 민감하므로 DXY 100 하향 이탈 여부가 중기 추세 전환의 핵심 바로미터입니다.', targetHref: '#events', targetLabel: 'FOMC·CPI 일정 보기 ↑' },
-          { id: 'guide-mcap', tag: '밸류에이션', title: '글로벌 자산 시가총액 비교', desc: '비트코인 시총을 금($18.2T), 은, 애플·엔비디아 등 나스닥 대형주와 비교해 디지털 금으로서의 성장 여력을 가늠합니다.', tip: '실전 팁: 시총 비교 표에서 원하는 자산을 클릭하면 목표가 시뮬레이터에서 도달 비율별 1 BTC 예상 가격을 역산할 수 있습니다.', targetHref: '#marketcap', targetLabel: '시총 순위표 보기 ↑' },
-          { id: 'guide-sats', tag: '단위 이해', title: 'Sats(사토시) 단위와 체감 가치', desc: '1 BTC = 100,000,000 Sats입니다. 비트코인 1개 가격이 높아질수록 소수점 0.0005 BTC 대신 50,000 Sats로 표기하는 것이 직관적입니다.', tip: '실전 팁: Sats 변환기에서 커피·스마트폰 등 일상 물가를 눌러 오늘 기준 몇 Sats인지 비교해 보세요.', targetHref: '/tools/sats/', targetLabel: 'Sats 변환기 열기 →' },
-          { id: 'guide-halving', tag: '토크노믹스', title: '비트코인 반감기 & 2,100만 개 한도', desc: '약 4년(210,000블록)마다 신규 채굴 보상이 절반으로 줄어드는 비트코인 프로토콜의 핵심 희소성 메커니즘입니다.', tip: '실전 팁: 2028년 5차 반감기 이후 연간 인플레이션율은 0.4% 미만으로 떨어져 금(약 1.5~2%)보다 훨씬 희소해집니다.', targetHref: '#events', targetLabel: '반감기 카운트다운 ↑' },
-          { id: 'guide-dca', tag: '투자 전략', title: '적립식 매수 (DCA · 정액분할투자)', desc: '시장이 비쌀 때는 적은 수량을, 하락할 때는 더 많은 사토시(Sats)를 자동 매입해 변동성 리스크를 평준화하는 대표적 장기 투자 방식입니다.', tip: '실전 팁: DCA 백테스트 계산기에서 1년·3년·5년 기간별로 평단가가 어떻게 낮아지는지 일시불 거치식과 비교해 보세요.', targetHref: '/tools/dca/', targetLabel: 'DCA 백테스트 열기 →' }
+          { id: 'guide-fng', tag: '심리 지표', title: '공포 · 탐욕 지수 (Fear & Greed)', desc: '변동성·거래량·모멘텀·도미넌스 등을 종합해 시장 투자 심리를 0~100 점수로 수치화한 역발상 참고 지표입니다.', targetHref: '#overview', targetLabel: '실시간 지수 보기' },
+          { id: 'guide-kimp', tag: '한국 특화', title: '김치프리미엄 (Kimchi Premium)', desc: '국내 거래소 원화 시세와 글로벌 달러 환산가의 괴리율로, 90일 분포 내 국내 매수 과열·저평가 구간을 진단합니다.', targetHref: '/kimchi-premium/', targetLabel: '김프 분석 보기' },
+          { id: 'guide-dxy', tag: '거시경제', title: '달러 인덱스(DXY) & 금리·CPI', desc: '주요 6개국 통화 대비 달러 강도(DXY)와 미 CPI·FOMC 실질금리 경로가 글로벌 유동성과 비트코인 추세에 미치는 영향을 읽습니다.', targetHref: '#events', targetLabel: 'FOMC·CPI 일정 보기' },
+          { id: 'guide-mcap', tag: '밸류에이션', title: '글로벌 자산 시가총액 비교', desc: '실시간 유통량 기반 BTC 시총을 금($18.2T)·은·빅테크와 비교해 디지털 가치저장 수단의 목표가를 역산합니다.', targetHref: '#marketcap', targetLabel: '시총 순위표 보기' },
+          { id: 'guide-sats', tag: '단위 이해', title: 'Sats(사토시) 단위와 체감 가치', desc: '1 BTC = 1억 Sats 최소 단위로 환산해 단위 편향(Unit Bias)을 낮추고 일상 물가와 소액 적립 규모를 직관적으로 파악합니다.', targetHref: '/tools/sats/', targetLabel: 'Sats 변환기 열기' },
+          { id: 'guide-halving', tag: '토크노믹스', title: '비트코인 반감기 & 2,100만 개 한도', desc: '210,000블록(약 4년)마다 채굴 보상이 절반으로 줄어드는 공급 축소 구조로, 2028년 5차 반감기(블록 1,050,000)에 1.5625 BTC로 감소합니다.', targetHref: '#events', targetLabel: '반감기 카운트다운 보기' },
+          { id: 'guide-dca', tag: '투자 전략', title: '적립식 매수 (DCA · 정액분할투자)', desc: '일정 주기로 동일 금액을 분할 매수해 하락장에서 더 많은 Sats를 확보하고 평균 매수 단가를 평준화하는 장기 전략입니다.', targetHref: '/tools/dca/', targetLabel: 'DCA 백테스트 열기' },
+          { id: 'guide-dom', tag: '시장 구조', title: '비트코인 도미넌스(BTC.D) & 유동성', desc: '전체 가상자산 시총 중 BTC 비중과 현물 거래량을 통해 기관·ETF 자금 집중과 알트코인 순환매 국면을 구분합니다.', targetHref: '#overview', targetLabel: '대시보드 유동성 지표 보기' }
         ],
         faqs: [
-          { q: '미국 CPI 발표 직후 비트코인이 급등락하는 이유는 무엇인가요?', a: 'CPI(소비자물가지수)는 미 연준의 금리 결정에 직접적인 근거가 되기 때문입니다. 발표 수치가 시장 컨센서스와 0.1%p만 어긋나도 미 국채금리와 달러 인덱스(DXY)가 수 초 만에 급변하며 비트코인 현·선물 시장에 즉각 반영됩니다.' },
-          { q: 'FOMC 회의에서 점도표(SEP)가 있는 날이 왜 더 중요한가요?', a: '3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 당일 금리 결정뿐 아니라 연준 위원들의 향후 1~3년 금리 전망(점도표)이 함께 공개됩니다. 시장은 현재 금리보다 향후 금리 인하 횟수 변화에 더 크게 반응합니다.' },
-          { q: '제5차 비트코인 반감기 날짜가 조금씩 바뀌는 이유는 무엇인가요?', a: '반감기는 특정 날짜가 아니라 정확히 블록 높이 1,050,000에 도달할 때 실행됩니다. 네트워크 해시레이트 변화에 따라 평균 블록 생성 시간(약 10분)이 미세하게 달라지므로, SatsPulse는 실시간 블록 높이를 반영해 예상 일자를 자동 계산합니다.' },
-          { q: '김치프리미엄이 높을 때와 낮을 때 투자 전략은 어떻게 다른가요?', a: '김치프리미엄이 5%를 넘는 과열 구간에서는 국내 매수세가 과도하게 몰린 상태일 수 있어 추격 매수 리스크가 커집니다. 반대로 0% 이하 역프리미엄 구간은 국내 가격 왜곡 부담이 적은 편입니다.' },
-          { q: 'SatsPulse의 6시간 시장 브리핑과 주간 리캡은 어떻게 구성되며 언제 발행되나요?', a: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 6시간 시장 브리핑은 매일 02시 · 08시 · 14시 · 20시대(KST)에 발행되며, 7일간의 브리핑을 종합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 독립 아카이브 페이지로 발행됩니다.' },
           { q: 'SatsPulse의 실시간 시세 데이터 출처와 연동 구조는 무엇인가요?', a: '실시간 시세·환율은 무상태 Cloudflare Workers 엣지 캐시 프록시(/api/market-live, 15초 캐싱)를 통해 글로벌 다중 거래소(Binance·Coinbase·Bitstamp·Kraken), 국내 거래소(업비트·빗썸), 글로벌 환율(open.er-api.com)을 우선 중계하며, 지연·장애 시 브라우저가 공개 API(Binance·CoinGecko·업비트·빗썸·ECB·Alternative.me·mempool.space)로 자동 폴백합니다.' },
-          { q: '모바일에서 SatsPulse를 앱처럼 사용할 수 있나요?', a: '네. iOS Safari나 Android Chrome의 홈 화면에 추가 기능을 이용하면 주소창 없는 독립 웹 앱(Standalone) 모드로 실행되며, 라이트·다크 상태바 동기화와 화면 상단을 당겨 새로고침(Pull-to-Refresh)하는 제스처를 지원합니다.' }
+          { q: '6시간 시장 브리핑과 주간 리포트는 언제 발행되며 어떻게 구성되나요?', a: "6시간 시장 브리핑은 공개 시장 데이터·지표와 글로벌 경제 매체 보도를 '핵심 이벤트 → 거시경제 연결고리 → 관전 포인트' 3단계 구조로 종합·정리해 매일 02시 · 08시 · 14시 · 20시대(KST)에 발행됩니다. 지난 7일간의 브리핑을 통합한 4개 국어 주간 심층 결산 리포트는 매주 일요일 밤 22:00(KST)에 독립 아카이브로 발행됩니다." },
+          { q: '모바일에서 SatsPulse를 앱처럼(PWA) 사용할 수 있나요?', a: "네. iOS Safari나 Android Chrome의 '홈 화면에 추가' 기능을 이용하면 주소창 없는 독립 웹 앱(Standalone) 모드로 실행되며, 라이트·다크 상태바 동기화와 화면 상단을 아래로 당겨 새로고침(Pull-to-Refresh)하는 제스처를 지원합니다." },
+          { q: '미국 CPI 발표와 FOMC 점도표(SEP)는 비트코인 가격에 어떤 영향을 미치나요?', a: '미국 CPI는 연준의 금리 경로에 직접적인 근거가 되어 시장 예상치와 0.1%p만 어긋나도 미 국채금리와 달러 인덱스(DXY)가 급변합니다. 특히 3월·6월·9월·11월(2027년 개정 일정 기준) FOMC에서는 향후 1~3년 금리 전망인 점도표(SEP)가 함께 공개되어 비트코인 변동성에 큰 영향을 미칩니다.' },
+          { q: '제5차 비트코인 반감기 날짜가 조금씩 변동되는 이유는 무엇인가요?', a: '비트코인 반감기는 특정 날짜가 아니라 정확히 블록 높이 1,050,000 도달 시(보상 3.125 → 1.5625 BTC) 실행됩니다. 네트워크 해시레이트 변화에 따라 평균 블록 생성 시간(약 10분)이 미세하게 달라지므로, SatsPulse는 mempool.space 실시간 블록 높이를 반영해 예상 일자를 자동 계산합니다.' }
         ]
       },
       en: {
@@ -3181,22 +3186,21 @@
           }
         },
         guides: [
-          { id: 'guide-fng', tag: 'Sentiment', title: 'Fear & Greed Index (0–100)', desc: 'Combines volatility, market momentum, volume, social sentiment, and BTC dominance to gauge crowd psychology.', tip: 'Tip: Readings under 25 highlight capitulation zones, while readings over 75 warn of overheated leverage.', targetHref: '#overview', targetLabel: 'View Live Index ↑' },
-          { id: 'guide-kimp', tag: 'Asia Flow', title: 'Kimchi Premium Spread', desc: 'Tracks the price gap between major Korean KRW exchanges and global USD spot markets, serving as a retail demand gauge.', tip: 'Tip: Sustained +5% premiums often signal frothy regional retail buying.', targetHref: '/kimchi-premium/', targetLabel: 'Open Kimchi Premium Hub →' },
-          { id: 'guide-dxy', tag: 'Global Macro', title: 'DXY · US CPI & FOMC Rates', desc: 'ICE Dollar Index tracks USD strength against EUR, JPY, GBP, CAD, SEK, and CHF — driven directly by US CPI and Fed policy.', tip: 'Tip: Watching DXY around the 100 level alongside US Treasury yields helps frame macro tailwinds vs. headwinds.', targetHref: '#events', targetLabel: 'View Macro Calendar ↑' },
-          { id: 'guide-mcap', tag: 'Valuation', title: 'Global Asset Market Cap Ranking', desc: 'Compares Bitcoin against Gold ($18.2T), Silver, and Nasdaq leaders like Apple and NVIDIA to contextualize adoption.', tip: 'Tip: Click any row in the ranking table to calculate its implied BTC price and open the dedicated simulator.', targetHref: '#marketcap', targetLabel: 'View Market Cap Table ↑' },
-          { id: 'guide-sats', tag: 'Unit Guide', title: 'Satoshis (Sats) & Unit Bias', desc: 'Every Bitcoin divides into 100,000,000 Sats. Thinking in Sats removes unit bias and simplifies comparing everyday prices.', tip: 'Tip: Test everyday items like coffee or smartphones in the Sats Reality Converter.', targetHref: '/tools/sats/', targetLabel: 'Open Sats Converter →' },
-          { id: 'guide-halving', tag: 'Tokenomics', title: 'Bitcoin Halving & 21M Cap', desc: 'Every 210,000 blocks (~4 years), new BTC issuance is cut in half programmatically until the 21 million cap is reached.', tip: 'Tip: After the 2028 halving, Bitcoin annual supply growth drops below 0.4% — scarcer than physical Gold.', targetHref: '#events', targetLabel: 'View Halving Countdown ↑' },
-          { id: 'guide-dca', tag: 'Strategy', title: 'Dollar-Cost Averaging (DCA)', desc: 'Investing a fixed fiat amount regularly automatically buys more Sats during dips and fewer near local tops, smoothing out entry risk.', tip: 'Tip: Test 1Y, 3Y, and 5Y horizons in the DCA Backtest Calculator to compare average cost vs. lump-sum investing.', targetHref: '/tools/dca/', targetLabel: 'Open DCA Backtest →' }
+          { id: 'guide-fng', tag: 'Sentiment', title: 'Fear & Greed Index (0–100)', desc: 'Combines volatility, market momentum, volume, social sentiment, and BTC dominance into a 0–100 crowd psychology gauge.', targetHref: '#overview', targetLabel: 'View Live Index' },
+          { id: 'guide-kimp', tag: 'Asia Flow', title: 'Kimchi Premium Spread', desc: 'Tracks the real-time spread between Korean KRW exchanges and global USD spot markets against its 90-day historical band.', targetHref: '/kimchi-premium/', targetLabel: 'Open Kimchi Premium Hub' },
+          { id: 'guide-dxy', tag: 'Global Macro', title: 'DXY · US CPI & FOMC Rates', desc: 'Measures USD strength against 6 major currencies alongside US CPI and Fed real-yield paths that steer global BTC liquidity.', targetHref: '#events', targetLabel: 'View Macro Calendar' },
+          { id: 'guide-mcap', tag: 'Valuation', title: 'Global Asset Market Cap Ranking', desc: 'Compares live Bitcoin market cap against Gold ($18.2T), Silver, and Nasdaq leaders to derive implied BTC target prices.', targetHref: '#marketcap', targetLabel: 'View Market Cap Table' },
+          { id: 'guide-sats', tag: 'Unit Guide', title: 'Satoshis (Sats) & Unit Bias', desc: '1 BTC equals 100,000,000 Sats — removing decimal unit bias to make everyday pricing and recurring stacking intuitive.', targetHref: '/tools/sats/', targetLabel: 'Open Sats Converter' },
+          { id: 'guide-halving', tag: 'Tokenomics', title: 'Bitcoin Halving & 21M Cap', desc: 'Every 210,000 blocks (~4 years), new BTC issuance halves — dropping from 3.125 to 1.5625 BTC at block 1,050,000 (~2028).', targetHref: '#events', targetLabel: 'View Halving Countdown' },
+          { id: 'guide-dca', tag: 'Strategy', title: 'Dollar-Cost Averaging (DCA)', desc: 'Investing a fixed fiat amount on a recurring schedule buys more Sats during dips and smooths entry price across cycles.', targetHref: '/tools/dca/', targetLabel: 'Open DCA Backtest' },
+          { id: 'guide-dom', tag: 'Market Structure', title: 'BTC Dominance (BTC.D) & Liquidity', desc: 'Tracks Bitcoin’s share of total crypto market cap alongside spot volume to distinguish ETF inflows from altcoin rotation.', targetHref: '#overview', targetLabel: 'View Liquidity Metrics' }
         ],
         faqs: [
-          { q: 'Why does Bitcoin react sharply to US CPI releases?', a: 'CPI directly shapes Federal Reserve rate expectations. Even a 0.1% surprise shifts US 2Y/10Y Treasury yields and DXY within seconds, repricing global risk assets including Bitcoin.' },
-          { q: 'Why do FOMC meetings with a Dot Plot (SEP) move markets more?', a: 'Four 2027 FOMC meetings (March, June, September, November) release updated Summary of Economic Projections (SEP), revealing policymakers’ projected rate path for the next 1–3 years.' },
-          { q: 'Why does the estimated 2028 Bitcoin Halving date shift slightly?', a: 'Halvings trigger strictly at block height 1,050,000—not a calendar date. Because average block intervals fluctuate near 10 minutes with mining hashrate, SatsPulse syncs live block height to refine the ETA.' },
-          { q: 'How are live prices and the DXY Proxy fetched on SatsPulse?', a: 'Live spot quotes and USD exchange rates run through a stateless Cloudflare Workers edge cache proxy (/api/market-live, 15s cache) with multi-exchange failover (Binance · Coinbase · Bitstamp · Kraken and Upbit · Bithumb) plus direct client-side public API fallback, powering live metrics and the official ICE 6-currency DXY formula.' },
-          { q: 'How are 6-Hour Market Briefings and Weekly Digests compiled and scheduled?', a: 'Each 6-Hour Market Briefing synthesizes verified public market metrics and global financial media coverage into a 3-step structure (Key Events → Macro Linkage → Watch Points) four times daily (02:00 · 08:00 · 14:00 · 20:00 KST window), alongside a 4-language Weekly Deep-Dive every Sunday night (22:00 KST).' },
-          { q: 'Can I install SatsPulse as a mobile app?', a: 'Yes. Using "Add to Home Screen" in iOS Safari or Android Chrome launches SatsPulse in full-screen Standalone Web App mode with synced Light/Dark status bars and top pull-to-refresh gesture support.' },
-          { q: 'Does SatsPulse provide financial or investment advice?', a: 'No. All live market metrics, event calendars, simulations, and market briefings on SatsPulse are informational reference tools only, not financial or investment advice.' }
+          { q: 'How are live prices and market metrics fetched on SatsPulse?', a: 'Live spot prices and FX rates stream through a stateless Cloudflare Workers edge cache proxy (/api/market-live, 15s cache) with multi-exchange failover (Binance · Coinbase · Bitstamp · Kraken and Upbit · Bithumb), plus direct browser fallback to public APIs (Binance, CoinGecko, ECB, Alternative.me, and mempool.space).' },
+          { q: 'How are 6-Hour Market Briefings and Weekly Reports structured and scheduled?', a: 'Each 6-Hour Market Briefing synthesizes verified public market metrics and global financial media into a 3-step structure (Key Events → Macro Linkage → Watch Points) four times daily (02:00 · 08:00 · 14:00 · 20:00 KST window), alongside a 4-language Weekly Deep-Dive every Sunday at 22:00 KST.' },
+          { q: 'Can I use SatsPulse like a native mobile app (PWA)?', a: 'Yes. Using "Add to Home Screen" in iOS Safari or Android Chrome launches SatsPulse in full-screen Standalone Web App mode with synced Light/Dark status bars and top pull-to-refresh gesture support.' },
+          { q: 'How do US CPI releases and FOMC Dot Plots (SEP) impact Bitcoin?', a: 'US CPI directly shapes Federal Reserve rate expectations, moving Treasury yields and DXY within seconds on any surprise. In particular, the four quarterly SEP FOMC meetings (March, June, September, November in the 2027 calendar) publish 1–3 year rate projections that drive major Bitcoin repricing.' },
+          { q: 'Why does the estimated 5th Bitcoin Halving date shift slightly?', a: 'Bitcoin halvings trigger strictly at block height 1,050,000 (cutting reward from 3.125 to 1.5625 BTC)—not a fixed calendar date. Because average block intervals fluctuate near 10 minutes with mining hashrate, SatsPulse syncs live mempool.space block height to update the ETA automatically.' }
         ]
       },
       ja: {
@@ -3229,22 +3233,21 @@
           }
         },
         guides: [
-          { id: 'guide-fng', tag: '市場心理', title: '恐怖・強欲指数 (Fear & Greed)', desc: 'ボラティリティ、出来高、SNS心理、ドミナンス等を統合した0〜100のセンチメント指標です。', tip: 'ポイント: 20以下は過度な悲観局面、80以上はレバレッジ過熱への警戒サインとして参照されます。', targetHref: '#overview', targetLabel: 'リアルタイム指数 ↑' },
-          { id: 'guide-kimp', tag: 'アジア需給', title: 'キムチプレミアムと地域乖離', desc: '韓国取引所と世界相場の価格差を示し、アジア圏のリテール資金流入の勢いを測る補助指標になります。', tip: 'ポイント: 乖離が5%超に拡大すると短期的な過熱サインとして意識されやすくなります。', targetHref: '/kimchi-premium/', targetLabel: 'キムプレ分析を見る →' },
-          { id: 'guide-dxy', tag: 'マクロ・為替', title: 'ドル円(USD/JPY)・DXY・米CPI', desc: '日本の投資家にとってBTC/JPYはドル建て価格とドル円為替の掛け算で決まります。FOMCとCPIが両方に直結します。', tip: 'ポイント: 円安局面ではドル建てATHより先に円建てATHを更新するケースが多く見られます。', targetHref: '#regional-pulse', targetLabel: '円建てATH分析 ↑' },
-          { id: 'guide-mcap', tag: '時価総額比較', title: '世界資産 時価総額ランキング', desc: '金（約18.2兆ドル）や主要ナスダック株とBTC時価総額を比較し、資産クラスとしての規模感を把握します。', tip: 'ポイント: 表の資産行をクリックすると予想BTC価格と専用シミュレーターへ即連動します。', targetHref: '#marketcap', targetLabel: 'ランキング表へ ↑' },
-          { id: 'guide-sats', tag: '単位ガイド', title: 'Sats (サトシ) 体感換算', desc: '1 BTC = 100,000,000 Sats。小数点ではなく整数で価値を捉えることで積立投資の感覚がつかみやすくなります。', tip: 'ポイント: コーヒーやスマホの価格をクリックして今日のSats換算を試してみてください。', targetHref: '/tools/sats/', targetLabel: 'Satsコンバーター →' },
-          { id: 'guide-halving', tag: '供給設計', title: '半減期と2,100万枚の上限', desc: '210,000ブロック（約4年）ごとに新規発行量が半減するビットコイン固有の希少性プログラムです。', tip: 'ポイント: 2028年の第5回半減期以降、年間供給増加率は0.4%未満となり金より希少になります。', targetHref: '#events', targetLabel: '半減期カウントダウン ↑' },
-          { id: 'guide-dca', tag: '積立戦略', title: 'ドルコスト平均法 (DCA 積立)', desc: '定期的に定額を購入することで、高値掴みのリスクを抑えつつ下落局面で多くのサトシを積み上げる王道手法です。', tip: 'ポイント: DCAバックテストで1年・3年・5年の平均取得単価と一括投資との差を確認してみてください。', targetHref: '/tools/dca/', targetLabel: 'DCAバックテストを開く →' }
+          { id: 'guide-fng', tag: '市場心理', title: '恐怖・強欲指数 (Fear & Greed)', desc: 'ボラティリティ・出来高・SNS心理・ドミナンス等を統合した0〜100のセンチメント指標です。', targetHref: '#overview', targetLabel: 'リアルタイム指数を見る' },
+          { id: 'guide-kimp', tag: 'アジア需給', title: 'キムチプレミアムと地域乖離', desc: '韓国ウォン建て取引所と世界相場の乖離率から、90日分布におけるアジア個人需要の過熱度を把握します。', targetHref: '/kimchi-premium/', targetLabel: 'キムプレ分析を見る' },
+          { id: 'guide-dxy', tag: 'マクロ・為替', title: 'ドル指数(DXY)・金利・米CPI', desc: '主要6通貨に対するドル強弱(DXY)と米CPI・FOMCの実質金利経路がBTC流動性に与える影響を解説します。', targetHref: '#regional-pulse', targetLabel: '円建てATH分析を見る' },
+          { id: 'guide-mcap', tag: '時価総額比較', title: '世界資産 時価総額ランキング', desc: '金（約18.2兆ドル）・銀・主要ナスダック株とBTC時価総額を比較し、理論目標価格を逆算します。', targetHref: '#marketcap', targetLabel: 'ランキング表へ' },
+          { id: 'guide-sats', tag: '単位ガイド', title: 'Sats (サトシ) 体感換算', desc: '1 BTC = 1億 Satsの最小単位で価値を捉え、単位バイアスを抑えて日常物価や積立額を直感的に把握します。', targetHref: '/tools/sats/', targetLabel: 'Satsコンバーターを開く' },
+          { id: 'guide-halving', tag: '供給設計', title: '半減期と2,100万枚の上限', desc: '210,000ブロック（約4年）ごとに報酬が半減する希少性設計。2028年第5回半減期（ブロック1,050,000）で1.5625 BTCへ減少します。', targetHref: '#events', targetLabel: '半減期カウントダウンへ' },
+          { id: 'guide-dca', tag: '積立戦略', title: 'ドルコスト平均法 (DCA 積立)', desc: '定期的に定額を購入して下落時に多くのSatsを積み上げ、平均取得単価を平準化する長期戦略です。', targetHref: '/tools/dca/', targetLabel: 'DCAバックテストを開く' },
+          { id: 'guide-dom', tag: '市場構造', title: 'BTCドミナンス(BTC.D)と現物需給', desc: '暗号資産全体に占めるBTC比率と現物出来高から、ETF主導の資金集中とアルト循環局面を見極めます。', targetHref: '#overview', targetLabel: 'ダッシュボードへ' }
         ],
         faqs: [
-          { q: '米CPI発表時にビットコインが大きく動くのはなぜですか？', a: 'CPIはFRBの金融政策を左右する最重要インフレ指標です。市場予想からわずかに乖離しただけでも米長期金利とドル指数(DXY)が急変し、ビットコイン相場へ即座に波及します。' },
-          { q: '2027年のFOMCで特に注目すべき回はどれですか？', a: '3月・6月・9月・11月（2027年改定スケジュール）は経済見通しとドットチャート(SEP)が同時公表されるため、市場の注目度が最も高まります。' },
-          { q: '第5回ビットコイン半減期の予定日が変動する理由は？', a: '半減期は日付ではなくブロック高1,050,000到達時に発動します。ハッシュレート変動で平均生成間隔（約10分）が前後するため、最新ブロック高から自動再計算しています。' },
-          { q: 'リアルタイム相場の取得元と連携構成はどうなっていますか？', a: '現物相場・為替レートはステートレスなCloudflare Workersエッジキャッシュプロキシ（/api/market-live、15秒キャッシュ）を通じて複数取引所（Binance・Coinbase・Bitstamp・KrakenおよびUpbit・Bithumb）を優先中継し、遅延時はブラウザが公開APIへ直接フォールバックして円建てATHや乖離率を算出します。' },
-          { q: '6時間市場ブリーフィングと週間レポートの構成・更新時刻は？', a: '公開市場データ・指標と世界の主要経済メディア報道を「主要イベント → マクロ経済の連動 → 注目ポイント」の3段階構造で総合・整理した6時間市場ブリーフィングは毎日02時・08時・14時・20時台(KST/JST)に、7日間の流れを総括した4言語の週間レポートは毎週日曜22:00(KST/JST)に公開されます。' },
-          { q: 'スマートフォンでアプリのように利用できますか？', a: 'はい。iOS SafariやAndroid Chromeの「ホーム画面に追加」を利用するとアドレスバーのない独立Webアプリ（Standalone）モードで起動し、ライト・ダーク連動ステータスバーおよび画面上部を引っ張って更新する操作に対応しています。' },
-          { q: '投資助言として利用できますか？', a: 'いいえ。SatsPulseの市場データ・シミュレーション・市場ブリーフィングはすべて情報提供のみを目的としており、最終的な投資判断はご自身の責任で行ってください。' }
+          { q: 'SatsPulseのリアルタイム相場データ出典と連携構成は？', a: '現物相場・為替レートはステートレスなCloudflare Workersエッジキャッシュプロキシ（/api/market-live、15秒キャッシュ）を通じて複数取引所（Binance・Coinbase・Bitstamp・KrakenおよびUpbit・Bithumb）を優先中継し、遅延時はブラウザが公開API（Binance・CoinGecko・ECB・Alternative.me・mempool.space）へ直接フォールバックします。' },
+          { q: '6時間市場ブリーフィングと週間レポートの更新時刻・構成は？', a: '公開市場データ・指標と世界の主要経済メディア報道を「主要イベント → マクロ経済の連動 → 注目ポイント」の3段階構造で整理した6時間市場ブリーフィングを毎日02時・08時・14時・20時台(KST/JST)に配信し、7日分を総括した4言語週間レポートを毎週日曜22:00(KST/JST)に公開します。' },
+          { q: 'スマートフォンでアプリのように(PWA)利用できますか？', a: 'はい。iOS SafariやAndroid Chromeの「ホーム画面に追加」を利用するとアドレスバーのない独立Webアプリ（Standalone）モードで起動し、ライト・ダーク連動ステータスバーや画面上部を下に引っ張って更新する操作に対応しています。' },
+          { q: '米CPI発表とFOMCドットチャート(SEP)はビットコインにどう影響しますか？', a: '米CPIはFRBの金融政策を左右するため、市場予想からわずかに乖離しただけで米長期金利とドル指数(DXY)が急変します。特に3月・6月・9月・11月（2027年改定日程）のFOMCでは今後1〜3年の金利見通し（ドットチャート）が同時公表され、BTCボラティリティに大きく影響します。' },
+          { q: '第5回ビットコイン半減期の予定日が変動する理由は？', a: '半減期は日付ではなくブロック高1,050,000到達時（報酬3.125→1.5625 BTC）に厳密に発動します。ハッシュレート変動で平均生成間隔（約10分）が前後するため、mempool.spaceの最新ブロック高を反映して自動再計算しています。' }
         ]
       },
       zh: {
@@ -3277,149 +3280,40 @@
           }
         },
         guides: [
-          { id: 'guide-fng', tag: '情绪指标', title: '恐惧与贪婪指数 (0–100)', desc: '整合市场波动率、成交动量、舆情与 BTC 市占率，用于量化加密市场整体情绪温度。', tip: '提示：20 以下极度恐惧区间常对应分批观察窗口，80 以上需警惕杠杆过热。', targetHref: '#overview', targetLabel: '查看实时指数 ↑' },
-          { id: 'guide-kimp', tag: '区域溢价', title: '亚洲区域溢价与情绪', desc: '追踪韩国等亚洲主流市场相对全球现货的价差，有助于判断区域散户买盘热度。', tip: '提示：溢价长期高于 5% 往往意味着短线情绪偏热，追高需防范价差回归。', targetHref: '/kimchi-premium/', targetLabel: '查看泡菜溢价分析 →' },
-          { id: 'guide-dxy', tag: '宏观流动性', title: '美元指数(DXY) · 亚洲盘与 CPI', desc: 'DXY 反映美元相对一篮子货币强弱；结合亚洲交易时段(08-16 UTC+8)涨跌与成交额，可全面把握流动性节奏。', tip: '提示：关注 DXY 100 关口及每次美国 CPI/FOMC 后的方向选择。', targetHref: '#regional-pulse', targetLabel: '查看亚洲盘监控 ↑' },
-          { id: 'guide-mcap', tag: '市值估值', title: '全球资产市值对标', desc: '将比特币实时市值与黄金（18.2万亿美元）、白银及纳斯达克科技巨头横向比较。', tip: '提示：点击市值排行表任意资产，即可即时测算并直达专属市值模拟器。', targetHref: '#marketcap', targetLabel: '查看市值排行 ↑' },
-          { id: 'guide-sats', tag: '单位科普', title: '聪 (Sats) 与体感换算', desc: '1 BTC = 100,000,000 Sats。用聪为单位可摆脱小数点困扰，直观感受日常物价的比特币计价。', tip: '提示：在换算器中点击咖啡、手机等日常物品即可体验实时 Sats 换算。', targetHref: '/tools/sats/', targetLabel: '打开 Sats 换算器 →' },
-          { id: 'guide-halving', tag: '供应机制', title: '比特币减半与 2,100 万枚上限', desc: '每 210,000 个区块（约 4 年）区块奖励自动减半，构成比特币可验证的稀缺性核心。', tip: '提示：2028 年第 5 次减半后，比特币年化通胀率将降至 0.4% 以下，稀缺度显著高于黄金。', targetHref: '#events', targetLabel: '查看减半倒计时 ↑' },
-          { id: 'guide-dca', tag: '定投策略', title: '定期定额投资 (DCA 定投)', desc: '通过固定周期定额买入，在低位自动收集更多聪(Sats)、在高位平滑成本，有效降低择时压力。', tip: '提示：可在 DCA 回测计算器中切换 1年、3年、5年，对比定投与首日一次性买入的表现差异。', targetHref: '/tools/dca/', targetLabel: '打开 DCA 回测计算器 →' }
+          { id: 'guide-fng', tag: '情绪指标', title: '恐惧与贪婪指数 (0–100)', desc: '整合市场波动率、成交动量、舆情与 BTC 市占率，量化加密市场整体情绪温度。', targetHref: '#overview', targetLabel: '查看实时指数' },
+          { id: 'guide-kimp', tag: '区域溢价', title: '亚洲区域溢价与情绪', desc: '追踪韩国主流交易所相对全球现货的实时价差与 90 日区间，衡量亚洲散户买盘热度。', targetHref: '/kimchi-premium/', targetLabel: '查看泡菜溢价分析' },
+          { id: 'guide-dxy', tag: '宏观流动性', title: '美元指数(DXY) · 利率与 CPI', desc: '解析美元强弱(DXY)及美国 CPI、FOMC 实际利率路径如何左右全球流动性与比特币周期。', targetHref: '#regional-pulse', targetLabel: '查看亚洲盘监控' },
+          { id: 'guide-mcap', tag: '市值估值', title: '全球资产市值对标', desc: '将比特币实时市值与黄金（18.2 万亿美元）、白银及纳斯达克科技巨头横向比较并反推目标价。', targetHref: '#marketcap', targetLabel: '查看市值排行' },
+          { id: 'guide-sats', tag: '单位科普', title: '聪 (Sats) 与体感换算', desc: '1 BTC = 1 亿 Sats，以整数消除单位偏见，直观衡量日常消费与定投积累规模。', targetHref: '/tools/sats/', targetLabel: '打开 Sats 换算器' },
+          { id: 'guide-halving', tag: '供应机制', title: '比特币减半与 2,100 万枚上限', desc: '每 210,000 个区块（约 4 年）奖励减半，2028 年第 5 次减半（区块 1,050,000）将降至 1.5625 BTC。', targetHref: '#events', targetLabel: '查看减半倒计时' },
+          { id: 'guide-dca', tag: '定投策略', title: '定期定额投资 (DCA 定投)', desc: '通过固定周期定额买入，在低位自动收集更多聪(Sats)、平滑持仓成本的长期策略。', targetHref: '/tools/dca/', targetLabel: '打开 DCA 回测计算器' },
+          { id: 'guide-dom', tag: '市场结构', title: '比特币市占率 (BTC.D) 与流动性', desc: '追踪比特币占加密总市值的比重及现货成交额，识别 ETF 资金聚焦与山寨轮动阶段。', targetHref: '#overview', targetLabel: '查看实时看板' }
         ],
         faqs: [
-          { q: '为什么美国 CPI 数据公布瞬间比特币波动剧烈？', a: 'CPI 直接决定美联储货币政策路径。即便与预期相差 0.1%，也会在数秒内引爆美债收益率与美元指数(DXY)波动，进而迅速传导至比特币现货与衍生品市场。' },
-          { q: '2027 年哪几次 FOMC 会议最值得重点关注？', a: '按照美联储 2027 年修订日程，3 月、6 月、9 月与 11 月会议将同步发布经济预测与利率点阵图(SEP)，对中长期流动性预期影响最大。' },
-          { q: '为什么第 5 次比特币减半的预计日期会微调？', a: '减半严格按照区块高度 1,050,000 触发而非固定日期。全网算力变化会导致平均出块时间在 10 分钟上下浮动，本站会自动同步实时区块高度更新预计时间。' },
-          { q: 'SatsPulse 的实时行情来源与接口架构是什么？', a: '实时现货与汇率优先通过无状态 Cloudflare Workers 边缘缓存代理（/api/market-live，15秒缓存）聚合多交易所（Binance·Coinbase·Bitstamp·Kraken 与 Upbit·Bithumb）及汇率数据，并在代理延迟时自动回退至浏览器直连公开 API，保障亚洲盘与全球流动性监控稳定。' },
-          { q: '6小时市场简报与每周深度复盘如何编制、何时更新？', a: '6小时市场简报将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观经济联动 → 关注要点”三阶段结构综合整理，每天于 02时 · 08时 · 14时 · 20时段 (KST) 发布；汇总过去 7 天脉络的四语深度周报每周日晚 22:00 (KST) 发布。' },
-          { q: '手机端可以把 SatsPulse 当作独立应用使用吗？', a: '可以。在 iOS Safari 或 Android Chrome 中使用“添加到主屏幕”，即可全屏独立 Web 应用（Standalone）模式启动，支持明暗状态栏同步与顶部下拉刷新手势。' },
-          { q: 'SatsPulse 的数据是否构成投资建议？', a: '不构成。本站所有实时行情、模拟测算与市场简报均仅供信息参考，请结合自身风险承受能力独立决策。' }
+          { q: 'SatsPulse 的实时行情来源与接口架构是什么？', a: '实时现货与汇率优先通过无状态 Cloudflare Workers 边缘缓存代理（/api/market-live，15秒缓存）聚合多交易所（Binance·Coinbase·Bitstamp·Kraken 与 Upbit·Bithumb）及汇率数据，并在代理延迟时自动回退至浏览器直连公开 API（Binance、CoinGecko、ECB、Alternative.me、mempool.space）。' },
+          { q: '6小时市场简报与每周深度复盘何时发布、如何构成？', a: '6小时市场简报将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观经济联动 → 关注要点”三阶段结构整理，每天于 02时 · 08时 · 14时 · 20时段 (KST) 发布；汇总过去 7 天脉络的四语深度周报每周日晚 22:00 (KST) 独立发布。' },
+          { q: '手机端可以把 SatsPulse 当作独立应用(PWA)使用吗？', a: '可以。在 iOS Safari 或 Android Chrome 中使用“添加到主屏幕”，即可全屏独立 Web 应用（Standalone）模式启动，支持明暗状态栏同步与顶部下拉刷新手势。' },
+          { q: '美国 CPI 与 FOMC 点阵图(SEP)如何影响比特币价格？', a: '美国 CPI 直接决定美联储货币政策路径，即便与预期相差 0.1% 也会迅速传导至美债收益率与美元指数(DXY)。其中 3 月、6 月、9 月、11 月（2027 年修订日程）FOMC 将同步公布未来 1–3 年利率点阵图(SEP)，对中长期流动性预期影响最大。' },
+          { q: '为什么第 5 次比特币减半的预计日期会微调？', a: '减半严格按照区块高度 1,050,000 触发（奖励由 3.125 降至 1.5625 BTC）而非固定日期。全网算力变化会导致平均出块时间在 10 分钟上下浮动，本站通过 mempool.space 实时同步区块高度自动更新预计时间。' }
         ]
       }
     };
 
+    const GUIDE_CATS = {
+      'guide-kimp': 'indicator', 'guide-fng': 'indicator', 'guide-dca': 'strategy',
+      'guide-mcap': 'strategy', 'guide-sats': 'strategy', 'guide-dxy': 'macro',
+      'guide-halving': 'macro', 'guide-dom': 'indicator'
+    };
 
-    const GUIDE_EXTRAS = {
-      ko: {
-        cats: { 'guide-kimp': 'indicator', 'guide-fng': 'indicator', 'guide-dca': 'strategy', 'guide-mcap': 'strategy', 'guide-sats': 'strategy', 'guide-dxy': 'macro', 'guide-halving': 'macro', 'guide-dom': 'indicator' },
-        deep: {
-          'guide-kimp': [
-            '계산 공식: ((국내 원화 시세 ÷ (글로벌 달러 시세 × USD/KRW 환율)) − 1) × 100으로 산출됩니다.',
-            '발생 배경: 외환 송금·차익거래 제약으로 국내 매수세가 집중될 때 프리미엄이 확대되며, 최근 90일 분포에서 상위 20% 구간인지 함께 보면 과열 여부를 객관적으로 파악할 수 있습니다.',
-            '주의점: +5% 이상 과열 구간에서 추격 매수하면 글로벌 시세가 횡보해도 김프 축소만으로 원화 손실이 발생할 수 있습니다.'
-          ],
-          'guide-fng': [
-            '구간 해석: 0~24 극단적 공포, 25~49 공포, 50 중립, 51~74 탐욕, 75~100 극단적 탐욕으로 구분됩니다.',
-            '활용 원칙: 하루 단위 점수보다 7~30일 추세와 현물 거래량·김치프리미엄을 교차 확인하면 노이즈를 줄일 수 있습니다.'
-          ],
-          'guide-dca': [
-            '거치식과의 차이: 대세 상승 초입에는 첫날 일시불이 유리할 수 있으나 고점 진입 리스크가 큽니다. DCA는 하락장에서 더 많은 Sats를 확보해 변동성 부담을 줄입니다.',
-            '백테스트 활용: 6M~5Y 기간과 주기를 바꾸며 평균 매수 단가와 거치식 대비 성과 차이를 직접 검증해 보세요.'
-          ],
-          'guide-mcap': [
-            '목표가 공식: (비교 자산 시가총액 × 목표 도달 비율) ÷ 실시간 블록 높이 기반 BTC 유통량으로 이론 가격을 역산합니다.',
-            '비교 맥락: 금($18.2T) 시총의 25%·50%·100% 도달 시나리오는 디지털 가치저장 수단으로서의 중장기 성장 여력을 가늠하는 대표 기준입니다.'
-          ],
-          'guide-sats': [
-            '환산 공식: 보유 사토시 = (투자 금액 ÷ 1 BTC 현지 가격) × 100,000,000이며, 0.01 BTC는 정확히 1,000,000 Sats입니다.',
-            '실용성: 소수점 BTC의 심리적 장벽(단위 편향)을 없애고 적립식 투자 규모를 직관적으로 체감할 수 있습니다.'
-          ],
-          'guide-dxy': [
-            'ICE DXY 가중치: 유로(57.6%), 엔(13.6%), 파운드(11.9%), 캐나다달러(9.1%), 크로나(4.2%), 프랑(3.6%)의 기하평균으로 계산됩니다.',
-            '발표일 대응: 미국 CPI와 점도표(SEP) 포함 FOMC 발표 직후 30분은 양방향 급변동이 잦아 레버리지보다 현물 분할 대응이 유리합니다.'
-          ],
-          'guide-halving': [
-            '역대 반감기: 1차(25 BTC) → 2차(12.5) → 3차(6.25) → 4차(3.125)에 이어 2028년 5차 반감기(블록 1,050,000)에는 1.5625 BTC로 축소됩니다.',
-            '희소성: 5차 반감기 이후 연간 신규 공급 증가율은 0.4% 미만으로 낮아져 물리적 금(약 1.5~2%)보다 희소해집니다.'
-          ],
-          'guide-dom': [
-            'BTC 상승 + 도미넌스 상승: 현물 ETF·기관 자금 유입이 주도하는 건전한 초기 상승 국면에서 자주 나타납니다.',
-            'BTC 횡보 + 도미넌스 하락: 위험 선호 확대로 알트코인 순환매가 나타나는 구간이며 변동성 관리가 중요합니다.'
-          ]
-        },
-        extraGuide: { id: 'guide-dom', tag: '시장 구조', title: '비트코인 도미넌스(BTC.D) & 유동성 순환', desc: '전체 가상자산 시총 중 비트코인이 차지하는 비중(BTC.D)과 24시간 현물 거래량은 시장 자금이 BTC로 집중되는지 알트코인으로 이동하는지 보여줍니다.', tip: '실전 팁: 거시 불확실성 구간이나 현물 ETF 유입기에는 BTC.D 상승과 함께 비트코인 중심 장세가 강화되는 경향이 있습니다.', targetHref: '#overview', targetLabel: '유동성 지표 보기 ↑' },
-        extraFaqs: [
-          { q: '김치프리미엄 90일 구간 백분위는 어떻게 해석하면 좋나요?', a: '절대 수치(+2% 등)만 보면 당시 시장 분위기를 놓치기 쉽습니다. SatsPulse의 90일 역사적 밴드는 최근 90일 일봉·환율 분포에서 현재 김치프리미엄이 상위 몇 % 위치인지 시각화하여 평균 대비 과열 여부를 한눈에 보여줍니다.' },
-          { q: '비트코인 시총 기반 목표가 시뮬레이터는 어떤 원리로 계산되나요?', a: '금($18.2T), 애플, 엔비디아 등 비교 자산의 시가총액에 사용자가 설정한 도달 비율(%)을 곱한 뒤 실시간 블록 높이 기반 비트코인 누적 발행량(유통량)으로 나누어 1 BTC당 이론 목표가와 내 보유량 예상 가치를 계산합니다.' }
-        ]
-      },
-      en: {
-        cats: { 'guide-kimp': 'indicator', 'guide-fng': 'indicator', 'guide-dca': 'strategy', 'guide-mcap': 'strategy', 'guide-sats': 'strategy', 'guide-dxy': 'macro', 'guide-halving': 'macro', 'guide-dom': 'indicator' },
-        deep: {
-          'guide-kimp': [
-            'Formula: ((Korean KRW Spot ÷ (Global USD Spot × USD/KRW)) − 1) × 100.',
-            'Context: Cross-border capital controls create regional spreads during retail surges. Comparing live spreads against the 90-day percentile band highlights whether local demand is overheated.'
-          ],
-          'guide-fng': [
-            'Bands: 0–24 Extreme Fear, 25–49 Fear, 50 Neutral, 51–74 Greed, 75–100 Extreme Greed.',
-            'Usage: Pairing 7–30 day sentiment trends with spot volume and DXY reduces false contrarian signals.'
-          ],
-          'guide-dca': [
-            'DCA vs. Lump Sum: Lump sum can lead early in strong bull runs, but DCA dramatically lowers timing regret and buys more Sats automatically during drawdowns.',
-            'Verification: Test 6M to 5Y horizons above to inspect average cost basis vs. live spot.'
-          ],
-          'guide-mcap': [
-            'Formula: Implied 1 BTC Price = (Target Asset Market Cap × Target Ratio) ÷ Live Block-Height Circulating BTC Supply.',
-            'Valuation Lens: Modeling 25%–100% of Gold ($18.2T) frames Bitcoin’s long-term store-of-value upside.'
-          ],
-          'guide-sats': [
-            'Formula: Sats = (Fiat Amount ÷ Local BTC Price) × 100,000,000. 0.01 BTC equals exactly 1,000,000 Sats.',
-            'Unit Bias: Thinking in whole Sats makes everyday pricing and recurring stacking intuitive.'
-          ],
-          'guide-dxy': [
-            'ICE Basket: Geometric weighted average of EUR (57.6%), JPY (13.6%), GBP (11.9%), CAD (9.1%), SEK (4.2%), and CHF (3.6%).',
-            'Event Risk: The 30 minutes after US CPI or SEP FOMC decisions frequently trigger two-way futures liquidations.'
-          ],
-          'guide-halving': [
-            'Issuance Path: Block rewards fell 50 → 25 → 12.5 → 6.25 → 3.125 BTC and drop to 1.5625 BTC at block 1,050,000 (~April 2028).',
-            'Scarcity: Post-2028 annual supply inflation falls under 0.4%, below physical gold (~1.5–2%).'
-          ],
-          'guide-dom': [
-            'Rising BTC + Rising BTC.D: Often reflects institutional/ETF-led spot accumulation.',
-            'Flat BTC + Falling BTC.D: Signals short-term rotation into higher-beta altcoins with elevated volatility.'
-          ]
-        },
-        extraGuide: { id: 'guide-dom', tag: 'Market Structure', title: 'BTC Dominance (BTC.D) & Spot Liquidity', desc: 'Tracks Bitcoin’s share of total crypto market cap alongside 24h spot volume to reveal capital concentration vs. altcoin rotation.', tip: 'Tip: Rising BTC.D during macro uncertainty typically signals institutional preference for Bitcoin liquidity.', targetHref: '#overview', targetLabel: 'View Liquidity Metrics ↑' },
-        extraFaqs: [
-          { q: 'How does the Market Cap Target Price Simulator work?', a: 'It multiplies the selected benchmark asset’s market cap (e.g., Gold $18.2T or Apple) by your target percentage and divides by live block-height circulating BTC supply to derive implied 1 BTC price.' },
-          { q: 'Is the Bitcoin DCA Backtest based on real historical prices?', a: 'Yes. SatsPulse fetches historical Binance BTC/USD weekly and daily candles (with CoinGecko fallback) to compute exact cumulative invested capital, average entry price, Sats stacked, and Lump Sum comparison.' }
-        ]
-      },
-      ja: {
-        cats: { 'guide-kimp': 'indicator', 'guide-fng': 'indicator', 'guide-dca': 'strategy', 'guide-mcap': 'strategy', 'guide-sats': 'strategy', 'guide-dxy': 'macro', 'guide-halving': 'macro', 'guide-dom': 'indicator' },
-        deep: {
-          'guide-kimp': ['計算式: ((韓国KRW現物 ÷ (世界USD価格 × USD/KRW)) − 1) × 100。アジア個人需給の過熱度を示す補助指標として有効です。'],
-          'guide-fng': ['0〜24は極度の恐怖、75〜100は極度の強欲。単日数値よりトレンドと出来高の組み合わせが重要です。'],
-          'guide-dca': ['価格予測に頼らず一定額を積み立てることで、下落時に多くのSatsを自動購入し平均取得単価を抑えます。'],
-          'guide-mcap': ['理論価格 = (比較資産の時価総額 × 到達割合) ÷ リアルタイムブロック高から算出したBTC流通量。'],
-          'guide-sats': ['1 BTC = 1億 Sats。0.01 BTC = 100万 Satsと整数で捉えることで積立感覚が明確になります。'],
-          'guide-dxy': ['米CPIとFOMCドットチャートは米金利・ドル円・DXYを同時に動かすため、発表直後の急変動に注意が必要です。'],
-          'guide-halving': ['2028年の第5回半減期後、年間新規供給率は0.4%未満へ低下し、金より高い希少性となります。'],
-          'guide-dom': ['BTC上昇＋ドミナンス上昇はETF・機関投資家主導の堅調な資金流入局面で多く見られます。']
-        },
-        extraGuide: { id: 'guide-dom', tag: '市場構造', title: 'BTCドミナンス(BTC.D)と現物需給', desc: '暗号資産全体に占めるBTC時価総額比率と24時間出来高から、資金のBTC集中度とアルト循環を読み解きます。', tip: 'ポイント: 現物ETF流入局面やマクロ不透明時はBTCドミナンスが上昇しやすい傾向があります。', targetHref: '#overview', targetLabel: 'ダッシュボードへ ↑' },
-        extraFaqs: [
-          { q: '時価総額シミュレーターの計算方法は？', a: '金や主要ナスダック株の時価総額に目標到達割合を掛け、最新ブロック高から算出されるBTC流通量で割って1 BTCあたりの理論価格を算出しています。' },
-          { q: 'DCAバックテストは実際の過去価格ですか？', a: 'はい。Binanceの実際のBTC/USD過去足データと最新為替レートを用いて累計投資額・平均取得単価・一括投資との差を計算しています。' }
-        ]
-      },
-      zh: {
-        cats: { 'guide-kimp': 'indicator', 'guide-fng': 'indicator', 'guide-dca': 'strategy', 'guide-mcap': 'strategy', 'guide-sats': 'strategy', 'guide-dxy': 'macro', 'guide-halving': 'macro', 'guide-dom': 'indicator' },
-        deep: {
-          'guide-kimp': ['计算公式：((韩国韩元现货 ÷ (全球美元价 × USD/KRW)) − 1) × 100，用于观察亚洲散户情绪热度。'],
-          'guide-fng': ['0–24 为极度恐惧，75–100 为极度贪婪；结合现货成交量与 DXY 趋势可提高判断准确度。'],
-          'guide-dca': ['在下跌阶段自动买入更多聪(Sats)，平滑持仓成本并有效降低追高择时压力。'],
-          'guide-mcap': ['理论价格 = (对标资产市值 × 目标比例) ÷ 基于实时区块高度计算的 BTC 流通量。'],
-          'guide-sats': ['1 BTC = 1 亿 Sats，0.01 BTC 即 100 万 Sats，有助于直观感受小额消费与定投积累。'],
-          'guide-dxy': ['美国 CPI 与含点阵图(SEP)的 FOMC 决议常在 30 分钟内引发剧烈双向波动，需警惕高杠杆风险。'],
-          'guide-halving': ['2028 年第 5 次减半后年化新增通胀率将低于 0.4%，稀缺度显著高于黄金。'],
-          'guide-dom': ['BTC 上涨伴随市占率上升通常对应机构与现货 ETF 主导的稳健资金流入阶段。']
-        },
-        extraGuide: { id: 'guide-dom', tag: '市场结构', title: '比特币市占率 (BTC.D) 与流动性轮动', desc: '追踪比特币占加密总市值的比重及 24 小时现货成交额，识别资金聚焦 BTC 还是向山寨币轮动。', tip: '提示：宏观不确定性较高或现货 ETF 净流入期，BTC.D 往往走强。', targetHref: '#overview', targetLabel: '查看实时看板 ↑' },
-        extraFaqs: [
-          { q: '市值目标价模拟器是如何计算的？', a: '用黄金（18.2 万亿美元）或苹果、英伟达等资产的市值乘以设定比例，再除以基于实时区块高度计算的比特币累计流通量得出单枚 BTC 理论价格。' },
-          { q: '定投 (DCA) 回测采用的是真实历史行情吗？', a: '是的，系统直接调用 Binance 真实历史 BTC/USD 周线与日线数据（失败时切换 CoinGecko），精准计算持仓均价与对比首日一次性买入的表现。' }
-        ]
-      }
+    const DEEP_GUIDE_MAP = {
+      'guide-kimp': '/guides/kimchi-premium-guide/',
+      'guide-fng': '/guides/fear-greed-index-guide/',
+      'guide-dxy': '/guides/macro-liquidity-m2-dxy-bitcoin/',
+      'guide-mcap': '/guides/bitcoin-marketcap-valuation/',
+      'guide-sats': '/guides/satoshi-unit-guide/',
+      'guide-halving': '/guides/bitcoin-halving-cycle/',
+      'guide-dca': '/guides/dca-backtest-strategy/',
+      'guide-dom': '/guides/btc-dominance-rotation/'
     };
 
     const ABOUT_DATA = {
@@ -3523,9 +3417,11 @@
         schedFomcHead: '2027 FOMC Rate Decisions (Federal Reserve)', schedCpiHead: '2027 US CPI Releases (BLS Official)',
         eventsFootnote: '* Dates follow the official Federal Reserve & BLS schedules stored in data/events.json and auto-convert to your local browser timezone.',
         guideTitle: 'Bitcoin Indicator Guide & FAQ Hub', guideBadge: 'Evergreen Guide',
-        guideSubtitle: 'Click any ? icon next to a dashboard metric to jump straight to its detailed explanation.',
-        guideTopBtn: '↑ Back to Dashboard', guideHubBtn: 'View All Deep-Dive Guides →', guideArticleBtn: 'Read Deep-Dive Guide →',
-        faqTitle: 'Frequently Asked Questions (FAQ)', faqSubtitle: 'Key questions on Bitcoin metrics, CPI/FOMC macro impact, halving cycles, and Sats.',
+        guideSubtitle: 'Quick reference for the 8 core dashboard metrics, linked directly to all 15 deep-dive guides.',
+        guideTopBtn: '↑ Back to Dashboard', guideHubBtn: 'View All 15 Deep-Dive Guides →', guideArticleBtn: 'Read Deep-Dive Guide →',
+        guideArchiveHint: 'Beyond these 8 dashboard indicators, explore all 15 deep-dive guides covering on-chain metrics, spot ETFs, self-custody, MDD rebalancing, and UTXO fees.',
+        faqTitle: 'Frequently Asked Questions (FAQ)', faqSubtitle: 'Key answers on live data architecture, briefings, PWA install, CPI/FOMC, and halving cycles.',
+        faqMoreLink: 'Explore more indicator & strategy FAQs across all 15 Deep-Dive Guides →',
         tipMoreLink: 'Read full guide →',
         weeklyBriefingsCount: (n) => `${n} briefings synthesized`,
         catAll: 'All', catBtc: 'Bitcoin', catMacro: 'Macro & Economy', catEtf: 'ETF & Institutions', catOther: 'Industry & Policy',
@@ -3544,7 +3440,9 @@
         aboutBannerBadge: 'About SatsPulse', aboutBannerTitle: 'Curious about SatsPulse data sources, formulas, and product philosophy?', aboutBannerDesc: 'Explore our dedicated overview for stateless 15s Cloudflare Workers edge caching, multi-exchange failover, 90-day Kimchi Premium & ICE DXY formulas, DCA methodology, and 6-hour market briefing standards.', aboutBannerBtn: 'About & Data Standards →',
         msGoalFmt: (label) => `Stacking Milestone · ${label}`, msRemFmt: (rem) => `${rem} Sats to milestone`, msReached: 'Milestone reached!', ms1mFmt: (cost) => `1M Sats ≈ ${cost}`,
         evCycleCpi: (p) => `Monthly CPI cycle ${p}% elapsed · BLS Official`, evCycleFomc: (p) => `FOMC meeting cycle ${p}% elapsed · Fed Official`, evCycleHalv: (p) => `Block epoch ${p}% complete · 210,000 blocks`,
-        gCatAll: 'All Guides (8)', gCatIndicator: 'Market & Sentiment', gCatStrategy: 'Strategies & Tools', gCatMacro: 'Macro & Halving', guideDeepMore: 'Read Deep-Dive Breakdown (Formula & Context)',
+        gCatAll: 'Core Dashboard Indicators (8)', gCatIndicator: 'Market & Sentiment', gCatStrategy: 'Strategies & Tools', gCatMacro: 'Macro & Halving',
+        athLabel: 'Drawdown from ATH', athGuideLink: 'MDD Guide →', athRefFmt: (p) => `ATH ${p}`, athPctFmt: (pct) => `${pct}% of ATH`,
+        athStateAth: 'All-Time High', athStateNear: 'Near ATH', athStatePullback: 'Pullback Zone', athStateMid: 'Mid Correction', athStateDeep: 'Deep Drawdown',
         briefingSnapPrice: 'Snapshot BTC/USD', briefingSnap24h: 'Snapshot 24h Change', briefingSnapFng: 'Snapshot Fear & Greed', briefingSnapRegional: 'ICE DXY (LIVE)', briefingSnapAtPub: 'At publish', briefingSnapLiveNow: 'Live', briefingSnapLiveHint: 'Current live index', briefingRelatedTitle: 'Related Guides:', pageLinkBtn: 'Page ↗',
         contact: { title: 'Contact', desc: 'For feedback, data inquiries, or partnerships, please email us below.', copy: 'Copy Email', copied: 'Copied!', note: 'We typically respond within 2 business days. SatsPulse does not provide individual investment advice.' },
         privacy: {
@@ -3627,9 +3525,11 @@
         schedFomcHead: '2027 FOMC 금리 결정 일정 (미 연준 공식)', schedCpiHead: '2027 미국 CPI 발표 일정 (미 노동통계국 공식)',
         eventsFootnote: '* 모든 일정은 미 연준(Federal Reserve)·미 노동통계국(BLS) 공식 발표 기준이며, data/events.json 파일 하나로 연간 일정을 관리합니다. 시각은 브라우저 현지 시각으로 자동 변환됩니다.',
         guideTitle: '비트코인 핵심 지표 해설 · FAQ 허브', guideBadge: 'Evergreen Guide',
-        guideSubtitle: '대시보드 각 지표 옆의 ? 버튼을 누르면 해당 항목의 상세 해설과 실전 해석법으로 바로 연결됩니다.',
-        guideTopBtn: '↑ 대시보드로 이동', guideHubBtn: '전체 심층 가이드 허브 보기 →', guideArticleBtn: '심층 가이드 읽기 →',
-        faqTitle: '자주 묻는 질문 (FAQ)', faqSubtitle: '비트코인 시황·거시지표·반감기·Sats 단위에 대해 가장 많이 검색되는 핵심 질문',
+        guideSubtitle: '대시보드 핵심 지표 8종의 요약 해설을 확인하고 15편 심층 가이드 아카이브로 바로 이동하세요.',
+        guideTopBtn: '↑ 대시보드로 이동', guideHubBtn: '심층 가이드 15편 전체 보기 →', guideArticleBtn: '심층 가이드 읽기 →',
+        guideArchiveHint: '대시보드 핵심 지표 8종 외에 온체인·현물 ETF·셀프 커스터디·MDD 리밸런싱·UTXO 수수료 등 총 15편의 심층 가이드를 제공합니다.',
+        faqTitle: '자주 묻는 질문 (FAQ)', faqSubtitle: 'SatsPulse 시세 연동·브리핑 발행·PWA 사용법 및 핵심 거시·반감기 원리 요약',
+        faqMoreLink: '더 많은 지표·전략 FAQ는 15편 심층 가이드에서 확인 →',
         tipMoreLink: '상세 해설 보기 →',
         weeklyBriefingsCount: (n) => `브리핑 ${n}건 종합 분석`,
         catAll: '전체', catBtc: '비트코인', catMacro: '거시 · 경제', catEtf: 'ETF · 기관', catOther: '기타 · 산업',
@@ -3648,7 +3548,9 @@
         aboutBannerBadge: 'SatsPulse 소개', aboutBannerTitle: 'SatsPulse의 데이터 출처·계산 공식과 서비스 철학이 궁금하신가요?', aboutBannerDesc: 'Cloudflare 엣지 캐시 프록시 기반 다중 거래소·환율 공개 API 연동 구조, 90일 김치프리미엄·ICE DXY·DCA 백테스트 산출 공식 및 6시간 시장 브리핑 편집 원칙을 전용 소개 페이지에서 투명하게 공개합니다.', aboutBannerBtn: '서비스 소개 · 데이터 기준 보기 →',
         msGoalFmt: (label) => `사토시 스택킹 목표 · ${label}`, msRemFmt: (rem) => `목표까지 ${rem} Sats 남음`, msReached: '목표 달성!', ms1mFmt: (cost) => `오늘 100만 Sats ≈ ${cost}`,
         evCycleCpi: (p) => `월간 CPI 사이클 ${p}% 경과 · BLS 공식`, evCycleFomc: (p) => `정례 FOMC 사이클 ${p}% 경과 · 미 연준`, evCycleHalv: (p) => `4년 반감기 에폭 ${p}% 진행 · 21만 블록`,
-        gCatAll: '전체 가이드 (8)', gCatIndicator: '시장 · 심리 지표', gCatStrategy: '투자 전략 · 계산기', gCatMacro: '거시경제 · 반감기', guideDeepMore: '심층 해설 더 읽기 (공식 · 활용 · 주의점)',
+        gCatAll: '대시보드 핵심 지표 (8)', gCatIndicator: '시장 · 심리 지표', gCatStrategy: '투자 전략 · 계산기', gCatMacro: '거시경제 · 반감기',
+        athLabel: 'ATH 대비 낙폭', athGuideLink: 'MDD 가이드 →', athRefFmt: (p) => `ATH ${p}`, athPctFmt: (pct) => `최고가 대비 ${pct}%`,
+        athStateAth: '신고가 구간', athStateNear: '신고가 근접', athStatePullback: '조정 구간', athStateMid: '중기 조정', athStateDeep: '심층 조정',
         briefingSnapPrice: '발행 시점 BTC/USD', briefingSnap24h: '발행 시점 24H 변동', briefingSnapFng: '발행 시점 공포·탐욕', briefingSnapRegional: '실시간 김프 (LIVE)', briefingSnapAtPub: '발행 당시 스냅샷', briefingSnapLiveNow: '현재', briefingSnapLiveHint: '현재 실시간 괴리율', briefingRelatedTitle: '관련 지표 심층 가이드:', pageLinkBtn: '페이지 ↗',
         contact: { title: '문의하기', desc: '서비스 피드백, 데이터 오류 제보 또는 제휴 문의는 아래 이메일로 연락해 주세요.', copy: '이메일 복사', copied: '복사됨!', note: '영업일 기준 2일 이내에 답변드립니다. 개별 투자 상담은 제공하지 않습니다.' },
         privacy: {
@@ -3731,9 +3633,11 @@
         schedFomcHead: '2027年 FOMC 政策金利発表予定 (FRB公式)', schedCpiHead: '2027年 米CPI 発表予定 (米労働統計局公式)',
         eventsFootnote: '* 日程はFRB・米国労働統計局(BLS)公式予定に基づき data/events.json で一括管理され、ブラウザの現地時刻に自動変換されます。',
         guideTitle: 'ビットコイン重要指標ガイド・FAQ', guideBadge: 'Evergreen Guide',
-        guideSubtitle: '各指標横の ? ボタンをクリックすると、詳細な見方と実践解説へすぐ移動できます。',
-        guideTopBtn: '↑ ダッシュボードへ戻る', guideHubBtn: '全深掘りガイド一覧を見る →', guideArticleBtn: '深掘りガイドを読む →',
-        faqTitle: 'よくある質問 (FAQ)', faqSubtitle: 'ビットコイン指標・CPI/FOMCの影響・半減期・Sats単位に関する基本疑問',
+        guideSubtitle: 'ダッシュボード主要8指標の要約ガイドから、全15本の深掘りガイドへ直結します。',
+        guideTopBtn: '↑ ダッシュボードへ戻る', guideHubBtn: '深掘りガイド全15本を見る →', guideArticleBtn: '深掘りガイドを読む →',
+        guideArchiveHint: 'ダッシュボード主要8指標に加え、オンチェーン・現物ETF・セルフカストディ・MDDリバランス・UTXO手数料を含む全15本の深掘りガイドを公開中です。',
+        faqTitle: 'よくある質問 (FAQ)', faqSubtitle: 'データ連携構成・ブリーフィング配信・PWA利用・米CPI/FOMC・半減期の重要疑問',
+        faqMoreLink: 'さらに詳しい指標・戦略FAQは深掘りガイド全15本で確認 →',
         tipMoreLink: '詳細ガイドを見る →',
         weeklyBriefingsCount: (n) => `ブリーフィング${n}件を統合分析`,
         catAll: 'すべて', catBtc: 'ビットコイン', catMacro: 'マクロ・経済', catEtf: 'ETF・機関', catOther: 'その他・業界',
@@ -3752,7 +3656,9 @@
         aboutBannerBadge: 'SatsPulseとは', aboutBannerTitle: 'SatsPulseのデータ出典・算出ロジックと設計思想を見る', aboutBannerDesc: 'Cloudflare 15秒エッジキャッシュ中継・複数取引所フォールバック構成、円建てATH・ICE DXY・DCAバックテストの計算式、6時間市場ブリーフィング編集基準を専用紹介ページで公開しています。', aboutBannerBtn: 'サービス紹介・データ基準を見る →',
         msGoalFmt: (label) => `スタッキング目標 · ${label}`, msRemFmt: (rem) => `目標まで残り ${rem} Sats`, msReached: '目標達成！', ms1mFmt: (cost) => `100万 Sats ≈ ${cost}`,
         evCycleCpi: (p) => `月次CPIサイクル ${p}% 経過 · BLS公式`, evCycleFomc: (p) => `FOMC会合サイクル ${p}% 経過 · FRB公式`, evCycleHalv: (p) => `半減期エポック ${p}% 進行 · 21万ブロック`,
-        gCatAll: 'すべて (8)', gCatIndicator: '市場・心理指標', gCatStrategy: '投資戦略・ツール', gCatMacro: 'マクロ・半減期', guideDeepMore: '詳細解説を開く (計算式・活用法)',
+        gCatAll: 'ダッシュボード主要指標 (8)', gCatIndicator: '市場・心理指標', gCatStrategy: '投資戦略・ツール', gCatMacro: 'マクロ・半減期',
+        athLabel: 'ATHからの下落率', athGuideLink: 'MDDガイド →', athRefFmt: (p) => `ATH ${p}`, athPctFmt: (pct) => `史上最高値比 ${pct}%`,
+        athStateAth: '史上最高値圏', athStateNear: '最高値圏近接', athStatePullback: '調整局面', athStateMid: '中期調整', athStateDeep: '深掘り調整',
         briefingSnapPrice: '配信時点 BTC/USD', briefingSnap24h: '配信時点 24H変動', briefingSnapFng: '配信時点 恐怖・強欲', briefingSnapRegional: 'DXY 指数 (LIVE)', briefingSnapAtPub: '配信時点スナップショット', briefingSnapLiveNow: '現在', briefingSnapLiveHint: '現在のリアルタイム値', briefingRelatedTitle: '関連ガイド:', pageLinkBtn: 'ページ ↗',
         contact: { title: 'お問い合わせ', desc: 'ご意見、データに関するご指摘、提携のお問い合わせは下記メールまでご連絡ください。', copy: 'メールをコピー', copied: 'コピーしました！', note: '通常2営業日以内に返信いたします。個別の投資助言には対応しておりません。' },
         privacy: {
@@ -3835,9 +3741,11 @@
         schedFomcHead: '2027 FOMC 利率决议日程 (美联储官方)', schedCpiHead: '2027 美国 CPI 发布日程 (劳工统计局官方)',
         eventsFootnote: '* 日程依据美联储与美国劳工统计局(BLS)官方发布表，由 data/events.json 统一维护，并自动换算为您的本地时间。',
         guideTitle: '比特币核心指标指南 · 常见问题 (FAQ)', guideBadge: 'Evergreen Guide',
-        guideSubtitle: '点击看板任意指标旁的 ? 按钮，即可快速查看说明并跳转至对应深度解析。',
-        guideTopBtn: '↑ 返回实时看板', guideHubBtn: '查看全部深度指南 →', guideArticleBtn: '阅读深度指南 →',
-        faqTitle: '常见问题解答 (FAQ)', faqSubtitle: '关于比特币核心指标、CPI/FOMC 宏观影响、减半周期与 Sats 单位的精选问答',
+        guideSubtitle: '快速浏览看板 8 项核心指标摘要，并一键直达 15 篇完整深度指南归档。',
+        guideTopBtn: '↑ 返回实时看板', guideHubBtn: '查看全部 15 篇深度指南 →', guideArticleBtn: '阅读深度指南 →',
+        guideArchiveHint: '除看板 8 项核心指标外，完整指南库共收录 15 篇深度专题，涵盖链上数据、现货 ETF、自托管安全、MDD 再平衡与 UTXO 手续费。',
+        faqTitle: '常见问题解答 (FAQ)', faqSubtitle: '关于实时行情架构、市场简报周期、PWA 安装及 CPI/FOMC 与减半原理的精选问答',
+        faqMoreLink: '更多指标与策略 FAQ 请在 15 篇深度指南中查看 →',
         tipMoreLink: '查看完整指南 →',
         weeklyBriefingsCount: (n) => `综合分析 ${n} 篇简报`,
         catAll: '全部', catBtc: '比特币', catMacro: '宏观·经济', catEtf: 'ETF·机构', catOther: '其他·行业',
@@ -3856,7 +3764,9 @@
         aboutBannerBadge: '了解 SatsPulse', aboutBannerTitle: '想了解 SatsPulse 的数据源、计算公式与产品理念？', aboutBannerDesc: '前往独立产品介绍页，查看 Cloudflare 15秒边缘缓存代理与多交易所容灾架构、DXY 与 DCA 回测计算逻辑以及 6 小时市场简报整理标准。', aboutBannerBtn: '服务介绍 · 数据标准 →',
         msGoalFmt: (label) => `囤聪目标 · ${label}`, msRemFmt: (rem) => `距目标还差 ${rem} Sats`, msReached: '已达成目标！', ms1mFmt: (cost) => `100万 Sats ≈ ${cost}`,
         evCycleCpi: (p) => `月度 CPI 周期已过 ${p}% · BLS 官方`, evCycleFomc: (p) => `FOMC 会议周期已过 ${p}% · 美联储`, evCycleHalv: (p) => `减半周期已完成 ${p}% · 21万区块`,
-        gCatAll: '全部指南 (8)', gCatIndicator: '市场 · 情绪指标', gCatStrategy: '投资策略 · 工具', gCatMacro: '宏观 · 减半周期', guideDeepMore: '展开深度解析 (公式与要点)',
+        gCatAll: '仪表盘核心指标 (8)', gCatIndicator: '市场 · 情绪指标', gCatStrategy: '投资策略 · 工具', gCatMacro: '宏观 · 减半周期',
+        athLabel: '距历史新高 (ATH) 回撤', athGuideLink: 'MDD 指南 →', athRefFmt: (p) => `ATH ${p}`, athPctFmt: (pct) => `历史新高占比 ${pct}%`,
+        athStateAth: '历史新高区间', athStateNear: '接近历史新高', athStatePullback: '回调区间', athStateMid: '中期回调', athStateDeep: '深度回调',
         briefingSnapPrice: '发布时点 BTC/USD', briefingSnap24h: '发布时点 24H涨跌', briefingSnapFng: '发布时点 恐惧与贪婪', briefingSnapRegional: '美元指数 DXY (LIVE)', briefingSnapAtPub: '发布时点快照', briefingSnapLiveNow: '现价', briefingSnapLiveHint: '当前实时参考值', briefingRelatedTitle: '相关核心指南：', pageLinkBtn: '独立页 ↗',
         contact: { title: '联系我们', desc: '如有建议、数据反馈或合作咨询，请通过下方邮箱与我们联系。', copy: '复制邮箱', copied: '已复制！', note: '我们通常会在 2 个工作日内回复。本站不提供个人投资建议。' },
         privacy: {
@@ -3905,8 +3815,7 @@
       scheduleOpen: false,
       guideCat: 'all',
       accordionsHydrated: false,
-      openGuides: new Set(),
-      openFaqs: new Set([0, 1]),
+      openFaqs: new Set([0]),
       usingCache: false,
       kimpHistory: {
         loaded: false,
@@ -3933,6 +3842,8 @@
         dom: null,
         fngVal: null,
         fngClass: null,
+        usdAth: null,
+        usdAthIsLive: false,
         jpyPrice: null,
         jpyChange24h: null,
         jpyAth: null,
@@ -4331,11 +4242,84 @@
       const d = state.live;
       const curJpy = d.jpyPrice || (d.priceUsd != null ? d.priceUsd * state.fx.JPY : null);
       if (curJpy == null) return { curJpy: null, athJpy: null, pctFromAth: null, progressPct: 0, isLive: false };
-      const fallbackAth = Math.max(curJpy, 126000 * state.fx.JPY);
+      const fallbackAth = Math.max(curJpy, FALLBACK_BTC_ATH_USD * state.fx.JPY);
       const athJpy = (d.jpyAth && d.jpyAth >= curJpy) ? d.jpyAth : (d.jpyAthIsLive ? Math.max(d.jpyAth, curJpy) : fallbackAth);
       const pctFromAth = ((curJpy - athJpy) / Math.max(athJpy, 1)) * 100;
       const progressPct = Math.min(Math.max((curJpy / Math.max(athJpy, 1)) * 100, 5), 100);
       return { curJpy, athJpy, pctFromAth, progressPct, isLive: !!d.jpyAthIsLive };
+    }
+
+    function getUsdAthMetrics() {
+      const d = state.live;
+      const curUsd = typeof d.priceUsd === 'number' && Number.isFinite(d.priceUsd) && d.priceUsd > 0 ? d.priceUsd : null;
+      const baseAth = (typeof d.usdAth === 'number' && Number.isFinite(d.usdAth) && d.usdAth >= 60000 && d.usdAth < 2000000)
+        ? d.usdAth
+        : FALLBACK_BTC_ATH_USD;
+      if (curUsd == null) {
+        return { curUsd: null, athUsd: baseAth, drawdownPct: null, progressPct: 0, isNewHigh: false };
+      }
+      const isNewHigh = curUsd >= baseAth;
+      const athUsd = isNewHigh ? curUsd : baseAth;
+      const rawDd = ((curUsd - athUsd) / athUsd) * 100;
+      const drawdownPct = Math.abs(rawDd) < 0.05 ? 0 : rawDd;
+      const progressPct = Math.min(Math.max((curUsd / athUsd) * 100, 4), 100);
+      return { curUsd, athUsd, drawdownPct, progressPct, isNewHigh: isNewHigh || drawdownPct === 0 };
+    }
+
+    function renderAthDrawdown() {
+      const stateEl = $('btc-ath-state');
+      const barEl = $('btc-ath-bar');
+      const refEl = $('btc-ath-ref');
+      const pctEl = $('btc-ath-pct');
+      const ddEl = $('btc-ath-dd');
+      if (!stateEl || !barEl || !refEl || !pctEl || !ddEl) return;
+
+      const t = I18N[state.lang] || I18N.ko;
+      const m = getUsdAthMetrics();
+      refEl.textContent = typeof t.athRefFmt === 'function' ? t.athRefFmt(fmtUsd(m.athUsd)) : `ATH ${fmtUsd(m.athUsd)}`;
+
+      if (m.curUsd == null || m.drawdownPct == null) {
+        stateEl.textContent = '--';
+        stateEl.className = 'pill pill-gray tabular';
+        barEl.style.width = '0%';
+        pctEl.textContent = '--';
+        ddEl.textContent = '--';
+        ddEl.className = 'ath-dd-val';
+        return;
+      }
+
+      barEl.style.width = m.progressPct.toFixed(1) + '%';
+      const pctStr = m.progressPct.toFixed(1);
+      pctEl.textContent = typeof t.athPctFmt === 'function' ? t.athPctFmt(pctStr) : `${pctStr}%`;
+      ddEl.textContent = m.isNewHigh ? '0.0%' : `${m.drawdownPct.toFixed(1)}%`;
+
+      let label = t.athStatePullback || 'Pullback';
+      let pillCls = 'pill-orange';
+      let ddCls = 'is-warn';
+      if (m.isNewHigh) {
+        label = t.athStateAth || 'ATH';
+        pillCls = 'pill-green';
+        ddCls = 'is-ath';
+      } else if (m.drawdownPct > -10) {
+        label = t.athStateNear || 'Near ATH';
+        pillCls = 'pill-green';
+        ddCls = 'is-ath';
+      } else if (m.drawdownPct > -25) {
+        label = t.athStatePullback || 'Pullback';
+        pillCls = 'pill-orange';
+        ddCls = 'is-warn';
+      } else if (m.drawdownPct > -45) {
+        label = t.athStateMid || 'Mid Correction';
+        pillCls = 'pill-blue';
+        ddCls = 'is-warn';
+      } else {
+        label = t.athStateDeep || 'Deep Drawdown';
+        pillCls = 'pill-red';
+        ddCls = 'is-deep';
+      }
+      stateEl.textContent = label;
+      stateEl.className = `pill ${pillCls} tabular`;
+      ddEl.className = `ath-dd-val ${ddCls}`;
     }
 
     function renderRegionalPulse() {
@@ -4923,6 +4907,7 @@
         $('zh-dom-fx').textContent = `${d.dom != null ? d.dom.toFixed(1) + '%' : '--'} · ¥${state.fx.CNY.toFixed(2)}`;
       }
 
+      renderAthDrawdown();
       renderRegionalPulse();
       updateKeyLevels();
       updateBriefingLiveDelta();
@@ -6009,6 +5994,11 @@
           if (pj && pj.fx) {
             ['KRW','JPY','CNY','EUR','GBP','CAD','SEK','CHF'].forEach((k) => { if (pj.fx[k]) state.fx[k] = pj.fx[k]; });
           }
+          const proxyAth = Number((pj && (pj.ath || (pj.coingecko && pj.coingecko.ath))) || 0);
+          if (Number.isFinite(proxyAth) && proxyAth >= 60000 && proxyAth < 2000000) {
+            state.live.usdAth = proxyAth;
+            state.live.usdAthIsLive = true;
+          }
         }
       } catch (e) {}
 
@@ -6038,7 +6028,7 @@
         } catch (e) {}
       }
 
-      // 2. 바이낸스 모두 실패 시 CoinGecko 폴백 (24시간 저가·고가 포함)
+      // 2. 바이낸스 모두 실패 시 CoinGecko 폴백 (24시간 저가·고가·ATH 포함)
       if (!gotLive) {
         try {
           const r = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin');
@@ -6051,6 +6041,11 @@
               state.live.low24h = c.low_24h;
               state.live.high24h = c.high_24h;
               if (c.total_volume > 0) state.live.vol24hUsd = c.total_volume;
+              if (c.ath >= 60000 && c.ath < 2000000 && c.ath >= c.current_price) {
+                state.live.usdAth = c.ath;
+                state.live.usdAthIsLive = true;
+                safeSet('sp_usd_ath_v1', JSON.stringify({ ts: Date.now(), ath: c.ath }));
+              }
               gotLive = true;
             }
           }
@@ -6152,6 +6147,32 @@
               const gj = await g.json();
               if (gj && gj.data && gj.data.market_cap_percentage && gj.data.market_cap_percentage.btc) {
                 state.live.dom = gj.data.market_cap_percentage.btc;
+              }
+            }
+          } catch (e) {}
+        })(),
+        (async () => {
+          try {
+            const cachedRaw = safeGet('sp_usd_ath_v1', '');
+            if (cachedRaw) {
+              const cached = JSON.parse(cachedRaw);
+              if (cached && cached.ts && Date.now() - cached.ts < 21600000 && cached.ath >= 60000 && cached.ath < 2000000) {
+                state.live.usdAth = cached.ath;
+                state.live.usdAthIsLive = true;
+              }
+            }
+          } catch (e) {}
+          try {
+            const ur = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin');
+            if (ur.ok) {
+              const uarr = await ur.json();
+              const uc = Array.isArray(uarr) && uarr[0];
+              const refUsd = state.live.priceUsd;
+              const priceMatchesUsd = uc && uc.current_price > 0 && (!refUsd || Math.abs(uc.current_price / refUsd - 1) < 0.25);
+              if (priceMatchesUsd && uc.ath >= 60000 && uc.ath < 2000000 && uc.ath >= uc.current_price) {
+                state.live.usdAth = uc.ath;
+                state.live.usdAthIsLive = true;
+                safeSet('sp_usd_ath_v1', JSON.stringify({ ts: Date.now(), ath: uc.ath }));
               }
             }
           } catch (e) {}
@@ -6469,18 +6490,11 @@
       const lang = state.lang;
       const t = I18N[lang];
       const dict = EVERGREEN_DATA[lang] || EVERGREEN_DATA.ko;
-      const ext = GUIDE_EXTRAS[lang] || GUIDE_EXTRAS.ko;
       const gGrid = $('guide-grid');
       const fGrid = $('faq-grid');
 
       if (!state.accordionsHydrated) {
         state.accordionsHydrated = true;
-        if (gGrid) {
-          gGrid.querySelectorAll('article.guide-card[id]').forEach((card) => {
-            const det = card.querySelector('details.guide-deep');
-            if (det && det.open) state.openGuides.add(card.id);
-          });
-        }
         if (fGrid) {
           const preFaqs = fGrid.querySelectorAll('details.faq-acc');
           if (preFaqs.length) {
@@ -6493,33 +6507,16 @@
       }
 
       const activeEl = document.activeElement;
-      const focusedGuideCard = (gGrid && activeEl && gGrid.contains(activeEl)) ? activeEl.closest('article.guide-card[id]') : null;
-      const focusedGuideId = focusedGuideCard ? focusedGuideCard.id : null;
       const focusedFaqDet = (fGrid && activeEl && fGrid.contains(activeEl)) ? activeEl.closest('details.faq-acc[data-faq-idx]') : null;
       const focusedFaqIdx = focusedFaqDet ? focusedFaqDet.getAttribute('data-faq-idx') : null;
 
-      const allGuides = ext.extraGuide ? [...dict.guides, ext.extraGuide] : dict.guides.slice();
+      const allGuides = dict.guides.slice();
       const filteredGuides = state.guideCat === 'all'
         ? allGuides
-        : allGuides.filter((g) => (ext.cats[g.id] || 'indicator') === state.guideCat);
-
-      const DEEP_GUIDE_MAP = {
-        'guide-kimp': '/guides/kimchi-premium-guide/',
-        'guide-sats': '/guides/satoshi-unit-guide/',
-        'guide-dca': '/guides/dca-backtest-strategy/',
-        'guide-fng': '/guides/fear-greed-index-guide/',
-        'guide-mcap': '/guides/bitcoin-marketcap-valuation/'
-      };
+        : allGuides.filter((g) => (GUIDE_CATS[g.id] || 'indicator') === state.guideCat);
 
       if (gGrid) {
         gGrid.innerHTML = filteredGuides.map((g) => {
-          const deepParas = (ext.deep && ext.deep[g.id]) || [];
-          const isOpen = state.openGuides.has(g.id);
-          const deepHtml = deepParas.length ? `
-            <details class="guide-deep" data-guide-id="${esc(g.id)}"${isOpen ? ' open' : ''}>
-              <summary aria-expanded="${isOpen ? 'true' : 'false'}">${esc(t.guideDeepMore || 'Deep-Dive Guide')}</summary>
-              <div class="guide-deep-body">${deepParas.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-            </details>` : '';
           const deepHref = DEEP_GUIDE_MAP[g.id];
           const deepLinkHtml = deepHref
             ? `<a href="${safeHref(deepHref)}" class="guide-jump">${esc(t.guideArticleBtn || '심층 가이드 읽기 →')}</a>`
@@ -6529,34 +6526,15 @@
             <div><span class="pill pill-orange">${esc(g.tag)}</span></div>
             <h3>${esc(g.title)}</h3>
             <p>${esc(g.desc)}</p>
-            <div class="guide-tip">${esc(g.tip)}</div>
-            ${deepHtml}
-            <div class="guide-foot" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;">
+            <div class="guide-foot">
               ${deepLinkHtml}
-              <a href="${safeHref(g.targetHref)}" class="guide-jump">${esc(g.targetLabel)}</a>
+              <a href="${safeHref(g.targetHref)}" class="guide-jump is-muted" aria-label="${esc(g.targetLabel)}">↑</a>
             </div>
           </article>`;
         }).join('');
-
-        gGrid.querySelectorAll('details.guide-deep[data-guide-id]').forEach((det) => {
-          det.addEventListener('toggle', () => {
-            const gid = det.getAttribute('data-guide-id');
-            if (gid) {
-              if (det.open) state.openGuides.add(gid);
-              else state.openGuides.delete(gid);
-            }
-            const sum = det.querySelector('summary');
-            if (sum) sum.setAttribute('aria-expanded', det.open ? 'true' : 'false');
-          });
-        });
-
-        if (focusedGuideId) {
-          const nextSum = gGrid.querySelector(`details.guide-deep[data-guide-id="${CSS.escape(focusedGuideId)}"] > summary`);
-          if (nextSum) nextSum.focus({ preventScroll: true });
-        }
       }
 
-      const allFaqs = Array.isArray(ext.extraFaqs) ? [...dict.faqs, ...ext.extraFaqs] : dict.faqs;
+      const allFaqs = Array.isArray(dict.faqs) ? dict.faqs : [];
       if (fGrid) {
         fGrid.innerHTML = allFaqs.map((f, idx) => {
           const isFaqOpen = state.openFaqs.has(idx);

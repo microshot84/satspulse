@@ -78,18 +78,53 @@ const ASSET_QUERY_ALIAS = {
   bonds: 'BONDS',
 };
 
-function resolveAssetParam() {
+const SYMBOL_TO_QUERY_KEY = {
+  GOLD: 'gold', SILVER: 'silver', NVDA: 'nvidia', AAPL: 'apple', MSFT: 'msft',
+  AMZN: 'amazon', GOOG: 'alphabet', '2222.SR': 'aramco', META: 'meta', TSLA: 'tesla',
+  TSM: 'tsmc', AVGO: 'broadcom', 'BRK.B': 'berkshire', MUSK: 'musk', PLAT: 'platinum',
+  '005930.KS': 'samsung', COPPER: 'copper', EQUITIES: 'equities', BONDS: 'bonds',
+};
+
+function parseMcapQuery(searchStr) {
+  const out = { hasQuery: false, symbol: 'GOLD', ratio: 50, customCapT: null };
   try {
-    const raw = new URLSearchParams(window.location.search).get('asset');
-    if (!raw) return null;
-    const key = raw.trim().toLowerCase();
-    const mapped = ASSET_QUERY_ALIAS[key] || raw.trim().toUpperCase();
-    return BENCHMARKS.some((b) => b.symbol === mapped) ? mapped : null;
-  } catch (e) { return null; }
+    const sp = new URLSearchParams(searchStr || '');
+    const rawTarget = sp.get('target');
+    const rawAsset = sp.get('asset');
+    const rawRatio = sp.get('ratio');
+    const rawCustom = sp.get('custom');
+    if (rawTarget == null && rawAsset == null && rawRatio == null && rawCustom == null) return out;
+    out.hasQuery = true;
+
+    const picked = rawTarget != null ? rawTarget : rawAsset;
+    if (picked) {
+      const key = picked.trim().toLowerCase();
+      const mapped = ASSET_QUERY_ALIAS[key] || picked.trim().toUpperCase();
+      if (BENCHMARKS.some((b) => b.symbol === mapped)) {
+        out.symbol = mapped;
+        if (rawTarget == null && rawAsset != null && rawRatio == null && rawCustom == null) {
+          out.ratio = 100;
+        }
+      }
+    }
+    if (rawRatio != null && rawRatio.trim() !== '') {
+      const r = Number(rawRatio.trim());
+      if (Number.isFinite(r) && r > 0) {
+        out.ratio = Math.round(Math.min(150, Math.max(10, r)));
+      }
+    }
+    if (rawCustom != null && rawCustom.trim() !== '') {
+      const c = Number(rawCustom.trim());
+      if (Number.isFinite(c) && c > 0) {
+        out.customCapT = Math.round(Math.min(10000, Math.max(0.1, c)) * 100) / 100;
+      }
+    }
+  } catch (e) {}
+  return out;
 }
 
 const RATIO_PRESETS = [10, 25, 50, 100, 150];
-const initialAsset = resolveAssetParam();
+const initialMcapQuery = parseMcapQuery(window.location.search);
 
 const st = {
   usd: 95000,
@@ -99,9 +134,9 @@ const st = {
     const h = parseInt(safeGet('sp_btc_height_v1', ''), 10);
     return (h > 840000 && h < 2000000) ? h : null;
   })(),
-  symbol: initialAsset || 'GOLD',
-  ratio: initialAsset ? 100 : 50,
-  customCapT: null,
+  symbol: initialMcapQuery.symbol,
+  ratio: initialMcapQuery.ratio,
+  customCapT: initialMcapQuery.customCapT,
 };
 
 function getLiveBtcSupply() {
@@ -280,8 +315,81 @@ function renderAll(syncInputs) {
     statusEl.textContent = st.liveMode === 'live' ? T('statusLive') : (st.liveMode === 'cache' ? T('statusCache') : T('statusFallback'));
   }
 
+  st.lastSnap = {
+    bench,
+    btcSupply,
+    targetCapB,
+    liveCapB,
+    targetUsd,
+    targetKrw,
+    mult,
+    upside,
+    ratioPct: st.customCapT != null ? (targetCapB / bench.capB) * 100 : st.ratio,
+    isCustom: st.customCapT != null,
+  };
+
   renderQuickAssets();
   renderRatioChips();
+}
+
+function buildMcapShareUrl() {
+  const base = window.location.origin + window.location.pathname;
+  const sp = new URLSearchParams();
+  const targetKey = SYMBOL_TO_QUERY_KEY[st.symbol] || st.symbol.toLowerCase();
+  sp.set('target', targetKey);
+  if (st.customCapT != null && Number.isFinite(st.customCapT) && st.customCapT > 0) {
+    sp.set('custom', String(Number(st.customCapT.toFixed(2))));
+  } else {
+    sp.set('ratio', String(Math.round(st.ratio)));
+  }
+  return base + '?' + sp.toString();
+}
+
+function buildMcapCardSpec() {
+  const s = st.lastSnap;
+  if (!s) return null;
+  const bName = benchName(s.bench);
+  const upStr = (s.upside >= 0 ? '+' : '') + s.upside.toFixed(1) + '%';
+  const ratioStr = s.isCustom ? s.ratioPct.toFixed(1) + '%' : Math.round(s.ratioPct) + '%';
+  return {
+    toolKey: 'marketcap',
+    toolTitle: T('crumb'),
+    chips: [
+      { label: bName + ' (' + fCapT(s.bench.capB) + ')', accent: true },
+      { label: T('ratioLabel') + ' ' + ratioStr },
+      { label: 'BTC ' + (s.btcSupply / 1e6).toFixed(2) + 'M' },
+    ],
+    heroLabel: T('kTargetPrice'),
+    heroValue: '$' + fInt(s.targetUsd),
+    heroBadge: s.mult.toFixed(2) + 'x (' + upStr + ')',
+    heroTone: s.upside >= 0 ? 'green' : 'red',
+    heroSub: '₩' + fInt(s.targetKrw) + ' · ' + bName + ' ' + ratioStr,
+    heroSubTone: 'orange',
+    cards: [
+      {
+        label: T('kMult'),
+        value: s.mult.toFixed(2) + 'x',
+        tone: s.upside >= 0 ? 'green' : 'red',
+        sub: upStr,
+        sub2: 'Spot $' + fInt(st.usd),
+      },
+      {
+        label: T('kTargetCap'),
+        value: fCapT(s.targetCapB),
+        tone: 'orange',
+        sub: bName + ' ' + fCapT(s.bench.capB),
+        sub2: T('ratioLabel') + ' ' + ratioStr,
+      },
+      {
+        label: T('kLiveCap'),
+        value: fCapT(s.liveCapB),
+        sub: '$' + fInt(st.usd) + ' / BTC',
+        sub2: '₩' + fInt(st.usd * st.fxKrw),
+      },
+    ],
+    watermarkUrl: 'satspulse.net/tools/marketcap/',
+    disclaimer: T('shareDisclaimer'),
+  };
 }
 
 function applyMcapLang(lang) {
@@ -318,6 +426,21 @@ $('mc-custom-t').addEventListener('input', (e) => {
     renderAll(false);
   }
 });
+if ($('btn-share-link')) {
+  $('btn-share-link').addEventListener('click', async () => {
+    const url = buildMcapShareUrl();
+    const ok = await spCopyText(url);
+    spShowShareToast(ok ? T('shareCopied') : T('shareCopyFail'), !ok);
+  });
+}
+if ($('btn-share-png')) {
+  $('btn-share-png').addEventListener('click', async () => {
+    const spec = buildMcapCardSpec();
+    if (!spec) { spShowShareToast(T('sharePngFail'), true); return; }
+    const ok = await spRenderShareCardPng(spec);
+    spShowShareToast(ok ? T('sharePngSaved') : T('sharePngFail'), !ok);
+  });
+}
 
 const cached = readCache();
 if (cached) {
