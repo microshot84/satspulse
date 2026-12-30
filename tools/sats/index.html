@@ -312,6 +312,14 @@
   .tl-hub-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .tl-open-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; background:var(--bg-card); border:1px solid var(--border); color:var(--text); transition:all 0.15s ease; }
   .tl-hub-card:hover .tl-open-btn, .tl-open-btn:hover { border-color:var(--btc-border); background:var(--btc-tint); color:var(--btc-deep); }
+  .tl-share-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); }
+  .tl-share-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); transition:border-color 0.15s ease, background 0.15s ease, color 0.15s ease; }
+  .tl-share-btn:hover { border-color:var(--btc-border); background:var(--btc-tint); color:var(--btc-deep); }
+  .tl-share-btn.is-primary { background:var(--btc-tint); border-color:var(--btc-border); color:var(--btc-deep); }
+  .tl-share-btn.is-primary:hover { background:var(--btc); border-color:var(--btc); color:#FFFFFF; }
+  .tl-share-toast { font-size:12.5px; font-weight:700; color:var(--green); min-height:20px; display:inline-flex; align-items:center; }
+  .tl-share-toast.is-err { color:var(--red); }
+  .tl-share-toast:empty { display:none; }
   @media (max-width:720px) {
     h1 { font-size:22px; }
     .kp-kpi-grid { grid-template-columns:repeat(2,1fr); }
@@ -323,6 +331,8 @@
   @media (max-width:640px) {
     .tl-input-grid, .tl-input-grid.is-cols-2 { grid-template-columns:1fr; }
     .kp-kpi.is-main { flex-direction:column; align-items:flex-start; gap:6px; }
+    .tl-share-btn { flex:1 1 140px; min-height:38px; padding:8px 12px; font-size:12.5px; }
+    .tl-share-toast { flex:1 1 100%; }
   }
 </style>
 </head>
@@ -451,6 +461,18 @@
             <span id="ms2-cost">--</span>
           </div>
         </div>
+      </div>
+
+      <div class="tl-share-bar" role="group" aria-label="Share Results">
+        <button type="button" class="tl-share-btn" id="btn-share-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span data-i18n="shareLinkBtn">결과 링크 복사</span>
+        </button>
+        <button type="button" class="tl-share-btn is-primary" id="btn-share-png">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline stroke-linecap="round" stroke-linejoin="round" points="7 10 12 15 17 10"/><line stroke-linecap="round" stroke-linejoin="round" x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="sharePngBtn">결과 카드 저장 (PNG)</span>
+        </button>
+        <span class="tl-share-toast" id="share-toast" role="status" aria-live="polite"></span>
       </div>
 
       <div class="kp-live" id="sats-status">기준 참고 시세로 계산 중 (실시간 시세 연결 대기)</div>
@@ -714,8 +736,489 @@
       window.addEventListener('touchcancel', resetPtr, { passive: true });
     })();
 
-    // Client script for /tools/sats/ (inlined by tool_sats_page.mjs)
-const SD = {"ko":{"crumbHub":"분석 도구 허브","crumb":"사토시(Sats) 변환기","h1":"사토시(Sats) 체감 변환기","sub":"원화(KRW)·달러(USD)·엔화(JPY) 금액을 실시간 시세 기준 사토시(Sats)와 BTC로 양방향 환산합니다. 소수점 대신 정수로 비트코인 가치를 체감하고 100만·1,000만 Sats 적립 마일스톤을 점검해 보세요.","curLabel":"기준 통화","liveRateLabel":"실시간 기준 시세","presetLabel":"빠른 금액 선택","lblFiat":"법정화폐 금액","lblSats":"사토시 (Sats)","lblBtc":"비트코인 (BTC)","kSats":"확보 사토시 (Sats)","kBtc":"BTC 환산 수량","kPerSat":"1 Sat당 현재 가격","kSpot":"실시간 BTC 시세","ms1Title":"100만 Sats 마일스톤 (0.01 BTC)","ms2Title":"1,000만 Sats 마일스톤 (0.1 BTC)","msRemPrefix":"남은 목표","msCostPrefix":"목표 달성 필요 금액","msDone":"목표 달성 완료!","statusLive":"실시간 시세 연동 중 (/api/market-live · 15초 자동 갱신)","statusCache":"최근 저장 시세 기준 표시 중 (네트워크 복구 시 자동 갱신)","statusFallback":"기준 참고 시세로 계산 중 (실시간 시세 연결 대기)","evH":"일상 물가 Sats 체감 비교","evSub":"커피 한 잔, 점심 식사, 월 적립금 등 익숙한 소비 항목을 클릭하면 현재 시세 기준 몇 Sats인지 즉시 계산기에 반영됩니다.","evCoffee":"아메리카노 1잔","evLunch":"점심 식사 1끼","evSubsc":"월 OTT 구독료","evDca":"월 적립금 (DCA)","evPhone":"플래그십 스마트폰","evLaptop":"노트북 1대","s1h":"1. 사토시(Sats)의 정의와 1억 분할 정수 설계 원리","s1p1":"사토시(Satoshi, 약칭 Sats)는 비트코인 네트워크 프로토콜이 정의한 가장 작은 화폐 단위이며, 비트코인 창시자 사토시 나카모토(Satoshi Nakamoto)의 이름에서 유래했습니다. 정확히 1 BTC = 100,000,000 Sats(1억 사토시)로 나뉘며, 소수점 여덟째 자리(0.00000001 BTC)가 곧 1 Sat입니다.","s1fLabel":"사토시(Sats) 양방향 환산 공식","s1fLine1":"확보 Sats = (법정화폐 투자금 ÷ 현지 BTC 가격) × 100,000,000","s1fLine2":"1 Sat 가격 = 현지 BTC 가격 ÷ 100,000,000  |  1 BTC = 100,000,000 Sats","s1p2":"비트코인 코어(Bitcoin Core) 내부 원장에는 소수점(부동소수점)이 존재하지 않습니다. 부동소수점 연산에서 발생하는 미세한 반올림 오차를 원천 차단하기 위해 모든 UTXO 잔액과 거래 금액은 처음부터 64비트 정수(int64) 사토시 단위로만 기록됩니다. 우리가 지갑에서 보는 BTC 표기는 정수로 저장된 사토시를 10^8으로 나눈 사용자 표시 형식일 뿐입니다.","s2h":"2. BTC · Sats 자릿수 환산 기준표","s2p1":"비트코인 1개의 명목 가격이 높아질수록 소수점 아래 0의 개수를 세는 것은 실수를 유발합니다. 주요 자릿수별 BTC와 Sats 대응 관계를 익혀두면 시세·수수료·보유량을 훨씬 직관적으로 파악할 수 있습니다.","thBtc":"BTC 표기","thSats":"Sats 표기","thName":"통용 명칭","thNote":"실전 체감 의미","r0b":"1.00000000 BTC","r0s":"100,000,000 Sats","r0n":"1 비트코인 (Whole Coin)","r0d":"최대 발행량 2,100만 개 기준 최상위 기준 단위","r1b":"0.10000000 BTC","r1s":"10,000,000 Sats","r1n":"0.1 BTC (1,000만 Sats)","r1d":"장기 적립 투자자들이 자주 설정하는 중기 마일스톤","r2b":"0.01000000 BTC","r2s":"1,000,000 Sats","r2n":"1 밀리비트×10 (100만 Sats)","r2d":"입문자가 첫 목표로 삼기 좋은 ‘1M Sats’ 기준선","r3b":"0.00100000 BTC","r3s":"100,000 Sats","r3n":"1 mBTC (밀리비트)","r3d":"일상적인 소액 적립(월 10만~15만 원대) 체감 구간","r4b":"0.00010000 BTC","r4s":"10,000 Sats","r4n":"10k Sats","r4d":"커피·식사 등 소액 결제 및 라이트닝 네트워크 활용 구간","r5b":"0.00000001 BTC","r5s":"1 Sat","r5n":"1 사토시 (최소 단위)","r5d":"온체인 프로토콜에서 분할 가능한 최소 정수 단위","s3h":"3. 단위 편향(Unit Bias)과 ‘스태킹 사츠(Stacking Sats)’ 실전 활용법","s3p1":"단위 편향(Unit Bias)은 투자자가 자산의 시가총액이나 펀더멘털 대신 ‘1개당 명목 가격’에 심리적으로 휘둘리는 인지 편향입니다. 비트코인 1개가 1억 원 이상일 때 ‘0.001 BTC’는 너무 작고 비싸 보이지만, 이를 ‘100,000 Sats’로 바꿔 생각하면 매달 일정 금액으로 수십만 사토시를 꾸준히 모아가는 구체적인 목표가 생깁니다.","s3p2":"글로벌 비트코인 커뮤니티에서 널리 쓰이는 ‘스태킹 사츠(Stacking Sats)’는 단기 시세 예측 대신 매주·매월 정해진 예산으로 사토시 수량을 꾸준히 쌓아가는 적립식(DCA) 습관을 뜻합니다. 가격이 일시 하락하면 같은 원화 예산으로 더 많은 Sats를 확보할 수 있다는 점에서 변동성에 대한 심리적 피로를 줄이는 데 도움이 됩니다.","s4h":"4. 온체인 수수료(sat/vB) · 더스트 리밋 · 소액 출금 체크포인트","s4c1t":"네트워크 수수료 단위 sat/vB","s4c1d":"비트코인 전송 수수료는 송금 금액이 아니라 트랜잭션 데이터 크기(가상 바이트, vByte)당 지불하는 사토시(sat/vB)로 결정됩니다. 10 sat/vB 환경에서 일반 SegWit 전송(약 140 vB)은 약 1,400 Sats가 소요됩니다.","s4c2t":"더스트 리밋(Dust Limit) 주의","s4c2d":"너무 작은 금액(표준 P2PKH 약 546 Sats, 네이티브 SegWit P2WPKH 약 294 Sats 이하)은 전송 비용이 출력 가치보다 커지므로 네트워크 노드에서 스팸 방지를 위해 릴레이를 거부합니다.","s4c3t":"소액 적립 시 UTXO 통합 전략","s4c3d":"1만~5만 원 단위로 매번 개인 지갑에 출금하면 작은 UTXO가 수십 개 쌓여 추후 수수료 급등기에 전송 비용이 눈덩이처럼 불어날 수 있습니다. 거래소에서 일정 규모(예: 100만 Sats 이상)가 모였을 때 묶어 출금하는 편이 효율적입니다.","s4c4t":"라이트닝 네트워크(Lightning) 활용","s4c4d":"커피 결제나 소액 팁처럼 수천 Sats 단위의 빈번한 결제는 메인 온체인 대신 레이어2 라이트닝 네트워크를 이용하면 수 Sats 수준의 극소액 수수료로 즉시 정산할 수 있습니다.","s5h":"5. 자주 묻는 질문 (FAQ)","f1q":"사토시(Sats)는 반드시 비트코인 1개 단위로 사야 하나요?","f1a":"아닙니다. 비트코인은 최소 0.00000001 BTC(1 Sat)까지 분할 가능하며, 국내외 주요 거래소에서는 원화 5,000원 또는 10달러 수준의 소액으로도 원하는 만큼 사토시 단위로 매수할 수 있습니다.","f2q":"1 Sat이 1원이 되려면 비트코인 가격이 얼마여야 하나요?","f2a":"1 BTC = 1억 Sats이므로, 1 Sat = 1원일 때 비트코인 1개 가격은 정확히 1억 원입니다. 마찬가지로 1 Sat = 10원이라면 1 BTC = 10억 원, 1 Sat = 0.01달러(1센트)라면 1 BTC = 100만 달러에 해당합니다.","f3q":"원화(KRW) 환산 시 김치프리미엄이 반영되나요?","f3a":"본 변환기는 글로벌 USD 현물 시세와 실시간 USD/KRW 환율을 곱한 글로벌 기준가로 계산합니다. 국내 거래소(업비트·빗썸) 실제 체결가와 비교하려면 실시간 김치프리미엄 허브를 함께 확인하세요.","f4q":"100만 Sats(0.01 BTC)를 모으는 데 수수료는 포함되나요?","f4a":"계산기의 목표 금액과 달성률은 순수 현물 시세 기준 이론치입니다. 실제 매수 시에는 거래소 수수료(약 0.05%~0.25%)와 출금 네트워크 수수료를 별도로 고려해야 합니다.","relH":"관련 페이지","relHub":"분석 도구 허브","relGuide":"사토시(Sats) 단위와 소액 적립 가이드","relGuideD":"단위 편향 극복, 마일스톤과 라이트닝·UTXO 수수료 해설","relUtxoGuide":"온체인 수수료(sat/vB)·멤풀·UTXO 관리 가이드","relUtxoGuideD":"주소 형식별 수수료 절감률과 더스트 UTXO 예방·주말 통합 실전 원칙","relCustodyGuide":"비트코인 셀프 커스터디 보안 원칙 가이드","relCustodyGuideD":"거래소 vs 하드웨어 월렛 4단계 보안 계층과 금속 시드 백업 수칙","relHubD":"SatsPulse 4대 비트코인 인터랙티브 도구 전체 보기","relMcap":"글로벌 시총 목표가 시뮬레이터","relMcapD":"금·빅테크 시총 대비 BTC 예상 목표가 시뮬레이션","relKimp":"실시간 김치프리미엄 허브","relKimpD":"국내외 가격 괴리율 · Z-Score 밴드 · 환율 분석","relDca":"적립식(DCA) 백테스트 계산기","relDcaD":"과거 시세 기반 분할 매수 수익률·거치식 비교","disc":"투자 면책 고지: 사토시(Sats) 변환기의 모든 환산 수치는 공개 시장 현물 시세와 환율을 바탕으로 한 정보 제공 목적의 참고 계산값이며, 거래소 수수료·슬리피지·세금은 포함되지 않습니다. 본 콘텐츠는 투자 권유가 아니며 모든 투자 판단의 책임은 이용자 본인에게 있습니다."},"en":{"crumbHub":"Tools Hub","crumb":"Sats Converter","h1":"Sats Reality Converter","sub":"Convert KRW, USD, and JPY bi-directionally with Satoshis (Sats) and BTC at live spot prices. Think in whole-number Sats instead of tiny decimals and track your 1M \u0026 10M Sats milestones.","curLabel":"Currency","liveRateLabel":"Live Reference Rate","presetLabel":"Quick Amounts","lblFiat":"Fiat Amount","lblSats":"Satoshis (Sats)","lblBtc":"Bitcoin (BTC)","kSats":"Equivalent Sats","kBtc":"BTC Amount","kPerSat":"Price per 1 Sat","kSpot":"Live BTC Spot","ms1Title":"1,000,000 Sats Milestone (0.01 BTC)","ms2Title":"10,000,000 Sats Milestone (0.1 BTC)","msRemPrefix":"Remaining","msCostPrefix":"Target Cost","msDone":"Milestone Reached!","statusLive":"Live feed connected (/api/market-live · refreshes every 15s)","statusCache":"Showing recent cached rate (auto-updates when live feed reconnects)","statusFallback":"Using reference fallback price (waiting for live feed)","evH":"Everyday Items in Sats","evSub":"Click any familiar item—coffee, lunch, or a monthly DCA budget—to load its live Sats value straight into the converter.","evCoffee":"Cup of Coffee","evLunch":"Daily Lunch","evSubsc":"Monthly Streaming","evDca":"Monthly DCA","evPhone":"Flagship Smartphone","evLaptop":"Laptop Computer","s1h":"1. What Is a Satoshi (Sats) \u0026 Why Bitcoin Uses Integers","s1p1":"A Satoshi (Sats) is the smallest accounting unit defined by the Bitcoin protocol, named after its pseudonymous creator Satoshi Nakamoto. Exactly 1 BTC equals 100,000,000 Sats (0.00000001 BTC = 1 Sat).","s1fLabel":"Bidirectional Sats Conversion Formula","s1fLine1":"Sats = (Fiat Amount ÷ Local BTC Spot Price) × 100,000,000","s1fLine2":"Price per 1 Sat = Local BTC Spot Price ÷ 100,000,000  |  1 BTC = 100,000,000 Sats","s1p2":"Under the hood, Bitcoin Core never uses floating-point decimals. Every UTXO balance and transaction output is stored as a 64-bit integer count of Satoshis to eliminate rounding drift. The \"BTC\" figure shown in wallets is simply the integer Sats value divided by 10^8.","s2h":"2. BTC to Sats Decimal Reference Table","s2p1":"As Bitcoin’s nominal price rises, counting leading zeros after a decimal point becomes error-prone. Memorizing the key BTC-to-Sats tiers makes position sizing and fee reading effortless.","thBtc":"BTC Unit","thSats":"Sats Unit","thName":"Common Name","thNote":"Practical Meaning","r0b":"1.00000000 BTC","r0s":"100,000,000 Sats","r0n":"1 Whole Bitcoin","r0d":"Top benchmark unit within the 21M supply cap","r1b":"0.10000000 BTC","r1s":"10,000,000 Sats","r1n":"0.1 BTC (10M Sats)","r1d":"Popular medium-term accumulation milestone","r2b":"0.01000000 BTC","r2s":"1,000,000 Sats","r2n":"1M Sats","r2d":"First major milestone for new stackers","r3b":"0.00100000 BTC","r3s":"100,000 Sats","r3n":"1 mBTC (Millibit)","r3d":"Typical small recurring DCA purchase range","r4b":"0.00010000 BTC","r4s":"10,000 Sats","r4n":"10k Sats","r4d":"Everyday coffee, meal \u0026 Lightning payment tier","r5b":"0.00000001 BTC","r5s":"1 Sat","r5n":"1 Satoshi","r5d":"Smallest indivisible on-chain integer unit","s3h":"3. Overcoming Unit Bias \u0026 Practical \"Stacking Sats\"","s3p1":"Unit bias is the cognitive tendency to judge an asset by its nominal price per whole unit rather than its market cap or fundamentals. Seeing \"0.001 BTC\" can feel discouragingly tiny, whereas \"100,000 Sats\" turns small recurring contributions into tangible, motivating progress.","s3p2":"\"Stacking Sats\" describes accumulating Satoshis consistently on a fixed schedule (DCA) instead of trying to time short-term tops and bottoms. When prices dip, the same fiat budget buys more Sats, helping long-term savers stay disciplined through volatility.","s4h":"4. On-Chain Fees (sat/vB), Dust Limit \u0026 Withdrawal Checkpoints","s4c1t":"Fee Rate Measured in sat/vB","s4c1d":"Bitcoin network fees depend on transaction data weight (virtual bytes, vB), not dollar value. At 10 sat/vB, a typical native SegWit spend (~140 vB) costs roughly 1,400 Sats regardless of whether you send $50 or $50,000.","s4c2t":"Dust Limit Thresholds","s4c2d":"Outputs smaller than the relay dust threshold (~546 Sats for legacy P2PKH, ~294 Sats for native SegWit P2WPKH) are rejected by default nodes because spending them would cost more in fees than their value.","s4c3t":"UTXO Consolidation for Small DCA","s4c3d":"Withdrawing tiny $20–$50 chunks on-chain creates dozens of small UTXOs that become expensive to spend during high-fee spikes. Batching withdrawals once you accumulate a meaningful chunk (e.g., 1M+ Sats) keeps future fees low.","s4c4t":"Lightning Network for Micro-Payments","s4c4d":"For frequent payments of a few thousand Sats (coffee, tips, micropayments), Layer-2 Lightning Network channels settle almost instantly for just a few Sats in routing fees.","s5h":"5. Frequently Asked Questions (FAQ)","f1q":"Do I have to buy a whole Bitcoin at once?","f1a":"No. Bitcoin is divisible down to 0.00000001 BTC (1 Sat), and most regulated exchanges let you buy fractions starting from $10 or ₩5,000.","f2q":"At what BTC price does 1 Sat equal $0.01 (1 cent)?","f2a":"Because 1 BTC = 100,000,000 Sats, 1 Sat reaches 1 US cent ($0.01) when 1 BTC trades at $1,000,000. Similarly, 1 Sat equals ₩1 when 1 BTC is ₩100,000,000.","f3q":"Does KRW conversion include the Kimchi Premium?","f3a":"This converter uses global USD spot multiplied by live FX rates for a neutral baseline. To compare against Korean exchanges (Upbit \u0026 Bithumb), check the Live Kimchi Premium Hub.","f4q":"Do milestone cost estimates include exchange or network fees?","f4a":"No. Milestone figures represent pure theoretical spot values and exclude exchange trading fees (typically 0.05%–0.25%), withdrawal fees, and taxes.","relH":"Related Pages","relHub":"Tools Hub","relGuide":"Satoshi (Sats) Units \u0026 Stacking Guide","relGuideD":"Unit bias, stacking milestones, Lightning \u0026 sat/vB fees","relUtxoGuide":"Mempool, UTXO \u0026 On-Chain Fees Guide","relUtxoGuideD":"Save on sat/vB fees, avoid dust UTXOs, and consolidate during quiet weekends","relCustodyGuide":"Bitcoin Self-Custody Security Guide","relCustodyGuideD":"Four-tier custody ladder, hardware wallets, and steel seed backup rules","relHubD":"Explore all four SatsPulse interactive Bitcoin tools","relMcap":"Market Cap Target Simulator","relMcapD":"Simulate implied BTC prices vs Gold and Big Tech","relKimp":"Kimchi Premium Hub","relKimpD":"Live Korean spread, Z-Score band chart \u0026 FX analysis","relDca":"DCA Backtest Calculator","relDcaD":"Simulate recurring Bitcoin buys vs lump-sum","disc":"Investment Disclaimer: All Sats Converter outputs are informational estimates based on public spot prices and FX rates, excluding exchange fees, slippage, and taxes. Nothing on this page is financial or investment advice."},"ja":{"crumbHub":"分析ツールハブ","crumb":"Sats変換器","h1":"サトシ(Sats)体感変換器","sub":"KRW・USD・JPYの金額をリアルタイム相場基準でサトシ(Sats)およびBTCに双方向換算します。小数点ではなく整数でビットコインの価値を体感し、100万・1,000万Sats達成率を確認しましょう。","curLabel":"基準通貨","liveRateLabel":"リアルタイム基準レート","presetLabel":"クイック金額選択","lblFiat":"法定通貨金額","lblSats":"サトシ (Sats)","lblBtc":"ビットコイン (BTC)","kSats":"換算サトシ (Sats)","kBtc":"BTC換算数量","kPerSat":"1 Satあたりの現在価格","kSpot":"リアルタイムBTC相場","ms1Title":"100万 Sats マイルストーン (0.01 BTC)","ms2Title":"1,000万 Sats マイルストーン (0.1 BTC)","msRemPrefix":"目標まで残り","msCostPrefix":"目標達成の必要額","msDone":"マイルストーン達成！","statusLive":"リアルタイム相場連動中 (/api/market-live・15秒自動更新)","statusCache":"直近キャッシュ相場を表示中 (復旧時に自動更新)","statusFallback":"参考レートで計算中 (リアルタイム接続待機)","evH":"日常物価のSats体感比較","evSub":"コーヒー、昼食、毎月の積立額など身近な項目をクリックすると、現在相場でのSats換算値が即座に入力されます。","evCoffee":"コーヒー1杯","evLunch":"ランチ1食","evSubsc":"月額動画サブスク","evDca":"毎月の積立額 (DCA)","evPhone":"最新スマートフォン","evLaptop":"ノートPC 1台","s1h":"1. サトシ(Sats)の定義と1億分割の整数設計","s1p1":"サトシ(Satoshi、略称Sats)はビットコインプロトコルで定義された最小単位であり、考案者サトシ・ナカモトに由来します。1 BTC = 100,000,000 Sats（1億サトシ）で厳密に定義され、0.00000001 BTC が 1 Sat です。","s1fLabel":"サトシ(Sats)双方向換算式","s1fLine1":"獲得 Sats = (法定通貨金額 ÷ 現地BTC価格) × 100,000,000","s1fLine2":"1 Sat価格 = 現地BTC価格 ÷ 100,000,000  |  1 BTC = 100,000,000 Sats","s1p2":"Bitcoin Coreの内部台帳では浮動小数点による丸め誤差を防ぐため、すべての残高と送金額が64ビット整数(int64)のサトシ単位で記録されます。ウォレット上のBTC表示は整数Satsを10^8で割った表示形式に過ぎません。","s2h":"2. BTC・Sats 桁数換算リファレンス表","s2p1":"BTC価格が上昇するほど小数点以下のゼロを数えるのは誤認の原因になります。主要単位の対応関係を把握しておくと積立額や手数料を直感的に理解できます。","thBtc":"BTC表記","thSats":"Sats表記","thName":"通称","thNote":"実務上の目安","r0b":"1.00000000 BTC","r0s":"100,000,000 Sats","r0n":"1 ビットコイン","r0d":"発行上限2,100万枚の最上位基準単位","r1b":"0.10000000 BTC","r1s":"10,000,000 Sats","r1n":"0.1 BTC (1,000万Sats)","r1d":"長期積立投資家の中期目標ライン","r2b":"0.01000000 BTC","r2s":"1,000,000 Sats","r2n":"100万 Sats","r2d":"初心者が最初に目指しやすい「1M Sats」基準","r3b":"0.00100000 BTC","r3s":"100,000 Sats","r3n":"1 mBTC (ミリビット)","r3d":"毎月の少額積立で積み上がる実感レンジ","r4b":"0.00010000 BTC","r4s":"10,000 Sats","r4n":"10k Sats","r4d":"飲食やライトニング少額決済のレンジ","r5b":"0.00000001 BTC","r5s":"1 Sat","r5n":"1 サトシ (最小単位)","r5d":"オンチェーンで分割可能な最小整数単位","s3h":"3. 単位バイアス(Unit Bias)と「Stacking Sats」実践法","s3p1":"単位バイアスとは、時価総額ではなく「1単位あたりの名目価格」で割高・割安を錯覚する心理傾向です。「0.001 BTC」は少なく感じても「100,000 Sats」と捉えることで、少額積立の達成感が明確になります。","s3p2":"「Stacking Sats」は短期の値動きを予想する代わりに、定期的な予算でSatsを着実に積み上げるDCA習慣を指します。価格下落時は同じ予算でより多くのSatsを得られるため、長期保有の継続に役立ちます。","s4h":"4. オンチェーン手数料(sat/vB)・ダスト制限・少額出金の注意点","s4c1t":"手数料単位 sat/vB の仕組み","s4c1d":"送金手数料は金額ではなくトランザクションのデータサイズ(vByte)あたりのSats単価(sat/vB)で決まります。10 sat/vBなら標準SegWit送金(約140 vB)は約1,400 Satsです。","s4c2t":"ダスト制限(Dust Limit)","s4c2d":"極小額(P2PKH約546 Sats、SegWit P2WPKH約294 Sats以下)は消費時の手数料が価値を上回るため、ネットワークノードにより転送が拒否されます。","s4c3t":"少額積立のUTXO統合ポイント","s4c3d":"数千円単位で毎回ウォレットへ出金すると細かいUTXOが多数発生し、手数料高騰時に送金コストが急増します。一定量(例:100万Sats以上)まとめて出金するのが効率的です。","s4c4t":"ライトニングネットワークの活用","s4c4d":"数千Sats規模の日常決済にはレイヤー2のライトニングネットワークを使うことで、数Sats程度の極小手数料で即時決済が可能です。","s5h":"5. よくある質問 (FAQ)","f1q":"ビットコインは1枚単位で買う必要がありますか？","f1a":"いいえ。最小0.00000001 BTC(1 Sat)まで分割可能で、多くの取引所では数百円〜数千円程度の少額から購入できます。","f2q":"1 Sat = 1円になるのはBTCがいくらの時ですか？","f2a":"1 BTC = 1億Satsのため、1 BTC = 1億円の時に 1 Sat = 1円となります。同様に1 BTC = 100万ドルで 1 Sat = 1セント($0.01)です。","f3q":"KRW換算にはキムチプレミアムが含まれますか？","f3a":"本変換器は世界USD現物価格×為替レートの中立基準で算出します。韓国取引所の実勢価格差はキムチプレミアムハブでご確認ください。","f4q":"マイルストーン必要額に手数料は含まれますか？","f4a":"いいえ。純粋な現物理論値であり、取引手数料や出金手数料、税金は別途考慮が必要です。","relH":"関連ページ","relHub":"分析ツールハブ","relGuide":"サトシ（Sats）単位と少額積立ガイド","relGuideD":"単位バイアス克服・積立目標とライトニング・UTXO解説","relUtxoGuide":"オンチェーン手数料・メンプール・UTXO管理ガイド","relUtxoGuideD":"アドレス形式別の手数料削減率とダスト防止・週末低混雑統合の実践","relCustodyGuide":"ビットコイン自己保管セキュリティガイド","relCustodyGuideD":"取引所vsハードウェアの4段階セキュリティ階層と金属シード原則","relHubD":"SatsPulseの4大ビットコイン分析ツール一覧","relMcap":"世界時価総額シミュレーター","relMcapD":"金・ビッグテック時価総額比のBTC目標価格試算","relKimp":"キムチプレミアムハブ","relKimpD":"韓国取引所乖離率・Z-Scoreバンド・為替分析","relDca":"積立(DCA)バックテスト","relDcaD":"過去データで定額積立の利回り・一括比較を検証","disc":"投資免責事項：サトシ変換器の数値は公開現物相場・為替レートに基づく参考値であり、取引手数料・スリッページ・税金は含まれません。投資助言ではなく、最終判断はご自身の責任で行ってください。"},"zh":{"crumbHub":"分析工具中心","crumb":"聪(Sats)换算器","h1":"聪(Sats)体感换算器","sub":"基于实时现货行情与汇率，双向换算韩元(KRW)、美元(USD)、日元(JPY)与聪(Sats)及 BTC。用整数直觉理解比特币价值，并追踪 100 万与 1,000 万 Sats 里程碑。","curLabel":"计价货币","liveRateLabel":"实时参考汇率","presetLabel":"快捷金额","lblFiat":"法币金额","lblSats":"聪 (Sats)","lblBtc":"比特币 (BTC)","kSats":"折合聪 (Sats)","kBtc":"折合 BTC 数量","kPerSat":"每 1 Sat 当前价格","kSpot":"实时 BTC 现货价","ms1Title":"100 万 Sats 里程碑 (0.01 BTC)","ms2Title":"1,000 万 Sats 里程碑 (0.1 BTC)","msRemPrefix":"距离目标还差","msCostPrefix":"达成目标约需","msDone":"已达成该里程碑！","statusLive":"已联动实时行情 (/api/market-live · 每15秒自动更新)","statusCache":"正在使用最近缓存行情 (恢复连接后自动更新)","statusFallback":"正在使用参考基准价计算 (等待实时行情连接)","evH":"日常物价 Sats 体感对比","evSub":"点击咖啡、午餐或每月定投预算等常见消费项目，即可将该物品对应的实时 Sats 数量载入换算器。","evCoffee":"一杯咖啡","evLunch":"一顿午餐","evSubsc":"月度流媒体会员","evDca":"每月定投 (DCA)","evPhone":"旗舰智能手机","evLaptop":"笔记本电脑","s1h":"1. 聪(Sats)的定义与 1 亿整数拆分设计原理","s1p1":"聪(Satoshi，简称 Sats)是比特币协议规定的最小记账单位，以创始人中本聪命名。精确换算为 1 BTC = 100,000,000 Sats（1 亿聪），即 0.00000001 BTC = 1 Sat。","s1fLabel":"聪(Sats)双向换算公式","s1fLine1":"获得 Sats = (法币金额 ÷ 当地 BTC 现货价) × 100,000,000","s1fLine2":"每 1 Sat 价格 = 当地 BTC 现货价 ÷ 100,000,000  |  1 BTC = 100,000,000 Sats","s1p2":"Bitcoin Core 底层账本完全不使用浮点数，所有 UTXO 余额和交易金额均以 64 位整数(int64)的聪为单位存储，从而彻底杜绝浮点舍入误差。钱包中显示的 BTC 只是将整数聪除以 10^8 后的展示格式。","s2h":"2. BTC 与 Sats 位数换算参考表","s2p1":"随着单枚 BTC 名义价格提高，数小数点后的零容易出错。熟悉常用档位的对应关系，能让仓位管理和手续费评估更直观。","thBtc":"BTC 表示","thSats":"Sats 表示","thName":"常用称呼","thNote":"实际参考意义","r0b":"1.00000000 BTC","r0s":"100,000,000 Sats","r0n":"1 整枚比特币","r0d":"2,100 万总量上限下的最高基准单位","r1b":"0.10000000 BTC","r1s":"10,000,000 Sats","r1n":"0.1 BTC (1,000万Sats)","r1d":"长期定投者常见的中期累积目标","r2b":"0.01000000 BTC","r2s":"1,000,000 Sats","r2n":"100 万 Sats","r2d":"新手入门极具成就感的首个“1M Sats”目标","r3b":"0.00100000 BTC","r3s":"100,000 Sats","r3n":"1 mBTC (毫比特)","r3d":"常见小额月度定投对应的数量区间","r4b":"0.00010000 BTC","r4s":"10,000 Sats","r4n":"10k Sats","r4d":"日常餐饮与闪电网络小额支付区间","r5b":"0.00000001 BTC","r5s":"1 Sat","r5n":"1 聪 (最小单位)","r5d":"链上协议可拆分的最小整数单位","s3h":"3. 单位偏见(Unit Bias)与“Stacking Sats”实战方法","s3p1":"单位偏见是指投资者容易被“单枚名义价格”而非市值或基本面误导。面对高价 BTC，0.001 BTC 看起来微不足道，但换算成 100,000 Sats 后，小额持续累积就变成了清晰可量化的进度。","s3p2":"“Stacking Sats”（持续攒聪）倡导放弃短期择时，按固定周期用闲置预算稳定买入 Sats。价格回调时，同等法币预算反而能换取更多 Sats，有助于平缓波动带来的心理压力。","s4h":"4. 链上手续费(sat/vB)、粉尘限制与小额提币要点","s4c1t":"按字节计费的 sat/vB 机制","s4c1d":"比特币链上矿工费取决于交易体积(vByte)而非转账金额。在 10 sat/vB 费率下，一笔标准原生 SegWit 转账(约 140 vB)约需 1,400 Sats。","s4c2t":"注意粉尘限制(Dust Limit)","s4c2d":"过小的输出金额（传统 P2PKH 约 546 Sats，原生 SegWit P2WPKH 约 294 Sats 以下）因花费成本高于自身价值，会被网络节点默认拒绝中继。","s4c3t":"小额定投的 UTXO 合并策略","s4c3d":"频繁将极小额资金提到链上钱包会累积大量碎片 UTXO，未来高费率期转出成本会成倍放大。建议在交易所累积至一定规模（如 100 万 Sats 以上）再统一提币。","s4c4t":"善用闪电网络(Lightning)","s4c4d":"数千 Sats 级别的咖啡消费或小额打赏，通过二层闪电网络即可仅用数 Sats 路由费实现秒级结算。","s5h":"5. 常见问题 (FAQ)","f1q":"买比特币必须一次买整整 1 枚吗？","f1a":"不需要。比特币最小可拆至 0.00000001 BTC（1 Sat），主流合规交易所通常支持约 10 美元或 5,000 韩元起的小额分批买入。","f2q":"比特币涨到多少时，1 Sat 等于 1 美分($0.01)？","f2a":"因为 1 BTC = 1 亿 Sats，当 1 BTC = 100 万美元时，1 Sat 正好等于 0.01 美元；同理，1 BTC = 1 亿韩元时，1 Sat = 1 韩元。","f3q":"韩元(KRW)换算是否包含泡菜溢价？","f3a":"本换算器采用全球美元现货价乘以实时汇率的中性基准。如需对比韩国交易所实际溢价，请前往实时泡菜溢价中心查看。","f4q":"里程碑所需金额是否计入手续费？","f4a":"不包含。页面结果均为纯现货理论值，实际购入需另行考虑交易所手续费、提币矿工费及税费。","relH":"相关页面","relHub":"分析工具中心","relGuide":"聪（Sats）单位与小额囤币指南","relGuideD":"克服单位偏见、囤聪里程碑与闪电网络/UTXO 详解","relUtxoGuide":"链上手续费(sat/vB)、内存池与 UTXO 指南","relUtxoGuideD":"地址格式省费率对比、防粉尘 UTXO 与周末低拥堵合并三原则","relCustodyGuide":"比特币自托管与硬件钱包安全指南","relCustodyGuideD":"交易所与硬件冷钱包四级安全架构、金属助记词与防钓鱼铁律","relHubD":"查看 SatsPulse 全部四大比特币交互工具","relMcap":"全球市值目标价模拟器","relMcapD":"对标黄金与科技巨头测算 BTC 潜在目标价","relKimp":"实时泡菜溢价中心","relKimpD":"韩国交易所实时溢价 · Z-Score 区间与汇率分析","relDca":"定投(DCA)回测计算器","relDcaD":"基于历史行情模拟比特币定投收益与一次性对比","disc":"投资免责声明：聪(Sats)换算器的所有结果均基于公开现货价格与汇率测算，仅供信息参考，不含交易手续费、滑点及税费。本内容不构成任何投资建议，投资风险由用户自行承担。"}};
+    // Shared URL copy & Pure Canvas 2D PNG result card exporter for /tools/{dca,marketcap,sats}/
+// Inlined into tool pages at build time — zero external dependencies, zero tainted-canvas risk.
+
+function spShowShareToast(msg, isErr) {
+  const el = document.getElementById('share-toast');
+  if (!el) return;
+  el.textContent = String(msg || '');
+  el.classList.toggle('is-err', Boolean(isErr));
+  clearTimeout(el._spTimer);
+  el._spTimer = setTimeout(() => {
+    if (el) el.textContent = '';
+  }, 2800);
+}
+
+async function spCopyText(text) {
+  const str = String(text || '');
+  if (!str) return false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(str);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, str.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return Boolean(ok);
+  } catch (e) {
+    return false;
+  }
+}
+
+function spFormatShareDates(nowDate) {
+  const d = nowDate instanceof Date ? nowDate : new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const utcY = d.getUTCFullYear();
+  const utcM = pad(d.getUTCMonth() + 1);
+  const utcD = pad(d.getUTCDate());
+  const utcH = pad(d.getUTCHours());
+  const utcMi = pad(d.getUTCMinutes());
+
+  const kst = new Date(d.getTime() + 9 * 3600000);
+  const kstY = kst.getUTCFullYear();
+  const kstM = pad(kst.getUTCMonth() + 1);
+  const kstD = pad(kst.getUTCDate());
+  const kstH = pad(kst.getUTCHours());
+  const kstMi = pad(kst.getUTCMinutes());
+
+  return {
+    ymd: `${kstY}${kstM}${kstD}`,
+    display: `${kstY}-${kstM}-${kstD} ${kstH}:${kstMi} KST · ${utcH}:${utcMi} UTC`,
+    utcIso: `${utcY}-${utcM}-${utcD} ${utcH}:${utcMi} UTC`,
+  };
+}
+
+function spCanvasRoundRect(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function spCanvasFont(weight, size, mono) {
+  const family = mono
+    ? '"JetBrains Mono", "Inter", ui-monospace, SFMono-Regular, Menlo, monospace'
+    : '"Inter", "Pretendard Variable", "Pretendard", "Noto Sans JP", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif';
+  return `${weight} ${size}px ${family}`;
+}
+
+function spFitText(ctx, text, maxW, maxSize, minSize, weight, mono) {
+  let str = String(text == null ? '' : text);
+  let sz = maxSize;
+  ctx.font = spCanvasFont(weight, sz, mono);
+  while (sz > minSize && ctx.measureText(str).width > maxW) {
+    sz -= 2;
+    ctx.font = spCanvasFont(weight, sz, mono);
+  }
+  if (ctx.measureText(str).width > maxW) {
+    while (str.length > 3 && ctx.measureText(str + '…').width > maxW) {
+      str = str.slice(0, -1);
+    }
+    str = str + '…';
+  }
+  return { text: str, size: sz };
+}
+
+function spDrawBrandSymbol(ctx, x, y, size) {
+  // Pure vector SatsPulse emblem: orange gradient badge + heartbeat pulse + spark
+  const grad = ctx.createLinearGradient(x, y, x + size, y + size);
+  grad.addColorStop(0, '#FB923C');
+  grad.addColorStop(0.55, '#F7931A');
+  grad.addColorStop(1, '#D97706');
+  spCanvasRoundRect(ctx, x, y, size, size, size * 0.28);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Inner subtle highlight ring
+  ctx.save();
+  spCanvasRoundRect(ctx, x + 1.5, y + 1.5, size - 3, size - 3, size * 0.25);
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // White pulse wave
+  ctx.beginPath();
+  ctx.moveTo(x + size * 0.16, y + size * 0.56);
+  ctx.lineTo(x + size * 0.34, y + size * 0.56);
+  ctx.lineTo(x + size * 0.44, y + size * 0.28);
+  ctx.lineTo(x + size * 0.57, y + size * 0.74);
+  ctx.lineTo(x + size * 0.68, y + size * 0.45);
+  ctx.lineTo(x + size * 0.84, y + size * 0.45);
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = Math.max(2.6, size * 0.085);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // Small top-right Bitcoin gold dot
+  ctx.beginPath();
+  ctx.arc(x + size * 0.77, y + size * 0.24, size * 0.065, 0, Math.PI * 2);
+  ctx.fillStyle = '#FEF3C7';
+  ctx.fill();
+  ctx.restore();
+}
+
+function spRenderShareCardPng(spec) {
+  return new Promise((resolve) => {
+    try {
+      const W = 1200;
+      const H = 675;
+      const SCALE = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = W * SCALE;
+      canvas.height = H * SCALE;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) { resolve(false); return; }
+      ctx.scale(SCALE, SCALE);
+
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const P = isDark
+        ? {
+            bg: '#0B0E14',
+            bgGradEnd: '#101622',
+            glow: 'rgba(247, 147, 26, 0.16)',
+            card: '#131822',
+            subCard: '#1B2230',
+            chipBg: '#1B2230',
+            border: '#273244',
+            divider: '#1F2937',
+            text: '#F3F4F6',
+            muted: '#9CA3AF',
+            soft: '#6B7280',
+            btc: '#F7931A',
+            btcDeep: '#FB923C',
+            btcTint: 'rgba(247, 147, 26, 0.16)',
+            btcBorder: 'rgba(247, 147, 26, 0.40)',
+            green: '#34D399',
+            greenBg: 'rgba(52, 211, 153, 0.16)',
+            red: '#FB7185',
+            redBg: 'rgba(251, 113, 133, 0.16)',
+            blue: '#38BDF8',
+            track: '#273244',
+          }
+        : {
+            bg: '#F8FAFC',
+            bgGradEnd: '#F1F5F9',
+            glow: 'rgba(247, 147, 26, 0.12)',
+            card: '#FFFFFF',
+            subCard: '#F3F4F6',
+            chipBg: '#F3F4F6',
+            border: '#E2E8F0',
+            divider: '#E5E7EB',
+            text: '#111827',
+            muted: '#4B5563',
+            soft: '#6B7280',
+            btc: '#F7931A',
+            btcDeep: '#D97706',
+            btcTint: 'rgba(247, 147, 26, 0.10)',
+            btcBorder: 'rgba(247, 147, 26, 0.34)',
+            green: '#059669',
+            greenBg: 'rgba(5, 150, 105, 0.12)',
+            red: '#E11D48',
+            redBg: 'rgba(225, 29, 72, 0.12)',
+            blue: '#0284C7',
+            track: '#DCE3EC',
+          };
+
+      // 1. Background + radial brand glow
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, P.bg);
+      bgGrad.addColorStop(1, P.bgGradEnd);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const radGlow = ctx.createRadialGradient(W - 140, 90, 20, W - 140, 90, 440);
+      radGlow.addColorStop(0, P.glow);
+      radGlow.addColorStop(1, 'rgba(247, 147, 26, 0)');
+      ctx.fillStyle = radGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer subtle frame
+      spCanvasRoundRect(ctx, 24, 24, W - 48, H - 48, 24);
+      ctx.fillStyle = P.card;
+      ctx.fill();
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Top accent ribbon
+      ctx.save();
+      spCanvasRoundRect(ctx, 24, 24, W - 48, H - 48, 24);
+      ctx.clip();
+      const topBarGrad = ctx.createLinearGradient(24, 24, W - 24, 24);
+      topBarGrad.addColorStop(0, '#F7931A');
+      topBarGrad.addColorStop(0.55, '#FB923C');
+      topBarGrad.addColorStop(1, '#38BDF8');
+      ctx.fillStyle = topBarGrad;
+      ctx.fillRect(24, 24, W - 48, 6);
+      ctx.restore();
+
+      const dates = spFormatShareDates(new Date());
+
+      // 2. Header: Brand symbol + Wordmark + Tool Title + Timestamp
+      spDrawBrandSymbol(ctx, 60, 56, 46);
+      ctx.textBaseline = 'middle';
+      ctx.font = spCanvasFont(800, 26, false);
+      ctx.fillStyle = P.text;
+      ctx.fillText('Sats', 120, 79);
+      const satsW = ctx.measureText('Sats').width;
+      ctx.fillStyle = P.btcDeep;
+      ctx.fillText('Pulse', 120 + satsW, 79);
+      const pulseW = ctx.measureText('Pulse').width;
+
+      // Vertical divider
+      const divX = 120 + satsW + pulseW + 18;
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(divX, 62);
+      ctx.lineTo(divX, 96);
+      ctx.stroke();
+
+      // Tool title
+      const titleFit = spFitText(ctx, spec.toolTitle || 'SatsPulse Tool', 470, 20, 15, 700, false);
+      ctx.font = spCanvasFont(700, titleFit.size, false);
+      ctx.fillStyle = P.muted;
+      ctx.fillText(titleFit.text, divX + 18, 79);
+
+      // Timestamp pill on top right
+      ctx.font = spCanvasFont(600, 13, true);
+      const tsText = dates.display;
+      const tsW = ctx.measureText(tsText).width + 28;
+      const tsX = W - 60 - tsW;
+      spCanvasRoundRect(ctx, tsX, 62, tsW, 34, 17);
+      ctx.fillStyle = P.subCard;
+      ctx.fill();
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = P.muted;
+      ctx.fillText(tsText, tsX + 14, 79);
+
+      // 3. Condition chips strip
+      const chips = Array.isArray(spec.chips) ? spec.chips.slice(0, 4) : [];
+      let chipX = 60;
+      const chipY = 124;
+      const chipH = 36;
+      const maxChipRight = W - 60;
+      for (const ch of chips) {
+        const txt = String(ch && ch.label ? ch.label : '');
+        if (!txt) continue;
+        ctx.font = spCanvasFont(700, 14, false);
+        const tw = Math.min(ctx.measureText(txt).width, 320);
+        const cw = tw + 28;
+        if (chipX + cw > maxChipRight) break;
+        spCanvasRoundRect(ctx, chipX, chipY, cw, chipH, 18);
+        ctx.fillStyle = ch.accent ? P.btcTint : P.chipBg;
+        ctx.fill();
+        ctx.strokeStyle = ch.accent ? P.btcBorder : P.border;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        const fit = spFitText(ctx, txt, cw - 24, 14, 12, 700, false);
+        ctx.font = spCanvasFont(700, fit.size, false);
+        ctx.fillStyle = ch.accent ? P.btcDeep : P.text;
+        ctx.fillText(fit.text, chipX + 14, chipY + chipH / 2);
+        chipX += cw + 10;
+      }
+
+      // 4. Hero Metric Panel
+      const heroX = 60, heroY = 180, heroW = W - 120, heroH = 168;
+      spCanvasRoundRect(ctx, heroX, heroY, heroW, heroH, 18);
+      ctx.fillStyle = P.subCard;
+      ctx.fill();
+      ctx.strokeStyle = P.btcBorder;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Left orange bar inside hero
+      ctx.save();
+      spCanvasRoundRect(ctx, heroX, heroY, heroW, heroH, 18);
+      ctx.clip();
+      ctx.fillStyle = P.btc;
+      ctx.fillRect(heroX, heroY, 7, heroH);
+      ctx.restore();
+
+      // Hero label
+      ctx.textBaseline = 'top';
+      ctx.font = spCanvasFont(700, 16, false);
+      ctx.fillStyle = P.muted;
+      ctx.fillText(String(spec.heroLabel || ''), heroX + 30, heroY + 24);
+
+      // Optional right-side badge pill
+      let badgeReserveW = 0;
+      if (spec.heroBadge) {
+        const bText = String(spec.heroBadge);
+        ctx.font = spCanvasFont(800, 20, true);
+        const bw = Math.min(ctx.measureText(bText).width + 34, 340);
+        badgeReserveW = bw + 28;
+        const bx = heroX + heroW - 28 - bw;
+        const by = heroY + 26;
+        const bh = 42;
+        spCanvasRoundRect(ctx, bx, by, bw, bh, 21);
+        const tone = spec.heroTone || 'orange';
+        ctx.fillStyle = tone === 'green' ? P.greenBg : (tone === 'red' ? P.redBg : P.btcTint);
+        ctx.fill();
+        ctx.strokeStyle = tone === 'green' ? P.green : (tone === 'red' ? P.red : P.btcBorder);
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        const bf = spFitText(ctx, bText, bw - 24, 20, 14, 800, true);
+        ctx.font = spCanvasFont(800, bf.size, true);
+        ctx.fillStyle = tone === 'green' ? P.green : (tone === 'red' ? P.red : P.btcDeep);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(bf.text, bx + (bw - ctx.measureText(bf.text).width) / 2, by + bh / 2);
+      }
+
+      // Hero big value
+      ctx.textBaseline = 'top';
+      const valMaxW = heroW - 60 - badgeReserveW;
+      const heroFit = spFitText(ctx, spec.heroValue || '--', valMaxW, 56, 28, 800, true);
+      ctx.font = spCanvasFont(800, heroFit.size, true);
+      ctx.fillStyle = P.text;
+      ctx.fillText(heroFit.text, heroX + 30, heroY + 56);
+
+      // Hero subline
+      if (spec.heroSub) {
+        const subFit = spFitText(ctx, spec.heroSub, heroW - 60, 18, 13, 600, false);
+        ctx.font = spCanvasFont(600, subFit.size, false);
+        ctx.fillStyle = spec.heroSubTone === 'green' ? P.green : (spec.heroSubTone === 'red' ? P.red : P.btcDeep);
+        ctx.fillText(subFit.text, heroX + 30, heroY + 126);
+      }
+
+      // 5. 3 Secondary KPI Cards
+      const cards = Array.isArray(spec.cards) ? spec.cards.slice(0, 3) : [];
+      const cardGap = 20;
+      const cardY = 368;
+      const cardH = 174;
+      const cardW = (W - 120 - cardGap * 2) / 3;
+
+      cards.forEach((c, idx) => {
+        const cx = 60 + idx * (cardW + cardGap);
+        spCanvasRoundRect(ctx, cx, cardY, cardW, cardH, 16);
+        ctx.fillStyle = P.subCard;
+        ctx.fill();
+        ctx.strokeStyle = P.border;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.textBaseline = 'top';
+        const lFit = spFitText(ctx, c.label || '', cardW - 40, 14, 12, 700, false);
+        ctx.font = spCanvasFont(700, lFit.size, false);
+        ctx.fillStyle = P.muted;
+        ctx.fillText(lFit.text, cx + 20, cardY + 20);
+
+        const vFit = spFitText(ctx, c.value || '--', cardW - 40, 30, 18, 800, true);
+        ctx.font = spCanvasFont(800, vFit.size, true);
+        ctx.fillStyle = c.tone === 'green' ? P.green : (c.tone === 'red' ? P.red : (c.tone === 'orange' ? P.btcDeep : P.text));
+        ctx.fillText(vFit.text, cx + 20, cardY + 52);
+
+        if (typeof c.progress === 'number' && Number.isFinite(c.progress)) {
+          const trackX = cx + 20, trackY = cardY + 100, trackW = cardW - 40, trackH = 10;
+          spCanvasRoundRect(ctx, trackX, trackY, trackW, trackH, 5);
+          ctx.fillStyle = P.track;
+          ctx.fill();
+          const fillPct = Math.max(0, Math.min(100, c.progress));
+          if (fillPct > 0) {
+            spCanvasRoundRect(ctx, trackX, trackY, Math.max(10, trackW * (fillPct / 100)), trackH, 5);
+            ctx.fillStyle = idx === 2 ? P.blue : P.btc;
+            ctx.fill();
+          }
+          if (c.sub) {
+            const sFit = spFitText(ctx, c.sub, cardW - 40, 14, 12, 600, false);
+            ctx.font = spCanvasFont(600, sFit.size, false);
+            ctx.fillStyle = P.muted;
+            ctx.fillText(sFit.text, cx + 20, cardY + 124);
+          }
+        } else if (c.sub) {
+          const sFit = spFitText(ctx, c.sub, cardW - 40, 14, 12, 600, false);
+          ctx.font = spCanvasFont(600, sFit.size, false);
+          ctx.fillStyle = P.muted;
+          ctx.fillText(sFit.text, cx + 20, cardY + 106);
+        }
+
+        if (c.sub2) {
+          const s2Fit = spFitText(ctx, c.sub2, cardW - 40, 13, 12, 600, true);
+          ctx.font = spCanvasFont(600, s2Fit.size, true);
+          ctx.fillStyle = P.soft;
+          ctx.fillText(s2Fit.text, cx + 20, cardY + 134);
+        }
+      });
+
+      // 6. Footer Watermark + Neutral Disclaimer
+      ctx.strokeStyle = P.divider;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(60, 574);
+      ctx.lineTo(W - 60, 574);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(68, 608, 5, 0, Math.PI * 2);
+      ctx.fillStyle = P.btc;
+      ctx.fill();
+
+      ctx.textBaseline = 'middle';
+      const wmText = String(spec.watermarkUrl || 'satspulse.net');
+      ctx.font = spCanvasFont(700, 16, true);
+      ctx.fillStyle = P.text;
+      ctx.fillText(wmText, 82, 608);
+
+      const discText = String(spec.disclaimer || 'Informational only · Not financial advice');
+      const discFit = spFitText(ctx, discText, 640, 14, 12, 500, false);
+      ctx.font = spCanvasFont(500, discFit.size, false);
+      ctx.fillStyle = P.soft;
+      const dw = ctx.measureText(discFit.text).width;
+      ctx.fillText(discFit.text, W - 60 - dw, 608);
+
+      const toolKey = String(spec.toolKey || 'tool').replace(/[^a-z0-9_-]/gi, '');
+      const filename = `satspulse-${toolKey}-${dates.ymd}.png`;
+
+      function triggerDownload(href, revoke) {
+        const a = document.createElement('a');
+        a.href = href;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (revoke) setTimeout(() => URL.revokeObjectURL(href), 1500);
+        resolve(true);
+      }
+
+      if (typeof canvas.toBlob === 'function') {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            triggerDownload(URL.createObjectURL(blob), true);
+          } else {
+            try { triggerDownload(canvas.toDataURL('image/png'), false); } catch (e) { resolve(false); }
+          }
+        }, 'image/png');
+      } else {
+        triggerDownload(canvas.toDataURL('image/png'), false);
+      }
+    } catch (e) {
+      resolve(false);
+    }
+  });
+}
+
+// Client script for /tools/sats/ (inlined by tool_sats_page.mjs)
+const SD = {"ko":{"crumbHub":"분석 도구 허브","crumb":"사토시(Sats) 변환기","h1":"사토시(Sats) 체감 변환기","sub":"원화(KRW)·달러(USD)·엔화(JPY) 금액을 실시간 시세 기준 사토시(Sats)와 BTC로 양방향 환산합니다. 소수점 대신 정수로 비트코인 가치를 체감하고 100만·1,000만 Sats 적립 마일스톤을 점검해 보세요.","curLabel":"기준 통화","liveRateLabel":"실시간 기준 시세","presetLabel":"빠른 금액 선택","lblFiat":"법정화폐 금액","lblSats":"사토시 (Sats)","lblBtc":"비트코인 (BTC)","kSats":"확보 사토시 (Sats)","kBtc":"BTC 환산 수량","kPerSat":"1 Sat당 현재 가격","kSpot":"실시간 BTC 시세","ms1Title":"100만 Sats 마일스톤 (0.01 BTC)","ms2Title":"1,000만 Sats 마일스톤 (0.1 BTC)","msRemPrefix":"남은 목표","msCostPrefix":"목표 달성 필요 금액","msDone":"목표 달성 완료!","statusLive":"실시간 시세 연동 중 (/api/market-live · 15초 자동 갱신)","statusCache":"최근 저장 시세 기준 표시 중 (네트워크 복구 시 자동 갱신)","statusFallback":"기준 참고 시세로 계산 중 (실시간 시세 연결 대기)","evH":"일상 물가 Sats 체감 비교","evSub":"커피 한 잔, 점심 식사, 월 적립금 등 익숙한 소비 항목을 클릭하면 현재 시세 기준 몇 Sats인지 즉시 계산기에 반영됩니다.","evCoffee":"아메리카노 1잔","evLunch":"점심 식사 1끼","evSubsc":"월 OTT 구독료","evDca":"월 적립금 (DCA)","evPhone":"플래그십 스마트폰","evLaptop":"노트북 1대","s1h":"1. 사토시(Sats)의 정의와 1억 분할 정수 설계 원리","s1p1":"사토시(Satoshi, 약칭 Sats)는 비트코인 네트워크 프로토콜이 정의한 가장 작은 화폐 단위이며, 비트코인 창시자 사토시 나카모토(Satoshi Nakamoto)의 이름에서 유래했습니다. 정확히 1 BTC = 100,000,000 Sats(1억 사토시)로 나뉘며, 소수점 여덟째 자리(0.00000001 BTC)가 곧 1 Sat입니다.","s1fLabel":"사토시(Sats) 양방향 환산 공식","s1fLine1":"확보 Sats = (법정화폐 투자금 ÷ 현지 BTC 가격) × 100,000,000","s1fLine2":"1 Sat 가격 = 현지 BTC 가격 ÷ 100,000,000  |  1 BTC = 100,000,000 Sats","s1p2":"비트코인 코어(Bitcoin Core) 내부 원장에는 소수점(부동소수점)이 존재하지 않습니다. 부동소수점 연산에서 발생하는 미세한 반올림 오차를 원천 차단하기 위해 모든 UTXO 잔액과 거래 금액은 처음부터 64비트 정수(int64) 사토시 단위로만 기록됩니다. 우리가 지갑에서 보는 BTC 표기는 정수로 저장된 사토시를 10^8으로 나눈 사용자 표시 형식일 뿐입니다.","s2h":"2. BTC · Sats 자릿수 환산 기준표","s2p1":"비트코인 1개의 명목 가격이 높아질수록 소수점 아래 0의 개수를 세는 것은 실수를 유발합니다. 주요 자릿수별 BTC와 Sats 대응 관계를 익혀두면 시세·수수료·보유량을 훨씬 직관적으로 파악할 수 있습니다.","thBtc":"BTC 표기","thSats":"Sats 표기","thName":"통용 명칭","thNote":"실전 체감 의미","r0b":"1.00000000 BTC","r0s":"100,000,000 Sats","r0n":"1 비트코인 (Whole Coin)","r0d":"최대 발행량 2,100만 개 기준 최상위 기준 단위","r1b":"0.10000000 BTC","r1s":"10,000,000 Sats","r1n":"0.1 BTC (1,000만 Sats)","r1d":"장기 적립 투자자들이 자주 설정하는 중기 마일스톤","r2b":"0.01000000 BTC","r2s":"1,000,000 Sats","r2n":"1 밀리비트×10 (100만 Sats)","r2d":"입문자가 첫 목표로 삼기 좋은 ‘1M Sats’ 기준선","r3b":"0.00100000 BTC","r3s":"100,000 Sats","r3n":"1 mBTC (밀리비트)","r3d":"일상적인 소액 적립(월 10만~15만 원대) 체감 구간","r4b":"0.00010000 BTC","r4s":"10,000 Sats","r4n":"10k Sats","r4d":"커피·식사 등 소액 결제 및 라이트닝 네트워크 활용 구간","r5b":"0.00000001 BTC","r5s":"1 Sat","r5n":"1 사토시 (최소 단위)","r5d":"온체인 프로토콜에서 분할 가능한 최소 정수 단위","s3h":"3. 단위 편향(Unit Bias)과 ‘스태킹 사츠(Stacking Sats)’ 실전 활용법","s3p1":"단위 편향(Unit Bias)은 투자자가 자산의 시가총액이나 펀더멘털 대신 ‘1개당 명목 가격’에 심리적으로 휘둘리는 인지 편향입니다. 비트코인 1개가 1억 원 이상일 때 ‘0.001 BTC’는 너무 작고 비싸 보이지만, 이를 ‘100,000 Sats’로 바꿔 생각하면 매달 일정 금액으로 수십만 사토시를 꾸준히 모아가는 구체적인 목표가 생깁니다.","s3p2":"글로벌 비트코인 커뮤니티에서 널리 쓰이는 ‘스태킹 사츠(Stacking Sats)’는 단기 시세 예측 대신 매주·매월 정해진 예산으로 사토시 수량을 꾸준히 쌓아가는 적립식(DCA) 습관을 뜻합니다. 가격이 일시 하락하면 같은 원화 예산으로 더 많은 Sats를 확보할 수 있다는 점에서 변동성에 대한 심리적 피로를 줄이는 데 도움이 됩니다.","s4h":"4. 온체인 수수료(sat/vB) · 더스트 리밋 · 소액 출금 체크포인트","s4c1t":"네트워크 수수료 단위 sat/vB","s4c1d":"비트코인 전송 수수료는 송금 금액이 아니라 트랜잭션 데이터 크기(가상 바이트, vByte)당 지불하는 사토시(sat/vB)로 결정됩니다. 10 sat/vB 환경에서 일반 SegWit 전송(약 140 vB)은 약 1,400 Sats가 소요됩니다.","s4c2t":"더스트 리밋(Dust Limit) 주의","s4c2d":"너무 작은 금액(표준 P2PKH 약 546 Sats, 네이티브 SegWit P2WPKH 약 294 Sats 이하)은 전송 비용이 출력 가치보다 커지므로 네트워크 노드에서 스팸 방지를 위해 릴레이를 거부합니다.","s4c3t":"소액 적립 시 UTXO 통합 전략","s4c3d":"1만~5만 원 단위로 매번 개인 지갑에 출금하면 작은 UTXO가 수십 개 쌓여 추후 수수료 급등기에 전송 비용이 눈덩이처럼 불어날 수 있습니다. 거래소에서 일정 규모(예: 100만 Sats 이상)가 모였을 때 묶어 출금하는 편이 효율적입니다.","s4c4t":"라이트닝 네트워크(Lightning) 활용","s4c4d":"커피 결제나 소액 팁처럼 수천 Sats 단위의 빈번한 결제는 메인 온체인 대신 레이어2 라이트닝 네트워크를 이용하면 수 Sats 수준의 극소액 수수료로 즉시 정산할 수 있습니다.","s5h":"5. 자주 묻는 질문 (FAQ)","f1q":"사토시(Sats)는 반드시 비트코인 1개 단위로 사야 하나요?","f1a":"아닙니다. 비트코인은 최소 0.00000001 BTC(1 Sat)까지 분할 가능하며, 국내외 주요 거래소에서는 원화 5,000원 또는 10달러 수준의 소액으로도 원하는 만큼 사토시 단위로 매수할 수 있습니다.","f2q":"1 Sat이 1원이 되려면 비트코인 가격이 얼마여야 하나요?","f2a":"1 BTC = 1억 Sats이므로, 1 Sat = 1원일 때 비트코인 1개 가격은 정확히 1억 원입니다. 마찬가지로 1 Sat = 10원이라면 1 BTC = 10억 원, 1 Sat = 0.01달러(1센트)라면 1 BTC = 100만 달러에 해당합니다.","f3q":"원화(KRW) 환산 시 김치프리미엄이 반영되나요?","f3a":"본 변환기는 글로벌 USD 현물 시세와 실시간 USD/KRW 환율을 곱한 글로벌 기준가로 계산합니다. 국내 거래소(업비트·빗썸) 실제 체결가와 비교하려면 실시간 김치프리미엄 허브를 함께 확인하세요.","f4q":"100만 Sats(0.01 BTC)를 모으는 데 수수료는 포함되나요?","f4a":"계산기의 목표 금액과 달성률은 순수 현물 시세 기준 이론치입니다. 실제 매수 시에는 거래소 수수료(약 0.05%~0.25%)와 출금 네트워크 수수료를 별도로 고려해야 합니다.","relH":"관련 페이지","relHub":"분석 도구 허브","relGuide":"사토시(Sats) 단위와 소액 적립 가이드","relGuideD":"단위 편향 극복, 마일스톤과 라이트닝·UTXO 수수료 해설","relUtxoGuide":"온체인 수수료(sat/vB)·멤풀·UTXO 관리 가이드","relUtxoGuideD":"주소 형식별 수수료 절감률과 더스트 UTXO 예방·주말 통합 실전 원칙","relCustodyGuide":"비트코인 셀프 커스터디 보안 원칙 가이드","relCustodyGuideD":"거래소 vs 하드웨어 월렛 4단계 보안 계층과 금속 시드 백업 수칙","relHubD":"SatsPulse 4대 비트코인 인터랙티브 도구 전체 보기","relMcap":"글로벌 시총 목표가 시뮬레이터","relMcapD":"금·빅테크 시총 대비 BTC 예상 목표가 시뮬레이션","relKimp":"실시간 김치프리미엄 허브","relKimpD":"국내외 가격 괴리율 · Z-Score 밴드 · 환율 분석","relDca":"적립식(DCA) 백테스트 계산기","relDcaD":"과거 시세 기반 분할 매수 수익률·거치식 비교","shareLinkBtn":"결과 링크 복사","sharePngBtn":"결과 카드 저장 (PNG)","shareCopied":"링크가 복사되었습니다","shareCopyFail":"링크 복사에 실패했습니다","sharePngSaved":"PNG 결과 카드가 저장되었습니다","sharePngFail":"PNG 생성에 실패했습니다","shareDisclaimer":"정보 제공 목적 · 실시간 시세 참고용 · 투자 권유 아님","disc":"투자 면책 고지: 사토시(Sats) 변환기의 모든 환산 수치는 공개 시장 현물 시세와 환율을 바탕으로 한 정보 제공 목적의 참고 계산값이며, 거래소 수수료·슬리피지·세금은 포함되지 않습니다. 본 콘텐츠는 투자 권유가 아니며 모든 투자 판단의 책임은 이용자 본인에게 있습니다."},"en":{"crumbHub":"Tools Hub","crumb":"Sats Converter","h1":"Sats Reality Converter","sub":"Convert KRW, USD, and JPY bi-directionally with Satoshis (Sats) and BTC at live spot prices. Think in whole-number Sats instead of tiny decimals and track your 1M \u0026 10M Sats milestones.","curLabel":"Currency","liveRateLabel":"Live Reference Rate","presetLabel":"Quick Amounts","lblFiat":"Fiat Amount","lblSats":"Satoshis (Sats)","lblBtc":"Bitcoin (BTC)","kSats":"Equivalent Sats","kBtc":"BTC Amount","kPerSat":"Price per 1 Sat","kSpot":"Live BTC Spot","ms1Title":"1,000,000 Sats Milestone (0.01 BTC)","ms2Title":"10,000,000 Sats Milestone (0.1 BTC)","msRemPrefix":"Remaining","msCostPrefix":"Target Cost","msDone":"Milestone Reached!","statusLive":"Live feed connected (/api/market-live · refreshes every 15s)","statusCache":"Showing recent cached rate (auto-updates when live feed reconnects)","statusFallback":"Using reference fallback price (waiting for live feed)","evH":"Everyday Items in Sats","evSub":"Click any familiar item—coffee, lunch, or a monthly DCA budget—to load its live Sats value straight into the converter.","evCoffee":"Cup of Coffee","evLunch":"Daily Lunch","evSubsc":"Monthly Streaming","evDca":"Monthly DCA","evPhone":"Flagship Smartphone","evLaptop":"Laptop Computer","s1h":"1. What Is a Satoshi (Sats) \u0026 Why Bitcoin Uses Integers","s1p1":"A Satoshi (Sats) is the smallest accounting unit defined by the Bitcoin protocol, named after its pseudonymous creator Satoshi Nakamoto. Exactly 1 BTC equals 100,000,000 Sats (0.00000001 BTC = 1 Sat).","s1fLabel":"Bidirectional Sats Conversion Formula","s1fLine1":"Sats = (Fiat Amount ÷ Local BTC Spot Price) × 100,000,000","s1fLine2":"Price per 1 Sat = Local BTC Spot Price ÷ 100,000,000  |  1 BTC = 100,000,000 Sats","s1p2":"Under the hood, Bitcoin Core never uses floating-point decimals. Every UTXO balance and transaction output is stored as a 64-bit integer count of Satoshis to eliminate rounding drift. The \"BTC\" figure shown in wallets is simply the integer Sats value divided by 10^8.","s2h":"2. BTC to Sats Decimal Reference Table","s2p1":"As Bitcoin’s nominal price rises, counting leading zeros after a decimal point becomes error-prone. Memorizing the key BTC-to-Sats tiers makes position sizing and fee reading effortless.","thBtc":"BTC Unit","thSats":"Sats Unit","thName":"Common Name","thNote":"Practical Meaning","r0b":"1.00000000 BTC","r0s":"100,000,000 Sats","r0n":"1 Whole Bitcoin","r0d":"Top benchmark unit within the 21M supply cap","r1b":"0.10000000 BTC","r1s":"10,000,000 Sats","r1n":"0.1 BTC (10M Sats)","r1d":"Popular medium-term accumulation milestone","r2b":"0.01000000 BTC","r2s":"1,000,000 Sats","r2n":"1M Sats","r2d":"First major milestone for new stackers","r3b":"0.00100000 BTC","r3s":"100,000 Sats","r3n":"1 mBTC (Millibit)","r3d":"Typical small recurring DCA purchase range","r4b":"0.00010000 BTC","r4s":"10,000 Sats","r4n":"10k Sats","r4d":"Everyday coffee, meal \u0026 Lightning payment tier","r5b":"0.00000001 BTC","r5s":"1 Sat","r5n":"1 Satoshi","r5d":"Smallest indivisible on-chain integer unit","s3h":"3. Overcoming Unit Bias \u0026 Practical \"Stacking Sats\"","s3p1":"Unit bias is the cognitive tendency to judge an asset by its nominal price per whole unit rather than its market cap or fundamentals. Seeing \"0.001 BTC\" can feel discouragingly tiny, whereas \"100,000 Sats\" turns small recurring contributions into tangible, motivating progress.","s3p2":"\"Stacking Sats\" describes accumulating Satoshis consistently on a fixed schedule (DCA) instead of trying to time short-term tops and bottoms. When prices dip, the same fiat budget buys more Sats, helping long-term savers stay disciplined through volatility.","s4h":"4. On-Chain Fees (sat/vB), Dust Limit \u0026 Withdrawal Checkpoints","s4c1t":"Fee Rate Measured in sat/vB","s4c1d":"Bitcoin network fees depend on transaction data weight (virtual bytes, vB), not dollar value. At 10 sat/vB, a typical native SegWit spend (~140 vB) costs roughly 1,400 Sats regardless of whether you send $50 or $50,000.","s4c2t":"Dust Limit Thresholds","s4c2d":"Outputs smaller than the relay dust threshold (~546 Sats for legacy P2PKH, ~294 Sats for native SegWit P2WPKH) are rejected by default nodes because spending them would cost more in fees than their value.","s4c3t":"UTXO Consolidation for Small DCA","s4c3d":"Withdrawing tiny $20–$50 chunks on-chain creates dozens of small UTXOs that become expensive to spend during high-fee spikes. Batching withdrawals once you accumulate a meaningful chunk (e.g., 1M+ Sats) keeps future fees low.","s4c4t":"Lightning Network for Micro-Payments","s4c4d":"For frequent payments of a few thousand Sats (coffee, tips, micropayments), Layer-2 Lightning Network channels settle almost instantly for just a few Sats in routing fees.","s5h":"5. Frequently Asked Questions (FAQ)","f1q":"Do I have to buy a whole Bitcoin at once?","f1a":"No. Bitcoin is divisible down to 0.00000001 BTC (1 Sat), and most regulated exchanges let you buy fractions starting from $10 or ₩5,000.","f2q":"At what BTC price does 1 Sat equal $0.01 (1 cent)?","f2a":"Because 1 BTC = 100,000,000 Sats, 1 Sat reaches 1 US cent ($0.01) when 1 BTC trades at $1,000,000. Similarly, 1 Sat equals ₩1 when 1 BTC is ₩100,000,000.","f3q":"Does KRW conversion include the Kimchi Premium?","f3a":"This converter uses global USD spot multiplied by live FX rates for a neutral baseline. To compare against Korean exchanges (Upbit \u0026 Bithumb), check the Live Kimchi Premium Hub.","f4q":"Do milestone cost estimates include exchange or network fees?","f4a":"No. Milestone figures represent pure theoretical spot values and exclude exchange trading fees (typically 0.05%–0.25%), withdrawal fees, and taxes.","relH":"Related Pages","relHub":"Tools Hub","relGuide":"Satoshi (Sats) Units \u0026 Stacking Guide","relGuideD":"Unit bias, stacking milestones, Lightning \u0026 sat/vB fees","relUtxoGuide":"Mempool, UTXO \u0026 On-Chain Fees Guide","relUtxoGuideD":"Save on sat/vB fees, avoid dust UTXOs, and consolidate during quiet weekends","relCustodyGuide":"Bitcoin Self-Custody Security Guide","relCustodyGuideD":"Four-tier custody ladder, hardware wallets, and steel seed backup rules","relHubD":"Explore all four SatsPulse interactive Bitcoin tools","relMcap":"Market Cap Target Simulator","relMcapD":"Simulate implied BTC prices vs Gold and Big Tech","relKimp":"Kimchi Premium Hub","relKimpD":"Live Korean spread, Z-Score band chart \u0026 FX analysis","relDca":"DCA Backtest Calculator","relDcaD":"Simulate recurring Bitcoin buys vs lump-sum","shareLinkBtn":"Copy Result Link","sharePngBtn":"Save Result Card (PNG)","shareCopied":"Result link copied!","shareCopyFail":"Failed to copy link","sharePngSaved":"PNG result card saved!","sharePngFail":"Failed to generate PNG","shareDisclaimer":"Informational only · Live spot estimate · Not financial advice","disc":"Investment Disclaimer: All Sats Converter outputs are informational estimates based on public spot prices and FX rates, excluding exchange fees, slippage, and taxes. Nothing on this page is financial or investment advice."},"ja":{"crumbHub":"分析ツールハブ","crumb":"Sats変換器","h1":"サトシ(Sats)体感変換器","sub":"KRW・USD・JPYの金額をリアルタイム相場基準でサトシ(Sats)およびBTCに双方向換算します。小数点ではなく整数でビットコインの価値を体感し、100万・1,000万Sats達成率を確認しましょう。","curLabel":"基準通貨","liveRateLabel":"リアルタイム基準レート","presetLabel":"クイック金額選択","lblFiat":"法定通貨金額","lblSats":"サトシ (Sats)","lblBtc":"ビットコイン (BTC)","kSats":"換算サトシ (Sats)","kBtc":"BTC換算数量","kPerSat":"1 Satあたりの現在価格","kSpot":"リアルタイムBTC相場","ms1Title":"100万 Sats マイルストーン (0.01 BTC)","ms2Title":"1,000万 Sats マイルストーン (0.1 BTC)","msRemPrefix":"目標まで残り","msCostPrefix":"目標達成の必要額","msDone":"マイルストーン達成！","statusLive":"リアルタイム相場連動中 (/api/market-live・15秒自動更新)","statusCache":"直近キャッシュ相場を表示中 (復旧時に自動更新)","statusFallback":"参考レートで計算中 (リアルタイム接続待機)","evH":"日常物価のSats体感比較","evSub":"コーヒー、昼食、毎月の積立額など身近な項目をクリックすると、現在相場でのSats換算値が即座に入力されます。","evCoffee":"コーヒー1杯","evLunch":"ランチ1食","evSubsc":"月額動画サブスク","evDca":"毎月の積立額 (DCA)","evPhone":"最新スマートフォン","evLaptop":"ノートPC 1台","s1h":"1. サトシ(Sats)の定義と1億分割の整数設計","s1p1":"サトシ(Satoshi、略称Sats)はビットコインプロトコルで定義された最小単位であり、考案者サトシ・ナカモトに由来します。1 BTC = 100,000,000 Sats（1億サトシ）で厳密に定義され、0.00000001 BTC が 1 Sat です。","s1fLabel":"サトシ(Sats)双方向換算式","s1fLine1":"獲得 Sats = (法定通貨金額 ÷ 現地BTC価格) × 100,000,000","s1fLine2":"1 Sat価格 = 現地BTC価格 ÷ 100,000,000  |  1 BTC = 100,000,000 Sats","s1p2":"Bitcoin Coreの内部台帳では浮動小数点による丸め誤差を防ぐため、すべての残高と送金額が64ビット整数(int64)のサトシ単位で記録されます。ウォレット上のBTC表示は整数Satsを10^8で割った表示形式に過ぎません。","s2h":"2. BTC・Sats 桁数換算リファレンス表","s2p1":"BTC価格が上昇するほど小数点以下のゼロを数えるのは誤認の原因になります。主要単位の対応関係を把握しておくと積立額や手数料を直感的に理解できます。","thBtc":"BTC表記","thSats":"Sats表記","thName":"通称","thNote":"実務上の目安","r0b":"1.00000000 BTC","r0s":"100,000,000 Sats","r0n":"1 ビットコイン","r0d":"発行上限2,100万枚の最上位基準単位","r1b":"0.10000000 BTC","r1s":"10,000,000 Sats","r1n":"0.1 BTC (1,000万Sats)","r1d":"長期積立投資家の中期目標ライン","r2b":"0.01000000 BTC","r2s":"1,000,000 Sats","r2n":"100万 Sats","r2d":"初心者が最初に目指しやすい「1M Sats」基準","r3b":"0.00100000 BTC","r3s":"100,000 Sats","r3n":"1 mBTC (ミリビット)","r3d":"毎月の少額積立で積み上がる実感レンジ","r4b":"0.00010000 BTC","r4s":"10,000 Sats","r4n":"10k Sats","r4d":"飲食やライトニング少額決済のレンジ","r5b":"0.00000001 BTC","r5s":"1 Sat","r5n":"1 サトシ (最小単位)","r5d":"オンチェーンで分割可能な最小整数単位","s3h":"3. 単位バイアス(Unit Bias)と「Stacking Sats」実践法","s3p1":"単位バイアスとは、時価総額ではなく「1単位あたりの名目価格」で割高・割安を錯覚する心理傾向です。「0.001 BTC」は少なく感じても「100,000 Sats」と捉えることで、少額積立の達成感が明確になります。","s3p2":"「Stacking Sats」は短期の値動きを予想する代わりに、定期的な予算でSatsを着実に積み上げるDCA習慣を指します。価格下落時は同じ予算でより多くのSatsを得られるため、長期保有の継続に役立ちます。","s4h":"4. オンチェーン手数料(sat/vB)・ダスト制限・少額出金の注意点","s4c1t":"手数料単位 sat/vB の仕組み","s4c1d":"送金手数料は金額ではなくトランザクションのデータサイズ(vByte)あたりのSats単価(sat/vB)で決まります。10 sat/vBなら標準SegWit送金(約140 vB)は約1,400 Satsです。","s4c2t":"ダスト制限(Dust Limit)","s4c2d":"極小額(P2PKH約546 Sats、SegWit P2WPKH約294 Sats以下)は消費時の手数料が価値を上回るため、ネットワークノードにより転送が拒否されます。","s4c3t":"少額積立のUTXO統合ポイント","s4c3d":"数千円単位で毎回ウォレットへ出金すると細かいUTXOが多数発生し、手数料高騰時に送金コストが急増します。一定量(例:100万Sats以上)まとめて出金するのが効率的です。","s4c4t":"ライトニングネットワークの活用","s4c4d":"数千Sats規模の日常決済にはレイヤー2のライトニングネットワークを使うことで、数Sats程度の極小手数料で即時決済が可能です。","s5h":"5. よくある質問 (FAQ)","f1q":"ビットコインは1枚単位で買う必要がありますか？","f1a":"いいえ。最小0.00000001 BTC(1 Sat)まで分割可能で、多くの取引所では数百円〜数千円程度の少額から購入できます。","f2q":"1 Sat = 1円になるのはBTCがいくらの時ですか？","f2a":"1 BTC = 1億Satsのため、1 BTC = 1億円の時に 1 Sat = 1円となります。同様に1 BTC = 100万ドルで 1 Sat = 1セント($0.01)です。","f3q":"KRW換算にはキムチプレミアムが含まれますか？","f3a":"本変換器は世界USD現物価格×為替レートの中立基準で算出します。韓国取引所の実勢価格差はキムチプレミアムハブでご確認ください。","f4q":"マイルストーン必要額に手数料は含まれますか？","f4a":"いいえ。純粋な現物理論値であり、取引手数料や出金手数料、税金は別途考慮が必要です。","relH":"関連ページ","relHub":"分析ツールハブ","relGuide":"サトシ（Sats）単位と少額積立ガイド","relGuideD":"単位バイアス克服・積立目標とライトニング・UTXO解説","relUtxoGuide":"オンチェーン手数料・メンプール・UTXO管理ガイド","relUtxoGuideD":"アドレス形式別の手数料削減率とダスト防止・週末低混雑統合の実践","relCustodyGuide":"ビットコイン自己保管セキュリティガイド","relCustodyGuideD":"取引所vsハードウェアの4段階セキュリティ階層と金属シード原則","relHubD":"SatsPulseの4大ビットコイン分析ツール一覧","relMcap":"世界時価総額シミュレーター","relMcapD":"金・ビッグテック時価総額比のBTC目標価格試算","relKimp":"キムチプレミアムハブ","relKimpD":"韓国取引所乖離率・Z-Scoreバンド・為替分析","relDca":"積立(DCA)バックテスト","relDcaD":"過去データで定額積立の利回り・一括比較を検証","shareLinkBtn":"結果リンクをコピー","sharePngBtn":"結果カードを保存 (PNG)","shareCopied":"リンクをコピーしました","shareCopyFail":"リンクのコピーに失敗しました","sharePngSaved":"PNG結果カードを保存しました","sharePngFail":"PNG生成に失敗しました","shareDisclaimer":"情報提供目的 · 現物相場参考 · 投資助言ではありません","disc":"投資免責事項：サトシ変換器の数値は公開現物相場・為替レートに基づく参考値であり、取引手数料・スリッページ・税金は含まれません。投資助言ではなく、最終判断はご自身の責任で行ってください。"},"zh":{"crumbHub":"分析工具中心","crumb":"聪(Sats)换算器","h1":"聪(Sats)体感换算器","sub":"基于实时现货行情与汇率，双向换算韩元(KRW)、美元(USD)、日元(JPY)与聪(Sats)及 BTC。用整数直觉理解比特币价值，并追踪 100 万与 1,000 万 Sats 里程碑。","curLabel":"计价货币","liveRateLabel":"实时参考汇率","presetLabel":"快捷金额","lblFiat":"法币金额","lblSats":"聪 (Sats)","lblBtc":"比特币 (BTC)","kSats":"折合聪 (Sats)","kBtc":"折合 BTC 数量","kPerSat":"每 1 Sat 当前价格","kSpot":"实时 BTC 现货价","ms1Title":"100 万 Sats 里程碑 (0.01 BTC)","ms2Title":"1,000 万 Sats 里程碑 (0.1 BTC)","msRemPrefix":"距离目标还差","msCostPrefix":"达成目标约需","msDone":"已达成该里程碑！","statusLive":"已联动实时行情 (/api/market-live · 每15秒自动更新)","statusCache":"正在使用最近缓存行情 (恢复连接后自动更新)","statusFallback":"正在使用参考基准价计算 (等待实时行情连接)","evH":"日常物价 Sats 体感对比","evSub":"点击咖啡、午餐或每月定投预算等常见消费项目，即可将该物品对应的实时 Sats 数量载入换算器。","evCoffee":"一杯咖啡","evLunch":"一顿午餐","evSubsc":"月度流媒体会员","evDca":"每月定投 (DCA)","evPhone":"旗舰智能手机","evLaptop":"笔记本电脑","s1h":"1. 聪(Sats)的定义与 1 亿整数拆分设计原理","s1p1":"聪(Satoshi，简称 Sats)是比特币协议规定的最小记账单位，以创始人中本聪命名。精确换算为 1 BTC = 100,000,000 Sats（1 亿聪），即 0.00000001 BTC = 1 Sat。","s1fLabel":"聪(Sats)双向换算公式","s1fLine1":"获得 Sats = (法币金额 ÷ 当地 BTC 现货价) × 100,000,000","s1fLine2":"每 1 Sat 价格 = 当地 BTC 现货价 ÷ 100,000,000  |  1 BTC = 100,000,000 Sats","s1p2":"Bitcoin Core 底层账本完全不使用浮点数，所有 UTXO 余额和交易金额均以 64 位整数(int64)的聪为单位存储，从而彻底杜绝浮点舍入误差。钱包中显示的 BTC 只是将整数聪除以 10^8 后的展示格式。","s2h":"2. BTC 与 Sats 位数换算参考表","s2p1":"随着单枚 BTC 名义价格提高，数小数点后的零容易出错。熟悉常用档位的对应关系，能让仓位管理和手续费评估更直观。","thBtc":"BTC 表示","thSats":"Sats 表示","thName":"常用称呼","thNote":"实际参考意义","r0b":"1.00000000 BTC","r0s":"100,000,000 Sats","r0n":"1 整枚比特币","r0d":"2,100 万总量上限下的最高基准单位","r1b":"0.10000000 BTC","r1s":"10,000,000 Sats","r1n":"0.1 BTC (1,000万Sats)","r1d":"长期定投者常见的中期累积目标","r2b":"0.01000000 BTC","r2s":"1,000,000 Sats","r2n":"100 万 Sats","r2d":"新手入门极具成就感的首个“1M Sats”目标","r3b":"0.00100000 BTC","r3s":"100,000 Sats","r3n":"1 mBTC (毫比特)","r3d":"常见小额月度定投对应的数量区间","r4b":"0.00010000 BTC","r4s":"10,000 Sats","r4n":"10k Sats","r4d":"日常餐饮与闪电网络小额支付区间","r5b":"0.00000001 BTC","r5s":"1 Sat","r5n":"1 聪 (最小单位)","r5d":"链上协议可拆分的最小整数单位","s3h":"3. 单位偏见(Unit Bias)与“Stacking Sats”实战方法","s3p1":"单位偏见是指投资者容易被“单枚名义价格”而非市值或基本面误导。面对高价 BTC，0.001 BTC 看起来微不足道，但换算成 100,000 Sats 后，小额持续累积就变成了清晰可量化的进度。","s3p2":"“Stacking Sats”（持续攒聪）倡导放弃短期择时，按固定周期用闲置预算稳定买入 Sats。价格回调时，同等法币预算反而能换取更多 Sats，有助于平缓波动带来的心理压力。","s4h":"4. 链上手续费(sat/vB)、粉尘限制与小额提币要点","s4c1t":"按字节计费的 sat/vB 机制","s4c1d":"比特币链上矿工费取决于交易体积(vByte)而非转账金额。在 10 sat/vB 费率下，一笔标准原生 SegWit 转账(约 140 vB)约需 1,400 Sats。","s4c2t":"注意粉尘限制(Dust Limit)","s4c2d":"过小的输出金额（传统 P2PKH 约 546 Sats，原生 SegWit P2WPKH 约 294 Sats 以下）因花费成本高于自身价值，会被网络节点默认拒绝中继。","s4c3t":"小额定投的 UTXO 合并策略","s4c3d":"频繁将极小额资金提到链上钱包会累积大量碎片 UTXO，未来高费率期转出成本会成倍放大。建议在交易所累积至一定规模（如 100 万 Sats 以上）再统一提币。","s4c4t":"善用闪电网络(Lightning)","s4c4d":"数千 Sats 级别的咖啡消费或小额打赏，通过二层闪电网络即可仅用数 Sats 路由费实现秒级结算。","s5h":"5. 常见问题 (FAQ)","f1q":"买比特币必须一次买整整 1 枚吗？","f1a":"不需要。比特币最小可拆至 0.00000001 BTC（1 Sat），主流合规交易所通常支持约 10 美元或 5,000 韩元起的小额分批买入。","f2q":"比特币涨到多少时，1 Sat 等于 1 美分($0.01)？","f2a":"因为 1 BTC = 1 亿 Sats，当 1 BTC = 100 万美元时，1 Sat 正好等于 0.01 美元；同理，1 BTC = 1 亿韩元时，1 Sat = 1 韩元。","f3q":"韩元(KRW)换算是否包含泡菜溢价？","f3a":"本换算器采用全球美元现货价乘以实时汇率的中性基准。如需对比韩国交易所实际溢价，请前往实时泡菜溢价中心查看。","f4q":"里程碑所需金额是否计入手续费？","f4a":"不包含。页面结果均为纯现货理论值，实际购入需另行考虑交易所手续费、提币矿工费及税费。","relH":"相关页面","relHub":"分析工具中心","relGuide":"聪（Sats）单位与小额囤币指南","relGuideD":"克服单位偏见、囤聪里程碑与闪电网络/UTXO 详解","relUtxoGuide":"链上手续费(sat/vB)、内存池与 UTXO 指南","relUtxoGuideD":"地址格式省费率对比、防粉尘 UTXO 与周末低拥堵合并三原则","relCustodyGuide":"比特币自托管与硬件钱包安全指南","relCustodyGuideD":"交易所与硬件冷钱包四级安全架构、金属助记词与防钓鱼铁律","relHubD":"查看 SatsPulse 全部四大比特币交互工具","relMcap":"全球市值目标价模拟器","relMcapD":"对标黄金与科技巨头测算 BTC 潜在目标价","relKimp":"实时泡菜溢价中心","relKimpD":"韩国交易所实时溢价 · Z-Score 区间与汇率分析","relDca":"定投(DCA)回测计算器","relDcaD":"基于历史行情模拟比特币定投收益与一次性对比","shareLinkBtn":"复制结果链接","sharePngBtn":"保存结果卡片 (PNG)","shareCopied":"结果链接已复制","shareCopyFail":"复制链接失败","sharePngSaved":"PNG 结果卡片已保存","sharePngFail":"PNG 生成失败","shareDisclaimer":"仅供参考 · 实时现货估算 · 非投资建议","disc":"投资免责声明：聪(Sats)换算器的所有结果均基于公开现货价格与汇率测算，仅供信息参考，不含交易手续费、滑点及税费。本内容不构成任何投资建议，投资风险由用户自行承担。"}};
 const S_TITLES = {"ko":"사토시(Sats) 체감 변환기 — 실시간 원화·달러·BTC 양방향 계산기 | SatsPulse","en":"Sats Reality Converter — Live KRW · USD · JPY to Satoshis \u0026 BTC Calculator | SatsPulse","ja":"サトシ(Sats)体感変換器 — リアルタイム円・ドル・BTC双方向計算機 | SatsPulse","zh":"聪(Sats)体感换算器 — 实时韩元·美元·日元与 BTC 双向计算器 | SatsPulse"};
 const $ = (id) => document.getElementById(id);
 
@@ -958,8 +1461,145 @@ function renderAll(skipActiveCheck) {
     statusEl.textContent = st.liveMode === 'live' ? T('statusLive') : (st.liveMode === 'cache' ? T('statusCache') : T('statusFallback'));
   }
 
+  st.lastSnap = {
+    cur: st.cur,
+    source: st.source,
+    activeItem: st.activeItem,
+    fiat,
+    btc,
+    sats,
+    priceLocal,
+    perSatLocal,
+    perSatDec,
+    ms1Pct: Math.min(100, (sats / 1000000) * 100),
+    ms2Pct: Math.min(100, (sats / 10000000) * 100),
+    ms1Rem: Math.max(0, 1000000 - sats),
+    ms2Rem: Math.max(0, 10000000 - sats),
+    rateBadge: fCur(unitAmt, st.cur, 0) + ' ≈ ' + fInt(unitSats) + ' Sats',
+  };
+
   renderPresets();
   renderEveryday();
+}
+
+const SATS_VALID_MODES = ['fiat', 'sats', 'btc'];
+
+function parseSatsQuery(searchStr, defaultCur) {
+  const fbCur = PRESETS[defaultCur] ? defaultCur : 'KRW';
+  const out = {
+    hasQuery: false,
+    cur: fbCur,
+    mode: 'fiat',
+    val: DEFAULT_AMT[fbCur] || 100000,
+    item: null,
+  };
+  try {
+    const sp = new URLSearchParams(searchStr || '');
+    const rawCur = sp.get('cur');
+    const rawMode = sp.get('mode');
+    const rawVal = sp.get('val');
+    const rawItem = sp.get('item');
+    if (rawCur == null && rawMode == null && rawVal == null && rawItem == null) return out;
+    out.hasQuery = true;
+
+    if (rawCur) {
+      const c = rawCur.trim().toUpperCase();
+      if (PRESETS[c]) out.cur = c;
+    }
+    out.val = DEFAULT_AMT[out.cur] || 100;
+
+    if (rawItem) {
+      const matched = EVERYDAY.find((it) => it.id === rawItem.trim().toLowerCase());
+      if (matched) out.item = matched.id;
+    }
+
+    if (rawMode) {
+      const m = rawMode.trim().toLowerCase();
+      if (SATS_VALID_MODES.includes(m)) out.mode = m;
+    }
+
+    if (rawVal != null && rawVal.trim() !== '') {
+      const n = Number(rawVal.trim());
+      if (Number.isFinite(n) && n > 0) {
+        if (out.mode === 'sats') {
+          out.val = Math.round(Math.min(2100000000000000, Math.max(1, n)));
+        } else if (out.mode === 'btc') {
+          out.val = Number(Math.min(21000000, Math.max(0.00000001, n)).toFixed(8));
+        } else {
+          const clamped = Math.min(1000000000000, Math.max(0.01, n));
+          out.val = out.cur === 'USD' ? Math.round(clamped * 100) / 100 : Math.round(clamped);
+        }
+      } else {
+        out.mode = 'fiat';
+        out.val = DEFAULT_AMT[out.cur] || 100;
+      }
+    } else if (out.mode !== 'fiat') {
+      out.mode = 'fiat';
+    }
+  } catch (e) {}
+  return out;
+}
+
+function buildSatsShareUrl() {
+  const base = window.location.origin + window.location.pathname;
+  const sp = new URLSearchParams();
+  const s = st.lastSnap;
+  const mode = st.source || 'fiat';
+  let val = s ? s.fiat : DEFAULT_AMT[st.cur];
+  if (mode === 'sats') val = s ? s.sats : 100000;
+  else if (mode === 'btc') val = s ? Number(s.btc.toFixed(8)) : 0.001;
+  else val = st.cur === 'USD' ? Number((val || 0).toFixed(2)) : Math.round(val || 0);
+  sp.set('mode', mode);
+  sp.set('val', String(val));
+  sp.set('cur', st.cur);
+  if (st.activeItem) sp.set('item', st.activeItem);
+  return base + '?' + sp.toString();
+}
+
+function buildSatsCardSpec() {
+  const s = st.lastSnap;
+  if (!s) return null;
+  const evObj = s.activeItem ? EVERYDAY.find((it) => it.id === s.activeItem) : null;
+  const fiatStr = fCur(s.fiat, s.cur, s.cur === 'USD' ? 2 : 0);
+  const chips = [
+    { label: s.cur + ' · ' + fiatStr, accent: true },
+    { label: '1 BTC = ' + fCur(s.priceLocal, s.cur, 0) },
+    { label: s.rateBadge },
+  ];
+  if (evObj) chips.unshift({ label: T(evObj.key) + ' (' + fiatStr + ')', accent: true });
+  return {
+    toolKey: 'sats',
+    toolTitle: T('crumb'),
+    chips: chips.slice(0, 3),
+    heroLabel: T('kSats'),
+    heroValue: fInt(s.sats) + ' Sats',
+    heroBadge: s.btc.toFixed(8) + ' BTC',
+    heroTone: 'orange',
+    heroSub: fiatStr + ' · 1 Sat = ' + fCur(s.perSatLocal, s.cur, s.perSatDec),
+    cards: [
+      {
+        label: T('kSpot'),
+        value: fCur(s.priceLocal, s.cur, 0),
+        sub: 'USD $' + fInt(st.usd),
+        sub2: T('kPerSat') + ': ' + fCur(s.perSatLocal, s.cur, s.perSatDec),
+      },
+      {
+        label: T('ms1Title'),
+        value: s.ms1Pct.toFixed(s.ms1Pct >= 10 ? 1 : 2) + '%',
+        tone: 'orange',
+        progress: s.ms1Pct,
+        sub: s.ms1Rem > 0 ? (T('msRemPrefix') + ': ' + fInt(s.ms1Rem) + ' Sats') : T('msDone'),
+      },
+      {
+        label: T('ms2Title'),
+        value: s.ms2Pct.toFixed(s.ms2Pct >= 10 ? 1 : 2) + '%',
+        progress: s.ms2Pct,
+        sub: s.ms2Rem > 0 ? (T('msRemPrefix') + ': ' + fInt(s.ms2Rem) + ' Sats') : T('msDone'),
+      },
+    ],
+    watermarkUrl: 'satspulse.net/tools/sats/',
+    disclaimer: T('shareDisclaimer'),
+  };
 }
 
 function setCurrency(cur) {
@@ -971,6 +1611,8 @@ function setCurrency(cur) {
   renderAll(true);
 }
 
+let preserveSatsUrlOnInit = false;
+
 function applySatsLang(lang) {
   if (!SD[lang]) lang = 'ko';
   curLang = lang;
@@ -979,11 +1621,13 @@ function applySatsLang(lang) {
   syncShellNav(lang);
   if (st.lastLang !== lang) {
     st.lastLang = lang;
-    const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
-    st.cur = nextCur;
-    st.activeItem = null;
-    st.source = 'fiat';
-    if ($('in-fiat')) $('in-fiat').value = String(DEFAULT_AMT[nextCur] || 100);
+    if (!preserveSatsUrlOnInit) {
+      const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
+      st.cur = nextCur;
+      st.activeItem = null;
+      st.source = 'fiat';
+      if ($('in-fiat')) $('in-fiat').value = String(DEFAULT_AMT[nextCur] || 100);
+    }
   }
   const d = SD[lang] || SD.ko;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -994,11 +1638,29 @@ function applySatsLang(lang) {
   renderAll(true);
 }
 
-document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applySatsLang(b.getAttribute('data-lang'))));
+document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => {
+  preserveSatsUrlOnInit = false;
+  applySatsLang(b.getAttribute('data-lang'));
+}));
 document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => setCurrency(b.getAttribute('data-cur'))));
 $('in-fiat').addEventListener('input', () => { st.activeItem = null; st.source = 'fiat'; renderAll(false); });
 $('in-sats').addEventListener('input', () => { st.activeItem = null; st.source = 'sats'; renderAll(false); });
 $('in-btc').addEventListener('input', () => { st.activeItem = null; st.source = 'btc'; renderAll(false); });
+if ($('btn-share-link')) {
+  $('btn-share-link').addEventListener('click', async () => {
+    const url = buildSatsShareUrl();
+    const ok = await spCopyText(url);
+    spShowShareToast(ok ? T('shareCopied') : T('shareCopyFail'), !ok);
+  });
+}
+if ($('btn-share-png')) {
+  $('btn-share-png').addEventListener('click', async () => {
+    const spec = buildSatsCardSpec();
+    if (!spec) { spShowShareToast(T('sharePngFail'), true); return; }
+    const ok = await spRenderShareCardPng(spec);
+    spShowShareToast(ok ? T('sharePngSaved') : T('sharePngFail'), !ok);
+  });
+}
 
 const cached = readCache();
 if (cached) {
@@ -1007,7 +1669,23 @@ if (cached) {
   if (cached.jpy > 0) st.fx.JPY = cached.jpy;
   st.liveMode = 'cache';
 }
+
+const parsedSatsUrl = parseSatsQuery(window.location.search, LANG_DEFAULT_CUR[curLang] || 'KRW');
+if (parsedSatsUrl.hasQuery) {
+  preserveSatsUrlOnInit = true;
+  st.cur = parsedSatsUrl.cur;
+  st.source = parsedSatsUrl.mode;
+  st.activeItem = parsedSatsUrl.item;
+  if (parsedSatsUrl.mode === 'sats' && $('in-sats')) {
+    $('in-sats').value = String(parsedSatsUrl.val);
+  } else if (parsedSatsUrl.mode === 'btc' && $('in-btc')) {
+    $('in-btc').value = String(parsedSatsUrl.val);
+  } else if ($('in-fiat')) {
+    $('in-fiat').value = String(parsedSatsUrl.val);
+  }
+}
 applySatsLang(curLang);
+preserveSatsUrlOnInit = false;
 loadLive();
 setInterval(() => { if (!document.hidden) loadLive(); }, 15000);
 

@@ -103,6 +103,14 @@ export const TOOLS_SHARED_CSS = `
   .tl-hub-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .tl-open-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; background:var(--bg-card); border:1px solid var(--border); color:var(--text); transition:all 0.15s ease; }
   .tl-hub-card:hover .tl-open-btn, .tl-open-btn:hover { border-color:var(--btc-border); background:var(--btc-tint); color:var(--btc-deep); }
+  .tl-share-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); }
+  .tl-share-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); transition:border-color 0.15s ease, background 0.15s ease, color 0.15s ease; }
+  .tl-share-btn:hover { border-color:var(--btc-border); background:var(--btc-tint); color:var(--btc-deep); }
+  .tl-share-btn.is-primary { background:var(--btc-tint); border-color:var(--btc-border); color:var(--btc-deep); }
+  .tl-share-btn.is-primary:hover { background:var(--btc); border-color:var(--btc); color:#FFFFFF; }
+  .tl-share-toast { font-size:12.5px; font-weight:700; color:var(--green); min-height:20px; display:inline-flex; align-items:center; }
+  .tl-share-toast.is-err { color:var(--red); }
+  .tl-share-toast:empty { display:none; }
   @media (max-width:720px) {
     h1 { font-size:22px; }
     .kp-kpi-grid { grid-template-columns:repeat(2,1fr); }
@@ -114,5 +122,7 @@ export const TOOLS_SHARED_CSS = `
   @media (max-width:640px) {
     .tl-input-grid, .tl-input-grid.is-cols-2 { grid-template-columns:1fr; }
     .kp-kpi.is-main { flex-direction:column; align-items:flex-start; gap:6px; }
+    .tl-share-btn { flex:1 1 140px; min-height:38px; padding:8px 12px; font-size:12.5px; }
+    .tl-share-toast { flex:1 1 100%; }
   }
 `;

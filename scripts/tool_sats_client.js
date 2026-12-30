@@ -242,8 +242,145 @@ function renderAll(skipActiveCheck) {
     statusEl.textContent = st.liveMode === 'live' ? T('statusLive') : (st.liveMode === 'cache' ? T('statusCache') : T('statusFallback'));
   }
 
+  st.lastSnap = {
+    cur: st.cur,
+    source: st.source,
+    activeItem: st.activeItem,
+    fiat,
+    btc,
+    sats,
+    priceLocal,
+    perSatLocal,
+    perSatDec,
+    ms1Pct: Math.min(100, (sats / 1000000) * 100),
+    ms2Pct: Math.min(100, (sats / 10000000) * 100),
+    ms1Rem: Math.max(0, 1000000 - sats),
+    ms2Rem: Math.max(0, 10000000 - sats),
+    rateBadge: fCur(unitAmt, st.cur, 0) + ' ≈ ' + fInt(unitSats) + ' Sats',
+  };
+
   renderPresets();
   renderEveryday();
+}
+
+const SATS_VALID_MODES = ['fiat', 'sats', 'btc'];
+
+function parseSatsQuery(searchStr, defaultCur) {
+  const fbCur = PRESETS[defaultCur] ? defaultCur : 'KRW';
+  const out = {
+    hasQuery: false,
+    cur: fbCur,
+    mode: 'fiat',
+    val: DEFAULT_AMT[fbCur] || 100000,
+    item: null,
+  };
+  try {
+    const sp = new URLSearchParams(searchStr || '');
+    const rawCur = sp.get('cur');
+    const rawMode = sp.get('mode');
+    const rawVal = sp.get('val');
+    const rawItem = sp.get('item');
+    if (rawCur == null && rawMode == null && rawVal == null && rawItem == null) return out;
+    out.hasQuery = true;
+
+    if (rawCur) {
+      const c = rawCur.trim().toUpperCase();
+      if (PRESETS[c]) out.cur = c;
+    }
+    out.val = DEFAULT_AMT[out.cur] || 100;
+
+    if (rawItem) {
+      const matched = EVERYDAY.find((it) => it.id === rawItem.trim().toLowerCase());
+      if (matched) out.item = matched.id;
+    }
+
+    if (rawMode) {
+      const m = rawMode.trim().toLowerCase();
+      if (SATS_VALID_MODES.includes(m)) out.mode = m;
+    }
+
+    if (rawVal != null && rawVal.trim() !== '') {
+      const n = Number(rawVal.trim());
+      if (Number.isFinite(n) && n > 0) {
+        if (out.mode === 'sats') {
+          out.val = Math.round(Math.min(2100000000000000, Math.max(1, n)));
+        } else if (out.mode === 'btc') {
+          out.val = Number(Math.min(21000000, Math.max(0.00000001, n)).toFixed(8));
+        } else {
+          const clamped = Math.min(1000000000000, Math.max(0.01, n));
+          out.val = out.cur === 'USD' ? Math.round(clamped * 100) / 100 : Math.round(clamped);
+        }
+      } else {
+        out.mode = 'fiat';
+        out.val = DEFAULT_AMT[out.cur] || 100;
+      }
+    } else if (out.mode !== 'fiat') {
+      out.mode = 'fiat';
+    }
+  } catch (e) {}
+  return out;
+}
+
+function buildSatsShareUrl() {
+  const base = window.location.origin + window.location.pathname;
+  const sp = new URLSearchParams();
+  const s = st.lastSnap;
+  const mode = st.source || 'fiat';
+  let val = s ? s.fiat : DEFAULT_AMT[st.cur];
+  if (mode === 'sats') val = s ? s.sats : 100000;
+  else if (mode === 'btc') val = s ? Number(s.btc.toFixed(8)) : 0.001;
+  else val = st.cur === 'USD' ? Number((val || 0).toFixed(2)) : Math.round(val || 0);
+  sp.set('mode', mode);
+  sp.set('val', String(val));
+  sp.set('cur', st.cur);
+  if (st.activeItem) sp.set('item', st.activeItem);
+  return base + '?' + sp.toString();
+}
+
+function buildSatsCardSpec() {
+  const s = st.lastSnap;
+  if (!s) return null;
+  const evObj = s.activeItem ? EVERYDAY.find((it) => it.id === s.activeItem) : null;
+  const fiatStr = fCur(s.fiat, s.cur, s.cur === 'USD' ? 2 : 0);
+  const chips = [
+    { label: s.cur + ' · ' + fiatStr, accent: true },
+    { label: '1 BTC = ' + fCur(s.priceLocal, s.cur, 0) },
+    { label: s.rateBadge },
+  ];
+  if (evObj) chips.unshift({ label: T(evObj.key) + ' (' + fiatStr + ')', accent: true });
+  return {
+    toolKey: 'sats',
+    toolTitle: T('crumb'),
+    chips: chips.slice(0, 3),
+    heroLabel: T('kSats'),
+    heroValue: fInt(s.sats) + ' Sats',
+    heroBadge: s.btc.toFixed(8) + ' BTC',
+    heroTone: 'orange',
+    heroSub: fiatStr + ' · 1 Sat = ' + fCur(s.perSatLocal, s.cur, s.perSatDec),
+    cards: [
+      {
+        label: T('kSpot'),
+        value: fCur(s.priceLocal, s.cur, 0),
+        sub: 'USD $' + fInt(st.usd),
+        sub2: T('kPerSat') + ': ' + fCur(s.perSatLocal, s.cur, s.perSatDec),
+      },
+      {
+        label: T('ms1Title'),
+        value: s.ms1Pct.toFixed(s.ms1Pct >= 10 ? 1 : 2) + '%',
+        tone: 'orange',
+        progress: s.ms1Pct,
+        sub: s.ms1Rem > 0 ? (T('msRemPrefix') + ': ' + fInt(s.ms1Rem) + ' Sats') : T('msDone'),
+      },
+      {
+        label: T('ms2Title'),
+        value: s.ms2Pct.toFixed(s.ms2Pct >= 10 ? 1 : 2) + '%',
+        progress: s.ms2Pct,
+        sub: s.ms2Rem > 0 ? (T('msRemPrefix') + ': ' + fInt(s.ms2Rem) + ' Sats') : T('msDone'),
+      },
+    ],
+    watermarkUrl: 'satspulse.net/tools/sats/',
+    disclaimer: T('shareDisclaimer'),
+  };
 }
 
 function setCurrency(cur) {
@@ -255,6 +392,8 @@ function setCurrency(cur) {
   renderAll(true);
 }
 
+let preserveSatsUrlOnInit = false;
+
 function applySatsLang(lang) {
   if (!SD[lang]) lang = 'ko';
   curLang = lang;
@@ -263,11 +402,13 @@ function applySatsLang(lang) {
   syncShellNav(lang);
   if (st.lastLang !== lang) {
     st.lastLang = lang;
-    const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
-    st.cur = nextCur;
-    st.activeItem = null;
-    st.source = 'fiat';
-    if ($('in-fiat')) $('in-fiat').value = String(DEFAULT_AMT[nextCur] || 100);
+    if (!preserveSatsUrlOnInit) {
+      const nextCur = LANG_DEFAULT_CUR[lang] || 'USD';
+      st.cur = nextCur;
+      st.activeItem = null;
+      st.source = 'fiat';
+      if ($('in-fiat')) $('in-fiat').value = String(DEFAULT_AMT[nextCur] || 100);
+    }
   }
   const d = SD[lang] || SD.ko;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -278,11 +419,29 @@ function applySatsLang(lang) {
   renderAll(true);
 }
 
-document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applySatsLang(b.getAttribute('data-lang'))));
+document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => {
+  preserveSatsUrlOnInit = false;
+  applySatsLang(b.getAttribute('data-lang'));
+}));
 document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => setCurrency(b.getAttribute('data-cur'))));
 $('in-fiat').addEventListener('input', () => { st.activeItem = null; st.source = 'fiat'; renderAll(false); });
 $('in-sats').addEventListener('input', () => { st.activeItem = null; st.source = 'sats'; renderAll(false); });
 $('in-btc').addEventListener('input', () => { st.activeItem = null; st.source = 'btc'; renderAll(false); });
+if ($('btn-share-link')) {
+  $('btn-share-link').addEventListener('click', async () => {
+    const url = buildSatsShareUrl();
+    const ok = await spCopyText(url);
+    spShowShareToast(ok ? T('shareCopied') : T('shareCopyFail'), !ok);
+  });
+}
+if ($('btn-share-png')) {
+  $('btn-share-png').addEventListener('click', async () => {
+    const spec = buildSatsCardSpec();
+    if (!spec) { spShowShareToast(T('sharePngFail'), true); return; }
+    const ok = await spRenderShareCardPng(spec);
+    spShowShareToast(ok ? T('sharePngSaved') : T('sharePngFail'), !ok);
+  });
+}
 
 const cached = readCache();
 if (cached) {
@@ -291,6 +450,22 @@ if (cached) {
   if (cached.jpy > 0) st.fx.JPY = cached.jpy;
   st.liveMode = 'cache';
 }
+
+const parsedSatsUrl = parseSatsQuery(window.location.search, LANG_DEFAULT_CUR[curLang] || 'KRW');
+if (parsedSatsUrl.hasQuery) {
+  preserveSatsUrlOnInit = true;
+  st.cur = parsedSatsUrl.cur;
+  st.source = parsedSatsUrl.mode;
+  st.activeItem = parsedSatsUrl.item;
+  if (parsedSatsUrl.mode === 'sats' && $('in-sats')) {
+    $('in-sats').value = String(parsedSatsUrl.val);
+  } else if (parsedSatsUrl.mode === 'btc' && $('in-btc')) {
+    $('in-btc').value = String(parsedSatsUrl.val);
+  } else if ($('in-fiat')) {
+    $('in-fiat').value = String(parsedSatsUrl.val);
+  }
+}
 applySatsLang(curLang);
+preserveSatsUrlOnInit = false;
 loadLive();
 setInterval(() => { if (!document.hidden) loadLive(); }, 15000);

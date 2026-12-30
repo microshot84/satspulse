@@ -120,6 +120,18 @@ export function renderToolSatsPage({ renderShell, esc, safeJsonForScript, SITE_U
         </div>
       </div>
 
+      <div class="tl-share-bar" role="group" aria-label="Share Results">
+        <button type="button" class="tl-share-btn" id="btn-share-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span data-i18n="shareLinkBtn">${T('shareLinkBtn')}</span>
+        </button>
+        <button type="button" class="tl-share-btn is-primary" id="btn-share-png">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline stroke-linecap="round" stroke-linejoin="round" points="7 10 12 15 17 10"/><line stroke-linecap="round" stroke-linejoin="round" x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="sharePngBtn">${T('sharePngBtn')}</span>
+        </button>
+        <span class="tl-share-toast" id="share-toast" role="status" aria-live="polite"></span>
+      </div>
+
       <div class="kp-live" id="sats-status">${T('statusFallback')}</div>
     </div>
 
@@ -215,8 +227,9 @@ export function renderToolSatsPage({ renderShell, esc, safeJsonForScript, SITE_U
     },
   ];
 
+  const shareScript = fs.readFileSync(path.join(HERE, 'tools_share_client.js'), 'utf8');
   const clientTpl = fs.readFileSync(path.join(HERE, 'tool_sats_client.js'), 'utf8');
-  const clientScript = clientTpl
+  const clientScript = shareScript + '\n' + clientTpl
     .replace('__SATS_DICT__', () => safeJsonForScript(SATS_DICT))
     .replace('__SATS_TITLES__', () => safeJsonForScript(SATS_TITLES));
 
