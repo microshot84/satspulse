@@ -1,6 +1,135 @@
 {
-  "updatedAt": "2026-12-30T23:18:49.852Z",
+  "updatedAt": "2026-12-31T05:37:51.637Z",
   "briefings": [
+    {
+      "id": "2026-12-31-1437",
+      "slug": "2026-12-31-1437",
+      "permalink": "/briefings/2026-12-31-1437/",
+      "publishedAt": "2026-12-31T05:37:51.637Z",
+      "date": "2026-12-31",
+      "timeKst": "14:37 KST",
+      "session": {
+        "en": "Europe Open Briefing",
+        "ko": "유럽장 개장 브리핑",
+        "ja": "欧州市場オープン速報",
+        "zh": "欧盘开盘简报"
+      },
+      "sentiment": "bullish",
+      "marketSnapshot": {
+        "priceUsd": 51310,
+        "change24h": 5.66,
+        "low24h": 48198,
+        "high24h": 51692,
+        "fngVal": 19,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 51692,
+        "resistance1": 51310,
+        "support1": 48198,
+        "support2": 45000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
+          "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
+          "category": "btc"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
+          "url": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "category": "btc"
+        },
+        {
+          "source": "Decrypt",
+          "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+          "url": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+          "category": "etf"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Finance",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+          "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+          "category": "macro"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+          "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
+          "category": "btc"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 5만 1천 달러 회복... 숏 스퀴즈와 거시경제 압박 공존",
+          "summary": "비트코인이 숏 청산 물량에 힘입어 5만 1천 달러선을 돌파했으나, 연준의 매파적 행보와 인플레이션 가속화로 거시경제적 부담은 지속되고 있습니다. 공포·탐욕 지수는 19로 극단적 공포 상태를 유지하고 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인은 24시간 동안 5.66% 상승하며 5만 1천 달러를 상회했고, 이 과정에서 3억 5천만 달러 규모의 숏 포지션이 청산되었습니다. 알트코인 시장에서는 ZEC와 DASH가 두각을 나타냈으며, 비트코인 개발자들은 웨이스톤 양자 업그레이드 제안을 수정하며 합의를 도출해 나가고 있습니다.",
+            "macroLink": "연방공개시장위원회(FOMC) 의사록에서 인플레이션 정체에 따른 매파적 기조와 추가 금리 인상 가능성이 시사되면서 나스닥이 세션 저점으로 하락했습니다. 월스트리트의 ETF 자금 유출 추세 속에서 연준의 긴축 기조와 트럼프 전 대통령의 금리 인하 압박이 충돌하고 있습니다.",
+            "watchPoints": "향후 6~24시간 동안 5만 1천 달러선 안착 여부와 추가 숏 스퀴즈 발생 가능성을 모니터링해야 합니다. 연준의 매파적 정책에 따른 거시경제적 하방 압력과 규제 이슈(CFTC 관련 판결 등)에 따른 시장 변동성에 주의가 필요합니다."
+          },
+          "highlights": [
+            "비트코인 5만 1천 달러 돌파 및 3억 5천만 달러 숏 청산",
+            "연준의 매파적 의사록 공개와 나스닥 하락 연동",
+            "공포·탐욕 지수 19 기록으로 극단적 공포 지속"
+          ],
+          "outlook": "단기 숏 스퀴즈로 인한 반등세가 나타났으나, 연준의 긴축 우려와 매크로 환경의 불확실성으로 인해 변동성이 높은 국면이 이어질 전망입니다. 주요 지지선 방어 여부와 기관 자금의 흐름을 면밀히 관찰해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Recaptures $51K Amid $350M Short Squeeze and Macro Pressures",
+          "summary": "Bitcoin climbed above $51,000 driven by $350 million in short liquidations, while persistent Fed hawkishness and core inflation highs keep macro pressures elevated. The Fear & Greed Index remains at 19, indicating extreme fear.",
+          "analysis": {
+            "keyEvents": "Bitcoin jumped 5.66% over 24 hours to reclaim $51,000, triggering $350 million in short liquidations alongside notable moves in ZEC and DASH. Meanwhile, Bitcoin developers are nearing consensus on updates to the initial Waystone quantum upgrade proposal.",
+            "macroLink": "FOMC minutes revealed a strong hawkish stance with officials open to larger rate hikes as core inflation hit a three-year high, dragging the Nasdaq to session lows. Wall Street ETFs face persistent outflows while political tension mounts over Federal Reserve policy.",
+            "watchPoints": "Monitor price stabilization above the $51,000 threshold and potential follow-through from short liquidations over the next 6 to 24 hours. Keep a close eye on broader equity correlation, regulatory headlines, and lingering macroeconomic tightening fears."
+          },
+          "highlights": [
+            "Bitcoin breaks $51,000 alongside $350M in short liquidations",
+            "FOMC minutes signal aggressive stance, sending Nasdaq lower",
+            "Extreme fear persists with the sentiment index at 19"
+          ],
+          "outlook": "While short-term liquidations have provided strong upward momentum, macroeconomic headwinds and hawkish central bank signals suggest continued market volatility. Traders should watch key technical support zones closely."
+        },
+        "ja": {
+          "title": "ビットコインが5万1千ドル回復、ショートスク퀴즈とマクロ的逆風",
+          "summary": "ビットコインはショート清算を背景に5万1千ドル台を回復しましたが、FRBのタカ派姿勢とインフレ加速によりマクロ経済の警戒感は続いています。恐怖貪欲指数は19と極度の恐怖を示しています。",
+          "analysis": {
+            "keyEvents": "ビットコインは24時間で5.66%上昇し5万1千ドルを超え、この過程で3億5千万ドル相当のショートポジションが清算されました。また、ビットコイン開発者はウェイストーン量子アップグレード提案の修正を進めています。",
+            "macroLink": "FOMC議事録でインフレ停滞に伴う追加利上げの可能性が示唆され、ナスダックがセッション安値まで下落しました。ETFからの資金流出が続く中、米国の金融政策を巡るマクロ経済的圧力が市場全体に影を落としています。",
+            "watchPoints": "今後6〜24時間は、5万1千ドル台の定着確認と追加のショート清算の発生に注目が必要です。FRBの引き締め姿勢や規制関連の動向によるボラティリティ拡大に警戒が求められます。"
+          },
+          "highlights": [
+            "ビットコインが5万1千ドルを突破、3億5千万ドルのショート清算",
+            "FRBのタカ派的な議事録公開によりナスダックが下落",
+            "恐怖貪欲指数は19の極度な恐怖を維持"
+          ],
+          "outlook": "短期的なショートカバーによる上昇が見られたものの、マクロ経済の不確実性と金融引き締め懸念により、方向感を模索する神経質な展開が予想されます。"
+        },
+        "zh": {
+          "title": "比特币收复5.1万美元 伴随空头清算与宏观经济压力",
+          "summary": "在3.5亿美元空头清算的推动下，比特币反弹突破5.1万美元，但美联储的鹰派立场和核心通胀加剧使宏观压力持续存在。恐慌与贪婪指数维持在19的极度恐慌水平。",
+          "analysis": {
+            "keyEvents": "比特币24小时内上涨5.66%并重返5.1万美元上方，期间引发了3.5亿美元的BTC空头清算，ZEC和DASH也表现抢眼。同时，比特币开发者正就Waystone量子升级提案的更新达成初步共识。",
+            "macroLink": "FOMC会议纪要显示美联储倾向强硬鹰派，核心通胀率创三年新高，导致纳斯达克指数跌至盘中低点。在华尔街ETF资金流出的背景下，宏观紧缩预期与政治施压交织在一起。",
+            "watchPoints": "未来6至24小时内需密切关注5.1万美元支撑位的稳固性以及是否会引发后续清算。同时应防范美联储政策走向及监管动态带来的市场波动风险。"
+          },
+          "highlights": [
+            "比特币突破5.1万美元，伴随3.5亿美元空头清算",
+            "FOMC纪要释放鹰派信号，纳斯达克指数走低",
+            "市场情绪维持极度恐慌，指数报19"
+          ],
+          "outlook": "短期空头回补推动了价格反弹，但在宏观经济逆风和央行持续紧缩的预期下，市场仍将面临较高的波动性，需谨慎监控关键技术关口。"
+        }
+      }
+    },
     {
       "id": "2026-12-31-0818",
       "slug": "2026-12-31-0818",
