@@ -1,6 +1,135 @@
 {
-  "updatedAt": "2026-12-31T05:37:51.637Z",
+  "updatedAt": "2026-12-31T11:29:41.301Z",
   "briefings": [
+    {
+      "id": "2026-12-31-2029",
+      "slug": "2026-12-31-2029",
+      "permalink": "/briefings/2026-12-31-2029/",
+      "publishedAt": "2026-12-31T11:29:41.301Z",
+      "date": "2026-12-31",
+      "timeKst": "20:29 KST",
+      "session": {
+        "en": "US Pre-Market Briefing",
+        "ko": "미국장 개장 전 브리핑",
+        "ja": "米国市場プレ速報",
+        "zh": "美股盘前简报"
+      },
+      "sentiment": "bearish",
+      "marketSnapshot": {
+        "priceUsd": 51037,
+        "change24h": 4.33,
+        "low24h": 48198,
+        "high24h": 51692,
+        "fngVal": 19,
+        "fngClass": "Extreme Fear"
+      },
+      "keyLevels": {
+        "resistance2": 51692,
+        "resistance1": 51037,
+        "support1": 48198,
+        "support2": 45000
+      },
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
+          "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
+          "category": "btc"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+          "url": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "category": "btc"
+        },
+        {
+          "source": "Decrypt",
+          "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+          "url": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+          "category": "etf"
+        },
+        {
+          "source": "CNBC Markets",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "category": "macro"
+        },
+        {
+          "source": "CNBC Finance",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+          "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+          "category": "macro"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+          "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
+          "category": "btc"
+        }
+      ],
+      "content": {
+        "ko": {
+          "title": "비트코인 5만 1천 달러 회복 속 FOMC 매파적 기조 경계",
+          "summary": "비트코인이 24시간 동안 4.33% 반등하며 51,037달러를 기록했으나, FOMC 의사록의 매파적 기조와 연준의 추가 금리 인상 시사로 거시경제적 압박은 지속되고 있습니다. 시장 심리는 여전히 극단적 공포(19/100) 단계에 머물러 있습니다.",
+          "analysis": {
+            "keyEvents": "비트코인이 51,000달러선을 회복하며 ZEC와 DASH 등 일부 알트코인이 급등세를 보였으나, 주간 활성 주소 수는 2019년 이후 최저 수준으로 11% 급감했습니다. 또한 비트코인 현물 ETF는 연말을 맞아 5,300만 달러의 소폭 유입을 기록했습니다.",
+            "macroLink": "미 연방준비제도(Fed)의 의사록에서 매파적 기조가 확인되고 핵심 인플레이션이 3년 내 최고치를 기록하면서 나스닥이 세션 저점으로 하락했습니다. 트럼프 전 대통령이 연준을 비판하며 금리 인하를 촉구한 가운데, 일본의 31년 만의 금리 인상과 중국의 채권 금리 역대 최저 경신 등이 글로벌 시장의 불확실성을 가중시키고 있습니다.",
+            "watchPoints": "단기 반등세 속에서 51,692달러의 저항선 돌파 여부와 48,198달러의 지지선 방어 여부를 면밀히 모니터링해야 합니다. 활성 주소 수 감소 추세와 기관 ETF의 지속 유입 여부가 향후 6~24시간 방향성을 결정할 핵심 변수입니다."
+          },
+          "highlights": [
+            "비트코인 51,037달러 기록하며 24시간 동안 4.33% 상승",
+            "FOMC 매파적 의사록 발표 및 나스닥 세션 저점 하락",
+            "공포탐욕지수 19로 '극단적 공포' 지속"
+          ],
+          "outlook": "거시경제적 긴축 우려와 온체인 지표 부진이 상존하는 가운데, 단기 반등에 따른 변동성 확대에 유의하며 주요 지지선과 저항선의 테스트 과정을 주시해야 합니다."
+        },
+        "en": {
+          "title": "Bitcoin Recaptures $51K Amid Hawkish Fed Minutes and Macro Pressures",
+          "summary": "Bitcoin rebounded 4.33% over 24 hours to trade at $51,037, though persistent macro headwinds, including hawkish FOMC minutes and core inflation hitting a three-year high, keep market sentiment locked in Extreme Fear at 19/100.",
+          "analysis": {
+            "keyEvents": "Bitcoin jumped above $51,000 alongside rallies in ZEC and DASH, while weekly active addresses dropped 11% to their lowest since 2019. Meanwhile, U.S. Bitcoin ETFs drew $53 million in inflows on the penultimate trading day of 2026.",
+            "macroLink": "FOMC minutes revealed a full-hawk stance with officials open to further rate hikes, coinciding with core inflation reaching a three-year high and pulling the Nasdaq to session lows. Global markets are also digesting Japan's rate hike to a 31-year high and China's record-low bond yields.",
+            "watchPoints": "Traders must monitor resistance at $51,692 and support at $48,198 over the next 6 to 24 hours. The divergence between price recovery and declining active addresses remains a critical risk factor to watch."
+          },
+          "highlights": [
+            "Bitcoin reclaims $51k with a 4.33% 24-hour gain",
+            "FOMC minutes signal aggressive stance, weighing on tech equities",
+            "Fear & Greed Index stays at 19, signaling Extreme Fear"
+          ],
+          "outlook": "While short-term momentum has pushed prices above $51,000, macroeconomic tightening pressures and subdued on-chain activity suggest cautious risk management is warranted."
+        },
+        "ja": {
+          "title": "ビットコイン5万1千ドル回復、FOMC議事要旨のタカ派姿勢を警戒",
+          "summary": "ビットコインは24時間で4.33%反発し51,037ドルを記録したが、FOMC議事要旨のタカ派的な内容やインフレ高止まりによるマクロ的圧力が続き、市場心理は極端な恐怖（19/100）を維持している。",
+          "analysis": {
+            "keyEvents": "ビットコインが51,000ドル台を回復しZECやDASHが急등した一方、週間アクティブアドレス数は2019年以来の低水準へと11%減少した。ビットコインETFには年末の取引日前日に5,300万ドルが流入した。",
+            "macroLink": "米連邦準備制度理事会（FRB）の議事要旨でタカ派姿勢が確認され、コアインフレ率が3年ぶり高値を記録したことでナスダックはセッション安値へ下落した。日本が31年ぶりの利上げを実施するなど、グローバルの金融引き締め懸念も強まっている。",
+            "watchPoints": "今後6〜24時間は、51,692ドルの抵抗線突破と48,198ドルの支持線防衛に注目が集まる。価格上昇とアクティブアドレスの減少傾向との乖離に注意が必要である。"
+          },
+          "highlights": [
+            "ビットコインが51,037ドルに上昇し24時間で4.33%増",
+            "FOMCのタカ派的姿勢とナスダックの安値圏推移",
+            "恐怖貪欲指数は19で極端な恐怖を維持"
+          ],
+          "outlook": "マクロ経済の不確実性とオンチェーン指標の弱さが共存する中、短期的な価格変動への警戒と主要テクニカル水準の推移を確認することが重要である。"
+        },
+        "zh": {
+          "title": "比特币重返5.1万美元 市场警惕美联储鹰派纪要与宏观压力",
+          "summary": "比特币24小时内反弹4.33%至51,037美元，但美联储会议纪要释放鹰派信号及核心通胀创三年新高，继续对市场构成宏观压力。恐惧与贪婪指数仍处于19的极度恐慌区间。",
+          "analysis": {
+            "keyEvents": "比特币突破51,000美元关口，ZEC和DASH等币种表现活跃，但周活跃地址数下降11%至2019年以来最低水平。同时，比特币现货ETF在倒数第二个交易日录得5,300万美元资金流入。",
+            "macroLink": "美联储会议纪要显示官员持全面鹰派立场并对进一步加息持开放态度，核心通胀率触及三年新高，导致纳斯达克指数跌至盘中低点。此外，日本31年来首次加息及中国创纪录低的债券收益率加剧了全球宏观不确定性。",
+            "watchPoints": "未来6至24小时内需重点关注51,692美元阻力位和48,198美元支撑位的得失。价格回升与链上活跃地址下滑之间的背离是需要密切监控的核心风险。"
+          },
+          "highlights": [
+            "比特币反弹至51,037美元，24小时涨幅4.33%",
+            "FOMC会议纪要偏向鹰派，科技股承压下跌",
+            "恐惧与贪婪指数维持在19的极度恐慌水平"
+          ],
+          "outlook": "在宏观紧缩担忧与链上数据疲软的背景下，短期价格波动或将加剧，投资者应密切关注关键技术支撑与阻力表现。"
+        }
+      }
+    },
     {
       "id": "2026-12-31-1437",
       "slug": "2026-12-31-1437",
