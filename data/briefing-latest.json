@@ -1,46 +1,40 @@
 {
-  "updatedAt": "2027-01-01T11:28:16.052Z",
-  "totalCount": 56,
+  "updatedAt": "2027-01-01T17:25:26.248Z",
+  "totalCount": 57,
   "briefing": {
-    "id": "2027-01-01-2028",
-    "slug": "2027-01-01-2028",
-    "permalink": "/briefings/2027-01-01-2028/",
-    "publishedAt": "2027-01-01T11:28:16.052Z",
-    "date": "2027-01-01",
-    "timeKst": "20:28 KST",
+    "id": "2027-01-02-0225",
+    "slug": "2027-01-02-0225",
+    "permalink": "/briefings/2027-01-02-0225/",
+    "publishedAt": "2027-01-01T17:25:26.248Z",
+    "date": "2027-01-02",
+    "timeKst": "02:25 KST",
     "session": {
-      "en": "US Pre-Market Briefing",
-      "ko": "미국장 개장 전 브리핑",
-      "ja": "米国市場プレ速報",
-      "zh": "美股盘前简报"
+      "en": "US Close Briefing",
+      "ko": "미국장 마감 브리핑",
+      "ja": "米国市場クローズ速報",
+      "zh": "美股收盘简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 49571,
-      "change24h": -2.89,
-      "low24h": 48874,
-      "high24h": 51235,
+      "priceUsd": 49279,
+      "change24h": 0.09,
+      "low24h": 48611,
+      "high24h": 49729,
       "fngVal": 19,
       "fngClass": "Extreme Fear"
     },
     "keyLevels": {
-      "resistance2": 51235,
-      "resistance1": 51000,
-      "support1": 48874,
-      "support2": 48000
+      "resistance2": 49729,
+      "resistance1": 48611,
+      "support1": 48611,
+      "support2": 46000
     },
     "sources": [
       {
-        "source": "CoinDesk",
-        "title": "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes",
-        "url": "https://www.coindesk.com/markets/2026/12/31/nye-day-massacre-bond-market-melts-down-hitting-bitcoin-as-trump-approves-copper-tariffs-mulls-iran-strikes",
-        "category": "macro"
-      },
-      {
         "source": "Decrypt",
-        "title": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
-        "url": "https://decrypt.co/385830/crypto-ai-why-treasury-firms-swapped-tokens-data-centers",
-        "category": "macro"
+        "title": "Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check",
+        "url": "https://decrypt.co/385787/is-your-bitcoin-exposed-quantum-computers-how-to-check",
+        "category": "btc"
       },
       {
         "source": "CNBC Markets",
@@ -55,78 +49,84 @@
         "category": "macro"
       },
       {
+        "source": "CoinDesk",
+        "title": "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes",
+        "url": "https://www.coindesk.com/markets/2026/12/31/nye-day-massacre-bond-market-melts-down-hitting-bitcoin-as-trump-approves-copper-tariffs-mulls-iran-strikes",
+        "category": "macro"
+      },
+      {
         "source": "Cointelegraph",
-        "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
-        "url": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+        "url": "https://cointelegraph.com/magazine/bitcoin-mining-difficulty-posts-first-annual-decline-ai-reshapes-industry?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "category": "btc"
       },
       {
-        "source": "Decrypt",
-        "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
-        "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
-        "category": "btc"
+        "source": "CNBC Markets",
+        "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+        "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+        "category": "macro"
       }
     ],
     "content": {
       "ko": {
-        "title": "비트코인 5만 달러 공방전: 연말 매크로 충격과 극단적 공포",
-        "summary": "비트코인은 연말 채권 시장 붕괴와 트럼프의 관세·지정학적 리스크 속에서 4만 9천 달러 선으로 하락했습니다. 시장 심리는 공포·탐욕 지수 19를 기록하며 극단적 공포 국면에 진입했습니다.",
+        "title": "비트코인, 매크로 긴축 우려 속 49,000달러 선 공방",
+        "summary": "비트코인은 미 연준의 추가 금리 인상 시사 및 인플레이션 압력 가중 속에서 49,279달러 부근에서 거래되고 있습니다. 연말 채권시장 매도세와 지정학적 리스크가 겹치며 공포 탐욕 지수는 극단적 공포 단계를 유지하고 있습니다.",
         "analysis": {
-          "keyEvents": "새해 전야 마라톤 매도로 불리는 채권 시장 붕괴 여파로 비트코인은 48,874달러까지 급락하며 5만 달러 방어선을 위협받았습니다. 트럼프의 구리 관세 승인 및 이란 공습 검토 등 지정학적 불확실성이 위험자산 전반에 타격을 주었습니다.",
-          "macroLink": "미 연준의 선호 물가 지표인 근원 인플레이션이 3년 만에 최고치로 가속화되고 연방공개시장위원회(FOMC) 의사록에서 추가 금리 인상 가능성이 시사되었습니다. 이는 국채 금리 상승과 달러 강화를 유발하며 기관 자금의 ETF 이탈 및 위험자산 매도를 가속화했습니다.",
-          "watchPoints": "향후 6~24시간 동안 비트코인이 48,874달러 지지선을 방어하며 5만 달러 회복을 시도할지 주목해야 합니다. 거시 경제 지표 발표와 지정학적 긴장감에 따른 변동성 확대 리스크를 철저히 모니터링해야 합니다."
+          "keyEvents": "비트코인은 24시간 동안 48,611달러에서 49,729달러 사이의 박스권에서 등락을 거듭하고 있습니다. 연말 채권시장 붕괴와 트럼프 대통령의 구리 관세 승인 및 이란 공습 검토 보도가 맞물리며 하방 압력을 받았습니다.",
+          "macroLink": "미 연준의 선호 물가 지표인 근원 인플레이션이 3년 최고치로 가속화되었고, 연방공개시장위원회(FOMC) 의사록에서 추가 금리 인상 가능성이 제기되었습니다. 또한 US 비트코인 현물 ETF는 사상 첫 연간 순유출(73억 달러)을 기록하며 기관 자금 유입이 둔화되었습니다.",
+          "watchPoints": "단기적으로 48,611달러의 지지선 이탈 여부를 주시해야 합니다. 거시 경제 지표 발표와 지정학적 헤드라인에 따른 변동성 확대에 대비한 리스크 관리가 필요합니다."
         },
         "highlights": [
-          "비트코인 24시간 내 -2.89% 하락하며 49,571달러 기록",
-          "공포·탐욕 지수 19(극단적 공포)로 시장 심리 급랭",
-          "미 연준 추가 금리 인상 시사 및 근원 인플레이션 3년 고점 경신"
+          "BTC/USD 현물 49,279달러 기록, 극단적 공포(19/100) 지속",
+          "미 연준 추가 금리 인상 시사 및 근원 인플레이션 3년 최고치 경신",
+          "US 비트코인 ETF 사상 첫 연간 순유출(73억 달러) 기록"
         ],
-        "outlook": "거시 경제적 긴축 기조와 지정학적 리스크가 해소되지 않는 한 단기 박스권 횡보 및 추가 변동성 확대가 예상됩니다. 주요 지지선 방어 여부가 향후 단기 추세 결정의 핵심입니다."
+        "outlook": "매크로 긴축 기조와 지정학적 불확실성이 상방을 제한하고 있습니다. 주요 지지선 방어 여부에 따라 단기 변동성이 확대될 것으로 전망됩니다."
       },
       "en": {
-        "title": "Bitcoin Battles $50K Amid Year-End Macro Shock and Extreme Fear",
-        "summary": "Bitcoin dropped toward the $49,000 level amid a year-end bond market meltdown and geopolitical tensions under Trump. Market sentiment plunged into extreme fear with the Fear & Greed Index hitting 19.",
+        "title": "Bitcoin Tests $49K Amid Persistent Macro Tightening Risks",
+        "summary": "Bitcoin trades near $49,279 as markets digest hawkish Fed minutes and sticky inflation data. Geopolitical tensions and year-end bond market turmoil keep the Fear & Greed Index at extreme fear levels.",
         "analysis": {
-          "keyEvents": "Bitcoin plunged to a low of $48,874, threatening the critical $50,000 threshold during a 'New Year's Eve massacre' in the bond market. Geopolitical uncertainties, including Trump approving copper tariffs and mulling Iran strikes, heavily impacted risk assets.",
-          "macroLink": "Core inflation accelerated to a three-year high, and Fed minutes revealed officials seeing more rate hikes ahead, fueling Treasury yield spikes and dollar strength. This macroeconomic tightening drove institutional ETF outflows and widespread risk-off selling.",
-          "watchPoints": "Over the next 6 to 24 hours, traders must monitor whether Bitcoin can defend the $48,874 support level and mount a recovery toward $50,000. Heightened volatility stemming from ongoing macro pressures and geopolitical triggers requires strict risk management."
+          "keyEvents": "Bitcoin ranged between $48,611 and $49,729 over the past 24 hours. The market faced a 'NYE day massacre' in the bond sector alongside Trump's approval of copper tariffs and weighed-up strikes on Iran.",
+          "macroLink": "Core inflation hit a three-year high, while Fed minutes showed officials open to further rate hikes. Simultaneously, US Bitcoin ETFs posted their first annual net outflows, losing $7.3 billion as investors rotated out.",
+          "watchPoints": "Monitor the $48,611 support level for potential breakdown risks. Traders should stay vigilant regarding incoming macroeconomic headlines and geopolitical escalations over the next 24 hours."
         },
         "highlights": [
-          "Bitcoin down 2.89% over 24 hours to trade at $49,571",
-          "Fear & Greed Index drops to 19, signaling extreme fear",
-          "Fed minutes point to potential further rate hikes amid surging core inflation"
+          "BTC spotted at $49,279 with the Fear & Greed Index at 19 (Extreme Fear)",
+          "Fed minutes signal further rate hikes as core inflation accelerates",
+          "US Bitcoin ETFs register first-ever annual net outflows totaling $7.3B"
         ],
-        "outlook": "Persisting macroeconomic tightening and geopolitical overhangs suggest range-bound chop and elevated volatility in the near term. Defense of immediate support levels will dictate the next directional move."
+        "outlook": "Macro headwinds and institutional outflows continue to exert downward pressure. Price action remains highly sensitive to broader financial market stability."
       },
       "ja": {
-        "title": "ビットコイン5万ドル攻防戦：年末のマクロショックと極度の恐怖感",
-        "summary": "ビットコインは、年末の債券市場の崩壊や地政学リスクの中で4万9千ドル台へと下落しました。市場心理は恐怖強欲指数19を記録し、極度の恐怖状態に陥っています。",
+        "title": "マクロ経済の引き締め懸念の中、ビットコインは4万9千ドル近辺で推移",
+        "summary": "ビットコインは、米FRBの追加利上げ示唆やインフレ圧力の高まりを受け、49,279ドル近辺で推移しています。年末の債券市場の混乱と地政学的リスクが重なり、市場は極端な恐怖心理を示しています。",
         "analysis": {
-          "keyEvents": "「大晦日の大虐殺」と呼ばれる債券市場のメルトダウンの余波を受け、ビットコインは48,874ドルまで急落し、5万ドルの防衛線が脅かされました。トランプによる銅関税承認やイラン攻撃検討などの地政学的不確実性がリスク資産全体に打撃を与えました。",
-          "macroLink": "米連邦準備制度（FRB）が好むコアインフレ率が3年ぶり高水準に加速し、FOMC議事録では追加利上げの可能性が示唆されました。これが国債利回りの上昇とドル高を誘発し、機関投資家のETF資金流出とリスクオフ売りを加速させました。",
-          "watchPoints": "今後6〜24時間において、ビットコインが48,874ドルのサポートラインを死守し、5万ドルへの回帰を試みるかどうかに注目が集まります。マクロ経済指標や地政学的緊張に伴う変動性拡大リスクの警戒が必要です。"
+          "keyEvents": "過去24時間のビットコインは48,611ドルから49,729ドルのレンジで推移しました。債券市場の急落に加え、トランプ大統領による銅関税承認やイラン攻撃検討の報道が下押し圧力となりました。",
+          "macroLink": "FRBが重視するコアインフレ率が3年ぶり高水準を記録し、FOMC議事録では追加利上げの可能性が示されました。また、米ビットコイン現物ETFは初の年間純流出（73億ドル）を記録しました。",
+          "watchPoints": "短期的に48,611ドルのサポートライン維持を確認する必要があります。地政学リスクやマクロ指標の変動に応じたリスク管理が重要となります。"
         },
         "highlights": [
-          "ビットコイン24時間で2.89%下落し49,571ドルを記録",
-          "恐怖強欲指数が19に低下し、市場心理が極度に冷え込み",
-          "FRBの追加利上げ示唆とコアインフレ率の3年ぶり高水準更新"
+          "BTC/USDは49,279ドル、恐怖強欲指数は極端な恐怖（19）を維持",
+          "FRB議事録で追加利上げ示唆、コアインフレ率は3年ぶり高水準",
+          "米ビットコインETFが初の年間純流出（73億ドル）を記録"
         ],
-        "outlook": "マクロ経済の引き締め基調と地政学リスクが払拭されない限り、短期的なレンジ相場とボラティリティの拡大が予想されます。主要サポートの防衛が今後の短期トレンドを決定する鍵となります。"
+        "outlook": "マクロの引き締め姿勢と機関投資家の資金流出が上値を抑えています。主要サポートラインの攻防に注目が集まります。"
       },
       "zh": {
-        "title": "比特币激战5万美元：年末宏观冲击与极度恐慌情绪",
-        "summary": "在年末债券市场崩盘及地盘政治风险阴影下，比特币跌至4.9万美元附近。市场情绪降至19的极度恐慌水平。",
+        "title": "宏观紧缩担忧加剧，比特币于4.9万美元附近窄幅震荡",
+        "summary": "在美联储暗示进一步加息及通胀压力升温的背景下，比特币交投于49,279美元附近。年底债券市场抛售与地缘政治风险交织，导致市场恐惧与贪婪指数维持在极度恐惧水平。",
         "analysis": {
-          "keyEvents": "受被称为“跨年屠杀”的债券市场崩盘影响，比特币盘中急跌至48,874美元，5万美元整数关口面临严峻考验。特朗普批准铜关税以及考虑打击伊朗等不确定性对整体风险资产造成了重创。",
-          "macroLink": "美联储青睐的核心通胀指标加速至三年新高，且会议纪要显示官员对进一步加息持开放态度，推动美债收益率攀升与美元走强。宏观紧缩预期加速了机构ETF资金流出及避险抛售潮。",
-          "watchPoints": "在未来6至24小时内，需密切关注比特币能否守住48,874美元支撑位并尝试夺回5万美元。由于宏观压力与地政风险未消，需严格防范市场波动性进一步放大的风险。"
+          "keyEvents": "过去24小时内，比特币在48,611美元至49,729美元区间内波动。受年末债市动荡以及特朗普批准铜关税、考虑打击伊朗等消息影响，市场承压。",
+          "macroLink": "美联储青睐的核心通胀指标加速至三年高点，会议纪要显示官员对进一步加息持开放态度。同时，美国比特币现货ETF录得史上首次年度净流出，资金撤离达73亿美元。",
+          "watchPoints": "短期内需密切关注48,611美元支撑位的有效性。需警惕宏观头条新闻及地缘政治事件引发的潜在波动风险。"
         },
         "highlights": [
-          "比特币24小时下跌2.89%至49,571美元",
-          "恐慌与贪婪指数跌至19，显示极度恐慌状态",
-          "美联储暗示更多加息可能，核心通胀创三年新高"
+          "BTC现货报49,279美元，恐惧与贪婪指数维持19（极度恐惧）",
+          "美联储会议纪要暗示更多加息，核心通胀创三年新高",
+          "美国比特币ETF遭遇史上首次年度净流出，规模达73亿美元"
         ],
-        "outlook": "在宏观紧缩与地政阴云未散之前，预计市场将维持区间震荡且波动率居高不下。关键支撑位的得失将决定短线走向。"
+        "outlook": "宏观逆风和机构资金流出限制了上行空间。市场方向将取决于对比特币关键支撑位的坚守情况。"
       }
     }
   }
