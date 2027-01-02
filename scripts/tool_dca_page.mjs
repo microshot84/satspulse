@@ -202,8 +202,9 @@ export function renderToolDcaPage({ renderShell, esc, safeJsonForScript, SITE_UR
     <section class="card kp-section" id="dca-vs-lumpsum">
       ${tx('h2', 's2h')}
       ${tx('p', 's2p1')}
-      <div class="kp-table-wrap"><table class="kp-table">
-        <thead><tr><th data-i18n="thRegime">${T('thRegime')}</th><th data-i18n="thAdvantage">${T('thAdvantage')}</th><th data-i18n="thMechanism">${T('thMechanism')}</th><th data-i18n="thNote">${T('thNote')}</th></tr></thead>
+      <div class="sp-table-hint" aria-hidden="true" data-shell-i18n="tableSwipeHint">↔ 좌우로 스크롤</div>
+      <div class="kp-table-wrap"><table class="kp-table is-cols-4">
+        <thead><tr><th data-i18n="thRegime">${T('thRegime')}</th><th data-i18n="thAdvantage">${T('thAdvantage')}</th><th class="is-desc-col" data-i18n="thMechanism">${T('thMechanism')}</th><th class="is-desc-col" data-i18n="thNote">${T('thNote')}</th></tr></thead>
         <tbody>${regimeRows}</tbody>
       </table></div>
     </section>

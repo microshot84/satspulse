@@ -16,6 +16,19 @@ function defaultEsc(s) {
     .replace(/'/g, '&#39;');
 }
 
+function formatWbrText(raw, escFn = defaultEsc) {
+  const str = String(raw == null ? '' : raw);
+  const parts = str.split(/(https?:\/\/[^\s]+)/g);
+  return parts.map((part, idx) => {
+    const escaped = escFn(part);
+    if (idx % 2 === 1) return escaped;
+    return escaped
+      .replace(/·(?=\S)/g, '·<wbr>')
+      .replace(/([^\s\d])\/(?=\S)/g, '$1/<wbr>')
+      .replace(/(\d)\/(?=[^\s\d])/g, '$1/<wbr>');
+  }).join('');
+}
+
 function defaultSafeJsonForScript(obj) {
   return JSON.stringify(obj)
     .replace(/</g, '\\u003c')
@@ -525,10 +538,12 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
   const readText = uiKo.readMinTpl.replace('{m}', String(guide.readMinutes || 5));
   const simCfg = guide.simulator && guide.simulator.id ? guide.simulator : null;
 
+  const wbr = (s) => formatWbrText(s, esc);
+
   const summaryHtml = Array.isArray(ko.summaryBullets) && ko.summaryBullets.length
     ? `<div class="gd-summary">
         <div class="gd-summary-title" data-gd-ui="summaryTitle">${esc(uiKo.summaryTitle)}</div>
-        <ul id="gd-summary-list">${ko.summaryBullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+        <ul id="gd-summary-list">${ko.summaryBullets.map((b) => `<li>${wbr(b)}</li>`).join('')}</ul>
       </div>`
     : '';
 
@@ -566,38 +581,49 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
     : '';
 
   const sectionsHtml = (ko.sections || []).map((sec, idx) => {
-    const pHtml = (sec.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('');
+    const pHtml = (sec.paragraphs || []).map((p) => `<p>${wbr(p)}</p>`).join('');
     const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
-      ? `<ul class="gd-bullets">${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
+      ? `<ul class="gd-bullets">${sec.bullets.map((b) => `<li>${wbr(b)}</li>`).join('')}</ul>`
       : '';
     let tHtml = '';
     if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
       const cols = sec.table.headers.length;
-      const maxLen = cols <= 4 ? 14 : (cols === 5 ? 12 : 9);
-      const nowrapCols = sec.table.headers.map((_, ci) => {
-        if (ci >= cols - 1) return false;
-        return sec.table.rows.every((r) => {
-          const s = String(r[ci] == null ? '' : r[ci]);
-          return !s.includes('\n') && s.length <= maxLen;
-        });
+      const colsCls = cols >= 5 ? 'is-cols-5' : (cols === 4 ? 'is-cols-4' : (cols === 3 ? 'is-cols-3' : ''));
+      const colRoles = sec.table.headers.map((_, ci) => {
+        const lens = sec.table.rows.map((r) => String(r[ci] == null ? '' : r[ci]).length);
+        const maxCellLen = lens.length ? Math.max(...lens) : 0;
+        const hasNewline = sec.table.rows.some((r) => String(r[ci] == null ? '' : r[ci]).includes('\n'));
+        if ((ci === cols - 1 && cols >= 3) || maxCellLen >= 22) return 'is-desc-col';
+        if (!hasNewline && maxCellLen <= 16) return 'is-nowrap';
+        return 'is-mid-col';
       });
       const thHtml = sec.table.headers.map((h, ci) => {
         const hs = String(h == null ? '' : h);
-        const cls = hs.includes('\n') ? ' class="is-preline"' : (nowrapCols[ci] && hs.length <= maxLen ? ' class="is-nowrap"' : '');
+        const role = colRoles[ci];
+        const clsList = [];
+        if (hs.includes('\n')) clsList.push('is-preline');
+        if (role === 'is-desc-col') clsList.push('is-desc-col');
+        else if (role === 'is-mid-col') clsList.push('is-mid-col');
+        else if (role === 'is-nowrap' && !hs.includes('\n') && hs.length <= 16) clsList.push('is-nowrap');
+        const cls = clsList.length ? ` class="${clsList.join(' ')}"` : '';
         return `<th${cls}>${esc(hs)}</th>`;
       }).join('');
       const tbHtml = sec.table.rows.map((r) => `<tr>${r.map((c, ci) => {
         const cs = String(c == null ? '' : c);
-        const cls = cs.includes('\n') ? ' class="is-preline"' : (nowrapCols[ci] ? ' class="is-nowrap"' : '');
+        const role = colRoles[ci];
+        const clsList = [];
+        if (cs.includes('\n')) clsList.push('is-preline');
+        else if (role) clsList.push(role);
+        const cls = clsList.length ? ` class="${clsList.join(' ')}"` : '';
         return `<td${cls}>${esc(cs)}</td>`;
       }).join('')}</tr>`).join('');
-      tHtml = `<div class="gd-table-wrap"><table class="gd-table"><thead><tr>${thHtml}</tr></thead><tbody>${tbHtml}</tbody></table></div>${sec.table.note ? `<p class="gd-table-note">${esc(sec.table.note)}</p>` : ''}`;
+      tHtml = `<div class="sp-table-hint" aria-hidden="true" data-shell-i18n="tableSwipeHint">↔ 좌우로 스크롤</div><div class="gd-table-wrap table-wrap"><table class="gd-table${colsCls ? ' ' + colsCls : ''}"><thead><tr>${thHtml}</tr></thead><tbody>${tbHtml}</tbody></table></div>${sec.table.note ? `<p class="gd-table-note">${wbr(sec.table.note)}</p>` : ''}`;
     }
     const dHtml = sec.diagram ? renderDiagramHtml(sec.diagram, esc) : '';
     const cHtml = sec.callout
       ? `<div class="gd-callout${sec.callout.tone === 'warn' ? ' is-warn' : (sec.callout.tone === 'tip' ? ' is-tip' : '')}">
           <div class="gd-callout-title">${esc(sec.callout.title)}</div>
-          <p>${esc(sec.callout.body)}</p>
+          <p>${wbr(sec.callout.body)}</p>
         </div>`
       : '';
     const secBlock = `<section class="card gd-section" id="${esc(sec.id)}" style="scroll-margin-top:84px;">
@@ -612,7 +638,7 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
     ? `<aside class="gd-cta">
         <div class="gd-cta-text">
           <h2 class="gd-cta-title" id="gd-cta-title">${esc(ko.cta.title)}</h2>
-          <p class="gd-cta-desc" id="gd-cta-desc">${esc(ko.cta.desc)}</p>
+          <p class="gd-cta-desc" id="gd-cta-desc">${wbr(ko.cta.desc)}</p>
         </div>
         <a class="gd-cta-btn" id="gd-cta-btn" href="${esc(ctaHref)}">${esc(ko.cta.btnLabel)}</a>
       </aside>`
@@ -623,8 +649,8 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
         <h2 data-gd-ui="faqH">${esc(uiKo.faqH)}</h2>
         <div id="gd-faq-list">${ko.faqs.map((f) => `
           <div class="kp-faq-item">
-            <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>${esc(f.q)}</span></div>
-            <p class="kp-faq-a">${esc(f.a)}</p>
+            <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>${wbr(f.q)}</span></div>
+            <p class="kp-faq-a">${wbr(f.a)}</p>
           </div>`).join('')}</div>
       </section>`
     : '';
@@ -668,13 +694,11 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
             <span class="pill pill-gray" id="gd-eyebrow">${esc(ko.eyebrow)}</span>
           </div>
           <h1 id="gd-h1" style="margin:0 0 8px;">${esc(ko.title)}</h1>
-          <p class="subtitle" id="gd-sub" style="margin:0;">${esc(ko.description)}</p>
+          <p class="subtitle" id="gd-sub" style="margin:0;">${wbr(ko.description)}</p>
           <div class="gd-meta">
-            <span><span data-gd-ui="pubLabel">${esc(uiKo.pubLabel)}</span> <time datetime="${esc(guide.publishedAt)}">${esc(guide.publishedAt)}</time></span>
-            <span class="gd-meta-dot" aria-hidden="true">·</span>
-            <span><span data-gd-ui="updLabel">${esc(uiKo.updLabel)}</span> <time datetime="${esc(guide.updatedAt || guide.publishedAt)}">${esc(guide.updatedAt || guide.publishedAt)}</time></span>
-            <span class="gd-meta-dot" aria-hidden="true">·</span>
-            <span id="gd-read-time">${esc(readText)}</span>
+            <span class="gd-meta-item"><span data-gd-ui="pubLabel">${esc(uiKo.pubLabel)}</span> <time datetime="${esc(guide.publishedAt)}">${esc(guide.publishedAt)}</time></span>
+            <span class="gd-meta-item"><span data-gd-ui="updLabel">${esc(uiKo.updLabel)}</span> <time datetime="${esc(guide.updatedAt || guide.publishedAt)}">${esc(guide.updatedAt || guide.publishedAt)}</time></span>
+            <span class="gd-meta-item" id="gd-read-time">${esc(readText)}</span>
           </div>
 
           <figure class="gd-hero-fig">

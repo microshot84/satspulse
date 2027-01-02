@@ -55,7 +55,7 @@
       "@type": "Organization",
       "name": "SatsPulse",
       "url": "https://satspulse.net/",
-      "email": "microshot84@gmail.com"
+      "email": "contact@satspulse.net"
     }
   }
   </script>
@@ -489,6 +489,9 @@
       box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
       overflow: hidden;
     }
+    .bar-track.is-live-bar {
+      overflow: visible;
+    }
     .duel-box .bar-track {
       height: 10px;
     }
@@ -497,6 +500,78 @@
       border-radius: 999px;
       background: linear-gradient(90deg, rgba(247, 147, 26, 0.55), var(--btc));
       transition: width 0.5s ease;
+    }
+    .bar-fill.is-live-fill {
+      position: relative;
+      overflow: hidden;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+    .bar-fill.is-live-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: barShimmer 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .bar-beacon {
+      position: absolute;
+      top: 50%;
+      left: clamp(5px, var(--bar-pct, 50%), calc(100% - 5px));
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #FFF7ED;
+      border: 2px solid var(--btc);
+      box-shadow: 0 0 6px rgba(247, 147, 26, 0.65);
+      transform: translate(-50%, -50%);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .bar-beacon::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(247, 147, 26, 0.45);
+      transform: scale(0.9);
+      opacity: 0.7;
+      animation: barBeaconPulse 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+    .bar-track.is-live-bar.is-empty .bar-beacon {
+      opacity: 0;
+    }
+    .bar-track.is-live-bar.is-tick-flash .bar-fill.is-live-fill {
+      animation: barTickFlash 0.6s ease-out;
+    }
+    @keyframes barShimmer {
+      0% { transform: translateX(-100%); opacity: 0.2; }
+      45% { opacity: 0.85; }
+      100% { transform: translateX(100%); opacity: 0.2; }
+    }
+    @keyframes barBeaconPulse {
+      0% { transform: scale(0.85); opacity: 0.68; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    @keyframes barTickFlash {
+      0% { filter: brightness(1); box-shadow: 0 0 0 0 rgba(247, 147, 26, 0); }
+      35% { filter: brightness(1.26); box-shadow: 0 0 10px 1px rgba(247, 147, 26, 0.45); }
+      100% { filter: brightness(1); box-shadow: 0 0 0 0 rgba(247, 147, 26, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bar-fill.is-live-fill::after,
+      .bar-beacon::after,
+      .bar-track.is-live-bar.is-tick-flash .bar-fill.is-live-fill {
+        animation: none !important;
+      }
+      .bar-fill.is-live-fill,
+      .bar-beacon {
+        transition: none !important;
+      }
     }
     .range-labels {
       margin-top: 10px;
@@ -512,14 +587,19 @@
       flex-direction: column;
       gap: 5px;
       font-size: 12px;
+      min-width: 0;
+      max-width: 100%;
     }
     .kv-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      min-width: 0;
     }
-    .kv-row span:first-child { color: var(--text-muted); }
+    .kv-row span:first-child { color: var(--text-muted); min-width: 0; }
+    .kv-row strong { margin-left: auto; text-align: right; min-width: 0; overflow-wrap: break-word; }
     .kv-row.sep { padding-top: 5px; border-top: 1px solid var(--border-soft); }
 
     /* ==================== BTC ATH DRAWDOWN CONTEXT BAR ==================== */
@@ -874,8 +954,26 @@
       color: #FFFFFF;
       border-color: var(--btc);
     }
-    .table-wrap { overflow-x: auto; }
+    .sp-table-hint {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    @media (max-width: 768px) {
+      .sp-table-hint { display: inline-flex; }
+    }
+    .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.is-cols-3 { min-width: 520px; }
+    table.is-cols-4 { min-width: 680px; }
+    table.is-cols-5 { min-width: 820px; }
+    @media (max-width: 768px) {
+      #marketcap table { min-width: 520px; }
+    }
     th {
       text-align: left;
       padding: 10px 8px;
@@ -891,7 +989,10 @@
       padding: 11px 8px;
       border-bottom: 1px solid var(--border-soft);
       vertical-align: middle;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
+    :lang(en) td, :lang(ja) td, :lang(zh) td { word-break: normal; overflow-wrap: break-word; }
     th.right, td.right { text-align: right; }
     tr.asset-row { cursor: pointer; transition: background-color 0.15s ease; }
     tr.asset-row:hover { background: var(--bg-hover); }
@@ -997,9 +1098,27 @@
     /* ==================== BRIEFING 2-COLUMN ==================== */
     .briefing-layout {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .briefing-layout > *,
+    #briefing .card,
+    #briefing .card-pad,
+    #briefing-main,
+    .sidebar-stack,
+    .sidebar-stack > * {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    #briefing .kpi-top {
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      min-width: 0;
     }
     .accent-top {
       height: 4px;
@@ -1012,6 +1131,7 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
+      min-width: 0;
     }
     .briefing-title {
       margin: 0 0 12px;
@@ -1019,12 +1139,14 @@
       font-weight: 800;
       line-height: 1.35;
       letter-spacing: -0.025em;
+      overflow-wrap: break-word;
     }
     .briefing-summary {
       margin: 0 0 18px;
       font-size: 14px;
       color: var(--text-muted);
       line-height: 1.7;
+      overflow-wrap: break-word;
     }
     .highlights-box {
       padding: 16px 18px;
@@ -1032,6 +1154,9 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       margin-bottom: 18px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     .highlights-box h3 {
       margin: 0 0 10px;
@@ -1054,6 +1179,11 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
+      min-width: 0;
+    }
+    .highlights-box li > span:last-child {
+      min-width: 0;
+      overflow-wrap: break-word;
     }
     .bullet-dot {
       width: 6px;
@@ -1069,6 +1199,8 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin: 0 0 18px;
+      min-width: 0;
+      max-width: 100%;
     }
     .analysis-step {
       padding: 14px 15px;
@@ -1078,6 +1210,9 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     .analysis-step.is-events { border-top: 2px solid var(--btc); }
     .analysis-step.is-macro { border-top: 2px solid var(--blue); }
@@ -1089,6 +1224,7 @@
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.02em;
+      min-width: 0;
     }
     .step-num {
       display: inline-flex;
@@ -1111,6 +1247,7 @@
       font-size: 12.8px;
       color: var(--text-muted);
       line-height: 1.6;
+      overflow-wrap: break-word;
     }
     .briefing-permalink-row {
       margin-top: 16px;
@@ -1121,6 +1258,8 @@
       justify-content: flex-end;
       flex-wrap: wrap;
       gap: 10px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* Weekly Deep-Dive Recap Card */
@@ -1133,6 +1272,8 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
+      max-width: 100%;
     }
     .weekly-spotlight-top {
       display: flex;
@@ -1143,7 +1284,7 @@
     }
     .weekly-spotlight-body {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 18px;
       align-items: center;
     }
@@ -1183,6 +1324,9 @@
       border-radius: var(--radius-md);
       background: var(--btc-tint);
       border-left: 3px solid var(--btc);
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     .outlook-box h4 {
       margin: 0 0 6px;
@@ -1190,11 +1334,14 @@
       font-weight: 800;
       color: var(--btc-deep);
     }
-    .outlook-box p { margin: 0; font-size: 13px; line-height: 1.65; }
+    .outlook-box p { margin: 0; font-size: 13px; line-height: 1.65; overflow-wrap: break-word; }
     .sources-wrap {
       margin-top: 18px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     .sources-wrap h4 {
       margin: 0 0 10px;
@@ -1204,22 +1351,31 @@
       letter-spacing: 0.05em;
       color: var(--text-soft);
     }
-    .source-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .source-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+    }
     .source-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 10px;
+      min-height: 32px;
       border-radius: 8px;
       font-size: 12px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       transition: border-color 0.15s ease;
+      min-width: 0;
       max-width: 100%;
+      box-sizing: border-box;
     }
     .source-chip:hover { border-color: var(--btc-border); color: var(--btc-deep); }
-    .source-chip b { color: var(--btc-deep); white-space: nowrap; }
-    .source-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+    .source-chip b { color: var(--btc-deep); white-space: nowrap; flex-shrink: 0; }
+    .source-chip span { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
 
     .empty-state {
       text-align: center;
@@ -1257,21 +1413,23 @@
     }
     .btn-outline:hover { border-color: var(--btc-border); color: var(--btc-deep); }
 
-    .sidebar-stack { display: flex; flex-direction: column; gap: 16px; }
+    .sidebar-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; max-width: 100%; }
     .level-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       padding: 9px 0;
       border-bottom: 1px solid var(--border-soft);
       font-size: 13px;
+      min-width: 0;
     }
-    .level-row strong { font-family: var(--font-mono); letter-spacing: -0.02em; }
+    .level-row strong { font-family: var(--font-mono); letter-spacing: -0.02em; margin-left: auto; text-align: right; flex-shrink: 0; }
     .level-row:last-child { border-bottom: none; }
     .level-row.current {
       background: var(--btc-tint);
-      margin: 4px -10px;
+      margin: 4px 0;
       padding: 9px 10px;
       border-radius: 8px;
       border-bottom: none;
@@ -1313,6 +1471,7 @@
       color: var(--text-soft);
       text-align: right;
       font-family: var(--font-mono);
+      overflow-wrap: break-word;
     }
     .level-ref-time[hidden] { display: none; }
 
@@ -1860,17 +2019,17 @@
 
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 980px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .briefing-layout { grid-template-columns: 1fr; }
-      .archive-grid { grid-template-columns: repeat(2, 1fr); }
-      .duel-grid { grid-template-columns: 1fr; }
-      .regional-grid { grid-template-columns: 1fr; }
-      .events-grid { grid-template-columns: 1fr; }
-      .guide-grid { grid-template-columns: repeat(2, 1fr); }
-      .faq-grid { grid-template-columns: 1fr; }
-      .schedule-cols { grid-template-columns: 1fr; }
-      .analysis-steps { grid-template-columns: 1fr; }
-      .weekly-spotlight-body { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .briefing-layout { grid-template-columns: minmax(0, 1fr); }
+      .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .duel-grid { grid-template-columns: minmax(0, 1fr); }
+      .regional-grid { grid-template-columns: minmax(0, 1fr); }
+      .events-grid { grid-template-columns: minmax(0, 1fr); }
+      .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .faq-grid { grid-template-columns: minmax(0, 1fr); }
+      .schedule-cols { grid-template-columns: minmax(0, 1fr); }
+      .analysis-steps { grid-template-columns: minmax(0, 1fr); }
+      .weekly-spotlight-body { grid-template-columns: minmax(0, 1fr); }
       .weekly-actions { flex-direction: row; flex-wrap: wrap; }
       .nav-links { gap: 14px; }
       .nav-links a { font-size: 13px; }
@@ -1878,12 +2037,19 @@
     @media (max-width: 780px) {
       .nav-links { display: none; }
       .hide-sm { display: none; }
-      .tools-launcher-grid { grid-template-columns: 1fr; }
-      .archive-grid { grid-template-columns: 1fr; }
-      .guide-grid { grid-template-columns: 1fr; }
+      .tools-launcher-grid { grid-template-columns: minmax(0, 1fr); }
+      .archive-grid { grid-template-columns: minmax(0, 1fr); }
+      .guide-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .source-chips { flex-direction: column; align-items: stretch; }
+      .source-chip { display: flex; width: 100%; align-items: flex-start; flex-wrap: wrap; gap: 4px 8px; max-width: 100%; }
+      .source-chip span { max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.45; }
+      .briefing-permalink-row { justify-content: flex-start; }
+      .briefing-permalink-row .btn-outline { max-width: 100%; min-height: 36px; white-space: normal; text-align: center; }
     }
     @media (max-width: 520px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
       .container { padding: 0 14px; }
       .card-pad { padding: 16px; }
       .live-pill { display: none; }
@@ -2440,8 +2606,9 @@
               <span class="pill pill-orange" data-i18n="kpiSpot">현물</span>
             </div>
             <div style="margin-top: 18px;">
-              <div class="bar-track">
-                <div class="bar-fill" id="range-bar" style="width: 50%;"></div>
+              <div class="bar-track is-live-bar" id="range-bar-track" style="--bar-pct: 50%;">
+                <div class="bar-fill is-live-fill" id="range-bar" style="width: 50%;"></div>
+                <span class="bar-beacon" aria-hidden="true"></span>
               </div>
               <div class="range-labels tabular">
                 <div>
@@ -2466,8 +2633,9 @@
               <span id="fng-val">--</span>
               <span style="font-size: 13px; font-weight: 500; color: var(--text-soft);">/ 100</span>
             </div>
-            <div class="bar-track" style="margin-top: 10px;">
-              <div class="bar-fill" id="fng-bar" style="width: 50%;"></div>
+            <div class="bar-track is-live-bar" id="fng-bar-track" style="margin-top: 10px; --bar-pct: 50%;">
+              <div class="bar-fill is-live-fill" id="fng-bar" style="width: 50%;"></div>
+              <span class="bar-beacon" aria-hidden="true"></span>
             </div>
           </div>
 
@@ -2540,8 +2708,9 @@
             <span class="pill pill-gray tabular" id="btc-ath-state">--</span>
           </div>
           <div class="ath-ctx-mid">
-            <div class="bar-track" style="height: 8px;">
-              <div class="bar-fill" id="btc-ath-bar" style="width: 0%;"></div>
+            <div class="bar-track is-live-bar is-empty" id="btc-ath-bar-track" style="height: 8px; --bar-pct: 0%;">
+              <div class="bar-fill is-live-fill" id="btc-ath-bar" style="width: 0%;"></div>
+              <span class="bar-beacon" aria-hidden="true"></span>
             </div>
             <div class="ath-ctx-meta tabular">
               <span id="btc-ath-ref">ATH $126,198</span>
@@ -2670,8 +2839,9 @@
         </div>
 
         <!-- Ranking Table -->
+        <div class="sp-table-hint" aria-hidden="true" data-i18n="tableSwipeHint">↔ 좌우로 스크롤</div>
         <div class="table-wrap">
-          <table>
+          <table class="is-cols-4">
             <thead>
               <tr>
                 <th style="width: 52px;" data-i18n="colRank">순위</th>
@@ -3064,7 +3234,7 @@
           <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" />
           <img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
           <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
-          <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
+          <span style="font-size: 12px; color: var(--text-soft);">© 2026–2027</span>
         </div>
         <div class="footer-links">
           <a href="./kimchi-premium/" data-i18n="footerKimchi">김치프리미엄</a>
@@ -3361,22 +3531,22 @@
       ko: [
         { pill: '검증된 공개 API', pillCls: 'pill-orange', h: '실시간 시세 · 거시 데이터 출처', p: '글로벌 BTC 현물 시세와 캔들은 Binance(장애 시 CoinGecko 폴백), 국내 원화 시세는 업비트(장애 시 빗썸 폴백), 글로벌 환율·90일 시계열은 open.er-api.com·ECB(Frankfurter), 투자 심리 지수는 Alternative.me, 실시간 블록 높이는 mempool.space 공개 API를 연동하며, 일시적 API 지연 시 브라우저 로컬 캐시로 안정적인 화면을 유지합니다.' },
         { pill: '계산 공식 공개', pillCls: 'pill-blue', h: '김치프리미엄 · 시총 · DCA 산출 기준', p: '김치프리미엄은 <code>((국내 원화가 ÷ (글로벌 달러가 × USD/KRW)) − 1) × 100</code>으로 계산하며 최근 90일 일봉·환율 분포에서 백분위를 산출합니다. BTC 시총은 실시간 블록 높이 기반 누적 발행량(<code>Σ Era_Blocks × Subsidy</code>) × 실시간 달러가 기준이며, DCA 백테스트는 실제 과거 BTC/USD 종가로 평단가·수익률·거치식 대비 성과를 검증합니다.' },
-        { pill: '편집 · 면책 원칙', pillCls: 'pill-purple', h: '시황 브리핑 운영 기준 및 문의', p: '6시간 시황 브리핑(02시·08시·14시·20시대 KST)과 주간 결산 리포트는 검증된 글로벌 경제·가상자산 매체 보도와 해당 시점의 실측 지표를 교차 정리해 제공합니다. 모든 데이터와 분석 도구는 정보 제공 목적이며 투자 권유가 아닙니다. 데이터 오류 제보·문의: <strong>microshot84@gmail.com</strong>' }
+        { pill: '편집 · 면책 원칙', pillCls: 'pill-purple', h: '시황 브리핑 운영 기준 및 문의', p: '6시간 시황 브리핑(02시·08시·14시·20시대 KST)과 주간 결산 리포트는 검증된 글로벌 경제·가상자산 매체 보도와 해당 시점의 실측 지표를 교차 정리해 제공합니다. 모든 데이터와 분석 도구는 정보 제공 목적이며 투자 권유가 아닙니다. 데이터 오류 제보·문의: <strong>contact@satspulse.net</strong>' }
       ],
       en: [
         { pill: 'Verified Public APIs', pillCls: 'pill-orange', h: 'Live Market & Macro Data Sources', p: 'Global BTC spot prices & candles stream from Binance (CoinGecko fallback), Korean KRW spot from Upbit (Bithumb fallback), global FX & 90-day historical FX from open.er-api.com and ECB (Frankfurter), sentiment from Alternative.me, and live block height from mempool.space — backed by local cache fallback for zero-downtime resilience.' },
         { pill: 'Open Formulas', pillCls: 'pill-blue', h: 'Kimchi Premium · Market Cap · DCA Methodology', p: 'Kimchi Premium is computed as <code>((KRW Spot ÷ (USD Spot × USD/KRW)) − 1) × 100</code> alongside a 90-day percentile distribution. BTC market cap uses live spot × block-height circulating supply (<code>Σ Era_Blocks × Subsidy</code>). DCA backtests simulate recurring buys against actual historical BTC/USD closes.' },
-        { pill: 'Editorial Standards', pillCls: 'pill-purple', h: 'Briefing Policy & Contact', p: 'Every 6-hour briefing (02:00 · 08:00 · 14:00 · 20:00 KST window) and Sunday Weekly Deep-Dive synthesizes verified global financial headlines with live snapshot metrics. SatsPulse provides informational tools only — never financial advice. Contact: <strong>microshot84@gmail.com</strong>' }
+        { pill: 'Editorial Standards', pillCls: 'pill-purple', h: 'Briefing Policy & Contact', p: 'Every 6-hour briefing (02:00 · 08:00 · 14:00 · 20:00 KST window) and Sunday Weekly Deep-Dive synthesizes verified global financial headlines with live snapshot metrics. SatsPulse provides informational tools only — never financial advice. Contact: <strong>contact@satspulse.net</strong>' }
       ],
       ja: [
         { pill: '公開API連携', pillCls: 'pill-orange', h: 'リアルタイム相場・マクロデータ出典', p: '世界BTC現物はBinance（障害時CoinGecko）、韓国ウォン現物はUpbit（障害時Bithumb）、為替はopen.er-api.com・ECB、心理指数はAlternative.me、最新ブロック高はmempool.spaceの公開APIと連携し、ローカルキャッシュ保護を備えています。' },
         { pill: '算出ロジック公開', pillCls: 'pill-blue', h: '乖離率・時価総額・DCA計算基準', p: '時価総額は最新ブロック高に基づく流通量(<code>Σ Era_Blocks × Subsidy</code>)×現物ドル価格、DXYはICE公式6通貨加重平均、DCAバックテストはBinanceの過去実価格終値をもとに平均取得単価と一括投資比を算出します。' },
-        { pill: '編集・免責方針', pillCls: 'pill-purple', h: 'ブリーフィング運営基準とお問い合わせ', p: '6時間ブリーフィングと週間レポートは主要経済・暗号資産メディアの報道と実測指標を整理して提供します。投資助言ではありません。お問い合わせ: <strong>microshot84@gmail.com</strong>' }
+        { pill: '編集・免責方針', pillCls: 'pill-purple', h: 'ブリーフィング運営基準とお問い合わせ', p: '6時間ブリーフィングと週間レポートは主要経済・暗号資産メディアの報道と実測指標を整理して提供します。投資助言ではありません。お問い合わせ: <strong>contact@satspulse.net</strong>' }
       ],
       zh: [
         { pill: '公开权威数据源', pillCls: 'pill-orange', h: '实时行情与宏观数据来源', p: '全球 BTC 现货与 K 线对接 Binance（故障切换 CoinGecko），韩国市场对接 Upbit（切换 Bithumb），汇率对接 open.er-api.com 与欧洲央行(Frankfurter)，情绪指数对接 Alternative.me，区块高度对接 mempool.space，并配备本地缓存兜底。' },
         { pill: '透明计算公式', pillCls: 'pill-blue', h: '溢价 · 市值 · 定投 (DCA) 测算标准', p: '比特币总市值按实时区块高度累计流通量 (<code>Σ Era_Blocks × Subsidy</code>) × 实时美元价计算，DXY 采用 ICE 六币种几何加权公式，DCA 回测基于 Binance 真实历史收盘价对比持仓均价与一次性买入表现。' },
-        { pill: '内容与免责声明', pillCls: 'pill-purple', h: '简报整理原则与联系方式', p: '6 小时市场简报与每周深度复盘综合全球主流财经与加密媒体报道及实时市场快照整理，仅供信息参考，不构成投资建议。联系邮箱：<strong>microshot84@gmail.com</strong>' }
+        { pill: '内容与免责声明', pillCls: 'pill-purple', h: '简报整理原则与联系方式', p: '6 小时市场简报与每周深度复盘综合全球主流财经与加密媒体报道及实时市场快照整理，仅供信息参考，不构成投资建议。联系邮箱：<strong>contact@satspulse.net</strong>' }
       ]
     };
 
@@ -3416,7 +3586,7 @@
         flipHint: 'Click any asset row to simulate',
         flipSimBtn: 'Deep-Dive in Simulator →',
         fAll: 'All', fNear: 'Near BTC (±5)', fMetal: 'Metals (Gold/Silver/Copper)', fStock: 'Nasdaq & Stocks',
-        colRank: 'Rank', colAsset: 'Asset', colCat: 'Type', colMcap: 'Market Cap', colScale: 'Relative Scale', colVsBtc: 'vs. BTC',
+        colRank: 'Rank', colAsset: 'Asset', colCat: 'Type', colMcap: 'Market Cap', colScale: 'Relative Scale', colVsBtc: 'vs. BTC', tableSwipeHint: '↔ Scroll horizontally',
         catMap: { crypto: 'Crypto', metal: 'Metal', stock: 'Stock', ref: 'Reference' },
         mcapFootnote: '* Copper is an industrial metal without vault supply; shown as estimated annual global refined copper supply value ($235B). Elon Musk ($949.6B) is an estimated reference figure.',
         qlSectionTitle: '4 Core Analysis Tools', qlSectionBadge: 'Dedicated Tool Hub',
@@ -3494,7 +3664,7 @@
             { h: '3. Local Storage Usage', p: 'Only language (<code>sp_lang</code>), theme (<code>sp_theme</code>), and market/spread/block fallback caches (<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>) are saved locally in your browser.' },
             { h: '4. Public APIs & External Links', p: 'Live metrics relay through <code>/api/market-live</code> with direct client fallback to Binance, Coinbase, Bitstamp, Kraken, CoinGecko, Upbit, Bithumb, open.er-api.com, ECB, Alternative.me, and mempool.space. External media links follow their respective policies.' },
             { h: '5. Children’s Privacy', p: 'SatsPulse is not directed to children under 13 (or the minimum legal age in your jurisdiction) and does not knowingly collect data from children.' },
-            { h: '6. Policy Updates & Contact', p: 'See <a href="./privacy/">/privacy/</a> for full details or contact <strong>microshot84@gmail.com</strong>.' }
+            { h: '6. Policy Updates & Contact', p: 'See <a href="./privacy/">/privacy/</a> for full details or contact <strong>contact@satspulse.net</strong>.' }
           ]
         }
       },
@@ -3524,7 +3694,7 @@
         flipHint: '아래 자산을 클릭해 시총 역전 가격을 계산해 보세요',
         flipSimBtn: '시뮬레이터에서 상세 분석 →',
         fAll: '전체', fNear: 'BTC 인근 (±5위)', fMetal: '금속 (금·은·구리)', fStock: '나스닥 · 글로벌 주식',
-        colRank: '순위', colAsset: '자산', colCat: '분류', colMcap: '시가총액', colScale: '상대 규모', colVsBtc: 'BTC 대비',
+        colRank: '순위', colAsset: '자산', colCat: '분류', colMcap: '시가총액', colScale: '상대 규모', colVsBtc: 'BTC 대비', tableSwipeHint: '↔ 좌우로 스크롤',
         catMap: { crypto: '암호화폐', metal: '금속', stock: '주식', ref: '참고 지표' },
         mcapFootnote: '* 구리(Copper)는 산업용 금속으로 금고 비축 시총이 없어 연간 글로벌 정련 구리 공급 가치 추정치($235B)를 표기했습니다. 일론 머스크 순자산($949.6B)은 참고용 추정치입니다.',
         qlSectionTitle: '4대 분석 도구 퀵 런처', qlSectionBadge: '전용 도구 허브',
@@ -3602,7 +3772,7 @@
             { h: '3. 브라우저 로컬 스토리지 사용', p: '언어(<code>sp_lang</code>), 테마(<code>sp_theme</code>), 일시적 API 지연 대비 시세·김프·블록 높이 캐시(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>)만 브라우저 내부에 저장되며 외부 서버로 전송되지 않습니다.' },
             { h: '4. 무상태 시세 프록시 및 공개 API', p: '실시간 시세는 <code>/api/market-live</code>(15초 엣지 캐싱)를 우선 경유하며 지연 시 Binance, CoinGecko, Upbit, Bithumb, open.er-api.com, ECB, Alternative.me, mempool.space 공개 API로 브라우저가 직접 폴백합니다.' },
             { h: '5. 아동의 개인정보 보호', p: '본 사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.' },
-            { h: '6. 방침 전문 및 문의처', p: '상세 전문은 <a href="./privacy/">/privacy/</a>에서 확인하실 수 있으며, 문의는 <strong>microshot84@gmail.com</strong>로 연락해 주세요.' }
+            { h: '6. 방침 전문 및 문의처', p: '상세 전문은 <a href="./privacy/">/privacy/</a>에서 확인하실 수 있으며, 문의는 <strong>contact@satspulse.net</strong>로 연락해 주세요.' }
           ]
         }
       },
@@ -3632,7 +3802,7 @@
         flipHint: '下の資産をクリックしてシミュレーション',
         flipSimBtn: 'シミュレーターで詳細分析 →',
         fAll: 'すべて', fNear: 'BTC周辺 (±5位)', fMetal: '金属 (金・銀・銅)', fStock: 'ナスダック・株式',
-        colRank: '順位', colAsset: '資産', colCat: '分類', colMcap: '時価総額', colScale: '相対規模', colVsBtc: 'BTC比',
+        colRank: '順位', colAsset: '資産', colCat: '分類', colMcap: '時価総額', colScale: '相対規模', colVsBtc: 'BTC比', tableSwipeHint: '↔ 横スクロール',
         catMap: { crypto: '暗号資産', metal: '金属', stock: '株式', ref: '参考指標' },
         mcapFootnote: '* 銅(Copper)は産業用金属のため、世界の年間精錬銅供給価値の推計($235B)を表示しています。イーロン・マスク($949.6B)は参考推計値です。',
         qlSectionTitle: '4大分析ツール クイックランチャー', qlSectionBadge: '専用ツールハブ',
@@ -3710,7 +3880,7 @@
             { h: '3. ローカルストレージ', p: '言語（<code>sp_lang</code>）・テーマ（<code>sp_theme</code>）および相場・乖離率・ブロック高フォールバックキャッシュ（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）のみをブラウザ内に保存します。' },
             { h: '4. ステートレスプロキシおよび公開API', p: 'リアルタイム相場は<code>/api/market-live</code>（15秒キャッシュ）を優先経由し、遅延時はBinance、CoinGecko、Upbit、Bithumb、open.er-api.com、ECB、Alternative.me、mempool.spaceへ直接フォールバックします。' },
             { h: '5. お子様のプライバシー', p: '当サイトは13歳未満のお子様を対象としておらず、意図的に個人情報を収集しません。' },
-            { h: '6. 全文およびお問い合わせ', p: '詳細は <a href="./privacy/">/privacy/</a> をご確認ください。連絡先: <strong>microshot84@gmail.com</strong>' }
+            { h: '6. 全文およびお問い合わせ', p: '詳細は <a href="./privacy/">/privacy/</a> をご確認ください。連絡先: <strong>contact@satspulse.net</strong>' }
           ]
         }
       },
@@ -3740,7 +3910,7 @@
         flipHint: '点击下方任意资产模拟反超币价',
         flipSimBtn: '在模拟器中深度分析 →',
         fAll: '全部', fNear: 'BTC 附近 (±5名)', fMetal: '金属 (金·银·铜)', fStock: '纳斯达克·股票',
-        colRank: '排名', colAsset: '资产', colCat: '类别', colMcap: '总市值', colScale: '相对规模', colVsBtc: '对比 BTC',
+        colRank: '排名', colAsset: '资产', colCat: '类别', colMcap: '总市值', colScale: '相对规模', colVsBtc: '对比 BTC', tableSwipeHint: '↔ 左右滑动',
         catMap: { crypto: '加密货币', metal: '金属', stock: '股票', ref: '参考指标' },
         mcapFootnote: '* 铜为工业金属，无金库囤积市值，此处按全球精炼铜年供应估值 ($235B) 列示。马斯克净资产 ($949.6B) 为估算参考值。',
         qlSectionTitle: '四大核心分析工具快捷入口', qlSectionBadge: '专属工具中心',
@@ -3818,7 +3988,7 @@
             { h: '3. 浏览器本地存储', p: '仅在本地存储保存语言（<code>sp_lang</code>）、主题（<code>sp_theme</code>）及行情、溢价与区块高度兜底缓存（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>），不会上传至外部服务器。' },
             { h: '4. 无状态代理与第三方公开 API', p: '实时行情优先经由 <code>/api/market-live</code>（15秒缓存）中继，并在延迟时由浏览器直连 Binance、CoinGecko、Upbit、Bithumb、open.er-api.com、ECB、Alternative.me、mempool.space 等公开接口。' },
             { h: '5. 儿童隐私保护', p: '本站并非面向 13 岁以下儿童提供服务，不会有意收集儿童个人信息。' },
-            { h: '6. 政策全文与联系', p: '完整政策请参阅 <a href="./privacy/">/privacy/</a>，如有疑问请联系 <strong>microshot84@gmail.com</strong>。' }
+            { h: '6. 政策全文与联系', p: '完整政策请参阅 <a href="./privacy/">/privacy/</a>，如有疑问请联系 <strong>contact@satspulse.net</strong>。' }
           ]
         }
       }
@@ -4307,6 +4477,32 @@
       return { curUsd, athUsd, drawdownPct, progressPct, isNewHigh: isNewHigh || drawdownPct === 0 };
     }
 
+    function setLiveBarProgress(barId, pct) {
+      const bar = $(barId);
+      if (!bar) return;
+      const track = bar.parentElement;
+      const num = Number(pct);
+      const clamped = Number.isFinite(num) ? Math.min(Math.max(num, 0), 100) : 0;
+      bar.style.width = clamped.toFixed(1) + '%';
+      if (track) {
+        track.style.setProperty('--bar-pct', clamped.toFixed(1) + '%');
+        track.classList.toggle('is-empty', clamped <= 0.1);
+      }
+    }
+
+    function triggerLiveBarsTickFlash() {
+      const ids = ['range-bar-track', 'fng-bar-track', 'btc-ath-bar-track'];
+      ids.forEach((id) => {
+        const track = $(id);
+        if (!track || track.classList.contains('is-empty')) return;
+        track.classList.remove('is-tick-flash');
+        void track.offsetWidth;
+        track.classList.add('is-tick-flash');
+        clearTimeout(track._flashTimer);
+        track._flashTimer = setTimeout(() => track.classList.remove('is-tick-flash'), 650);
+      });
+    }
+
     function renderAthDrawdown() {
       const stateEl = $('btc-ath-state');
       const barEl = $('btc-ath-bar');
@@ -4322,14 +4518,14 @@
       if (m.curUsd == null || m.drawdownPct == null) {
         stateEl.textContent = '--';
         stateEl.className = 'pill pill-gray tabular';
-        barEl.style.width = '0%';
+        setLiveBarProgress('btc-ath-bar', 0);
         pctEl.textContent = '--';
         ddEl.textContent = '--';
         ddEl.className = 'ath-dd-val';
         return;
       }
 
-      barEl.style.width = m.progressPct.toFixed(1) + '%';
+      setLiveBarProgress('btc-ath-bar', m.progressPct);
       const pctStr = m.progressPct.toFixed(1);
       pctEl.textContent = typeof t.athPctFmt === 'function' ? t.athPctFmt(pctStr) : `${pctStr}%`;
       ddEl.textContent = m.isNewHigh ? '0.0%' : `${m.drawdownPct.toFixed(1)}%`;
@@ -4868,21 +5064,21 @@
       if (d.low24h == null || d.high24h == null || d.priceUsd == null) {
         $('btc-low-24h').textContent = '--';
         $('btc-high-24h').textContent = '--';
-        $('range-bar').style.width = '0%';
+        setLiveBarProgress('range-bar', 0);
       } else {
         $('btc-low-24h').textContent = fmtUsd(d.low24h);
         $('btc-high-24h').textContent = fmtUsd(d.high24h);
         const pct = Math.min(Math.max(((d.priceUsd - d.low24h) / Math.max(d.high24h - d.low24h, 1)) * 100, 6), 100);
-        $('range-bar').style.width = pct.toFixed(1) + '%';
+        setLiveBarProgress('range-bar', pct);
       }
 
       if (d.fngVal == null) {
         $('fng-val').textContent = '--';
-        $('fng-bar').style.width = '0%';
+        setLiveBarProgress('fng-bar', 0);
         $('fng-pill').textContent = '--';
       } else {
         $('fng-val').textContent = d.fngVal;
-        $('fng-bar').style.width = Math.min(Math.max(d.fngVal, 4), 100) + '%';
+        setLiveBarProgress('fng-bar', Math.min(Math.max(d.fngVal, 4), 100));
         $('fng-pill').textContent = t.fngMap[d.fngClass] || d.fngClass || '--';
       }
 
@@ -5968,7 +6164,7 @@
 
     function openContactModal() {
       const c = I18N[state.lang].contact;
-      const email = 'microshot84@gmail.com';
+      const email = 'contact@satspulse.net';
       openModal(`
         <span class="pill pill-orange">SatsPulse</span>
         <h2 style="margin:10px 0 6px;font-size:20px;">${esc(c.title)}</h2>
@@ -6136,6 +6332,7 @@
       const dir = gotLive && prev != null && state.live.priceUsd !== prev ? (state.live.priceUsd > prev ? 'up' : 'down') : null;
       updateStatusText();
       renderMetrics(dir);
+      if (gotLive) triggerLiveBarsTickFlash();
       renderMarketCap();
       renderQuickLauncher();
       renderChart();

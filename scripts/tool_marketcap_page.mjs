@@ -143,7 +143,8 @@ export function renderToolMarketCapPage({ renderShell, esc, safeJsonForScript, S
     <section class="card kp-section" id="asset-table">
       ${tx('h2', 's2h')}
       ${tx('p', 's2p1')}
-      <div class="kp-table-wrap"><table class="kp-table">
+      <div class="sp-table-hint" aria-hidden="true" data-shell-i18n="tableSwipeHint">↔ 좌우로 스크롤</div>
+      <div class="kp-table-wrap"><table class="kp-table is-cols-4">
         <thead><tr><th data-i18n="thAsset">${T('thAsset')}</th><th data-i18n="thCap">${T('thCap')}</th><th data-i18n="thRole">${T('thRole')}</th><th data-i18n="thMeaning">${T('thMeaning')}</th></tr></thead>
         <tbody>${assetRows}</tbody>
       </table></div>
