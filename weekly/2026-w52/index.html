@@ -93,9 +93,14 @@
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 26px 0; margin-top: auto; }
   .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
   .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; line-height: 1; white-space: nowrap; }
+  .footer-brand-meta { display: inline-flex; align-items: baseline; gap: 8px; line-height: 1; white-space: nowrap; }
+  .footer-brand-name { font-size: 14px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+  .footer-brand-copy { font-size: 12px; font-weight: 500; line-height: 1; color: var(--text-soft); white-space: nowrap; }
   .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .footer-links a:hover { color: var(--btc-deep); }
-  .footer-disclaimer { margin: 14px 0 0; font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+  .footer-disclaimer { margin: 14px 0 0; font-size: 12px; color: var(--text-soft); line-height: 1.6; text-wrap: pretty; }
+  :not(pre) > code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
   @media (max-width: 1040px) { .nav-links { gap: 12px; } .nav-links a { font-size: 12.5px; } }
   .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
@@ -124,29 +129,30 @@
   @media (max-width: 768px) { .sp-table-hint { display: inline-flex; } }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-width: 0; }
   h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
-  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; text-wrap: pretty; }
   .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
   .stat-box small { display: block; font-size: 12px; color: var(--text-soft); font-weight: 600; }
   .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); overflow-wrap: anywhere; }
-  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; text-wrap: pretty; }
   .prose-section { margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; overflow-wrap: break-word; }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; overflow-wrap: break-word; text-wrap: pretty; }
   .step-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 20px 0 24px; min-width: 0; max-width: 100%; }
   .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .step-card.is-events { border-left: 3px solid var(--btc); }
   .step-card.is-macro { border-left: 3px solid var(--blue); }
   .step-card.is-watch { border-left: 3px solid var(--green); }
   .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
-  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); overflow-wrap: break-word; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); overflow-wrap: break-word; text-wrap: pretty; }
   .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; min-width: 0; max-width: 100%; }
   .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
   .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
+  .takeaways li { text-wrap: pretty; }
   .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; min-width: 0; max-width: 100%; }
   .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
-  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); overflow-wrap: break-word; }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); overflow-wrap: break-word; text-wrap: pretty; }
   .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
   .source-chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
@@ -317,10 +323,12 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div class="brand">
+        <div class="brand footer-brand">
           <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
-          <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
-          <span style="font-size: 12px; color: var(--text-soft);">© 2026–2027</span>
+          <span class="footer-brand-meta">
+            <strong class="footer-brand-name">Sats<span class="brand-accent">Pulse</span></strong>
+            <span class="footer-brand-copy">© 2026–2027</span>
+          </span>
         </div>
         <div class="footer-links">
           <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>

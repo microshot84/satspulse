@@ -23,9 +23,11 @@ function formatWbrText(raw, escFn = defaultEsc) {
     const escaped = escFn(part);
     if (idx % 2 === 1) return escaped;
     return escaped
+      .replace(/([^\s(])\((?=[^()\n]{6,}\))/g, '$1<wbr>(')
       .replace(/·(?=\S)/g, '·<wbr>')
       .replace(/([^\s\d])\/(?=\S)/g, '$1/<wbr>')
-      .replace(/(\d)\/(?=[^\s\d])/g, '$1/<wbr>');
+      .replace(/(\d)\/(?=[^\s\d])/g, '$1/<wbr>')
+      .replace(/([A-Za-z]{2,})-(?=[A-Za-z]{2,})/g, '$1-<wbr>');
   }).join('');
 }
 
@@ -117,6 +119,16 @@ export const GUIDE_UI_DICT = {
     readMinTpl: '약 {m}분 읽기',
     readCta: '읽기 →',
     emptyFilter: '선택한 카테고리에 등록된 가이드가 아직 없습니다.',
+    searchPlaceholder: '가이드 제목·키워드 검색 (예: 김프, ETF, 반감기, UTXO)...',
+    searchAria: '가이드 키워드 검색',
+    searchClearAria: '검색어 지우기',
+    simToggleLabel: '시뮬레이터 탑재',
+    resultCountTpl: '{total}편 중 {shown}편 표시',
+    emptySearchTitle: '조건에 맞는 가이드가 없습니다.',
+    emptySearchSub: '다른 키워드로 검색하거나 카테고리·시뮬레이터 필터를 초기화해 보세요.',
+    resetFiltersBtn: '필터 초기화',
+    readProgressAria: '읽기 진행률',
+    backToTopLabel: '맨 위로 이동',
     toolsSecH: '실시간 비트코인 분석 도구 바로가기',
     toolsSecSub: '가이드에서 다룬 핵심 지표와 공식을 SatsPulse 실시간 계산기로 직접 검증해 보세요.',
     tool1Tag: '김프·환율',
@@ -148,6 +160,16 @@ export const GUIDE_UI_DICT = {
     readMinTpl: '{m} min read',
     readCta: 'Read →',
     emptyFilter: 'No guides are published in this category yet.',
+    searchPlaceholder: 'Search guides by title or keyword (e.g. ETF, Halving, UTXO)...',
+    searchAria: 'Search Bitcoin guides',
+    searchClearAria: 'Clear search',
+    simToggleLabel: 'With Simulator',
+    resultCountTpl: 'Showing {shown} of {total} guides',
+    emptySearchTitle: 'No matching guides found.',
+    emptySearchSub: 'Try another keyword or reset the category and simulator filters.',
+    resetFiltersBtn: 'Reset Filters',
+    readProgressAria: 'Reading progress',
+    backToTopLabel: 'Back to top',
     toolsSecH: 'Open SatsPulse Live Tools',
     toolsSecSub: 'Test the formulas and indicators covered in these guides with live market calculators.',
     tool1Tag: 'Spread & FX',
@@ -179,6 +201,16 @@ export const GUIDE_UI_DICT = {
     readMinTpl: '約{m}分',
     readCta: '読む →',
     emptyFilter: 'このカテゴリにはまだガイドが登録されていません。',
+    searchPlaceholder: 'ガイドを検索（例：キムチプレミアム、ETF、半減期、UTXO）...',
+    searchAria: 'ビットコインガイドを検索',
+    searchClearAria: '検索キーワードをクリア',
+    simToggleLabel: 'シミュレーター付',
+    resultCountTpl: '{total}件中 {shown}件を表示',
+    emptySearchTitle: '条件に一致するガイドが見つかりませんでした。',
+    emptySearchSub: '別のキーワードで検索するか、カテゴリ・シミュレーター絞り込みをリセットしてください。',
+    resetFiltersBtn: 'フィルターをリセット',
+    readProgressAria: '読書進捗',
+    backToTopLabel: 'ページ上部へ戻る',
     toolsSecH: 'リアルタイム分析ツールを開く',
     toolsSecSub: 'ガイドで解説した指標や計算式をSatsPulseのライブツールで直接検証できます。',
     tool1Tag: '乖離・為替',
@@ -210,6 +242,16 @@ export const GUIDE_UI_DICT = {
     readMinTpl: '约 {m} 分钟',
     readCta: '阅读 →',
     emptyFilter: '该分类下暂无已发布的指南。',
+    searchPlaceholder: '搜索指南标题或关键词（如 泡菜溢价、ETF、减半、UTXO）...',
+    searchAria: '搜索比特币指南',
+    searchClearAria: '清除搜索词',
+    simToggleLabel: '含模拟器',
+    resultCountTpl: '共 {total} 篇，显示 {shown} 篇',
+    emptySearchTitle: '未找到符合条件的指南。',
+    emptySearchSub: '请尝试其他关键词，或重置分类与模拟器筛选条件。',
+    resetFiltersBtn: '重置筛选',
+    readProgressAria: '阅读进度',
+    backToTopLabel: '返回顶部',
     toolsSecH: '直达 SatsPulse 实时分析工具',
     toolsSecSub: '在实时计算器中亲手验证指南中介绍的核心公式与市场指标。',
     tool1Tag: '溢价与汇率',
@@ -350,6 +392,32 @@ function loadClientScript(payload, safeJsonForScript, includeSimulators = false)
   return `${simCode}\n${clientCode}`;
 }
 
+function buildGuideSearchText(g) {
+  const catMeta = GUIDE_CATEGORIES[g.category] || {};
+  const chunks = [
+    g.slug || '',
+    g.category || '',
+    g.simulator && g.simulator.id ? g.simulator.id : '',
+  ];
+  for (const lang of ['ko', 'en', 'ja', 'zh']) {
+    const l = g.i18n?.[lang];
+    if (!l) continue;
+    chunks.push(
+      l.title || '',
+      l.shortTitle || '',
+      l.description || '',
+      l.categoryLabel || catMeta.label?.[lang] || '',
+      l.eyebrow || ''
+    );
+    if ((lang === 'ko' || lang === 'en') && Array.isArray(l.sections)) {
+      for (const sec of l.sections) {
+        if (sec && sec.heading) chunks.push(sec.heading);
+      }
+    }
+  }
+  return chunks.join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
 export function renderGuidesHubPage(guides, opts = {}) {
   const {
     renderShell,
@@ -366,6 +434,7 @@ export function renderGuidesHubPage(guides, opts = {}) {
   const ko = GUIDE_UI_DICT.ko;
   const canonicalPath = '/guides/';
   const url = `${SITE_URL}${canonicalPath}`;
+  const simCount = list.filter((g) => Boolean(g.simulator && g.simulator.id)).length;
 
   const filtersHtml = GUIDE_HUB_FILTERS.map((f, idx) => {
     const cnt = f.id === 'all'
@@ -382,8 +451,10 @@ export function renderGuidesHubPage(guides, opts = {}) {
       const readText = ko.readMinTpl.replace('{m}', String(g.readMinutes || 5));
       const thumbImg = toThumbPath(g.heroImage);
       const loadingAttr = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
+      const hasSim = Boolean(g.simulator && g.simulator.id);
+      const searchText = buildGuideSearchText(g);
       return `
-        <a class="gd-hub-card" href="/guides/${esc(g.slug)}/">
+        <a class="gd-hub-card" href="/guides/${esc(g.slug)}/" data-category="${esc(g.category)}" data-has-sim="${hasSim ? 'true' : 'false'}" data-search="${esc(searchText)}">
           <div class="gd-hub-thumb">
             <img src="${esc(thumbImg)}" alt="${esc(loc.heroAlt || loc.title || '')}" width="800" height="450" ${loadingAttr} decoding="async" />
           </div>
@@ -405,13 +476,34 @@ export function renderGuidesHubPage(guides, opts = {}) {
     }).join('')
     : `<div class="gd-empty">${esc(ko.emptyFilter)}</div>`;
 
+  const initialCountText = ko.resultCountTpl
+    .replace('{total}', String(list.length))
+    .replace('{shown}', String(list.length));
+
   const bodyHtml = `
     <nav class="breadcrumb"><a href="/">SatsPulse</a><span>/</span><span data-gd-ui="hubCrumb">${esc(ko.hubCrumb)}</span></nav>
 
     <div class="card">
       <h1 style="margin:0 0 8px;" data-gd-ui="hubH1">${esc(ko.hubH1)}</h1>
       <p class="subtitle" style="margin:0;" data-gd-ui="hubSub">${esc(ko.hubSub)}</p>
-      <div class="gd-filters" id="gd-filters" role="group" aria-label="Guide Categories">${filtersHtml}</div>
+      <div class="gd-hub-controls">
+        <div class="gd-search-row">
+          <div class="gd-search-wrap">
+            <svg class="gd-search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input type="search" id="gd-hub-search" class="gd-search-input" placeholder="${esc(ko.searchPlaceholder)}" aria-label="${esc(ko.searchAria)}" autocomplete="off" spellcheck="false" />
+            <button type="button" id="gd-hub-search-clear" class="gd-search-clear" aria-label="${esc(ko.searchClearAria)}" hidden>×</button>
+          </div>
+          <button type="button" id="gd-hub-sim-toggle" class="gd-sim-toggle" aria-pressed="false">
+            <span class="gd-sim-dot" aria-hidden="true"></span>
+            <span id="gd-hub-sim-label">${esc(ko.simToggleLabel)} (${simCount})</span>
+          </button>
+        </div>
+        <div class="gd-filters" id="gd-filters" role="group" aria-label="Guide Categories">${filtersHtml}</div>
+        <div class="gd-hub-status" id="gd-hub-count" role="status" aria-live="polite">${esc(initialCountText)}</div>
+      </div>
     </div>
 
     <div class="gd-hub-grid" id="gd-hub-grid">${cardsHtml}</div>
@@ -479,6 +571,8 @@ export function renderGuidesHubPage(guides, opts = {}) {
       slug: g.slug,
       category: g.category,
       pillClass: catMeta.pillClass,
+      hasSim: Boolean(g.simulator && g.simulator.id),
+      searchText: buildGuideSearchText(g),
       publishedAt: g.publishedAt,
       updatedAt: g.updatedAt,
       readMinutes: g.readMinutes,
@@ -680,6 +774,10 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
     : '';
 
   const bodyHtml = `
+    <div id="gd-read-progress" class="gd-read-progress" role="progressbar" aria-label="${esc(uiKo.readProgressAria)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="gd-read-progress-fill" id="gd-read-progress-fill"></div>
+    </div>
+
     <nav class="breadcrumb">
       <a href="/">SatsPulse</a><span>/</span>
       <a href="/guides/" data-gd-ui="hubCrumb">${esc(uiKo.hubCrumb)}</a><span>/</span>
@@ -728,6 +826,13 @@ export function renderGuideArticlePage(guide, allGuides, opts = {}) {
         ${asideCtaHtml}
       </aside>
     </div>
+
+    <button type="button" id="gd-back-to-top" class="gd-back-to-top" aria-label="${esc(uiKo.backToTopLabel)}" title="${esc(uiKo.backToTopLabel)}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"></path>
+        <path d="M5 12l7-7 7 7"></path>
+      </svg>
+    </button>
   `;
 
   const jsonLdList = [

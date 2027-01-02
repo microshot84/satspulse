@@ -14,6 +14,10 @@ export const GUIDES_SHARED_CSS = `
   .gd-section p, .gd-body-p, .kp-faq-a, .gd-table td, .gd-card-desc, .kp-card-desc, .subtitle {
     margin: 0 0 12px; font-size: 14px; font-weight: 400; line-height: 1.72; color: var(--text-muted);
   }
+  .gd-section p, .gd-body-p, .kp-faq-a, .gd-card-desc, .kp-card-desc, .subtitle,
+  .gd-summary li, .gd-bullets li, .gd-callout p, .gd-step-desc, .gd-zone-desc, .gd-cta-desc, .kp-disc-box p {
+    text-wrap: pretty;
+  }
   .gd-section p:last-child { margin-bottom: 0; }
   .gd-table td { margin: 0; }
   .gd-section .pill, .card .pill, .gd-hub-card .pill { font-size: 12px; }
@@ -654,11 +658,62 @@ export const GUIDES_SHARED_CSS = `
   }
   .kp-disc-box p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--text-muted); }
 
-  /* Guides Hub (/guides/) filter tabs & 16:9 thumbnail card grid */
-  .gd-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  /* Guides Hub (/guides/) search, simulator filter, category tabs & 16:9 thumbnail card grid */
+  .gd-hub-controls { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .gd-search-row { display: flex; align-items: stretch; gap: 10px; }
+  .gd-search-wrap { position: relative; flex: 1; min-width: 0; }
+  .gd-search-ico {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    color: var(--text-soft); pointer-events: none;
+  }
+  .gd-search-input {
+    width: 100%; min-height: 40px; padding: 8px 40px 8px 38px;
+    border-radius: 11px; border: 1px solid var(--border);
+    background: var(--bg-subtle); color: var(--text);
+    font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1.4;
+    text-overflow: ellipsis;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .gd-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .gd-search-input::placeholder { color: var(--text-soft); }
+  .gd-search-input:focus {
+    outline: 2px solid var(--btc); outline-offset: 1px;
+    border-color: var(--btc-border); background: var(--bg-card);
+  }
+  .gd-search-clear {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; min-width: 32px; min-height: 32px;
+    border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600; line-height: 1;
+    color: var(--text-muted); background: transparent;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .gd-search-clear[hidden] { display: none !important; }
+  .gd-search-clear:hover { color: var(--text); background: var(--border); }
+  .gd-sim-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 40px; padding: 8px 14px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--bg-subtle);
+    color: var(--text-muted); font-family: inherit; font-variant-numeric: tabular-nums;
+    font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .gd-sim-toggle:hover { border-color: var(--btc-border); color: var(--btc-deep); }
+  .gd-sim-toggle.active, .gd-sim-toggle[aria-pressed="true"] {
+    background: var(--btc-tint); border-color: var(--btc); color: var(--btc-deep);
+  }
+  .gd-sim-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--text-soft);
+    flex-shrink: 0; transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .gd-sim-toggle.active .gd-sim-dot, .gd-sim-toggle[aria-pressed="true"] .gd-sim-dot {
+    background: var(--btc); box-shadow: 0 0 0 3px var(--btc-tint);
+  }
+
+  .gd-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
   .gd-filter-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 36px; padding: 6px 14px; border-radius: 999px;
+    min-height: 38px; padding: 6px 14px; border-radius: 999px;
     font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--text-muted);
     background: var(--bg-subtle); border: 1px solid var(--border);
     transition: all 0.15s ease;
@@ -670,6 +725,10 @@ export const GUIDES_SHARED_CSS = `
   .gd-filter-btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
   .gd-filter-btn.active { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
   .gd-filter-count { font-size: 12px; opacity: 0.85; }
+  .gd-hub-status {
+    font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+    font-variant-numeric: tabular-nums; line-height: 1.4;
+  }
 
   .gd-hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
   .gd-hub-card {
@@ -694,10 +753,91 @@ export const GUIDES_SHARED_CSS = `
   }
   .gd-hub-date { font-size: 12px; color: var(--text-muted); font-family: inherit; font-variant-numeric: tabular-nums; }
   .gd-card-cta { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: var(--btc-deep); }
-  .gd-empty { margin-top: 18px; padding: 28px 18px; text-align: center; font-size: 14px; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .gd-empty {
+    grid-column: 1 / -1; margin-top: 0; padding: 32px 20px; text-align: center;
+    font-size: 14px; color: var(--text-muted); background: var(--bg-subtle);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .gd-empty-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+  .gd-empty-sub { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
+  .gd-empty-reset {
+    margin-top: 6px; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 38px; padding: 8px 16px; border-radius: 10px;
+    background: var(--btc); color: #FFFFFF; font-size: 13px; font-weight: 700;
+    transition: opacity 0.15s ease;
+  }
+  .gd-empty-reset:hover { opacity: 0.92; }
+
+  /* Article Reading Progress Bar & Back-to-Top Floating Button (Ticket 6A) */
+  .gd-read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    pointer-events: none;
+    z-index: 60;
+    background: transparent;
+  }
+  .gd-read-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--btc), #FB923C);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.08s linear;
+    will-change: transform;
+  }
+  .gd-back-to-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 50;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  :root[data-theme="dark"] .gd-back-to-top {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  }
+  .gd-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .gd-back-to-top:hover {
+    border-color: var(--btc-border);
+    color: var(--btc-deep);
+    background: var(--btc-tint);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-read-progress-fill,
+    .gd-back-to-top {
+      transition: none;
+    }
+  }
 
   @media (max-width: 720px) {
     h1 { font-size: 22px; }
+    .gd-search-row { flex-direction: column; }
+    .gd-sim-toggle { width: 100%; }
+    .gd-back-to-top { right: 14px; bottom: 18px; }
     .gd-hub-grid, .kp-links, .gd-stack-legend, .gd-gauge-zones, .gd-steps-grid, .gd-steps-grid.is-cols-4, .gd-steps-grid.is-cols-2,
     .gd-sim-controls.is-2col, .gd-sim-kpis, .gd-sim-kpis.is-4, .gd-sim-checks {
       grid-template-columns: 1fr;

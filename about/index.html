@@ -591,6 +591,35 @@
       flex-wrap: wrap;
       gap: 14px;
     }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .footer-brand-meta {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .footer-brand-name {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .footer-brand-copy {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
     .footer-links {
       display: flex;
       align-items: center;
@@ -606,6 +635,13 @@
       font-size: 12px;
       color: var(--text-soft);
       line-height: 1.6;
+      text-wrap: pretty;
+    }
+    main p, main li, .policy-section p { text-wrap: pretty; }
+    :not(pre) > code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
     }
 
     /* MODAL */
@@ -1022,13 +1058,13 @@
           <article class="pillar-card">
             <span class="pill pill-green" style="width:fit-content;">개인정보 · 무상태 구조</span>
             <h3>무로그인 운영 및 개인정보처리방침 안내</h3>
-            <p>SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 시세 중계 엣지 프록시(<code>/api/market-live</code>) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다. Google AdSense 광고 쿠키, 웹 분석(GA4·Cloudflare), 브라우저 로컬 스토리지 사용 범위 등 자세한 내용은 개인정보처리방침에서 투명하게 확인하실 수 있습니다.</p>
+            <p>SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 시세 중계 엣지 프록시<wbr>(<code>/api/<wbr>market-live</code>) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다. Google AdSense 광고 쿠키, 웹 분석<wbr>(GA4·Cloudflare), 브라우저 로컬 스토리지 사용 범위 등 자세한 내용은 개인정보처리방침에서 투명하게 확인하실 수 있습니다.</p>
             <a href="../privacy/" class="feature-link">개인정보처리방침 전문 보기 →</a>
           </article>
           <article class="pillar-card">
             <span class="pill pill-purple" style="width:fit-content;">운영 주체 · 책임성</span>
             <h3>SatsPulse 운영 팀 및 오류 정정 정책</h3>
-            <p>SatsPulse(<code>satspulse.net</code>)는 비트코인과 거시경제 데이터를 검증 가능한 형태로 정리하는 독립 웹 서비스 운영 팀이 직접 기획·개발·운영합니다. 데이터 표기 오류, 출처 누락, 저작권 관련 확인 요청 또는 광고·제휴 문의가 접수되면 영업일 기준 2일 이내에 검토·회신하고 필요한 정정 사항을 즉시 반영합니다.</p>
+            <p>SatsPulse<wbr>(<code>satspulse.net</code>)는 비트코인과 거시경제 데이터를 검증 가능한 형태로 정리하는 독립 웹 서비스 운영 팀이 직접 기획·개발·운영합니다. 데이터 표기 오류, 출처 누락, 저작권 관련 확인 요청 또는 광고·제휴 문의가 접수되면 영업일 기준 2일 이내에 검토·회신하고 필요한 정정 사항을 즉시 반영합니다.</p>
           </article>
         </div>
 
@@ -1082,11 +1118,13 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div class="brand">
+        <div class="brand footer-brand">
           <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" />
           <img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
-          <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
-          <span style="font-size: 12px; color: var(--text-soft);">© 2026–2027</span>
+          <span class="footer-brand-meta">
+            <strong class="footer-brand-name">Sats<span class="brand-accent">Pulse</span></strong>
+            <span class="footer-brand-copy">© 2026–2027</span>
+          </span>
         </div>
         <div class="footer-links">
           <a href="../kimchi-premium/" data-i18n="gKimchi">김치프리미엄</a>
@@ -1184,11 +1222,11 @@
         copyEmail: '이메일 복사', copied: '복사됨!', contactPrivacyBtn: '개인정보처리방침 →',
         footerDash: '실시간 대시보드', footerBriefings: '브리핑 아카이브', footerWeekly: '주간 리포트', footerGuide: '지표 가이드', footerPrivacy: '개인정보처리방침',
         footerDisclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.',
-        privacyTitle: '개인정보처리방침', privacyDate: '최종 수정일: 2026년 12월',
+        privacyTitle: '개인정보처리방침', privacyDate: '최종 수정일: 2027년 1월',
         privacySections: [
-          ['1. 직접적인 개인정보 미수집 및 무상태 프록시', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 실시간 시세 엣지 프록시(<code>/api/market-live</code>) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다.'],
-          ['2. 쿠키, Google AdSense 및 웹 분석', '본 사이트는 Google AdSense 광고 쿠키 및 비식별 통계(Google Analytics 4, 쿠키 없는 Cloudflare 웹 분석)를 활용할 수 있으며, <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 맞춤형 광고를 비활성화할 수 있습니다.'],
-          ['3. 로컬 스토리지', '언어(<code>sp_lang</code>), 테마(<code>sp_theme</code>) 및 일시 장애 대비 시세·김프·블록 높이 캐시(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>)만 브라우저 내부에 저장됩니다.'],
+          ['1. 직접적인 개인정보 미수집 및 무상태 프록시', 'SatsPulse는 회원가입이나 로그인을 요구하지 않으며, 실시간 시세 엣지 프록시<wbr>(<code>/api/<wbr>market-live</code>) 또한 이용자의 개인정보·IP·쿠키를 별도 저장하지 않습니다.'],
+          ['2. 쿠키, Google AdSense 및 웹 분석', '본 사이트는 Google AdSense 광고 쿠키 및 비식별 통계<wbr>(Google Analytics 4, 쿠키 없는 Cloudflare 웹 분석)를 활용할 수 있으며, <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 맞춤형 광고를 비활성화할 수 있습니다.'],
+          ['3. 로컬 스토리지', '언어<wbr>(<code>sp_lang</code>), 테마<wbr>(<code>sp_theme</code>) 및 일시 장애 대비 시세·김프·블록 높이 캐시<wbr>(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>)만 브라우저 내부에 저장됩니다.'],
           ['4. 문의처', '개인정보 및 데이터 관련 문의는 <strong>contact@satspulse.net</strong>로 연락해 주세요.']
         ]
       },
@@ -1251,11 +1289,11 @@
         copyEmail: 'Copy Email', copied: 'Copied!', contactPrivacyBtn: 'Privacy Policy →',
         footerDash: 'Live Dashboard', footerBriefings: 'Briefings Archive', footerWeekly: 'Weekly Reports', footerGuide: 'Indicator Guides', footerPrivacy: 'Privacy Policy',
         footerDisclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.',
-        privacyTitle: 'Privacy Policy', privacyDate: 'Last Updated: December 2026',
+        privacyTitle: 'Privacy Policy', privacyDate: 'Last Updated: January 2027',
         privacySections: [
-          ['1. No Personal Data & Stateless Proxy', 'SatsPulse requires no login, and our stateless <code>/api/market-live</code> edge cache proxy stores no personal data, IP addresses, or cookies.'],
+          ['1. No Personal Data & Stateless Proxy', 'SatsPulse requires no login, and our stateless <code>/api/<wbr>market-live</code> edge cache proxy stores no personal data, IP addresses, or cookies.'],
           ['2. Cookies, Google AdSense & Analytics', 'This site uses Google AdSense cookies and aggregate analytics (Google Analytics 4 & cookie-free Cloudflare Web Analytics). Manage personalized ads anytime via <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.'],
-          ['3. Local Storage', 'Only language (<code>sp_lang</code>), theme (<code>sp_theme</code>), and market/spread/block fallback caches (<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>) are stored locally in your browser.'],
+          ['3. Local Storage', 'Only language <wbr>(<code>sp_lang</code>), theme <wbr>(<code>sp_theme</code>), and market/spread/block fallback caches <wbr>(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>) are stored locally in your browser.'],
           ['4. Contact', 'Reach us at <strong>contact@satspulse.net</strong>.']
         ]
       },
@@ -1318,11 +1356,11 @@
         copyEmail: 'メールをコピー', copied: 'コピー完了!', contactPrivacyBtn: 'プライバシーポリシー →',
         footerDash: 'リアルタイム市場', footerBriefings: 'ブリーフィング一覧', footerWeekly: '週間レポート', footerGuide: '指標ガイド', footerPrivacy: 'プライバシーポリシー',
         footerDisclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。',
-        privacyTitle: 'プライバシーポリシー', privacyDate: '最終改定日: 2026年12月',
+        privacyTitle: 'プライバシーポリシー', privacyDate: '最終改定日: 2027年1月',
         privacySections: [
-          ['1. 個人情報の非収集とステートレス中継', 'SatsPulseは会員登録不要であり、公開相場プロキシ（<code>/api/market-live</code>）も個人情報・IP・Cookieを保存しません。'],
+          ['1. 個人情報の非収集とステートレス中継', 'SatsPulseは会員登録不要であり、公開相場プロキシ<wbr>（<code>/api/<wbr>market-live</code>）も個人情報・IP・Cookieを保存しません。'],
           ['2. Cookie・Google AdSense・解析', 'Google AdSense広告Cookieおよび非識別統計（Google Analytics 4・Cookie不要のCloudflare Web Analytics）を利用する場合があります。<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google広告設定</a>から管理可能です。'],
-          ['3. ローカルストレージ', '言語（<code>sp_lang</code>）・テーマ（<code>sp_theme</code>）および相場・乖離率・ブロック高キャッシュ（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）のみブラウザ内に保持します。'],
+          ['3. ローカルストレージ', '言語<wbr>（<code>sp_lang</code>）・テーマ<wbr>（<code>sp_theme</code>）および相場・乖離率・ブロック高キャッシュ<wbr>（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）のみブラウザ内に保持します。'],
           ['4. お問い合わせ', 'ご連絡先: <strong>contact@satspulse.net</strong>']
         ]
       },
@@ -1385,11 +1423,11 @@
         copyEmail: '复制邮箱', copied: '已复制!', contactPrivacyBtn: '隐私政策 →',
         footerDash: '实时看板', footerBriefings: '简报归档', footerWeekly: '每周深评', footerGuide: '指标指南', footerPrivacy: '隐私政策',
         footerDisclaimer: 'SatsPulse 整合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与全球财经报道，仅供信息参考与数据分析使用，不构成任何投资或财务建议。',
-        privacyTitle: '隐私政策', privacyDate: '最后更新：2026年12月',
+        privacyTitle: '隐私政策', privacyDate: '最后更新：2027年1月',
         privacySections: [
-          ['1. 不收集个人身份信息与无状态代理', 'SatsPulse 无需注册登录，无状态行情边缘代理（<code>/api/market-live</code>）也不保存个人信息、IP 或 Cookie。'],
+          ['1. 不收集个人身份信息与无状态代理', 'SatsPulse 无需注册登录，无状态行情边缘代理<wbr>（<code>/api/<wbr>market-live</code>）也不保存个人信息、IP 或 Cookie。'],
           ['2. Cookie、Google AdSense 与统计分析', '本站使用 Google AdSense 广告 Cookie 及非识别统计（Google Analytics 4 与无 Cookie 的 Cloudflare Web Analytics），可在 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 广告设置</a> 中管理偏好。'],
-          ['3. 本地存储', '仅在浏览器本地保存语言（<code>sp_lang</code>）、主题（<code>sp_theme</code>）及行情、溢价与区块高度兜底缓存（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）。'],
+          ['3. 本地存储', '仅在浏览器本地保存语言<wbr>（<code>sp_lang</code>）、主题<wbr>（<code>sp_theme</code>）及行情、溢价与区块高度兜底缓存<wbr>（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）。'],
           ['4. 联系方式', '邮箱：<strong>contact@satspulse.net</strong>']
         ]
       }
@@ -1435,6 +1473,14 @@
       return code.replace('Circulating_Supply(blockHeight)', `Circulating_Supply [${tag}]`);
     }
 
+    function fmtWbr(raw) {
+      return esc(raw)
+        .replace(/([^\s(])\((?=[^()\n]{6,}\))/g, '$1<wbr>(')
+        .replace(/·(?=\S)/g, '·<wbr>')
+        .replace(/([^\s\d])\/(?=\S)/g, '$1/<wbr>')
+        .replace(/(\d)\/(?=[^\s\d])/g, '$1/<wbr>');
+    }
+
     function applyLang(next) {
       lang = next;
       document.documentElement.lang = lang;
@@ -1456,14 +1502,14 @@
         <article class="pillar-card">
           <span class="pill ${esc(cls)}" style="width:fit-content;">${esc(tag)}</span>
           <h3>${esc(h)}</h3>
-          <p>${esc(p)}</p>
+          <p>${fmtWbr(p)}</p>
         </article>`).join('');
 
       $('feat-grid').innerHTML = d.features.map(([tag, h, p, href, cta]) => `
         <article class="feature-card">
           <span class="pill pill-orange" style="width:fit-content;">${esc(tag)}</span>
           <h3>${esc(h)}</h3>
-          <p>${esc(p)}</p>
+          <p>${fmtWbr(p)}</p>
           <a href="${esc(href)}" class="feature-link">${esc(cta)}</a>
         </article>`).join('');
 
@@ -1474,14 +1520,14 @@
         <article class="formula-card${isWide ? ' is-wide' : ''}">
           <h3>${esc(h)}</h3>
           <div class="formula-code">${esc(formatSupplyCode(code))}</div>
-          <p>${esc(p)}</p>
+          <p>${fmtWbr(p)}</p>
         </article>`).join('');
 
       $('std-grid').innerHTML = d.standards.map(([tag, cls, h, p, href, cta]) => `
         <article class="pillar-card">
           <span class="pill ${esc(cls)}" style="width:fit-content;">${esc(tag)}</span>
           <h3>${esc(h)}</h3>
-          <p>${esc(p)}</p>
+          <p>${fmtWbr(p)}</p>
           ${href && cta ? `<a href="${esc(href)}" class="feature-link">${esc(cta)}</a>` : ''}
         </article>`).join('');
 
@@ -1489,7 +1535,7 @@
         <div class="roadmap-item">
           <span class="pill ${esc(cls)}" style="width:fit-content;">${esc(tag)}</span>
           <h4>${esc(h)}</h4>
-          <ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+          <ul>${items.map((x) => `<li>${fmtWbr(x)}</li>`).join('')}</ul>
         </div>`).join('');
     }
 
