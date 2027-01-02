@@ -289,6 +289,7 @@
       font-size: 14.5px;
       color: var(--text-muted);
       line-height: 1.75;
+      text-wrap: pretty;
     }
 
     .policy-list {
@@ -309,18 +310,19 @@
       font-weight: 800;
       letter-spacing: -0.015em;
     }
-    .policy-box p {
+    .policy-box p, .policy-box li {
       margin: 0;
       font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.75;
+      text-wrap: pretty;
     }
     .policy-box a {
       color: var(--btc-deep);
       text-decoration: underline;
       font-weight: 600;
     }
-    .policy-box code {
+    .policy-box code, :not(pre) > code {
       font-family: var(--font-mono);
       font-size: 12px;
       padding: 1px 6px;
@@ -328,6 +330,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
     }
 
     .disclaimer-box {
@@ -375,6 +380,35 @@
       flex-wrap: wrap;
       gap: 14px;
     }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .footer-brand-meta {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .footer-brand-name {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .footer-brand-copy {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
     .footer-links {
       display: flex;
       align-items: center;
@@ -390,6 +424,7 @@
       font-size: 12px;
       color: var(--text-soft);
       line-height: 1.6;
+      text-wrap: pretty;
     }
 
     .mobile-quick-nav { display: none; position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 39; border-top: 1px solid var(--border); background: var(--header-bg); }
@@ -507,7 +542,7 @@
 
         <h1 data-i18n="pageH1">개인정보처리방침 및 면책 고지</h1>
         <div class="meta-row">
-          <span data-i18n="effective">최종 수정일: 2026년 12월</span>
+          <span data-i18n="effective">최종 수정일: 2027년 1월</span>
         </div>
         <p class="lead" data-i18n="lead">
           SatsPulse(이하 "본 사이트")는 이용자의 개인정보를 소중하게 생각하며 관련 법령 및 Google AdSense 게시자 정책을 준수합니다. 본 사이트는 회원가입이나 로그인을 요구하지 않는 정보 제공용 비트코인 대시보드로, 아래 기준에 따라 최소한의 기술 정보와 광고·분석 처리 방침을 투명하게 공개합니다.
@@ -516,37 +551,37 @@
         <div class="policy-list" id="policy-list">
           <section class="policy-box">
             <h2>1. 직접적인 개인정보 미수집 및 무상태(Stateless) 운영 원칙</h2>
-            <p>SatsPulse는 회원가입, 로그인, 결제 기능을 제공하지 않으며 이용자의 성명, 전화번호, 주민등록번호, 이메일, 지갑 주소 등 개인을 직접 식별할 수 있는 정보를 수집·저장하지 않습니다. 실시간 공개 시세 중계를 위한 엣지 프록시(<code>/api/market-live</code>) 역시 이용자의 개인정보·IP 주소·쿠키를 별도 저장하지 않는 무상태(Stateless) 캐시 계층으로만 동작하며, 호스팅 인프라(Cloudflare)에서 보안 및 트래픽 장애 대응을 위한 표준 비식별 접속 로그만 자동 처리될 수 있습니다.</p>
+            <p>SatsPulse는 회원가입, 로그인, 결제 기능을 제공하지 않으며 이용자의 성명, 전화번호, 주민등록번호, 이메일, 지갑 주소 등 개인을 직접 식별할 수 있는 정보를 수집·저장하지 않습니다. 실시간 공개 시세 중계를 위한 엣지 프록시<wbr>(<code>/api/<wbr>market-live</code>) 역시 이용자의 개인정보·IP 주소·쿠키를 별도 저장하지 않는 무상태<wbr>(Stateless) 캐시 계층으로만 동작하며, 호스팅 인프라<wbr>(Cloudflare)에서 보안 및 트래픽 장애 대응을 위한 표준 비식별 접속 로그만 자동 처리될 수 있습니다.</p>
           </section>
 
           <section class="policy-box">
             <h2>2. 쿠키(Cookie), Google AdSense 광고 및 웹 분석 안내</h2>
-            <p>본 사이트는 무료 서비스 운영을 위해 Google AdSense를 통해 광고를 게재합니다. Google을 포함한 제3자 광고 공급업체는 이용자의 본 사이트 및 타 웹사이트 이전 방문 기록을 바탕으로 맞춤형 광고를 제공하기 위해 쿠키(DART 쿠키 등)를 사용할 수 있습니다. 이용자는 언제든지 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a> 또는 <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>에서 맞춤형 광고를 비활성화하거나 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다. 또한 서비스 품질 및 페이지 성능 개선을 위해 비식별 방문 통계를 수집하는 Google Analytics 4 및 쿠키를 사용하지 않는 Cloudflare 웹 분석(Cloudflare Web Analytics)이 활용될 수 있으며, <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics 차단 브라우저 부가기능</a> 또는 브라우저 쿠키 제한 설정으로 수집을 거부할 수 있습니다.</p>
+            <p>본 사이트는 무료 서비스 운영을 위해 Google AdSense를 통해 광고를 게재합니다. Google을 포함한 제3자 광고 공급업체는 이용자의 본 사이트 및 타 웹사이트 이전 방문 기록을 바탕으로 맞춤형 광고를 제공하기 위해 쿠키<wbr>(DART 쿠키 등)를 사용할 수 있습니다. 이용자는 언제든지 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a> 또는 <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>에서 맞춤형 광고를 비활성화하거나 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다. 또한 서비스 품질 및 페이지 성능 개선을 위해 비식별 방문 통계를 수집하는 Google Analytics 4 및 쿠키를 사용하지 않는 Cloudflare 웹 분석<wbr>(Cloudflare Web Analytics)이 활용될 수 있으며, <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics 차단 브라우저 부가기능</a> 또는 브라우저 쿠키 제한 설정으로 수집을 거부할 수 있습니다.</p>
           </section>
 
           <section class="policy-box">
             <h2>3. 브라우저 로컬 스토리지(Local Storage) 사용 범위</h2>
-            <p>SatsPulse는 쾌적한 화면 유지와 API 일시 지연 방지를 위해 이용자 기기의 브라우저 로컬 스토리지에만 다음 설정 값을 저장합니다: 화면 테마(<code>sp_theme</code>), 선택 언어(<code>sp_lang</code>), 일시적 API 장애 대비 최근 정상 시세·김치프리미엄·블록 높이 캐시(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>). 이 데이터는 외부 서버로 전송되지 않으며 브라우저 사이트 데이터 삭제로 언제든 초기화할 수 있습니다.</p>
+            <p>SatsPulse는 쾌적한 화면 유지와 API 일시 지연 방지를 위해 이용자 기기의 브라우저 로컬 스토리지에만 다음 설정 값을 저장합니다: 화면 테마<wbr>(<code>sp_theme</code>), 선택 언어<wbr>(<code>sp_lang</code>), 일시적 API 장애 대비 최근 정상 시세·김치프리미엄·블록 높이 캐시<wbr>(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>). 이 데이터는 외부 서버로 전송되지 않으며 브라우저 사이트 데이터 삭제로 언제든 초기화할 수 있습니다.</p>
           </section>
 
           <section class="policy-box">
-            <h2>4. 무상태 시세 프록시(<code>/api/market-live</code>), 제3자 공개 API 및 외부 링크</h2>
-            <p>본 사이트의 실시간 시세·환율은 다중 거래소 호출 안정성과 응답 속도 최적화를 위해 무상태 Cloudflare Workers 엣지 캐시 프록시(<code>/api/market-live</code>, 15초 공개 캐싱, 이용자 개인정보·IP·쿠키 미저장)를 우선 경유하며, 차트·블록 높이·90일 시계열 조회 및 프록시 지연 시에는 브라우저가 Binance, Coinbase, Bitstamp, Kraken, CoinGecko, Upbit, Bithumb, open.er-api.com, ECB(Frankfurter), Alternative.me, mempool.space 등 공개 API를 직접 폴백 조회합니다. 6시간 시장 브리핑 및 뉴스 아카이브에 포함된 외부 언론사 링크를 클릭해 이동한 웹사이트의 개인정보 처리는 해당 외부 사이트의 정책을 따릅니다.</p>
+            <h2>4. 무상태 시세 프록시<wbr>(<code>/api/<wbr>market-live</code>), 제3자 공개 API 및 외부 링크</h2>
+            <p>본 사이트의 실시간 시세·환율은 다중 거래소 호출 안정성과 응답 속도 최적화를 위해 무상태 Cloudflare Workers 엣지 캐시 프록시<wbr>(<code>/api/<wbr>market-live</code>, 15초 공개 캐싱, 이용자 개인정보·IP·쿠키 미저장)를 우선 경유하며, 차트·블록 높이·90일 시계열 조회 및 프록시 지연 시에는 브라우저가 Binance, Coinbase, Bitstamp, Kraken, CoinGecko, Upbit, Bithumb, open.er-api.com, ECB<wbr>(Frankfurter), Alternative.me, mempool.space 등 공개 API를 직접 폴백 조회합니다. 6시간 시장 브리핑 및 뉴스 아카이브에 포함된 외부 언론사 링크를 클릭해 이동한 웹사이트의 개인정보 처리는 해당 외부 사이트의 정책을 따릅니다.</p>
           </section>
 
           <section class="policy-box">
             <h2>5. 아동의 개인정보 보호</h2>
-            <p>본 사이트는 만 14세 미만(해외의 경우 해당 관할권의 법정 최소 연령 미만) 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+            <p>본 사이트는 만 14세 미만<wbr>(해외의 경우 해당 관할권의 법정 최소 연령 미만) 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
           </section>
 
           <section class="policy-box disclaimer-box">
             <h2>6. 투자 면책 고지 (Financial Disclaimer)</h2>
-            <p>SatsPulse가 제공하는 모든 실시간 시세, 90일 김치프리미엄 분석, 글로벌 자산 시가총액 비교, Sats 변환기, 적립식 매수(DCA) 백테스트, 거시경제 카운트다운 및 6시간/주간 시장 브리핑은 단순 정보 제공과 교육 목적의 참고 자료입니다. 본 사이트의 어떠한 콘텐츠도 특정 가상자산이나 금융상품에 대한 투자 권유, 매수·매도 추천 또는 재무·세무·법률 자문을 구성하지 않으며, 모든 투자 판단과 결과에 대한 최종 책임은 이용자 본인에게 있습니다.</p>
+            <p>SatsPulse가 제공하는 모든 실시간 시세, 90일 김치프리미엄 분석, 글로벌 자산 시가총액 비교, Sats 변환기, 적립식 매수(DCA) 백테스트, 거시경제 카운트다운 및 6시간/<wbr>주간 시장 브리핑은 단순 정보 제공과 교육 목적의 참고 자료입니다. 본 사이트의 어떠한 콘텐츠도 특정 가상자산이나 금융상품에 대한 투자 권유, 매수·매도 추천 또는 재무·세무·법률 자문을 구성하지 않으며, 모든 투자 판단과 결과에 대한 최종 책임은 이용자 본인에게 있습니다.</p>
           </section>
 
           <section class="policy-box">
             <h2>7. 방침 변경 및 문의처</h2>
-            <p>본 개인정보처리방침은 관련 법령, 광고 정책 또는 서비스 기능 변경에 따라 수정될 수 있으며, 변경 시 본 페이지(<code>https://satspulse.net/privacy/</code>)를 통해 공지합니다. 개인정보 보호, 저작권 또는 데이터 관련 문의는 아래 운영자 이메일로 연락해 주시기 바랍니다.</p>
+            <p>본 개인정보처리방침은 관련 법령, 광고 정책 또는 서비스 기능 변경에 따라 수정될 수 있으며, 변경 시 본 페이지<wbr>(<code>https://<wbr>satspulse.net/<wbr>privacy/</code>)를 통해 공지합니다. 개인정보 보호, 저작권 또는 데이터 관련 문의는 아래 운영자 이메일로 연락해 주시기 바랍니다.</p>
           </section>
         </div>
 
@@ -564,11 +599,13 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <a href="../" class="brand-link" style="font-size:14px;">
+        <a href="../" class="brand-link footer-brand">
           <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" />
           <img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
-          <strong>Sats<span class="brand-accent">Pulse</span></strong>
-          <span style="font-size: 12px; color: var(--text-soft); font-weight: 500;">© 2026–2027</span>
+          <span class="footer-brand-meta">
+            <strong class="footer-brand-name">Sats<span class="brand-accent">Pulse</span></strong>
+            <span class="footer-brand-copy">© 2026–2027</span>
+          </span>
         </a>
         <div class="footer-links">
           <a href="../kimchi-premium/" data-i18n="gKimchi">김치프리미엄</a>
@@ -600,16 +637,16 @@
         navAbout: '서비스 소개 · 데이터 기준', navBriefings: '브리핑 아카이브', navBackDash: '← 실시간 대시보드',
         gDash: '대시보드', gKimchi: '김치프리미엄', gMcap: '시총 순위', gTools: '계산기', gBp: '브리핑', gWk: '주간 리포트', gGuides: '가이드', gAbout: 'SatsPulse란?', gFBp: '브리핑 아카이브', gFGuide: '지표 가이드', gFAbout: '서비스 소개 · 데이터 기준', gFPrivacy: '개인정보처리방침',
         badge: 'PRIVACY & DISCLAIMER', zeroLogin: 'Zero Login · No PII',
-        pageH1: '개인정보처리방침 및 면책 고지', effective: '최종 수정일: 2026년 12월',
+        pageH1: '개인정보처리방침 및 면책 고지', effective: '최종 수정일: 2027년 1월',
         lead: 'SatsPulse(이하 "본 사이트")는 이용자의 개인정보를 소중하게 생각하며 관련 법령 및 Google AdSense 게시자 정책을 준수합니다. 본 사이트는 회원가입이나 로그인을 요구하지 않는 정보 제공용 비트코인 대시보드로, 아래 기준에 따라 최소한의 기술 정보와 광고·분석 처리 방침을 투명하게 공개합니다.',
         sections: [
-          ['1. 직접적인 개인정보 미수집 및 무상태(Stateless) 운영 원칙', 'SatsPulse는 회원가입, 로그인, 결제 기능을 제공하지 않으며 이용자의 성명, 전화번호, 주민등록번호, 이메일, 지갑 주소 등 개인을 직접 식별할 수 있는 정보를 수집·저장하지 않습니다. 실시간 공개 시세 중계를 위한 엣지 프록시(<code>/api/market-live</code>) 역시 이용자의 개인정보·IP 주소·쿠키를 별도 저장하지 않는 무상태(Stateless) 캐시 계층으로만 동작하며, 호스팅 인프라(Cloudflare)에서 보안 및 트래픽 장애 대응을 위한 표준 비식별 접속 로그만 자동 처리될 수 있습니다.', false],
-          ['2. 쿠키(Cookie), Google AdSense 광고 및 웹 분석 안내', '본 사이트는 무료 서비스 운영을 위해 Google AdSense를 통해 광고를 게재합니다. Google을 포함한 제3자 광고 공급업체는 이용자의 본 사이트 및 타 웹사이트 이전 방문 기록을 바탕으로 맞춤형 광고를 제공하기 위해 쿠키(DART 쿠키 등)를 사용할 수 있습니다. 이용자는 언제든지 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a> 또는 <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>에서 맞춤형 광고를 비활성화하거나 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다. 또한 서비스 품질 및 페이지 성능 개선을 위해 비식별 방문 통계를 수집하는 Google Analytics 4 및 쿠키를 사용하지 않는 Cloudflare 웹 분석(Cloudflare Web Analytics)이 활용될 수 있으며, <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics 차단 브라우저 부가기능</a> 또는 브라우저 쿠키 제한 설정으로 수집을 거부할 수 있습니다.', false],
-          ['3. 브라우저 로컬 스토리지(Local Storage) 사용 범위', 'SatsPulse는 쾌적한 화면 유지와 API 일시 지연 방지를 위해 이용자 기기의 브라우저 로컬 스토리지에만 다음 설정 값을 저장합니다: 화면 테마(<code>sp_theme</code>), 선택 언어(<code>sp_lang</code>), 일시적 API 장애 대비 최근 정상 시세·김치프리미엄·블록 높이 캐시(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>). 이 데이터는 외부 서버로 전송되지 않으며 브라우저 사이트 데이터 삭제로 언제든 초기화할 수 있습니다.', false],
-          ['4. 무상태 시세 프록시(/api/market-live), 제3자 공개 API 및 외부 링크', '본 사이트의 실시간 시세·환율은 다중 거래소 호출 안정성과 응답 속도 최적화를 위해 무상태 Cloudflare Workers 엣지 캐시 프록시(<code>/api/market-live</code>, 15초 공개 캐싱, 이용자 개인정보·IP·쿠키 미저장)를 우선 경유하며, 차트·블록 높이·90일 시계열 조회 및 프록시 지연 시에는 브라우저가 Binance, Coinbase, Bitstamp, Kraken, CoinGecko, Upbit, Bithumb, open.er-api.com, ECB(Frankfurter), Alternative.me, mempool.space 등 공개 API를 직접 폴백 조회합니다. 6시간 시장 브리핑 및 뉴스 아카이브에 포함된 외부 언론사 링크를 클릭해 이동한 웹사이트의 개인정보 처리는 해당 외부 사이트의 정책을 따릅니다.', false],
-          ['5. 아동의 개인정보 보호', '본 사이트는 만 14세 미만(해외의 경우 해당 관할권의 법정 최소 연령 미만) 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.', false],
-          ['6. 투자 면책 고지 (Financial Disclaimer)', 'SatsPulse가 제공하는 모든 실시간 시세, 90일 김치프리미엄 분석, 글로벌 자산 시가총액 비교, Sats 변환기, 적립식 매수(DCA) 백테스트, 거시경제 카운트다운 및 6시간/주간 시장 브리핑은 단순 정보 제공과 교육 목적의 참고 자료입니다. 본 사이트의 어떠한 콘텐츠도 특정 가상자산이나 금융상품에 대한 투자 권유, 매수·매도 추천 또는 재무·세무·법률 자문을 구성하지 않으며, 모든 투자 판단과 결과에 대한 최종 책임은 이용자 본인에게 있습니다.', true],
-          ['7. 방침 변경 및 문의처', '본 개인정보처리방침은 관련 법령, 광고 정책 또는 서비스 기능 변경에 따라 수정될 수 있으며, 변경 시 본 페이지(<code>https://satspulse.net/privacy/</code>)를 통해 공지합니다. 개인정보 보호, 저작권 또는 데이터 관련 문의는 아래 운영자 이메일로 연락해 주시기 바랍니다.', false]
+          ['1. 직접적인 개인정보 미수집 및 무상태(Stateless) 운영 원칙', 'SatsPulse는 회원가입, 로그인, 결제 기능을 제공하지 않으며 이용자의 성명, 전화번호, 주민등록번호, 이메일, 지갑 주소 등 개인을 직접 식별할 수 있는 정보를 수집·저장하지 않습니다. 실시간 공개 시세 중계를 위한 엣지 프록시<wbr>(<code>/api/<wbr>market-live</code>) 역시 이용자의 개인정보·IP 주소·쿠키를 별도 저장하지 않는 무상태<wbr>(Stateless) 캐시 계층으로만 동작하며, 호스팅 인프라<wbr>(Cloudflare)에서 보안 및 트래픽 장애 대응을 위한 표준 비식별 접속 로그만 자동 처리될 수 있습니다.', false],
+          ['2. 쿠키(Cookie), Google AdSense 광고 및 웹 분석 안내', '본 사이트는 무료 서비스 운영을 위해 Google AdSense를 통해 광고를 게재합니다. Google을 포함한 제3자 광고 공급업체는 이용자의 본 사이트 및 타 웹사이트 이전 방문 기록을 바탕으로 맞춤형 광고를 제공하기 위해 쿠키<wbr>(DART 쿠키 등)를 사용할 수 있습니다. 이용자는 언제든지 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a> 또는 <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>에서 맞춤형 광고를 비활성화하거나 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다. 또한 서비스 품질 및 페이지 성능 개선을 위해 비식별 방문 통계를 수집하는 Google Analytics 4 및 쿠키를 사용하지 않는 Cloudflare 웹 분석<wbr>(Cloudflare Web Analytics)이 활용될 수 있으며, <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics 차단 브라우저 부가기능</a> 또는 브라우저 쿠키 제한 설정으로 수집을 거부할 수 있습니다.', false],
+          ['3. 브라우저 로컬 스토리지(Local Storage) 사용 범위', 'SatsPulse는 쾌적한 화면 유지와 API 일시 지연 방지를 위해 이용자 기기의 브라우저 로컬 스토리지에만 다음 설정 값을 저장합니다: 화면 테마<wbr>(<code>sp_theme</code>), 선택 언어<wbr>(<code>sp_lang</code>), 일시적 API 장애 대비 최근 정상 시세·김치프리미엄·블록 높이 캐시<wbr>(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>). 이 데이터는 외부 서버로 전송되지 않으며 브라우저 사이트 데이터 삭제로 언제든 초기화할 수 있습니다.', false],
+          ['4. 무상태 시세 프록시(/api/market-live), 제3자 공개 API 및 외부 링크', '본 사이트의 실시간 시세·환율은 다중 거래소 호출 안정성과 응답 속도 최적화를 위해 무상태 Cloudflare Workers 엣지 캐시 프록시<wbr>(<code>/api/<wbr>market-live</code>, 15초 공개 캐싱, 이용자 개인정보·IP·쿠키 미저장)를 우선 경유하며, 차트·블록 높이·90일 시계열 조회 및 프록시 지연 시에는 브라우저가 Binance, Coinbase, Bitstamp, Kraken, CoinGecko, Upbit, Bithumb, open.er-api.com, ECB<wbr>(Frankfurter), Alternative.me, mempool.space 등 공개 API를 직접 폴백 조회합니다. 6시간 시장 브리핑 및 뉴스 아카이브에 포함된 외부 언론사 링크를 클릭해 이동한 웹사이트의 개인정보 처리는 해당 외부 사이트의 정책을 따릅니다.', false],
+          ['5. 아동의 개인정보 보호', '본 사이트는 만 14세 미만<wbr>(해외의 경우 해당 관할권의 법정 최소 연령 미만) 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.', false],
+          ['6. 투자 면책 고지 (Financial Disclaimer)', 'SatsPulse가 제공하는 모든 실시간 시세, 90일 김치프리미엄 분석, 글로벌 자산 시가총액 비교, Sats 변환기, 적립식 매수(DCA) 백테스트, 거시경제 카운트다운 및 6시간/<wbr>주간 시장 브리핑은 단순 정보 제공과 교육 목적의 참고 자료입니다. 본 사이트의 어떠한 콘텐츠도 특정 가상자산이나 금융상품에 대한 투자 권유, 매수·매도 추천 또는 재무·세무·법률 자문을 구성하지 않으며, 모든 투자 판단과 결과에 대한 최종 책임은 이용자 본인에게 있습니다.', true],
+          ['7. 방침 변경 및 문의처', '본 개인정보처리방침은 관련 법령, 광고 정책 또는 서비스 기능 변경에 따라 수정될 수 있으며, 변경 시 본 페이지<wbr>(<code>https://<wbr>satspulse.net/<wbr>privacy/</code>)를 통해 공지합니다. 개인정보 보호, 저작권 또는 데이터 관련 문의는 아래 운영자 이메일로 연락해 주시기 바랍니다.', false]
         ],
         contactLabel: '개인정보 보호 및 운영 문의처', copyEmail: '이메일 복사', copied: '복사됨!',
         footerDash: '실시간 대시보드', footerAbout: '서비스 소개 · 데이터 기준', footerBriefings: '브리핑 아카이브', footerWeekly: '주간 리포트',
@@ -620,16 +657,16 @@
         navAbout: 'About & Data Standards', navBriefings: 'Briefings Archive', navBackDash: '← Live Dashboard',
         gDash: 'Dashboard', gKimchi: 'Kimchi Premium', gMcap: 'Market Cap', gTools: 'Tools', gBp: 'Briefings', gWk: 'Weekly Reports', gGuides: 'Guides', gAbout: 'Why SatsPulse', gFBp: 'Briefings Archive', gFGuide: 'Indicator Guides', gFAbout: 'About & Data Standards', gFPrivacy: 'Privacy Policy',
         badge: 'PRIVACY & DISCLAIMER', zeroLogin: 'Zero Login · No PII',
-        pageH1: 'Privacy Policy & Financial Disclaimer', effective: 'Last Updated: December 2026',
+        pageH1: 'Privacy Policy & Financial Disclaimer', effective: 'Last Updated: January 2027',
         lead: 'SatsPulse respects your privacy and adheres to applicable privacy standards and Google AdSense publisher policies. Because SatsPulse operates as a free, no-login informational Bitcoin dashboard, we transparently disclose below how cookies, analytics, local storage, stateless edge caching, and third-party public APIs work.',
         sections: [
-          ['1. No Direct Personal Data Collection & Stateless Operation', 'SatsPulse does not require registration, login, or payment details, and we do not directly collect or store personally identifiable information (such as your name, phone number, email address, or wallet address). Our live market relay endpoint (<code>/api/market-live</code>) operates strictly as a stateless Cloudflare Workers edge cache for public market quotes and does not store user personal data, IP addresses, or cookies. Standard non-identifiable security and uptime logs may be processed by Cloudflare hosting infrastructure.', false],
+          ['1. No Direct Personal Data Collection & Stateless Operation', 'SatsPulse does not require registration, login, or payment details, and we do not directly collect or store personally identifiable information (such as your name, phone number, email address, or wallet address). Our live market relay endpoint <wbr>(<code>/api/<wbr>market-live</code>) operates strictly as a stateless Cloudflare Workers edge cache for public market quotes and does not store user personal data, IP addresses, or cookies. Standard non-identifiable security and uptime logs may be processed by Cloudflare hosting infrastructure.', false],
           ['2. Cookies, Google AdSense & Web Analytics', 'This site displays advertisements via Google AdSense to keep all tools free. Third-party vendors, including Google, use cookies (such as DART cookies) to serve personalized ads based on a user’s prior visits to this or other websites. You may opt out of personalized advertising anytime at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>. To monitor aggregate traffic and page performance without identifying individuals, SatsPulse may also use Google Analytics 4 and cookie-free Cloudflare Web Analytics; you can opt out via browser cookie controls or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.', false],
-          ['3. Browser Local Storage Usage', 'SatsPulse stores only client-side preferences and resilience caches inside your own browser local storage: theme (<code>sp_theme</code>), language (<code>sp_lang</code>), and temporary market/spread/block fallback caches (<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>). This data never leaves your device and can be cleared anytime in browser settings.', false],
-          ['4. Stateless Market Proxy (/api/market-live), Public APIs & External Links', 'Live spot quotes and FX rates are relayed primarily through a stateless Cloudflare Workers edge cache proxy (<code>/api/market-live</code>, 15-second public cache, zero user PII/IP/cookie storage), with automatic client-side fallback and direct public queries to Binance, Coinbase, Bitstamp, Kraken, CoinGecko, Upbit, Bithumb, open.er-api.com, ECB (Frankfurter), Alternative.me, and mempool.space. External media links in market briefings and news archives are governed by the respective publishers’ privacy policies.', false],
+          ['3. Browser Local Storage Usage', 'SatsPulse stores only client-side preferences and resilience caches inside your own browser local storage: theme <wbr>(<code>sp_theme</code>), language <wbr>(<code>sp_lang</code>), and temporary market/spread/block fallback caches <wbr>(<code>sp_live_cache_v1</code>, <code>sp_kimp90_v1</code>, <code>sp_jpy_ath_v1</code>, <code>sp_btc_height_v1</code>). This data never leaves your device and can be cleared anytime in browser settings.', false],
+          ['4. Stateless Market Proxy (/api/market-live), Public APIs & External Links', 'Live spot quotes and FX rates are relayed primarily through a stateless Cloudflare Workers edge cache proxy <wbr>(<code>/api/<wbr>market-live</code>, 15-second public cache, zero user PII/IP/cookie storage), with automatic client-side fallback and direct public queries to Binance, Coinbase, Bitstamp, Kraken, CoinGecko, Upbit, Bithumb, open.er-api.com, ECB (Frankfurter), Alternative.me, and mempool.space. External media links in market briefings and news archives are governed by the respective publishers’ privacy policies.', false],
           ['5. Children’s Privacy', 'SatsPulse is not directed to children under 13 (or the minimum legal age in your jurisdiction) and does not knowingly collect personal information from children.', false],
           ['6. Financial & Investment Disclaimer', 'All live spot metrics, 90-day Kimchi Premium bands, global market cap rankings, Sats conversions, historical DCA backtests, macro countdowns, and 6-hour/weekly market briefings on SatsPulse are strictly for informational and educational purposes only. Nothing on this site constitutes financial, investment, tax, or legal advice. You remain solely responsible for all investment decisions.', true],
-          ['7. Policy Updates & Contact', 'We may update this Privacy Policy periodically on this page (<code>https://satspulse.net/privacy/</code>). For privacy, copyright, or data inquiries, please contact us below.', false]
+          ['7. Policy Updates & Contact', 'We may update this Privacy Policy periodically on this page <wbr>(<code>https://<wbr>satspulse.net/<wbr>privacy/</code>). For privacy, copyright, or data inquiries, please contact us below.', false]
         ],
         contactLabel: 'Privacy & Operator Contact', copyEmail: 'Copy Email', copied: 'Copied!',
         footerDash: 'Live Dashboard', footerAbout: 'About & Data Standards', footerBriefings: 'Briefings Archive', footerWeekly: 'Weekly Reports',
@@ -640,16 +677,16 @@
         navAbout: 'サービス紹介・データ基準', navBriefings: 'ブリーフィング一覧', navBackDash: '← ダッシュボード',
         gDash: 'ダッシュボード', gKimchi: 'キムプレ', gMcap: '時価総額', gTools: '計算ツール', gBp: 'ブリーフィング', gWk: '週間レポート', gGuides: 'ガイド', gAbout: 'SatsPulseとは', gFBp: 'ブリーフィング一覧', gFGuide: '指標ガイド', gFAbout: 'サービス紹介・データ基準', gFPrivacy: 'プライバシーポリシー',
         badge: 'PRIVACY & DISCLAIMER', zeroLogin: '登録不要 · 個人情報非収集',
-        pageH1: 'プライバシーポリシーおよび免責事項', effective: '最終改定日: 2026年12月',
+        pageH1: 'プライバシーポリシーおよび免責事項', effective: '最終改定日: 2027年1月',
         lead: 'SatsPulse（以下「当サイト」）は利用者のプライバシーを尊重し、関連法令およびGoogle AdSenseポリシーを遵守します。当サイトは会員登録不要の情報提供サイトであり、Cookie・アクセス解析・ローカルストレージ・ステートレス中継プロキシおよび免責事項について以下の通り公開します。',
         sections: [
-          ['1. 個人情報の非収集とステートレス運用', '当サイトは会員登録・ログイン・決済機能を持たず、氏名・電話番号・メールアドレス・ウォレットアドレスなど個人を特定できる情報は収集・保存しません。リアルタイム公開相場を中継するエッジプロキシ（<code>/api/market-live</code>）も利用者の個人情報・IPアドレス・Cookieを保存しないステートレス（無状態）キャッシュとしてのみ動作し、セキュリティ維持のためホスティング基盤（Cloudflare）で標準的な非識別ログのみが処理される場合があります。', false],
+          ['1. 個人情報の非収集とステートレス運用', '当サイトは会員登録・ログイン・決済機能を持たず、氏名・電話番号・メールアドレス・ウォレットアドレスなど個人を特定できる情報は収集・保存しません。リアルタイム公開相場を中継するエッジプロキシ<wbr>（<code>/api/<wbr>market-live</code>）も利用者の個人情報・IPアドレス・Cookieを保存しないステートレス（無状態）キャッシュとしてのみ動作し、セキュリティ維持のためホスティング基盤（Cloudflare）で標準的な非識別ログのみが処理される場合があります。', false],
           ['2. Cookie、Google AdSense広告およびアクセス解析', '当サイトはGoogle AdSenseを利用して広告を配信しています。Googleを含む第三者配信事業者はCookie（DART Cookie等）を使用して過去のアクセス情報に基づくパーソナライズ広告を配信することがあります。<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google広告設定</a>または<a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>からパーソナライズ広告を無効にできます。また、サービス品質向上のため非識別の統計解析（Google Analytics 4およびCookieを使用しないCloudflare Web Analytics）を利用する場合があり、ブラウザ設定や<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analyticsオプトアウトアドオン</a>で無効化できます。', false],
-          ['3. ブラウザのローカルストレージ利用範囲', 'テーマ（<code>sp_theme</code>）、言語設定（<code>sp_lang</code>）、およびAPI一時遅延時のフォールバック用相場・乖離率・ブロック高キャッシュ（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）のみをお使いのブラウザ内に保存します。外部サーバーへ送信されることはなく、ブラウザのサイトデータ削除でいつでも初期化できます。', false],
-          ['4. ステートレス中継プロキシ（/api/market-live）・公開APIおよび外部リンク', 'リアルタイム現物相場・為替レートはステートレスなCloudflare Workersエッジキャッシュプロキシ（<code>/api/market-live</code>、15秒公開キャッシュ、個人情報・IP・Cookie非保存）を優先経由し、チャート・ブロック高取得およびプロキシ遅延時にはブラウザがBinance、Coinbase、Bitstamp、Kraken、CoinGecko、Upbit、Bithumb、open.er-api.com、ECB(Frankfurter)、Alternative.me、mempool.space等の公開APIへ直接フォールバックします。外部ニュースリンク先のプライバシー管理は各メディアの方針に従います。', false],
+          ['3. ブラウザのローカルストレージ利用範囲', 'テーマ<wbr>（<code>sp_theme</code>）、言語設定<wbr>（<code>sp_lang</code>）、およびAPI一時遅延時のフォールバック用相場・乖離率・ブロック高キャッシュ<wbr>（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>）のみをお使いのブラウザ内に保存します。外部サーバーへ送信されることはなく、ブラウザのサイトデータ削除でいつでも初期化できます。', false],
+          ['4. ステートレス中継プロキシ（/api/market-live）・公開APIおよび外部リンク', 'リアルタイム現物相場・為替レートはステートレスなCloudflare Workersエッジキャッシュプロキシ<wbr>（<code>/api/<wbr>market-live</code>、15秒公開キャッシュ、個人情報・IP・Cookie非保存）を優先経由し、チャート・ブロック高取得およびプロキシ遅延時にはブラウザがBinance、Coinbase、Bitstamp、Kraken、CoinGecko、Upbit、Bithumb、open.er-api.com、ECB(Frankfurter)、Alternative.me、mempool.space等の公開APIへ直接フォールバックします。外部ニュースリンク先のプライバシー管理は各メディアの方針に従います。', false],
           ['5. お子様のプライバシー', '当サイトは13歳未満（または各法域の法定年齢未満）のお子様を対象としておらず、意図的に個人情報を収集しません。', false],
           ['6. 投資免責事項 (Financial Disclaimer)', '当サイトに掲載される価格データ、90日プレミアム分析、世界資産時価総額比較、Sats換算、DCAバックテスト、6時間・週間市場ブリーフィングはすべて情報提供のみを目的としており、特定の資産の売買を推奨する投資助言ではありません。投資判断はご自身の責任で行ってください。', true],
-          ['7. ポリシー改定およびお問い合わせ', '本ポリシーは法令や機能変更に応じて改定される場合があり、最新内容は本ページ（<code>https://satspulse.net/privacy/</code>）に掲載します。お問い合わせは下記メールまでご連絡ください。', false]
+          ['7. ポリシー改定およびお問い合わせ', '本ポリシーは法令や機能変更に応じて改定される場合があり、最新内容は本ページ<wbr>（<code>https://<wbr>satspulse.net/<wbr>privacy/</code>）に掲載します。お問い合わせは下記メールまでご連絡ください。', false]
         ],
         contactLabel: 'プライバシー・運営お問い合わせ', copyEmail: 'メールをコピー', copied: 'コピー完了!',
         footerDash: 'リアルタイム市場', footerAbout: 'サービス紹介・データ基準', footerBriefings: 'ブリーフィング一覧', footerWeekly: '週間レポート',
@@ -660,16 +697,16 @@
         navAbout: '服务介绍 · 数据标准', navBriefings: '简报归档', navBackDash: '← 返回实时看板',
         gDash: '总览', gKimchi: '泡菜溢价', gMcap: '市值排行', gTools: '工具', gBp: '市场简报', gWk: '每周深评', gGuides: '指南', gAbout: '了解 SatsPulse', gFBp: '简报归档', gFGuide: '指标指南', gFAbout: '服务介绍 · 数据标准', gFPrivacy: '隐私政策',
         badge: 'PRIVACY & DISCLAIMER', zeroLogin: '免登录 · 不收集个人隐私',
-        pageH1: '隐私政策与免责声明', effective: '最后更新：2026年12月',
+        pageH1: '隐私政策与免责声明', effective: '最后更新：2027年1月',
         lead: 'SatsPulse（以下简称“本站”）重视用户隐私并严格遵守相关法规及 Google AdSense 发布商政策。本站为无需注册登录的免费比特币数据看板，现公开 Cookie、网站统计分析、本地存储、无状态边缘代理及免责原则如下。',
         sections: [
-          ['1. 不直接收集个人身份信息与无状态架构', '本站不提供注册、登录或支付功能，也不会直接收集或存储您的姓名、电话、电子邮箱或钱包地址等个人身份信息。用于转发公开实时行情的边缘代理接口（<code>/api/market-live</code>）仅为无状态（Stateless）Cloudflare Workers 公共缓存层，不单独保存用户个人信息、IP 地址或 Cookie；托管基础设施（Cloudflare）仅可能自动处理标准的非识别安全与可用性日志。', false],
+          ['1. 不直接收集个人身份信息与无状态架构', '本站不提供注册、登录或支付功能，也不会直接收集或存储您的姓名、电话、电子邮箱或钱包地址等个人身份信息。用于转发公开实时行情的边缘代理接口<wbr>（<code>/api/<wbr>market-live</code>）仅为无状态（Stateless）Cloudflare Workers 公共缓存层，不单独保存用户个人信息、IP 地址或 Cookie；托管基础设施（Cloudflare）仅可能自动处理标准的非识别安全与可用性日志。', false],
           ['2. Cookie、Google AdSense 广告与网站统计分析', '本站通过 Google AdSense 展示广告以维持免费运营。包括 Google 在内的第三方供应商可能使用 Cookie（如 DART Cookie）根据过往访问记录投放个性化广告。您可随时访问 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 广告设置</a> 或 <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a> 停用个性化广告。此外，为优化页面性能与访问体验，本站可能使用非识别统计工具 Google Analytics 4 及无 Cookie 的 Cloudflare Web Analytics，您可通过浏览器 Cookie 设置或 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics 停用浏览器插件</a> 拒绝统计。', false],
-          ['3. 浏览器本地存储 (Local Storage) 使用范围', '本站仅在您的浏览器本地保存界面主题（<code>sp_theme</code>）、语言偏好（<code>sp_lang</code>）以及接口异常时的短期行情、溢价与区块高度兜底缓存（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>），不会上传至外部服务器，您可随时清除浏览器站点数据。', false],
-          ['4. 无状态行情代理（/api/market-live）、第三方公开 API 与外部链接', '本站实时现货与汇率优先通过无状态 Cloudflare Workers 边缘缓存代理（<code>/api/market-live</code>，15 秒公共缓存，不保存任何个人信息、IP 或 Cookie）中继，在历史图表、区块高度查询或代理延迟时自动由浏览器回退直连 Binance、Coinbase、Bitstamp、Kraken、CoinGecko、Upbit、Bithumb、open.er-api.com、ECB(Frankfurter)、Alternative.me、mempool.space 等公开接口。点击外部财经新闻链接后的隐私保护遵循目标网站政策。', false],
+          ['3. 浏览器本地存储 (Local Storage) 使用范围', '本站仅在您的浏览器本地保存界面主题<wbr>（<code>sp_theme</code>）、语言偏好<wbr>（<code>sp_lang</code>）以及接口异常时的短期行情、溢价与区块高度兜底缓存<wbr>（<code>sp_live_cache_v1</code>、<code>sp_kimp90_v1</code>、<code>sp_jpy_ath_v1</code>、<code>sp_btc_height_v1</code>），不会上传至外部服务器，您可随时清除浏览器站点数据。', false],
+          ['4. 无状态行情代理（/api/market-live）、第三方公开 API 与外部链接', '本站实时现货与汇率优先通过无状态 Cloudflare Workers 边缘缓存代理<wbr>（<code>/api/<wbr>market-live</code>，15 秒公共缓存，不保存任何个人信息、IP 或 Cookie）中继，在历史图表、区块高度查询或代理延迟时自动由浏览器回退直连 Binance、Coinbase、Bitstamp、Kraken、CoinGecko、Upbit、Bithumb、open.er-api.com、ECB(Frankfurter)、Alternative.me、mempool.space 等公开接口。点击外部财经新闻链接后的隐私保护遵循目标网站政策。', false],
           ['5. 儿童隐私保护', '本站并非面向 13 岁以下（或所在司法辖区法定最低年龄以下）儿童提供服务，不会有意收集儿童个人信息。', false],
           ['6. 投资免责声明 (Financial Disclaimer)', '本站展示的所有实时行情、90日溢价分析、全球资产市值排行、Sats 换算、DCA 历史回测及 6 小时/每周市场简报仅供信息参考与学习研究，不构成任何投资建议、买卖推荐或财务咨询，投资风险由您自行承担。', true],
-          ['7. 政策更新与联系方式', '本政策如发生修订将在本页面（<code>https://satspulse.net/privacy/</code>）公布。如有隐私、版权或数据问题，请通过下方邮箱联系我们。', false]
+          ['7. 政策更新与联系方式', '本政策如发生修订将在本页面<wbr>（<code>https://<wbr>satspulse.net/<wbr>privacy/</code>）公布。如有隐私、版权或数据问题，请通过下方邮箱联系我们。', false]
         ],
         contactLabel: '隐私保护与站长联系', copyEmail: '复制邮箱', copied: '已复制!',
         footerDash: '实时看板', footerAbout: '服务介绍 · 数据标准', footerBriefings: '简报归档', footerWeekly: '每周深评',

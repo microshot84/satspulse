@@ -13,9 +13,11 @@
         const escaped = gdEsc(part);
         if (idx % 2 === 1) return escaped;
         return escaped
+          .replace(/([^\s(])\((?=[^()\n]{6,}\))/g, '$1<wbr>(')
           .replace(/·(?=\S)/g, '·<wbr>')
           .replace(/([^\s\d])\/(?=\S)/g, '$1/<wbr>')
-          .replace(/(\d)\/(?=[^\s\d])/g, '$1/<wbr>');
+          .replace(/(\d)\/(?=[^\s\d])/g, '$1/<wbr>')
+          .replace(/([A-Za-z]{2,})-(?=[A-Za-z]{2,})/g, '$1-<wbr>');
       }).join('');
     }
 
@@ -126,20 +128,71 @@
 
     if (GD_PAYLOAD.mode === 'hub') {
       let activeFilter = 'all';
+      let simOnly = false;
+      let searchQuery = '';
 
-      function renderHubCards(lang) {
-        const ui = (GD_PAYLOAD.ui && (GD_PAYLOAD.ui[lang] || GD_PAYLOAD.ui.ko)) || {};
+      function getFilteredGuides() {
+        const allGuides = GD_PAYLOAD.guides || [];
         const filters = GD_PAYLOAD.filters || [];
         const filterObj = filters.find((f) => f.id === activeFilter) || filters[0];
         const allowedCats = filterObj ? filterObj.categories : [];
-        const items = (GD_PAYLOAD.guides || []).filter((g) => activeFilter === 'all' || allowedCats.includes(g.category));
+        const tokens = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        return allGuides.filter((g) => {
+          if (activeFilter !== 'all' && !allowedCats.includes(g.category)) return false;
+          if (simOnly && !g.hasSim) return false;
+          if (tokens.length) {
+            const hay = String(g.searchText || '').toLowerCase();
+            for (let i = 0; i < tokens.length; i++) {
+              if (hay.indexOf(tokens[i]) === -1) return false;
+            }
+          }
+          return true;
+        });
+      }
+
+      function resetHubFilters() {
+        activeFilter = 'all';
+        simOnly = false;
+        searchQuery = '';
+        const searchEl = document.getElementById('gd-hub-search');
+        if (searchEl) searchEl.value = '';
+        renderHubCards(curLang);
+      }
+
+      function renderHubCards(lang) {
+        const ui = (GD_PAYLOAD.ui && (GD_PAYLOAD.ui[lang] || GD_PAYLOAD.ui.ko)) || {};
+        const allGuides = GD_PAYLOAD.guides || [];
+        const filters = GD_PAYLOAD.filters || [];
+        const items = getFilteredGuides();
+        const simCount = allGuides.filter((g) => Boolean(g.hasSim)).length;
+
+        const clearBtn = document.getElementById('gd-hub-search-clear');
+        if (clearBtn) clearBtn.hidden = !searchQuery;
+
+        const simBtn = document.getElementById('gd-hub-sim-toggle');
+        if (simBtn) {
+          simBtn.classList.toggle('active', simOnly);
+          simBtn.setAttribute('aria-pressed', simOnly ? 'true' : 'false');
+        }
+        const simLbl = document.getElementById('gd-hub-sim-label');
+        if (simLbl) {
+          simLbl.textContent = (ui.simToggleLabel || '시뮬레이터 탑재') + ' (' + simCount + ')';
+        }
+
+        const countEl = document.getElementById('gd-hub-count');
+        if (countEl) {
+          const tpl = ui.resultCountTpl || '{total} / {shown}';
+          countEl.textContent = tpl
+            .replace('{total}', String(allGuides.length))
+            .replace('{shown}', String(items.length));
+        }
 
         const filterRow = document.getElementById('gd-filters');
         if (filterRow) {
           filterRow.innerHTML = filters.map((f) => {
             const cnt = f.id === 'all'
-              ? (GD_PAYLOAD.guides || []).length
-              : (GD_PAYLOAD.guides || []).filter((g) => f.categories.includes(g.category)).length;
+              ? allGuides.length
+              : allGuides.filter((g) => f.categories.includes(g.category)).length;
             const isAct = f.id === activeFilter;
             const lbl = (f.label && (f.label[lang] || f.label.ko)) || f.id;
             return '<button type="button" class="gd-filter-btn' + (isAct ? ' active' : '') + '" data-filter="' + gdEsc(f.id) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">'
@@ -156,7 +209,13 @@
         const grid = document.getElementById('gd-hub-grid');
         if (!grid) return;
         if (!items.length) {
-          grid.innerHTML = '<div class="gd-empty">' + gdEsc(ui.emptyFilter || '') + '</div>';
+          grid.innerHTML = '<div class="gd-empty" id="gd-hub-empty">'
+            + '<p class="gd-empty-title">' + gdEsc(ui.emptySearchTitle || ui.emptyFilter || '') + '</p>'
+            + '<p class="gd-empty-sub">' + gdEsc(ui.emptySearchSub || '') + '</p>'
+            + '<button type="button" class="gd-empty-reset" id="gd-hub-reset">' + gdEsc(ui.resetFiltersBtn || '필터 초기화') + '</button>'
+            + '</div>';
+          const resetBtn = document.getElementById('gd-hub-reset');
+          if (resetBtn) resetBtn.addEventListener('click', resetHubFilters);
           return;
         }
         grid.innerHTML = items.map((g, idx) => {
@@ -164,7 +223,7 @@
           const readText = (ui.readMinTpl || '{m} min').replace('{m}', String(g.readMinutes || 5));
           const thumbSrc = g.thumbImage || g.heroImage;
           const loadAttr = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
-          return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/">'
+          return '<a class="gd-hub-card" href="/guides/' + gdEsc(g.slug) + '/" data-category="' + gdEsc(g.category || '') + '" data-has-sim="' + (g.hasSim ? 'true' : 'false') + '" data-search="' + gdEsc(g.searchText || '') + '">'
             + '<div class="gd-hub-thumb"><img src="' + gdEsc(thumbSrc) + '" alt="' + gdEsc(loc.heroAlt || loc.title || '') + '" width="800" height="450" ' + loadAttr + ' decoding="async" /></div>'
             + '<div class="gd-hub-body"><div>'
             + '<div class="gd-hub-meta"><span class="pill ' + gdEsc(g.pillClass || 'pill-orange') + '">' + gdEsc(loc.categoryLabel || '') + '</span>'
@@ -189,10 +248,43 @@
           const k = el.getAttribute('data-gd-ui');
           if (ui[k] != null) el.textContent = ui[k];
         });
+        const searchEl = document.getElementById('gd-hub-search');
+        if (searchEl) {
+          if (ui.searchPlaceholder) searchEl.setAttribute('placeholder', ui.searchPlaceholder);
+          if (ui.searchAria) searchEl.setAttribute('aria-label', ui.searchAria);
+        }
+        const clearBtn = document.getElementById('gd-hub-search-clear');
+        if (clearBtn && ui.searchClearAria) clearBtn.setAttribute('aria-label', ui.searchClearAria);
         if (ui.pageTitle) document.title = ui.pageTitle;
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc && ui.pageDesc) metaDesc.setAttribute('content', ui.pageDesc);
         renderHubCards(lang);
+      }
+
+      const searchEl = document.getElementById('gd-hub-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', () => {
+          searchQuery = searchEl.value || '';
+          renderHubCards(curLang);
+        });
+      }
+      const clearBtn = document.getElementById('gd-hub-search-clear');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          searchQuery = '';
+          if (searchEl) {
+            searchEl.value = '';
+            if (typeof searchEl.focus === 'function') searchEl.focus();
+          }
+          renderHubCards(curLang);
+        });
+      }
+      const simBtn = document.getElementById('gd-hub-sim-toggle');
+      if (simBtn) {
+        simBtn.addEventListener('click', () => {
+          simOnly = !simOnly;
+          renderHubCards(curLang);
+        });
       }
 
       document.querySelectorAll('.lang-btn').forEach((b) => {
@@ -201,6 +293,53 @@
       applyGuideHubLang(curLang);
     } else if (GD_PAYLOAD.mode === 'article') {
       let tocObserver = null;
+      let scrollUxBound = false;
+
+      function initArticleScrollUx() {
+        if (scrollUxBound) return;
+        scrollUxBound = true;
+        const progressEl = document.getElementById('gd-read-progress');
+        const fillEl = document.getElementById('gd-read-progress-fill');
+        const topBtn = document.getElementById('gd-back-to-top');
+        if (!progressEl && !topBtn) return;
+
+        let rafId = 0;
+        function updateScrollUx() {
+          rafId = 0;
+          const y = window.scrollY || window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+          if (progressEl && fillEl) {
+            const docEl = document.documentElement;
+            const maxScroll = Math.max(1, ((docEl && docEl.scrollHeight) || 0) - (window.innerHeight || 0));
+            const ratio = gdClamp(y / maxScroll, 0, 1);
+            fillEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+            progressEl.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+          }
+          if (topBtn) {
+            topBtn.classList.toggle('is-visible', y >= 360);
+          }
+        }
+
+        function onScrollTick() {
+          if (rafId) return;
+          if (typeof window.requestAnimationFrame === 'function') {
+            rafId = window.requestAnimationFrame(updateScrollUx);
+          } else {
+            updateScrollUx();
+          }
+        }
+
+        window.addEventListener('scroll', onScrollTick, { passive: true });
+        window.addEventListener('resize', onScrollTick, { passive: true });
+        if (topBtn) {
+          topBtn.addEventListener('click', () => {
+            const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            if (typeof window.scrollTo === 'function') {
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            }
+          });
+        }
+        updateScrollUx();
+      }
 
       function setActiveTocLink(id) {
         if (!id) return;
@@ -252,6 +391,14 @@
           const k = el.getAttribute('data-gd-ui');
           if (ui[k] != null) el.textContent = ui[k];
         });
+
+        const progressEl = document.getElementById('gd-read-progress');
+        if (progressEl && ui.readProgressAria) progressEl.setAttribute('aria-label', ui.readProgressAria);
+        const topBtn = document.getElementById('gd-back-to-top');
+        if (topBtn && ui.backToTopLabel) {
+          topBtn.setAttribute('aria-label', ui.backToTopLabel);
+          topBtn.setAttribute('title', ui.backToTopLabel);
+        }
 
         document.title = loc.title + ' | SatsPulse';
         const metaDesc = document.querySelector('meta[name="description"]');
@@ -406,6 +553,7 @@
         }
 
         initTocObserver();
+        initArticleScrollUx();
       }
 
       document.querySelectorAll('.lang-btn').forEach((b) => {

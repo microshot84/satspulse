@@ -28,7 +28,7 @@
   <meta name="twitter:title" content="글로벌 시총 목표가 시뮬레이터 — 금·빅테크 대비 BTC 예상 가격 계산기 | SatsPulse" />
   <meta name="twitter:description" content="금(Gold)·은(Silver)·엔비디아·애플·마이크로소프트·글로벌 주식/채권 시가총액과 비트코인을 비교하고, 도달 비율(10%~150%) 및 사용자 지정 목표 시총($T)별 1 BTC 예상 가격(USD·KRW)을 시뮬레이션하세요." />
   <meta name="twitter:image" content="https://satspulse.net/og-image.png?v=2" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"글로벌 시총 목표가 시뮬레이터 — 금·빅테크 대비 BTC 예상 가격 계산기 | SatsPulse","description":"금(Gold)·은(Silver)·엔비디아·애플·마이크로소프트·글로벌 주식/채권 시가총액과 비트코인을 비교하고, 도달 비율(10%~150%) 및 사용자 지정 목표 시총($T)별 1 BTC 예상 가격(USD·KRW)을 시뮬레이션하세요.","url":"https://satspulse.net/tools/marketcap/","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":["ko","en","ja","zh"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SatsPulse","url":"https://satspulse.net"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"글로벌 시총 목표가 시뮬레이터 — 금·빅테크 대비 BTC 예상 가격 계산기 | SatsPulse","url":"https://satspulse.net/tools/marketcap/","description":"금(Gold)·은(Silver)·엔비디아·애플·마이크로소프트·글로벌 주식/채권 시가총액과 비트코인을 비교하고, 도달 비율(10%~150%) 및 사용자 지정 목표 시총($T)별 1 BTC 예상 가격(USD·KRW)을 시뮬레이션하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["ko","en","ja","zh"],"publisher":{"@type":"Organization","name":"SatsPulse","url":"https://satspulse.net/"},"featureList":["금·은·빅테크·글로벌 주식·채권 대비 비트코인 목표 시가총액 및 환산 단가 시뮬레이션","10%~150% 목표 비율 슬라이더 및 커스텀 시가총액(조 달러) 직접 입력","실시간 유통량 기반 BTC 목표 배수(x)·상승 여력(%) 및 KRW/USD 동시 환산","시뮬레이션 결과 링크 공유 및 PNG 비교 카드 저장 지원"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SatsPulse","item":"https://satspulse.net/"},{"@type":"ListItem","position":2,"name":"분석 도구 허브","item":"https://satspulse.net/tools/"},{"@type":"ListItem","position":3,"name":"시총 목표가 시뮬레이터","item":"https://satspulse.net/tools/marketcap/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"비트코인이 금(Gold) 시가총액의 50%에 도달하면 1 BTC는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"금 시가총액 참고치 약 $18.2T의 50%인 $9.1T를 현재 유통량(약 1,996만 BTC)으로 나누면 1 BTC당 약 $455,900 수준이 산출됩니다. 상단 시뮬레이터에서 금 선택 후 비율을 50%로 맞추면 실시간 원화 환산가까지 즉시 확인할 수 있습니다."}},{"@type":"Question","name":"유통량 기준을 2,100만 BTC가 아닌 약 1,996만 BTC로 쓰는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"나머지 약 104만 BTC는 2140년까지 서서히 채굴될 미래 공급분입니다. 현재 시점의 시가총액과 비교하기 위해 블록 높이 기반의 현재 유통량(Circulating Supply)을 사용하며, 완전희석가치(FDV) 기준은 약 5% 낮게 산출됩니다."}},{"@type":"Question","name":"사용자 지정 목표 시총($T)은 어떻게 활용하나요?","acceptedAnswer":{"@type":"Answer","text":"금이나 빅테크 시총이 크게 변했거나, 예를 들어 “비트코인 시총이 $5T 또는 $10T가 되면?”처럼 특정 시총 목표를 직접 테스트하고 싶을 때 조 달러($T) 단위로 숫자를 입력하면 즉시 목표가와 배수가 재계산됩니다."}},{"@type":"Question","name":"시가총액이 2배가 되면 신규 자금이 시총만큼 들어와야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 시가총액은 마지막 체결 가격에 전체 수량을 곱한 명목 지표입니다. 매도 물량이 제한된 상태에서는 시총 증가분의 일부분에 해당하는 순자금 유입만으로도 시가총액이 2배 이상 커질 수 있습니다."}}]}</script>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png" media="(prefers-color-scheme: light)" />
@@ -93,9 +93,14 @@
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 26px 0; margin-top: auto; }
   .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
   .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; line-height: 1; white-space: nowrap; }
+  .footer-brand-meta { display: inline-flex; align-items: baseline; gap: 8px; line-height: 1; white-space: nowrap; }
+  .footer-brand-name { font-size: 14px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+  .footer-brand-copy { font-size: 12px; font-weight: 500; line-height: 1; color: var(--text-soft); white-space: nowrap; }
   .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .footer-links a:hover { color: var(--btc-deep); }
-  .footer-disclaimer { margin: 14px 0 0; font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+  .footer-disclaimer { margin: 14px 0 0; font-size: 12px; color: var(--text-soft); line-height: 1.6; text-wrap: pretty; }
+  :not(pre) > code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
   @media (max-width: 1040px) { .nav-links { gap: 12px; } .nav-links a { font-size: 12.5px; } }
   .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
@@ -124,29 +129,30 @@
   @media (max-width: 768px) { .sp-table-hint { display: inline-flex; } }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-width: 0; }
   h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
-  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; text-wrap: pretty; }
   .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
   .stat-box small { display: block; font-size: 12px; color: var(--text-soft); font-weight: 600; }
   .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); overflow-wrap: anywhere; }
-  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; text-wrap: pretty; }
   .prose-section { margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; overflow-wrap: break-word; }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; overflow-wrap: break-word; text-wrap: pretty; }
   .step-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 20px 0 24px; min-width: 0; max-width: 100%; }
   .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .step-card.is-events { border-left: 3px solid var(--btc); }
   .step-card.is-macro { border-left: 3px solid var(--blue); }
   .step-card.is-watch { border-left: 3px solid var(--green); }
   .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
-  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); overflow-wrap: break-word; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); overflow-wrap: break-word; text-wrap: pretty; }
   .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; min-width: 0; max-width: 100%; }
   .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
   .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
+  .takeaways li { text-wrap: pretty; }
   .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; min-width: 0; max-width: 100%; }
   .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
-  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); overflow-wrap: break-word; }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); overflow-wrap: break-word; text-wrap: pretty; }
   .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
   .source-chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
@@ -226,8 +232,9 @@
   .kp-section { margin-top:22px; }
   .kp-section > h2, .kp-section .kp-h2 { margin:0 0 12px; font-size:18px; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
   .kp-section p, .kp-desc, .kp-faq-a, .kp-table td, .kp-card-desc { margin:0 0 12px; font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section p, .kp-section li, .kp-desc, .kp-faq-a, .kp-card-desc, .step-card p, .tl-hub-use, .kp-disc-box p { text-wrap:pretty; }
   .kp-table td { margin:0; }
-  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); text-wrap:pretty; }
   .kp-section h3, .kp-card-title { margin:0 0 6px; font-size:15px; font-weight:700; color:var(--text); }
   .kp-section .pill, .card .pill { font-size:12px; }
   .kp-kpi-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:16px; }
@@ -601,10 +608,12 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div class="brand">
+        <div class="brand footer-brand">
           <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
-          <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
-          <span style="font-size: 12px; color: var(--text-soft);">© 2026–2027</span>
+          <span class="footer-brand-meta">
+            <strong class="footer-brand-name">Sats<span class="brand-accent">Pulse</span></strong>
+            <span class="footer-brand-copy">© 2026–2027</span>
+          </span>
         </div>
         <div class="footer-links">
           <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>

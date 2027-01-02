@@ -9,8 +9,9 @@ export const TOOLS_SHARED_CSS = `
   .kp-section { margin-top:22px; }
   .kp-section > h2, .kp-section .kp-h2 { margin:0 0 12px; font-size:18px; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
   .kp-section p, .kp-desc, .kp-faq-a, .kp-table td, .kp-card-desc { margin:0 0 12px; font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section p, .kp-section li, .kp-desc, .kp-faq-a, .kp-card-desc, .step-card p, .tl-hub-use, .kp-disc-box p { text-wrap:pretty; }
   .kp-table td { margin:0; }
-  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); text-wrap:pretty; }
   .kp-section h3, .kp-card-title { margin:0 0 6px; font-size:15px; font-weight:700; color:var(--text); }
   .kp-section .pill, .card .pill { font-size:12px; }
   .kp-kpi-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:16px; }

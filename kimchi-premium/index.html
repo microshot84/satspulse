@@ -28,7 +28,7 @@
   <meta name="twitter:title" content="실시간 김치프리미엄 | 90일·1년 밴드 차트·시뮬레이터·해설 - SatsPulse" />
   <meta name="twitter:description" content="업비트·빗썸 원화 시세와 글로벌 BTC·USD/KRW 환율로 계산하는 실시간 김치프리미엄. 90일·1년 역사적 밴드와 백분위, 미니 시뮬레이터, 산출 공식·구간별 해석·역대 사이클·FAQ를 한 페이지에 정리했습니다." />
   <meta name="twitter:image" content="https://satspulse.net/og-image.png?v=2" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"실시간 김치프리미엄 | 90일·1년 밴드 차트·시뮬레이터·해설 - SatsPulse","description":"업비트·빗썸 원화 시세와 글로벌 BTC·USD/KRW 환율로 계산하는 실시간 김치프리미엄. 90일·1년 역사적 밴드와 백분위, 미니 시뮬레이터, 산출 공식·구간별 해석·역대 사이클·FAQ를 한 페이지에 정리했습니다.","url":"https://satspulse.net/kimchi-premium/","inLanguage":["ko","en","ja","zh"],"isPartOf":{"@type":"WebSite","name":"SatsPulse","url":"https://satspulse.net/"},"publisher":{"@type":"Organization","name":"SatsPulse","url":"https://satspulse.net"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실시간 김치프리미엄 | 90일·1년 밴드 차트·시뮬레이터·해설 - SatsPulse","url":"https://satspulse.net/kimchi-premium/","description":"업비트·빗썸 원화 시세와 글로벌 BTC·USD/KRW 환율로 계산하는 실시간 김치프리미엄. 90일·1년 역사적 밴드와 백분위, 미니 시뮬레이터, 산출 공식·구간별 해석·역대 사이클·FAQ를 한 페이지에 정리했습니다.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["ko","en","ja","zh"],"publisher":{"@type":"Organization","name":"SatsPulse","url":"https://satspulse.net/"},"featureList":["업비트·빗썸 KRW 현물 vs 글로벌 BTC/USD 실시간 김치프리미엄·역프리미엄 계산","90일·1년 김치프리미엄 시계열 추이 차트 및 백분위(Percentile) 구간 분석","환율(USD/KRW)·글로벌 시세 커스텀 시뮬레이터","4개 국어(한국어·English·日本語·中文) 및 라이트·다크 테마 지원"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SatsPulse","item":"https://satspulse.net/"},{"@type":"ListItem","position":2,"name":"분석 도구 허브","item":"https://satspulse.net/tools/"},{"@type":"ListItem","position":3,"name":"실시간 김치프리미엄","item":"https://satspulse.net/kimchi-premium/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"김치프리미엄이 마이너스(역프리미엄)이면 무조건 싸게 살 기회인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 국내 가격이 해외 환산가보다 낮다는 뜻일 뿐, 글로벌 가격이 추가로 하락할 수 있고 역프리미엄 구간이 오래 이어지기도 합니다. 가격 방향과는 별개로 분할 접근과 리스크 관리를 권합니다."}},{"@type":"Question","name":"주말에 김치프리미엄이 갑자기 튀는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"외환시장이 휴장하는 주말에는 환율이 금요일 종가 부근에 머무는데 비트코인만 계속 거래되기 때문에 지표 착시가 생길 수 있습니다. 월요일에 환율이 갱신되면 수치가 정상화되는 경우가 많습니다."}},{"@type":"Question","name":"SatsPulse의 김프 수치가 다른 사이트와 다른 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"기준 거래소(업비트·빗썸), 환율 출처, 글로벌 가격 기준 거래소, 갱신 주기가 서로 다르면 같은 시각에도 0.3~1%p 정도 차이가 날 수 있습니다. 산출 공식과 데이터 출처는 About 페이지에 공개되어 있습니다."}},{"@type":"Question","name":"90일·1년 백분위는 어떻게 해석하나요?","acceptedAnswer":{"@type":"Answer","text":"현재 김프가 선택 기간의 일별 값 중 몇 퍼센트보다 높거나 같은지를 나타냅니다. 예를 들어 90%이면 해당 기간 중 열기가 상위 10% 수준이라는 뜻입니다. 매수·매도 신호가 아니라 현재 수치의 상대적 위치를 보는 참고 값입니다."}}]}</script>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png" media="(prefers-color-scheme: light)" />
@@ -93,9 +93,14 @@
   footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 26px 0; margin-top: auto; }
   .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
   .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; line-height: 1; white-space: nowrap; }
+  .footer-brand-meta { display: inline-flex; align-items: baseline; gap: 8px; line-height: 1; white-space: nowrap; }
+  .footer-brand-name { font-size: 14px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+  .footer-brand-copy { font-size: 12px; font-weight: 500; line-height: 1; color: var(--text-soft); white-space: nowrap; }
   .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .footer-links a:hover { color: var(--btc-deep); }
-  .footer-disclaimer { margin: 14px 0 0; font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+  .footer-disclaimer { margin: 14px 0 0; font-size: 12px; color: var(--text-soft); line-height: 1.6; text-wrap: pretty; }
+  :not(pre) > code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
   @media (max-width: 1040px) { .nav-links { gap: 12px; } .nav-links a { font-size: 12.5px; } }
   .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .lang-group { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
@@ -124,29 +129,30 @@
   @media (max-width: 768px) { .sp-table-hint { display: inline-flex; } }
   .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-width: 0; }
   h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
-  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+  .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; text-wrap: pretty; }
   .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
   .stat-box small { display: block; font-size: 12px; color: var(--text-soft); font-weight: 600; }
   .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); overflow-wrap: anywhere; }
-  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; text-wrap: pretty; }
   .prose-section { margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; overflow-wrap: break-word; }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; overflow-wrap: break-word; text-wrap: pretty; }
   .step-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 20px 0 24px; min-width: 0; max-width: 100%; }
   .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .step-card.is-events { border-left: 3px solid var(--btc); }
   .step-card.is-macro { border-left: 3px solid var(--blue); }
   .step-card.is-watch { border-left: 3px solid var(--green); }
   .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
-  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); overflow-wrap: break-word; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); overflow-wrap: break-word; text-wrap: pretty; }
   .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; min-width: 0; max-width: 100%; }
   .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
   .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
+  .takeaways li { text-wrap: pretty; }
   .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; min-width: 0; max-width: 100%; }
   .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
-  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); overflow-wrap: break-word; }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); overflow-wrap: break-word; text-wrap: pretty; }
   .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
   .source-chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
@@ -226,8 +232,9 @@
   .kp-section { margin-top:22px; }
   .kp-section > h2, .kp-section .kp-h2 { margin:0 0 12px; font-size:18px; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
   .kp-section p, .kp-desc, .kp-faq-a, .kp-table td, .kp-card-desc { margin:0 0 12px; font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section p, .kp-section li, .kp-desc, .kp-faq-a, .kp-card-desc, .step-card p, .kp-disc-box p { text-wrap:pretty; }
   .kp-table td { margin:0; }
-  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); text-wrap:pretty; }
   .kp-section h3, .kp-card-title { margin:0 0 6px; font-size:15px; font-weight:700; color:var(--text); }
   .kp-kpi-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:16px; }
   .kp-kpi { grid-column:span 2; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 16px; min-width:0; }
@@ -500,10 +507,12 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div class="brand">
+        <div class="brand footer-brand">
           <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
-          <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
-          <span style="font-size: 12px; color: var(--text-soft);">© 2026–2027</span>
+          <span class="footer-brand-meta">
+            <strong class="footer-brand-name">Sats<span class="brand-accent">Pulse</span></strong>
+            <span class="footer-brand-copy">© 2026–2027</span>
+          </span>
         </div>
         <div class="footer-links">
           <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>

@@ -13,8 +13,9 @@ const KP_CSS = `
   .kp-section { margin-top:22px; }
   .kp-section > h2, .kp-section .kp-h2 { margin:0 0 12px; font-size:18px; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
   .kp-section p, .kp-desc, .kp-faq-a, .kp-table td, .kp-card-desc { margin:0 0 12px; font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section p, .kp-section li, .kp-desc, .kp-faq-a, .kp-card-desc, .step-card p, .kp-disc-box p { text-wrap:pretty; }
   .kp-table td { margin:0; }
-  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); }
+  .kp-section .subtitle, .subtitle { font-size:14px; font-weight:400; line-height:1.72; color:var(--text-muted); text-wrap:pretty; }
   .kp-section h3, .kp-card-title { margin:0 0 6px; font-size:15px; font-weight:700; color:var(--text); }
   .kp-kpi-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:16px; }
   .kp-kpi { grid-column:span 2; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 16px; min-width:0; }
@@ -230,13 +231,23 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
   const jsonLdList = [
     {
       '@context': 'https://schema.org',
-      '@type': 'WebPage',
+      '@type': 'WebApplication',
       name: title,
-      description,
       url,
+      description,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       inLanguage: ['ko', 'en', 'ja', 'zh'],
-      isPartOf: { '@type': 'WebSite', name: 'SatsPulse', url: `${SITE_URL}/` },
-      publisher: { '@type': 'Organization', name: 'SatsPulse', url: SITE_URL },
+      publisher: { '@type': 'Organization', name: 'SatsPulse', url: `${SITE_URL}/` },
+      featureList: [
+        '업비트·빗썸 KRW 현물 vs 글로벌 BTC/USD 실시간 김치프리미엄·역프리미엄 계산',
+        '90일·1년 김치프리미엄 시계열 추이 차트 및 백분위(Percentile) 구간 분석',
+        '환율(USD/KRW)·글로벌 시세 커스텀 시뮬레이터',
+        '4개 국어(한국어·English·日本語·中文) 및 라이트·다크 테마 지원',
+      ],
     },
     {
       '@context': 'https://schema.org',

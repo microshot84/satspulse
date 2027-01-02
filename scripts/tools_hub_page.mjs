@@ -89,9 +89,10 @@ export function renderToolsHubPage({ renderShell, esc, safeJsonForScript, SITE_U
       url,
       inLanguage: ['ko', 'en', 'ja', 'zh'],
       isPartOf: { '@type': 'WebSite', name: 'SatsPulse', url: `${SITE_URL}/` },
-      publisher: { '@type': 'Organization', name: 'SatsPulse', url: SITE_URL },
+      publisher: { '@type': 'Organization', name: 'SatsPulse', url: `${SITE_URL}/` },
       mainEntity: {
         '@type': 'ItemList',
+        numberOfItems: 4,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: ko.t1Title, url: `${SITE_URL}/tools/sats/` },
           { '@type': 'ListItem', position: 2, name: ko.t2Title, url: `${SITE_URL}/tools/marketcap/` },
