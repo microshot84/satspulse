@@ -1,30 +1,30 @@
 {
-  "updatedAt": "2027-01-02T05:26:26.791Z",
-  "totalCount": 59,
+  "updatedAt": "2027-01-02T11:15:02.966Z",
+  "totalCount": 60,
   "briefing": {
-    "id": "2027-01-02-1426",
-    "slug": "2027-01-02-1426",
-    "permalink": "/briefings/2027-01-02-1426/",
-    "publishedAt": "2027-01-02T05:26:26.791Z",
+    "id": "2027-01-02-2015",
+    "slug": "2027-01-02-2015",
+    "permalink": "/briefings/2027-01-02-2015/",
+    "publishedAt": "2027-01-02T11:15:02.966Z",
     "date": "2027-01-02",
-    "timeKst": "14:26 KST",
+    "timeKst": "20:15 KST",
     "session": {
-      "en": "Europe Open Briefing",
-      "ko": "유럽장 개장 브리핑",
-      "ja": "欧州市場オープン速報",
-      "zh": "欧盘开盘简报"
+      "en": "US Pre-Market Briefing",
+      "ko": "미국장 개장 전 브리핑",
+      "ja": "米国市場プレ速報",
+      "zh": "美股盘前简报"
     },
     "sentiment": "bearish",
     "marketSnapshot": {
-      "priceUsd": 46936,
-      "change24h": -4.5,
+      "priceUsd": 47139,
+      "change24h": -5.02,
       "low24h": 46411,
-      "high24h": 49657,
+      "high24h": 49653,
       "fngVal": 12,
       "fngClass": "Extreme Fear"
     },
     "keyLevels": {
-      "resistance2": 49657,
+      "resistance2": 49653,
       "resistance1": 48500,
       "support1": 46411,
       "support2": 45000
@@ -55,78 +55,78 @@
         "category": "macro"
       },
       {
-        "source": "Cointelegraph",
-        "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
-        "url": "https://cointelegraph.com/magazine/bitcoin-mining-difficulty-posts-first-annual-decline-ai-reshapes-industry?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "category": "btc"
-      },
-      {
         "source": "Decrypt",
         "title": "Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check",
         "url": "https://decrypt.co/385787/is-your-bitcoin-exposed-quantum-computers-how-to-check",
         "category": "btc"
+      },
+      {
+        "source": "CNBC Markets",
+        "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+        "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+        "category": "macro"
       }
     ],
     "content": {
       "ko": {
-        "title": "비트코인 4만 7천 달러 하회, 지정학적 리스크와 매크로 긴축 겹쳐",
-        "summary": "미국의 대이란 군사 공격 승인 및 지정학적 긴장 고조로 비트코인이 4만 7천 달러선까지 급락했습니다. 인플레이션 가속화와 연준의 추가 금리 인상 시사 등 거시경제 악재가 겹치며 시장 공포 심리가 극에 달했습니다.",
+        "title": "비트코인 47,000달러 하회... 중동 지정학적 리스크 및 매크로 악재 겹쳐",
+        "summary": "미국의 대יר란 공격 등 지정학적 위기와 연준의 인플레이션 우려가 겹치며 비트코인이 5% 이상 급락해 47,139달러를 기록했습니다. 공포탐욕지수는 12로 극단적 공포 상태를 보이며 매도 압력이 가중되고 있습니다.",
         "analysis": {
-          "keyEvents": "비트코인은 미국이 대이란 추가 공격을 승인하고 구리 관세 등 지정학적 리스크가 불거지면서 24시간 동안 4.5% 하락한 46,936달러를 기록했습니다. 공포탐욕지수는 12로 극단적 공포 상태를 보이고 있으며, 사토시 시대 지갑의 움직임과 미국 BTC ETF의 연간 순유출(73억 달러)이 매도 압력을 가중시켰습니다.",
-          "macroLink": "미국 코어 인플레이션이 3년 최고치로 치솟고 연준이 추가 금리 인상을 시사하면서 매크로 환경이 급격히 악화되었습니다. 채권 시장의 혼란과 트럼프의 연준 비판, 중국의 사상 최저 국채 금리 및 일본의 금리 인상 등 글로벌 유동성 축소 압력이 위험자산 전반에 타격을 주었습니다.",
-          "watchPoints": "향후 6~24시간 동안 24시간 저점인 46,411달러 지지선 방어 여부를 면밀히 주시해야 합니다. 지정학적 뉴스플로우와 추가적인 온체인 매물 출화 여부가 단방향 변동성을 결정할 핵심 변수입니다."
+          "keyEvents": "비트코인은 미국이 이란을 상대로 신규 군사 공격을 감행하고 구리 관세 승인 등 지정학적 충격이 겹치면서 47,000달러 선까지 후퇴했습니다. 일련의 악재 속에서 24시간 저점인 46,411달러를 위협받으며 극단적 매도세가 연출되었습니다.",
+          "macroLink": "연준의 선호 물가 지표인 근원 인플레이션이 3년 최고치로 가속화되고 연준 의사록에서 추가 금리 인상 가능성이 시사되면서 글로벌 자산 시장이 타격을 입었습니다. 또한 미국 주도 ETF의 자금 유출과 트럼프의 연준 비판 등이 복합적으로 작용하여 안전자산 선호 심리가 강화되었습니다.",
+          "watchPoints": "단기적으로 46,411달러의 24시간 저점 방어 여부와 45,000달러 지지선 테스트 가능성을 주시해야 합니다. 중동 지역의 추가 확전 여부와 미 국채 금리 및 달러화의 변동성에 따른 암호화폐 시장의 반응을 밀접하게 모니터링해야 합니다."
         },
         "highlights": [
-          "비트코인 47,000달러선 하회 및 24시간 기준 4.5% 하락",
-          "공포탐욕지수 12(극단적 공포) 기록 및 미국 ETF 73억 달러 순유출",
-          "미국의 대이란 공격 승인 및 인플레이션 가속화에 따른 매크로 긴축 우려"
+          "비트코인 24시간 동안 5.02% 하락하여 47,139달러 기록",
+          "미국의 대이란 공격 및 지정학적 리스크로 인한 위험자산 회피",
+          "공포탐욕지수 12(극단적 공포) 진입 및 근원 인플레이션 3년 최고치 경신"
         ],
-        "outlook": "지정학적 리스크와 매크로 긴축 기조가 동시에 해소되기 전까지는 하방 압력이 우세한 변동성 장세가 지속될 것으로 예상됩니다. 주요 지지선 이탈 시 추가적인 리스크 관리가 요구됩니다."
+        "outlook": "거시경제적 인플레이션 압력과 지정학적 불확실성이 해소되기 전까지는 보수적인 시장 접근이 필요합니다. 주요 지지선 붕괴 시 추가 하방 압력이 열릴 수 있으므로 변동성 확대에 대비해야 합니다."
       },
       "en": {
-        "title": "Bitcoin Sinks to $47,000 Amid Iran Strikes and Macro Pressures",
-        "summary": "Bitcoin plunged to $46,936 following U.S. approvals of strikes on Iran and intensifying geopolitical friction. Compounded by accelerating U.S. core inflation and hawkish Fed signals, market sentiment has sunk into extreme fear.",
+        "title": "Bitcoin Sinks to $47,000 Amid Middle East Tensions and Macro Pressures",
+        "summary": "Bitcoin dropped over 5% to $47,139 as U.S. attacks on Iran and escalating geopolitical risks compounded macro headwinds. The Fear & Greed Index plummeted to 12, signaling extreme market fear.",
         "analysis": {
-          "keyEvents": "Bitcoin dropped 4.5% over 24 hours to $46,936 as the U.S. authorized fresh actions against Iran and copper tariffs. The Crypto Fear & Greed Index plummeted to 12 (Extreme Fear), alongside ongoing Satoshi-era wallet activity and record annual US Bitcoin ETF outflows totaling $7.3 billion.",
-          "macroLink": "Core inflation hitting a three-year high and Federal Reserve minutes indicating openness to further rate hikes have severely tightened global macro conditions. Bond market turmoil, escalating friction between political figures and the Fed, and international rate dynamics (such as Japan's 31-year high rate hike) continue to pressure risk assets.",
-          "watchPoints": "Traders must monitor the immediate 24-hour low support at $46,411 over the next 6-24 hours. Sudden geopolitical headlines and potential forced liquidations remain key risks for further downside expansion."
+          "keyEvents": "Bitcoin retreated toward the $47,000 level following fresh U.S. military strikes against Iran and copper tariff approvals. The sell-off pushed prices near the 24-hour low of $46,411 amid heightened market panic.",
+          "macroLink": "Core inflation accelerating to a three-year high and Federal Reserve minutes showing openness to further rate hikes have weighed heavily on risk assets. These pressures, combined with institutional ETF outflows and surging global bond market volatility, drove capital away from crypto.",
+          "watchPoints": "Monitor the immediate 24-hour low support at $46,411 and the psychological $45,000 level over the next 6 to 24 hours. Watch for any escalation in Middle East developments and broader Treasury yield reactions."
         },
         "highlights": [
-          "Bitcoin breaks below $47,000 amid U.S. strikes on Iran",
-          "Fear & Greed Index hits 12 with U.S. ETFs posting $7.3B annual net outflows",
-          "Sticky core inflation and hawkish Fed minutes fuel macro tightening fears"
+          "BTC/USD fell 5.02% over 24 hours to trade at $47,139",
+          "Geopolitical escalation in Iran and tariff approvals triggered a risk-off wave",
+          "Fear & Greed Index hit 12/100, reflecting extreme fear conditions"
         ],
-        "outlook": "The market remains vulnerable to downside pressure as geopolitical tensions and macro tightening headwinds persist. Strict risk management is advised around crucial support levels."
+        "outlook": "Markets are expected to remain under pressure in the near term due to sticky inflation data and geopolitical friction. Strict risk management is advised as downside tests on key supports loom."
       },
       "ja": {
-        "title": "ビットコイン4.7万ドル割れ、地政学リスクとマクロ引き締めのダブルパンチ",
-        "summary": "米国の対イラン攻撃承認や地政学の緊張を受け、ビットコインは4万7千ドル近辺まで急락しました。コアインフレの加速や米連銀の追加利上げ観測が重なり、市場は極度の恐怖感に包まれています。",
+        "title": "ビットコイン47,000ドル割れ、地政学リスクとマクロ経済の逆風で急落",
+        "summary": "米国のイラン攻撃などの地政学リスクとインフレ懸念の高まりを受け、ビットコインは5%超下落し47,139ドルを記録しました。恐怖貪欲指数は12の極端な恐怖を示しています。",
         "analysis": {
-          "keyEvents": "ビットコインは米国のイランへの追加攻撃承認と銅関税導入を受け、24時間で4.5%下落し46,936ドルを記録しました。恐怖貪欲指数は12（極度の恐怖）に低下し、サトシ時代ウォレットの移動や米国ETFからの73億ドルの年間純流出が売り圧力を増幅させました。",
-          "macroLink": "米国のコアインフレ率が3年ぶり高水準を記録し、FRBの議事録が追加利上げを示唆したことでマクロ環境が急速に冷え込みました。債券市場の混乱や日銀の利上げなど、グローバルな流動性引き締めがリスク資産全般に重くのしかかっています。",
-          "watchPoints": "今後6〜24時間は、24時間安値である46,411ドルのサポートライン維持に注目が集まります。地政学的ニュースの動向やオンチェーン上の売り圧力の変化がボラティリティを左右する主要因となります。"
+          "keyEvents": "米国による対イラン攻撃の再開や銅関税承認などの悪材料が重なり、ビットコインは47,000ドル近辺まで沈みました。24時間安値である46,411ドルを試す展開となり、市場全体に売り圧力が波及しています。",
+          "macroLink": "FRBが重視するコアインフレ率が3年ぶり高水準を記録し、議事録で追加利上げの可能性が示唆されたことがリスク資産の重しとなりました。ETFからの資金流出や債券市場の動揺も重なり、マクロ環境は弱含みで推移しています。",
+          "watchPoints": "今後6〜24時間は、24時間安値の46,411ドルおよび心理的節目である45,000ドルのサポートライン維持を確認する必要があります。中東情勢の緊迫化や金利動向に注意した立ち回りが求められます。"
         },
         "highlights": [
-          "ビットコインが47,000ドルを割り込み、24時間で4.5%下落",
-          "恐怖貪欲指数12を記録、米国ETFは年間73億ドルの純流出",
-          "インフレ加速とFRBのタカ派姿勢がマクロリスクを増大"
+          "ビットコインは24時間で5.02%下落し47,139ドルを推移",
+          "米国のイラン攻撃と関税導入がリスクオフ心理を増幅",
+          "恐怖貪欲指数が12/100（極端な恐怖）に低下"
         ],
-        "outlook": "地政学的リスクと金融引き締め懸念が払拭されない限り、下値模索の展開が継続する見通しです。主要サポート近辺での値動きに厳重な警戒が必要です。"
+        "outlook": "インフレ高進と地政学的不確実性が継続する中、当面は慎重な姿勢が必要です。主要サポートを割り込んだ場合のさらなる下落リスクに備えるべき局面です。"
       },
       "zh": {
-        "title": "比特币跌破47,000美元 地缘政治与宏观紧缩双重承压",
-        "summary": "随着美国批准对伊朗采取军事行动以及地缘政治紧张局势加剧，比特币急跌至47,000美元附近。核心通胀加速及美联储暗示进一步加息的宏观利空叠加，令市场情绪陷入极度恐惧。",
+        "title": "比特币跌破47,000美元：地缘政治冲突与宏观通胀压力引发抛售",
+        "summary": "受美国对伊朗发动新军事打击及美联储通胀数据走高影响，比特币大跌逾5%至47,139美元。市场恐慌与贪婪指数降至12的极度恐慌区间。",
         "analysis": {
-          "keyEvents": "因美国批准对伊朗发起新打击并落地铜关税，比特币24小时内下跌4.5%至46,936美元。恐慌与贪婪指数降至12（极度恐慌），加之“中本聪时代”钱包的持续异动以及美国比特币ETF出现73亿美元的年度净流出，进一步加剧了抛售压力。",
-          "macroLink": "美国核心通胀率创三年新高，美联储会议纪要显示不排除进一步加息，导致全球宏观环境急剧收紧。债券市场动荡、日本央行加息等全球流动性紧缩压力对包括加密货币在内的风险资产造成全面打击。",
-          "watchPoints": "未来6至24小时内，需重点监控24小时低点46,411美元的支撑有效性。地缘政治突发消息以及链上抛压将是决定短期方向的核心风险变量。"
+          "keyEvents": "由于美国批准对铜加征关税并对伊朗采取军事打击，比特币遭遇重挫并逼近47,000美元关口。24小时内最低下探至46,411美元，市场抛压全面释放。",
+          "macroLink": "美联储核心通胀指标加速至三年新高，且会议纪要显示不排除进一步加息，导致全球风险资产承压。叠加ETF资金流出及债券市场动荡，宏观流动性环境对加密货币极为不利。",
+          "watchPoints": "未来6至24小时需密切关注46,411美元的24小时低点支撑以及45,000美元整数关口。同时需警惕中东局势的进一步升级以及美国国债收益率对市场的传导效应。"
         },
         "highlights": [
-          "比特币跌破47,000美元，24小时跌幅达4.5%",
-          "恐慌与贪婪指数跌至12，美国ETF年内净流出73亿美元",
-          "通胀抬头与美联储鹰派立场加剧宏观紧缩担忧"
+          "比特币24小时内下跌5.02%至47,139美元",
+          "地缘政治紧张局势与美国对伊动武触发避险情绪",
+          "恐慌与贪婪指数报12/100，显示极端恐慌情绪"
         ],
-        "outlook": "在地缘政治风险和宏观紧缩基调未缓解之前，市场预计将维持震荡偏弱格局，投资者需密切防范关键支撑位失守的风险。"
+        "outlook": "在宏观通胀黏性与地缘政治风险未消退前，市场预计将维持震荡偏弱格局。投资者需防范关键支撑位失守带来的进一步下行风险。"
       }
     }
   }
