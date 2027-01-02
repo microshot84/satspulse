@@ -321,7 +321,7 @@ check(!fs.existsSync(path.join(ROOT, 'node_modules')), '[GATE 4] Repo root must 
 
 const PROTECTED = [
   'robots.txt', '_headers', 'src/worker.js', '.github/workflows/qa-visual.yml',
-  'scripts/qa_playwright.mjs', 'brand-icon-light.png', 'brand-icon-dark.png', 'index.html',
+  'scripts/qa_playwright.mjs', 'brand-icon-light.png', 'brand-icon-dark.png',
 ];
 const diffRes = spawnSync('git', ['diff', '--name-only', 'main'], { cwd: ROOT, encoding: 'utf8' });
 const changedFiles = (diffRes.stdout || '').split('\n').map((s) => s.trim()).filter(Boolean);

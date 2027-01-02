@@ -121,8 +121,14 @@ export const GUIDES_SHARED_CSS = `
 
   /* Article hero header & metadata */
   .gd-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .gd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
-  .gd-meta-dot { color: var(--text-soft); }
+  .gd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+  .gd-meta-item {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px;
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    line-height: 1.4; white-space: nowrap;
+  }
 
   /* 16:9 Hero Illustration Frame (.gd-hero-fig) */
   .gd-hero-fig { margin: 18px 0 0; }
@@ -191,54 +197,62 @@ export const GUIDES_SHARED_CSS = `
   .gd-callout-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--text); }
   .gd-callout p { margin: 0; font-size: 14px; line-height: 1.68; color: var(--text-muted); }
 
-  /* Comparison table: zero horizontal clipping on desktop >= 1024px, safe touch-scroll on mobile */
+  /* Comparison table: safe internal horizontal scroll with column-count min-widths */
   .gd-table-wrap {
-    margin-top: 14px;
+    margin-top: 6px;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
   }
-  @media (min-width: 1024px) {
-    .gd-table-wrap { overflow-x: visible; }
-  }
   .gd-table {
     width: 100%;
-    min-width: 0;
     table-layout: auto;
     border-collapse: collapse;
     font-family: inherit;
     font-variant-numeric: tabular-nums;
     font-size: 13.5px;
   }
+  .gd-table.is-cols-3 { min-width: 520px; }
+  .gd-table.is-cols-4 { min-width: 680px; }
+  .gd-table.is-cols-5, .gd-table.is-cols-6 { min-width: 820px; }
   .gd-table th, .gd-table td {
     padding: 11px 12px;
     font-family: inherit;
     font-variant-numeric: tabular-nums;
     font-size: 13.5px;
-    line-height: 1.5;
+    line-height: 1.55;
     text-align: left;
     vertical-align: top;
     border-bottom: 1px solid var(--border);
     word-break: keep-all;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     white-space: normal;
   }
-  .gd-table th.is-preline, .gd-table td.is-preline { white-space: pre-line; }
-  .gd-table th.is-nowrap, .gd-table td.is-nowrap {
-    white-space: nowrap;
+  :lang(en) .gd-table th, :lang(en) .gd-table td,
+  :lang(ja) .gd-table th, :lang(ja) .gd-table td,
+  :lang(zh) .gd-table th, :lang(zh) .gd-table td {
     word-break: normal;
-    overflow-wrap: normal;
+    overflow-wrap: break-word;
   }
-  .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table th {
     font-size: 12.5px;
     font-weight: 700;
     color: var(--kp-th);
     background: var(--bg-subtle);
     letter-spacing: 0.02em;
+    white-space: nowrap;
   }
+  .gd-table th.is-preline, .gd-table td.is-preline { white-space: pre-line; min-width: 120px; }
+  .gd-table th.is-nowrap, .gd-table td.is-nowrap {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  .gd-table th.is-mid-col, .gd-table td.is-mid-col { min-width: 135px; }
+  .gd-table th.is-desc-col, .gd-table td.is-desc-col { min-width: 210px; white-space: normal; }
+  .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 
   /* Official Interactive Simulator Card (.gd-sim-card) */
@@ -560,9 +574,9 @@ export const GUIDES_SHARED_CSS = `
   /* Diagram 3: gauge-zones (title strictly outside SVG) */
   .gd-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
   .gd-gauge-svg { width: 100%; max-width: 300px; height: auto; display: block; overflow: visible; }
-  .gd-gauge-readout { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .gd-gauge-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 800; color: var(--text); }
-  .gd-gauge-label { font-size: 13px; font-weight: 700; color: var(--btc-deep); }
+  .gd-gauge-readout { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+  .gd-gauge-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 800; line-height: 1.15; color: var(--text); }
+  .gd-gauge-label { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: var(--btc-tint); border: 1px solid var(--btc-border); font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--btc-deep); }
   .gd-gauge-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .gd-gauge-zones.is-count-5 .gd-zone-card:last-child { grid-column: 1 / -1; }
   .gd-zone-card {

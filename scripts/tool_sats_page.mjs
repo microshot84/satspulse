@@ -155,7 +155,8 @@ export function renderToolSatsPage({ renderShell, esc, safeJsonForScript, SITE_U
     <section class="card kp-section" id="unit-table">
       ${tx('h2', 's2h')}
       ${tx('p', 's2p1')}
-      <div class="kp-table-wrap"><table class="kp-table">
+      <div class="sp-table-hint" aria-hidden="true" data-shell-i18n="tableSwipeHint">↔ 좌우로 스크롤</div>
+      <div class="kp-table-wrap"><table class="kp-table is-cols-4">
         <thead><tr><th data-i18n="thBtc">${T('thBtc')}</th><th data-i18n="thSats">${T('thSats')}</th><th data-i18n="thName">${T('thName')}</th><th data-i18n="thNote">${T('thNote')}</th></tr></thead>
         <tbody>${tableRows}</tbody>
       </table></div>

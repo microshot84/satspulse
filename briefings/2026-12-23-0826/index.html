@@ -46,6 +46,7 @@
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
     --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
     --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
+    --purple: #7C3AED; --purple-bg: rgba(124, 58, 237, 0.1); --purple-border: rgba(124, 58, 237, 0.24);
     --header-bg: rgba(255, 255, 255, 0.88); --header-bg-solid: #FFFFFF; --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     --radius-lg: 16px; --radius-md: 12px;
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -58,6 +59,7 @@
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
     --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
     --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
+    --purple: #A78BFA; --purple-bg: rgba(167, 139, 250, 0.16); --purple-border: rgba(167, 139, 250, 0.32);
     --header-bg: rgba(11, 14, 20, 0.88); --header-bg-solid: #0B0E14; --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -108,50 +110,54 @@
   main { flex: 1; padding: 28px 0 56px; }
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
   .breadcrumb a:hover { color: var(--btc-deep); }
-  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; min-width: 0; max-width: 100%; }
   .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .pill-orange { background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border); }
   .pill-green { background: var(--green-bg); color: var(--green); }
   .pill-red { background: var(--red-bg); color: var(--red); }
   .pill-gray { background: var(--bg-subtle); color: var(--text-muted); }
   .pill-blue { background: var(--blue-bg); color: var(--blue); }
-  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+  .sp-table-hint { display: none; align-items: center; gap: 4px; margin: 10px 0 6px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  @media (max-width: 768px) { .sp-table-hint { display: inline-flex; } }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-width: 0; }
   h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
   .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
-  .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
   .stat-box small { display: block; font-size: 12px; color: var(--text-soft); font-weight: 600; }
   .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); overflow-wrap: anywhere; }
-  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; }
-  .prose-section { margin: 0 0 24px; }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+  .prose-section { margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; }
-  .step-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0 24px; }
-  .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; overflow-wrap: break-word; }
+  .step-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 20px 0 24px; min-width: 0; max-width: 100%; }
+  .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .step-card.is-events { border-left: 3px solid var(--btc); }
   .step-card.is-macro { border-left: 3px solid var(--blue); }
   .step-card.is-watch { border-left: 3px solid var(--green); }
   .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
-  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
-  .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); overflow-wrap: break-word; }
+  .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; min-width: 0; max-width: 100%; }
   .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
   .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
-  .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
-  .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; min-width: 0; max-width: 100%; }
+  .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
-  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
-  .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); overflow-wrap: break-word; }
+  .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
-  .source-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .source-chip { display: inline-flex; gap: 6px; padding: 6px 10px; border-radius: 8px; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
-  .source-chip b { color: var(--btc-deep); }
+  .source-chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
+  .source-chip { display: inline-flex; align-items: flex-start; flex-wrap: wrap; gap: 4px 6px; padding: 6px 10px; min-height: 32px; border-radius: 8px; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
+  .source-chip b { color: var(--btc-deep); white-space: nowrap; flex-shrink: 0; }
+  .source-chip span { min-width: 0; overflow-wrap: anywhere; }
   .nav-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; gap: 6px; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
   .btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
   .btn-primary { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
   .btn-primary:hover { opacity: 0.92; color: #FFFFFF; }
-  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
-  .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; min-width: 0; max-width: 100%; }
+  .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.15s ease, transform 0.15s ease; min-width: 0; max-width: 100%; }
   .hub-card:hover { border-color: var(--btc-border); transform: translateY(-2px); }
   .hub-card h2 { margin: 8px 0 6px; font-size: 16px; line-height: 1.4; }
   .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -205,8 +211,10 @@
     .container, .header-container { padding: 0 14px; }
     .card { padding: 20px 18px; }
     h1 { font-size: 22px; }
-    .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .hub-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hub-grid { grid-template-columns: minmax(0, 1fr); }
+    .source-chips { flex-direction: column; align-items: stretch; }
+    .source-chip { display: flex; width: 100%; }
   }
 </style>
 </head>
@@ -278,7 +286,7 @@
     </article>
     <div class="nav-pager">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        
+        <a class="btn" href="/briefings/2026-12-23-0235/" data-shell-i18n="prev">← 이전</a>
         <a class="btn" href="/briefings/2026-12-23-1440/" data-shell-i18n="next">다음 →</a>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -295,7 +303,7 @@
         <div class="brand">
           <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
           <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
-          <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
+          <span style="font-size: 12px; color: var(--text-soft);">© 2026–2027</span>
         </div>
         <div class="footer-links">
           <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>
@@ -319,10 +327,10 @@
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
     const SHELL_NAV_I18N = {
-      ko: { dashNav: '대시보드', fBp: '브리핑 아카이브', fAbout: '서비스 소개 · 데이터 기준', guide: '지표 가이드', guidesNav: '가이드', disclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.', kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브', wkRelH: '주간 리포트와 함께 읽는 심층 가이드', wkRelSub: '주간 거시경제·변동성 결산을 데이터 공식과 실전 프레임워크로 확장해 보세요.', wkRelG1T: '거시 유동성(M2)·금리·DXY와 BTC', wkRelG1D: '연준 실질 금리와 글로벌 M2 8~12주 시차 전이 경로 해석', wkRelG2T: '글로벌 크립토 세션과 CME 갭', wkRelG2D: '아시아·유럽·미국 24시간 변동성과 주말 CME 선물 갭 분석', wkRelG3T: '비트코인 역대 MDD와 리밸런싱 전략', wkRelG3D: '손실 비대칭성 공식과 포트폴리오 비중별 리스크 방어법', wkRelG4T: '심층 가이드 아카이브 (15편 전체)', wkRelG4D: '지표·심리, 밸류에이션·거시, 단위·전략, 보안·실전 전체 보기' },
-      en: { dashNav: 'Dashboard', fBp: 'Briefings Archive', fAbout: 'About & Data Standards', guide: 'Indicator Guides', guidesNav: 'Guides', disclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.', kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Reports', events: 'Events & Guide', about: 'Why SatsPulse', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points', wkRelH: 'Deep-Dive Guides for Weekly Macro Analysis', wkRelSub: 'Pair weekly market wraps with structured formulas and portfolio risk frameworks.', wkRelG1T: 'Global Liquidity (M2), Rates & BTC', wkRelG1D: 'Fed real yields, DXY, and the 8–12 week Global M2 transmission lag', wkRelG2T: 'Global Sessions & CME Gaps', wkRelG2D: '24/7 Asia-Europe-US liquidity relay and CME weekend gap reality', wkRelG3T: 'Bitcoin MDD & Rebalancing Strategy', wkRelG3D: 'Loss asymmetry math and calendar vs. band portfolio rebalancing', wkRelG4T: 'All 15 Deep-Dive Guides', wkRelG4D: 'Browse Indicators, Valuation & Macro, Strategy, and Security guides' },
-      ja: { dashNav: 'ダッシュボード', fBp: 'ブリーフィング一覧', fAbout: 'サービス紹介・データ基準', guide: '指標ガイド', guidesNav: 'ガイド', disclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。', kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング', wkRelH: '週間レポートと併せて読む深掘りガイド', wkRelSub: '週間マクロ総括を指標計算式とポートフォリオ戦略へ繋げて学べます。', wkRelG1T: 'マクロ流動性(M2)・金利・DXYとBTC', wkRelG1D: '米実質金利とグローバルM2の約8〜12週ラグ波及構造', wkRelG2T: 'グローバルセッションとCMEギャップ', wkRelG2D: 'アジア・欧米24時間流動性リレーと週末CME先物ギャップ解説', wkRelG3T: 'ビットコインMDDとリバランス戦略', wkRelG3D: '損失非対称性公式と比率別リバランス防御戦略', wkRelG4T: '深掘りガイド全15本一覧', wkRelG4D: '指標・バリュエーション・戦略・セキュリティ全ガイドを見る' },
-      zh: { dashNav: '总览', fBp: '简报归档', fAbout: '服务介绍 · 数据标准', guide: '指标指南', guidesNav: '指南', disclaimer: 'SatsPulse 综合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与财经媒体报道，仅为信息参考提供看板与市场简报，不构成任何投资建议。', kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档', wkRelH: '配合周报延伸阅读的深度指南', wkRelSub: '将每周宏观与波动复盘与核心公式、组合风控框架结合深化理解。', wkRelG1T: '宏观流动性(M2)、利率与 BTC', wkRelG1D: '解析美联储实际利率与全球 M2 约 8~12 周传导路径', wkRelG2T: '全球交易时段与 CME 缺口', wkRelG2D: '亚欧美 24 小时波动接力与 CME 期货周末缺口实战解读', wkRelG3T: '比特币 MDD 与再平衡策略', wkRelG3D: '亏损不对称回本公式与组合仓位定期/带宽再平衡风控', wkRelG4T: '全部 15 篇深度指南归档', wkRelG4D: '浏览指标情绪、估值宏观、单位策略与安全实务全套指南' }
+      ko: { dashNav: '대시보드', fBp: '브리핑 아카이브', fAbout: '서비스 소개 · 데이터 기준', guide: '지표 가이드', guidesNav: '가이드', tableSwipeHint: '↔ 좌우로 스크롤', disclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.', kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브', wkRelH: '주간 리포트와 함께 읽는 심층 가이드', wkRelSub: '주간 거시경제·변동성 결산을 데이터 공식과 실전 프레임워크로 확장해 보세요.', wkRelG1T: '거시 유동성(M2)·금리·DXY와 BTC', wkRelG1D: '연준 실질 금리와 글로벌 M2 8~12주 시차 전이 경로 해석', wkRelG2T: '글로벌 크립토 세션과 CME 갭', wkRelG2D: '아시아·유럽·미국 24시간 변동성과 주말 CME 선물 갭 분석', wkRelG3T: '비트코인 역대 MDD와 리밸런싱 전략', wkRelG3D: '손실 비대칭성 공식과 포트폴리오 비중별 리스크 방어법', wkRelG4T: '심층 가이드 아카이브 (15편 전체)', wkRelG4D: '지표·심리, 밸류에이션·거시, 단위·전략, 보안·실전 전체 보기' },
+      en: { dashNav: 'Dashboard', fBp: 'Briefings Archive', fAbout: 'About & Data Standards', guide: 'Indicator Guides', guidesNav: 'Guides', tableSwipeHint: '↔ Scroll horizontally', disclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.', kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Reports', events: 'Events & Guide', about: 'Why SatsPulse', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points', wkRelH: 'Deep-Dive Guides for Weekly Macro Analysis', wkRelSub: 'Pair weekly market wraps with structured formulas and portfolio risk frameworks.', wkRelG1T: 'Global Liquidity (M2), Rates & BTC', wkRelG1D: 'Fed real yields, DXY, and the 8–12 week Global M2 transmission lag', wkRelG2T: 'Global Sessions & CME Gaps', wkRelG2D: '24/7 Asia-Europe-US liquidity relay and CME weekend gap reality', wkRelG3T: 'Bitcoin MDD & Rebalancing Strategy', wkRelG3D: 'Loss asymmetry math and calendar vs. band portfolio rebalancing', wkRelG4T: 'All 15 Deep-Dive Guides', wkRelG4D: 'Browse Indicators, Valuation & Macro, Strategy, and Security guides' },
+      ja: { dashNav: 'ダッシュボード', fBp: 'ブリーフィング一覧', fAbout: 'サービス紹介・データ基準', guide: '指標ガイド', guidesNav: 'ガイド', tableSwipeHint: '↔ 横スクロール', disclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。', kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング', wkRelH: '週間レポートと併せて読む深掘りガイド', wkRelSub: '週間マクロ総括を指標計算式とポートフォリオ戦略へ繋げて学べます。', wkRelG1T: 'マクロ流動性(M2)・金利・DXYとBTC', wkRelG1D: '米実質金利とグローバルM2の約8〜12週ラグ波及構造', wkRelG2T: 'グローバルセッションとCMEギャップ', wkRelG2D: 'アジア・欧米24時間流動性リレーと週末CME先物ギャップ解説', wkRelG3T: 'ビットコインMDDとリバランス戦略', wkRelG3D: '損失非対称性公式と比率別リバランス防御戦略', wkRelG4T: '深掘りガイド全15本一覧', wkRelG4D: '指標・バリュエーション・戦略・セキュリティ全ガイドを見る' },
+      zh: { dashNav: '总览', fBp: '简报归档', fAbout: '服务介绍 · 数据标准', guide: '指标指南', guidesNav: '指南', tableSwipeHint: '↔ 左右滑动', disclaimer: 'SatsPulse 综合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与财经媒体报道，仅为信息参考提供看板与市场简报，不构成任何投资建议。', kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档', wkRelH: '配合周报延伸阅读的深度指南', wkRelSub: '将每周宏观与波动复盘与核心公式、组合风控框架结合深化理解。', wkRelG1T: '宏观流动性(M2)、利率与 BTC', wkRelG1D: '解析美联储实际利率与全球 M2 约 8~12 周传导路径', wkRelG2T: '全球交易时段与 CME 缺口', wkRelG2D: '亚欧美 24 小时波动接力与 CME 期货周末缺口实战解读', wkRelG3T: '比特币 MDD 与再平衡策略', wkRelG3D: '亏损不对称回本公式与组合仓位定期/带宽再平衡风控', wkRelG4T: '全部 15 篇深度指南归档', wkRelG4D: '浏览指标情绪、估值宏观、单位策略与安全实务全套指南' }
     };
 
     const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };

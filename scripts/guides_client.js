@@ -6,6 +6,26 @@
       }[c]));
     }
 
+    function gdFormatWbr(raw) {
+      const str = String(raw == null ? '' : raw);
+      const parts = str.split(/(https?:\/\/[^\s]+)/g);
+      return parts.map((part, idx) => {
+        const escaped = gdEsc(part);
+        if (idx % 2 === 1) return escaped;
+        return escaped
+          .replace(/·(?=\S)/g, '·<wbr>')
+          .replace(/([^\s\d])\/(?=\S)/g, '$1/<wbr>')
+          .replace(/(\d)\/(?=[^\s\d])/g, '$1/<wbr>');
+      }).join('');
+    }
+
+    const GD_SWIPE_HINT = {
+      ko: '↔ 좌우로 스크롤',
+      en: '↔ Scroll horizontally',
+      ja: '↔ 横スクロール',
+      zh: '↔ 左右滑动',
+    };
+
     function gdClamp(n, min, max) {
       const v = Number(n);
       if (!Number.isFinite(v)) return min;
@@ -246,7 +266,8 @@
         setText('gd-eyebrow', loc.eyebrow);
         setText('gd-cat-pill', loc.categoryLabel);
         setText('gd-h1', loc.title);
-        setText('gd-sub', loc.description);
+        const subEl = document.getElementById('gd-sub');
+        if (subEl && loc.description != null) subEl.innerHTML = gdFormatWbr(loc.description);
         setText('gd-read-time', (ui.readMinTpl || '{m} min').replace('{m}', String(GD_PAYLOAD.readMinutes || 5)));
 
         const heroImg = document.getElementById('gd-hero-img');
@@ -255,7 +276,7 @@
 
         const sumList = document.getElementById('gd-summary-list');
         if (sumList && Array.isArray(loc.summaryBullets)) {
-          sumList.innerHTML = loc.summaryBullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('');
+          sumList.innerHTML = loc.summaryBullets.map((b) => '<li>' + gdFormatWbr(b) + '</li>').join('');
         }
 
         const tocList = document.getElementById('gd-toc-list');
@@ -287,42 +308,59 @@
         const simCfg = GD_PAYLOAD.simulator || null;
         const secWrap = document.getElementById('gd-sections');
         if (secWrap && Array.isArray(loc.sections)) {
+          const swipeHint = GD_SWIPE_HINT[lang] || GD_SWIPE_HINT.ko;
           secWrap.innerHTML = loc.sections.map((sec, idx) => {
-            const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdEsc(p) + '</p>').join('');
+            const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdFormatWbr(p) + '</p>').join('');
             const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
-              ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('') + '</ul>'
+              ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdFormatWbr(b) + '</li>').join('') + '</ul>'
               : '';
             let tHtml = '';
             if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
               const cols = sec.table.headers.length;
-              const maxLen = cols <= 4 ? 14 : (cols === 5 ? 12 : 9);
-              const nowrapCols = sec.table.headers.map((_, ci) => {
-                if (ci >= cols - 1) return false;
-                return sec.table.rows.every((r) => {
+              const colsCls = cols >= 5 ? 'is-cols-5' : (cols === 4 ? 'is-cols-4' : (cols === 3 ? 'is-cols-3' : ''));
+              const colRoles = sec.table.headers.map((_, ci) => {
+                let maxCellLen = 0;
+                let hasNewline = false;
+                sec.table.rows.forEach((r) => {
                   const s = String(r[ci] == null ? '' : r[ci]);
-                  return s.indexOf('\n') === -1 && s.length <= maxLen;
+                  if (s.length > maxCellLen) maxCellLen = s.length;
+                  if (s.indexOf('\n') !== -1) hasNewline = true;
                 });
+                if ((ci === cols - 1 && cols >= 3) || maxCellLen >= 22) return 'is-desc-col';
+                if (!hasNewline && maxCellLen <= 16) return 'is-nowrap';
+                return 'is-mid-col';
               });
-              tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
+              tHtml = '<div class="sp-table-hint" aria-hidden="true" data-shell-i18n="tableSwipeHint">' + gdEsc(swipeHint) + '</div>'
+                + '<div class="gd-table-wrap table-wrap"><table class="gd-table' + (colsCls ? ' ' + colsCls : '') + '"><thead><tr>'
                 + sec.table.headers.map((h, ci) => {
                   const hs = String(h == null ? '' : h);
-                  const cls = hs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] && hs.length <= maxLen ? ' class="is-nowrap"' : '');
+                  const role = colRoles[ci];
+                  const clsList = [];
+                  if (hs.indexOf('\n') !== -1) clsList.push('is-preline');
+                  if (role === 'is-desc-col') clsList.push('is-desc-col');
+                  else if (role === 'is-mid-col') clsList.push('is-mid-col');
+                  else if (role === 'is-nowrap' && hs.indexOf('\n') === -1 && hs.length <= 16) clsList.push('is-nowrap');
+                  const cls = clsList.length ? ' class="' + clsList.join(' ') + '"' : '';
                   return '<th' + cls + '>' + gdEsc(hs) + '</th>';
                 }).join('')
                 + '</tr></thead><tbody>'
                 + sec.table.rows.map((r) => '<tr>' + r.map((c, ci) => {
                   const cs = String(c == null ? '' : c);
-                  const cls = cs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] ? ' class="is-nowrap"' : '');
+                  const role = colRoles[ci];
+                  const clsList = [];
+                  if (cs.indexOf('\n') !== -1) clsList.push('is-preline');
+                  else if (role) clsList.push(role);
+                  const cls = clsList.length ? ' class="' + clsList.join(' ') + '"' : '';
                   return '<td' + cls + '>' + gdEsc(cs) + '</td>';
                 }).join('') + '</tr>').join('')
                 + '</tbody></table></div>'
-                + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
+                + (sec.table.note ? '<p class="gd-table-note">' + gdFormatWbr(sec.table.note) + '</p>' : '');
             }
             const dHtml = sec.diagram ? gdRenderDiagram(sec.diagram) : '';
             const cHtml = sec.callout
               ? '<div class="gd-callout' + (sec.callout.tone === 'warn' ? ' is-warn' : (sec.callout.tone === 'tip' ? ' is-tip' : '')) + '">'
                 + '<div class="gd-callout-title">' + gdEsc(sec.callout.title) + '</div>'
-                + '<p>' + gdEsc(sec.callout.body) + '</p></div>'
+                + '<p>' + gdFormatWbr(sec.callout.body) + '</p></div>'
               : '';
             const secHtml = '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
               + '<h2>' + gdEsc(sec.heading) + '</h2>' + pHtml + bHtml + tHtml + dHtml + cHtml + '</section>';
@@ -339,7 +377,8 @@
 
         if (loc.cta) {
           setText('gd-cta-title', loc.cta.title);
-          setText('gd-cta-desc', loc.cta.desc);
+          const ctaDescEl = document.getElementById('gd-cta-desc');
+          if (ctaDescEl && loc.cta.desc != null) ctaDescEl.innerHTML = gdFormatWbr(loc.cta.desc);
           setText('gd-cta-btn', loc.cta.btnLabel);
           setText('gd-aside-cta-title', loc.cta.title);
           setText('gd-aside-cta-btn', loc.cta.btnLabel);
@@ -349,8 +388,8 @@
         if (faqWrap && Array.isArray(loc.faqs)) {
           faqWrap.innerHTML = loc.faqs.map((f) => (
             '<div class="kp-faq-item">'
-            + '<div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>' + gdEsc(f.q) + '</span></div>'
-            + '<p class="kp-faq-a">' + gdEsc(f.a) + '</p>'
+            + '<div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>' + gdFormatWbr(f.q) + '</span></div>'
+            + '<p class="kp-faq-a">' + gdFormatWbr(f.a) + '</p>'
             + '</div>'
           )).join('');
         }

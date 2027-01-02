@@ -48,6 +48,7 @@
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #D97706; --btc-tint: rgba(247, 147, 26, 0.08);
     --btc-border: rgba(247, 147, 26, 0.25); --green: #059669; --green-bg: rgba(5, 150, 105, 0.1);
     --red: #E11D48; --red-bg: rgba(225, 29, 72, 0.1); --blue: #0284C7; --blue-bg: rgba(2, 132, 199, 0.1);
+    --purple: #7C3AED; --purple-bg: rgba(124, 58, 237, 0.1); --purple-border: rgba(124, 58, 237, 0.24);
     --header-bg: rgba(255, 255, 255, 0.88); --header-bg-solid: #FFFFFF; --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     --radius-lg: 16px; --radius-md: 12px;
     --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -60,6 +61,7 @@
     --btc: #F7931A; --accent: #F7931A; --btc-deep: #FB923C; --btc-tint: rgba(247, 147, 26, 0.12);
     --btc-border: rgba(247, 147, 26, 0.32); --green: #34D399; --green-bg: rgba(52, 211, 153, 0.14);
     --red: #FB7185; --red-bg: rgba(251, 113, 133, 0.14); --blue: #38BDF8; --blue-bg: rgba(56, 189, 248, 0.14);
+    --purple: #A78BFA; --purple-bg: rgba(167, 139, 250, 0.16); --purple-border: rgba(167, 139, 250, 0.32);
     --header-bg: rgba(11, 14, 20, 0.88); --header-bg-solid: #0B0E14; --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -110,50 +112,54 @@
   main { flex: 1; padding: 28px 0 56px; }
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; }
   .breadcrumb a:hover { color: var(--btc-deep); }
-  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 28px 30px; min-width: 0; max-width: 100%; }
   .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .pill-orange { background: var(--btc-tint); color: var(--btc-deep); border: 1px solid var(--btc-border); }
   .pill-green { background: var(--green-bg); color: var(--green); }
   .pill-red { background: var(--red-bg); color: var(--red); }
   .pill-gray { background: var(--bg-subtle); color: var(--text-muted); }
   .pill-blue { background: var(--blue-bg); color: var(--blue); }
-  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+  .sp-table-hint { display: none; align-items: center; gap: 4px; margin: 10px 0 6px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  @media (max-width: 768px) { .sp-table-hint { display: inline-flex; } }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-width: 0; }
   h1 { margin: 0 0 10px; font-size: 27px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; }
   .subtitle { margin: 0 0 22px; font-size: 15px; color: var(--text-muted); line-height: 1.65; }
-  .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .stat-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
   .stat-box small { display: block; font-size: 12px; color: var(--text-soft); font-weight: 600; }
   .stat-box strong { display: block; margin-top: 3px; font-size: 15px; font-family: var(--font-mono); overflow-wrap: anywhere; }
-  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; }
-  .prose-section { margin: 0 0 24px; }
+  .exec-box { padding: 18px 20px; border-radius: var(--radius-md); background: var(--btc-tint); border-left: 3px solid var(--btc); margin-bottom: 24px; font-size: 14.5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+  .prose-section { margin: 0 0 24px; min-width: 0; max-width: 100%; }
   .prose-section h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; }
-  .step-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0 24px; }
-  .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .prose-section p { margin: 0 0 10px; font-size: 15px; color: var(--text); white-space: pre-line; overflow-wrap: break-word; }
+  .step-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 20px 0 24px; min-width: 0; max-width: 100%; }
+  .step-card { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .step-card.is-events { border-left: 3px solid var(--btc); }
   .step-card.is-macro { border-left: 3px solid var(--blue); }
   .step-card.is-watch { border-left: 3px solid var(--green); }
   .step-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
-  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
-  .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--text-muted); overflow-wrap: break-word; }
+  .takeaways { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); margin: 24px 0; min-width: 0; max-width: 100%; }
   .takeaways h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--btc-deep); text-transform: uppercase; letter-spacing: 0.04em; }
   .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
-  .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
-  .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; min-width: 0; max-width: 100%; }
+  .faq-item { padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
-  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
-  .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .faq-item p { margin: 0; font-size: 13.8px; color: var(--text-muted); overflow-wrap: break-word; }
+  .sources { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); min-width: 0; max-width: 100%; }
   .sources h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: var(--text-soft); }
-  .source-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .source-chip { display: inline-flex; gap: 6px; padding: 6px 10px; border-radius: 8px; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
-  .source-chip b { color: var(--btc-deep); }
+  .source-chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
+  .source-chip { display: inline-flex; align-items: flex-start; flex-wrap: wrap; gap: 4px 6px; padding: 6px 10px; min-height: 32px; border-radius: 8px; font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border); min-width: 0; max-width: 100%; }
+  .source-chip b { color: var(--btc-deep); white-space: nowrap; flex-shrink: 0; }
+  .source-chip span { min-width: 0; overflow-wrap: anywhere; }
   .nav-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; gap: 6px; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card); }
   .btn:hover { border-color: var(--btc-border); color: var(--btc-deep); }
   .btn-primary { background: var(--btc); border-color: var(--btc); color: #FFFFFF; }
   .btn-primary:hover { opacity: 0.92; color: #FFFFFF; }
-  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
-  .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; min-width: 0; max-width: 100%; }
+  .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.15s ease, transform 0.15s ease; min-width: 0; max-width: 100%; }
   .hub-card:hover { border-color: var(--btc-border); transform: translateY(-2px); }
   .hub-card h2 { margin: 8px 0 6px; font-size: 16px; line-height: 1.4; }
   .hub-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -207,8 +213,10 @@
     .container, .header-container { padding: 0 14px; }
     .card { padding: 20px 18px; }
     h1 { font-size: 22px; }
-    .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .hub-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hub-grid { grid-template-columns: minmax(0, 1fr); }
+    .source-chips { flex-direction: column; align-items: stretch; }
+    .source-chip { display: flex; width: 100%; }
   }
 
   :root, :root[data-theme="light"] { --kp-th: #475569; }
@@ -329,8 +337,14 @@
 
   /* Article hero header & metadata */
   .gd-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .gd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
-  .gd-meta-dot { color: var(--text-soft); }
+  .gd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+  .gd-meta-item {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px;
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    line-height: 1.4; white-space: nowrap;
+  }
 
   /* 16:9 Hero Illustration Frame (.gd-hero-fig) */
   .gd-hero-fig { margin: 18px 0 0; }
@@ -399,54 +413,62 @@
   .gd-callout-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--text); }
   .gd-callout p { margin: 0; font-size: 14px; line-height: 1.68; color: var(--text-muted); }
 
-  /* Comparison table: zero horizontal clipping on desktop >= 1024px, safe touch-scroll on mobile */
+  /* Comparison table: safe internal horizontal scroll with column-count min-widths */
   .gd-table-wrap {
-    margin-top: 14px;
+    margin-top: 6px;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
   }
-  @media (min-width: 1024px) {
-    .gd-table-wrap { overflow-x: visible; }
-  }
   .gd-table {
     width: 100%;
-    min-width: 0;
     table-layout: auto;
     border-collapse: collapse;
     font-family: inherit;
     font-variant-numeric: tabular-nums;
     font-size: 13.5px;
   }
+  .gd-table.is-cols-3 { min-width: 520px; }
+  .gd-table.is-cols-4 { min-width: 680px; }
+  .gd-table.is-cols-5, .gd-table.is-cols-6 { min-width: 820px; }
   .gd-table th, .gd-table td {
     padding: 11px 12px;
     font-family: inherit;
     font-variant-numeric: tabular-nums;
     font-size: 13.5px;
-    line-height: 1.5;
+    line-height: 1.55;
     text-align: left;
     vertical-align: top;
     border-bottom: 1px solid var(--border);
     word-break: keep-all;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     white-space: normal;
   }
-  .gd-table th.is-preline, .gd-table td.is-preline { white-space: pre-line; }
-  .gd-table th.is-nowrap, .gd-table td.is-nowrap {
-    white-space: nowrap;
+  :lang(en) .gd-table th, :lang(en) .gd-table td,
+  :lang(ja) .gd-table th, :lang(ja) .gd-table td,
+  :lang(zh) .gd-table th, :lang(zh) .gd-table td {
     word-break: normal;
-    overflow-wrap: normal;
+    overflow-wrap: break-word;
   }
-  .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table th {
     font-size: 12.5px;
     font-weight: 700;
     color: var(--kp-th);
     background: var(--bg-subtle);
     letter-spacing: 0.02em;
+    white-space: nowrap;
   }
+  .gd-table th.is-preline, .gd-table td.is-preline { white-space: pre-line; min-width: 120px; }
+  .gd-table th.is-nowrap, .gd-table td.is-nowrap {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  .gd-table th.is-mid-col, .gd-table td.is-mid-col { min-width: 135px; }
+  .gd-table th.is-desc-col, .gd-table td.is-desc-col { min-width: 210px; white-space: normal; }
+  .gd-table tr:last-child td { border-bottom: 0; }
   .gd-table-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 
   /* Official Interactive Simulator Card (.gd-sim-card) */
@@ -768,9 +790,9 @@
   /* Diagram 3: gauge-zones (title strictly outside SVG) */
   .gd-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
   .gd-gauge-svg { width: 100%; max-width: 300px; height: auto; display: block; overflow: visible; }
-  .gd-gauge-readout { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .gd-gauge-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 800; color: var(--text); }
-  .gd-gauge-label { font-size: 13px; font-weight: 700; color: var(--btc-deep); }
+  .gd-gauge-readout { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+  .gd-gauge-val { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 800; line-height: 1.15; color: var(--text); }
+  .gd-gauge-label { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: var(--btc-tint); border: 1px solid var(--btc-border); font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--btc-deep); }
   .gd-gauge-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .gd-gauge-zones.is-count-5 .gd-zone-card:last-child { grid-column: 1 / -1; }
   .gd-zone-card {
@@ -959,13 +981,11 @@
             <span class="pill pill-gray" id="gd-eyebrow">SatsPulse 심층 가이드 #11</span>
           </div>
           <h1 id="gd-h1" style="margin:0 0 8px;">비트코인 셀프 커스터디(개인 지갑) vs 거래소 보관 — 시드 구문·하드웨어 월렛 보안 원칙</h1>
-          <p class="subtitle" id="gd-sub" style="margin:0;">BIP-39 니모닉과 BIP-32/84 키 파생 구조부터 거래소·핫월렛·하드웨어 콜드월렛·멀티시그 4단계 보안 계층, 금속 시드 백업·패스프레이즈·소액 테스트 출금·피싱 차단 수칙, 트래블룰과 상속 설계까지 실전 중심으로 정리합니다.</p>
+          <p class="subtitle" id="gd-sub" style="margin:0;">BIP-39 니모닉과 BIP-32/84 키 파생 구조부터 거래소·<wbr>핫월렛·<wbr>하드웨어 콜드월렛·<wbr>멀티시그 4단계 보안 계층, 금속 시드 백업·<wbr>패스프레이즈·<wbr>소액 테스트 출금·<wbr>피싱 차단 수칙, 트래블룰과 상속 설계까지 실전 중심으로 정리합니다.</p>
           <div class="gd-meta">
-            <span><span data-gd-ui="pubLabel">발행</span> <time datetime="2026-12-29">2026-12-29</time></span>
-            <span class="gd-meta-dot" aria-hidden="true">·</span>
-            <span><span data-gd-ui="updLabel">업데이트</span> <time datetime="2026-12-29">2026-12-29</time></span>
-            <span class="gd-meta-dot" aria-hidden="true">·</span>
-            <span id="gd-read-time">약 9분 읽기</span>
+            <span class="gd-meta-item"><span data-gd-ui="pubLabel">발행</span> <time datetime="2026-12-29">2026-12-29</time></span>
+            <span class="gd-meta-item"><span data-gd-ui="updLabel">업데이트</span> <time datetime="2026-12-29">2026-12-29</time></span>
+            <span class="gd-meta-item" id="gd-read-time">약 9분 읽기</span>
           </div>
 
           <figure class="gd-hero-fig">
@@ -977,7 +997,7 @@
 
           <div class="gd-summary">
         <div class="gd-summary-title" data-gd-ui="summaryTitle">핵심 요약</div>
-        <ul id="gd-summary-list"><li>BIP-39 12/24단어 니모닉은 마스터 시드와 BIP-32/84 계층적 결정론(HD) 경로를 거쳐 모든 개인키와 수신 주소를 수학적으로 복원하는 최상위 열쇠입니다.</li><li>거래소 보관은 즉시 매매 편의성이 높지만 거래소 파산·출금 동결·계정 탈취 같은 제3자 수탁 리스크(Counterparty Risk)를 구조적으로 동반합니다.</li><li>보유 비중이 커질수록 거래소(유동 자금) → 핫월렛(소액 결제) → 하드웨어 콜드월렛(장기 보유) → 멀티시그(고액·가족 상속) 4단계로 분산해야 합니다.</li><li>시드 구문은 디지털 기기(사진·클라우드·메신저)에 절대 저장하지 말고 방화·방수 금속판에 오프라인 각인하며, 출금 전 소액 테스트와 주소 끝자리 대조를 습관화해야 합니다.</li></ul>
+        <ul id="gd-summary-list"><li>BIP-39 12/24단어 니모닉은 마스터 시드와 BIP-32/84 계층적 결정론(HD) 경로를 거쳐 모든 개인키와 수신 주소를 수학적으로 복원하는 최상위 열쇠입니다.</li><li>거래소 보관은 즉시 매매 편의성이 높지만 거래소 파산·<wbr>출금 동결·<wbr>계정 탈취 같은 제3자 수탁 리스크(Counterparty Risk)를 구조적으로 동반합니다.</li><li>보유 비중이 커질수록 거래소(유동 자금) → 핫월렛(소액 결제) → 하드웨어 콜드월렛(장기 보유) → 멀티시그(고액·<wbr>가족 상속) 4단계로 분산해야 합니다.</li><li>시드 구문은 디지털 기기(사진·<wbr>클라우드·<wbr>메신저)에 절대 저장하지 말고 방화·<wbr>방수 금속판에 오프라인 각인하며, 출금 전 소액 테스트와 주소 끝자리 대조를 습관화해야 합니다.</li></ul>
       </div>
           <nav class="gd-toc gd-toc-inline" aria-label="Table of Contents">
         <div class="gd-toc-title" data-gd-ui="tocTitle">목차</div>
@@ -992,7 +1012,7 @@
 
         <div id="gd-sections"><section class="card gd-section" id="custody-principle-and-key-derivation" style="scroll-margin-top:84px;">
       <h2>1. &quot;Not Your Keys, Not Your Coins&quot;와 HD 지갑 키 파생 원리</h2>
-      <p>중앙화 거래소(CEX)에 비트코인을 보관할 때 이용자가 실제로 보유한 것은 블록체인상의 비트코인 자체가 아니라, 거래소가 장부상 기록해 둔 출금 청구권(IOU)입니다. 과거 마운트곡스(Mt. Gox)와 FTX 사태가 증명했듯 거래소 파산, 유동성 경색, 규제에 따른 출금 동결이 발생하면 이용자는 본인의 자산을 즉시 인출할 수 없습니다.</p><p>반면 셀프 커스터디(Self-Custody)는 제3자 중개자 없이 오직 본인만이 비트코인 개인키(Private Key)를 생성하고 보관하는 방식입니다. 비트코인 지갑은 실제로 코인을 기기 안에 담아두는 금고가 아니라, 블록체인 UTXO(미사용 거래 출력값)를 이동시킬 수 있는 암호학적 서명 열쇠를 관리하는 장치입니다.</p><p>현대 비트코인 지갑은 대부분 BIP-39(니모닉 단어 목록), BIP-32(계층적 결정론 HD 지갑), BIP-84(네이티브 세그윗 bc1q 파생 경로) 국제 표준을 따릅니다. 처음 지갑을 초기화할 때 생성되는 12단어 또는 24단어 영문 니모닉은 128~256비트 엔트로피를 사람이 읽고 백업할 수 있게 변환한 표현이며, 이 단어 조합에 선택적 25번째 단어인 패스프레이즈(Passphrase)를 결합해 PBKDF2-HMAC-SHA512 연산을 거치면 512비트 마스터 시드가 도출됩니다.</p><ul class="gd-bullets"><li>기기 독립적 복원력: 특정 제조사가 폐업하거나 하드웨어 기기가 침수·고장 나더라도 BIP-39/84 표준 시드만 안전하면 타사 호환 지갑에서 잔액을 즉시 복원할 수 있습니다.</li><li>단일 실패 지점(SPOF)의 양면성: 셀프 커스터디는 거래소 파산 위험을 제거하는 대신, 시드 분실이나 유출에 대한 100% 책임이 보유자 본인에게 귀속되므로 체계적인 백업 규율이 필수입니다.</li></ul><div class="gd-diagram-box">
+      <p>중앙화 거래소(CEX)에 비트코인을 보관할 때 이용자가 실제로 보유한 것은 블록체인상의 비트코인 자체가 아니라, 거래소가 장부상 기록해 둔 출금 청구권(IOU)입니다. 과거 마운트곡스(Mt. Gox)와 FTX 사태가 증명했듯 거래소 파산, 유동성 경색, 규제에 따른 출금 동결이 발생하면 이용자는 본인의 자산을 즉시 인출할 수 없습니다.</p><p>반면 셀프 커스터디(Self-Custody)는 제3자 중개자 없이 오직 본인만이 비트코인 개인키(Private Key)를 생성하고 보관하는 방식입니다. 비트코인 지갑은 실제로 코인을 기기 안에 담아두는 금고가 아니라, 블록체인 UTXO(미사용 거래 출력값)를 이동시킬 수 있는 암호학적 서명 열쇠를 관리하는 장치입니다.</p><p>현대 비트코인 지갑은 대부분 BIP-39(니모닉 단어 목록), BIP-32(계층적 결정론 HD 지갑), BIP-84(네이티브 세그윗 bc1q 파생 경로) 국제 표준을 따릅니다. 처음 지갑을 초기화할 때 생성되는 12단어 또는 24단어 영문 니모닉은 128~256비트 엔트로피를 사람이 읽고 백업할 수 있게 변환한 표현이며, 이 단어 조합에 선택적 25번째 단어인 패스프레이즈(Passphrase)를 결합해 PBKDF2-HMAC-SHA512 연산을 거치면 512비트 마스터 시드가 도출됩니다.</p><ul class="gd-bullets"><li>기기 독립적 복원력: 특정 제조사가 폐업하거나 하드웨어 기기가 침수·<wbr>고장 나더라도 BIP-39/84 표준 시드만 안전하면 타사 호환 지갑에서 잔액을 즉시 복원할 수 있습니다.</li><li>단일 실패 지점(SPOF)의 양면성: 셀프 커스터디는 거래소 파산 위험을 제거하는 대신, 시드 분실이나 유출에 대한 100% 책임이 보유자 본인에게 귀속되므로 체계적인 백업 규율이 필수입니다.</li></ul><div class="gd-diagram-box">
     <div class="gd-diagram-head">
       <h3 class="gd-diagram-title">비트코인 보관 4단계 보안 계층 (Security Tiers)</h3>
       <p class="gd-diagram-sub">편의성과 보안성의 균형에 따라 자금 용도별로 계층을 분리하는 실전 구조</p>
@@ -1023,7 +1043,7 @@
       </div></div><p class="gd-diagram-caption">※ 모든 비트코인을 단일 수단에 몰아넣기보다 유동성 필요 비중에 맞춰 1~4단계를 조합하는 계층형 보관 전략이 안전합니다.</p></div>
     </section><section class="card gd-section" id="four-custody-methods-comparison" style="scroll-margin-top:84px;">
       <h2>2. 4종 보관 방식 6항목 정밀 비교와 비중별 권장 보안 등급</h2>
-      <p>셀프 커스터디는 무조건 가장 복잡한 방식을 택하는 것이 정답이 아닙니다. 보관 금액과 본인의 기술 숙련도, 자금 회수 빈도에 맞지 않는 과도한 보안 설정은 오히려 본인이 복구 절차를 실수해 자산을 영구 동결(Self-Lockout)시키는 역효과를 낳을 수 있습니다.</p><p>예를 들어 100만 원 미만의 적립 초기 단계에서는 국내 원화 거래소에서 2단계 인증(OTP)과 출금 주소 화이트리스트를 설정해 적립하다가, 일정 사토시 규모가 모였을 때 한 번에 개인 지갑으로 출금하는 편이 온체인 수수료와 UTXO 관리 측면에서 훨씬 효율적입니다.</p><p>반대로 전체 순자산에서 비트코인이 의미 있는 비중을 차지하거나 수년 이상 장기 보유(HODL)할 핵심 물량이라면, 최소한 오프라인 서명이 보장되는 오픈소스 기반 하드웨어 월렛과 금속 시드 백업 체계로 전환해야 합니다.</p><div class="gd-table-wrap"><table class="gd-table"><thead><tr><th>보관 방식</th><th>개인키 통제권</th><th>인터넷 노출(공격 표면)</th><th>수탁·파산 리스크</th><th>복구·상속 난이도</th><th>권장 활용 용도</th></tr></thead><tbody><tr><td>중앙화 거래소 (CEX)</td><td>없음 (거래소 수탁)</td><td>상시 온라인 (계정·API)</td><td>높음 (파산·동결 위험)</td><td>낮음 (고객센터·법정 상속)</td><td>단기 매매, 정기 적립 대기 자금</td></tr><tr><td>모바일·PC 핫월렛</td><td>본인 보유 (단일키)</td><td>상시 온라인 (악성코드 주의)</td><td>없음 (자가 보관)</td><td>보통 (12/24단어 백업)</td><td>소액 결제, 라이트닝 채널, 학습용</td></tr><tr><td>하드웨어 콜드월렛</td><td>본인 보유 (보안칩 격리)</td><td>오프라인 서명 (극소화)</td><td>없음 (자가 보관)</td><td>보통 (시드+패스프레이즈)</td><td>중장기 핵심 보유 자산(1년 이상)</td></tr><tr><td>멀티시그 (2-of-3 등)</td><td>본인·분산 키 보유</td><td>완전 격리 + 지리적 분산</td><td>없음 (단일 실패 제거)</td><td>높음 (디스크립터 백업 필수)</td><td>고액 자산, 기업 재무, 세대 간 상속</td></tr></tbody></table></div><p class="gd-table-note">※ 하드웨어 월렛 선택 시 펌웨어 오픈소스 여부, 에어갭(QR/microSD) 지원, 보안칩(SE) 구조를 함께 확인하세요.</p><div class="gd-diagram-box">
+      <p>셀프 커스터디는 무조건 가장 복잡한 방식을 택하는 것이 정답이 아닙니다. 보관 금액과 본인의 기술 숙련도, 자금 회수 빈도에 맞지 않는 과도한 보안 설정은 오히려 본인이 복구 절차를 실수해 자산을 영구 동결(Self-Lockout)시키는 역효과를 낳을 수 있습니다.</p><p>예를 들어 100만 원 미만의 적립 초기 단계에서는 국내 원화 거래소에서 2단계 인증(OTP)과 출금 주소 화이트리스트를 설정해 적립하다가, 일정 사토시 규모가 모였을 때 한 번에 개인 지갑으로 출금하는 편이 온체인 수수료와 UTXO 관리 측면에서 훨씬 효율적입니다.</p><p>반대로 전체 순자산에서 비트코인이 의미 있는 비중을 차지하거나 수년 이상 장기 보유(HODL)할 핵심 물량이라면, 최소한 오프라인 서명이 보장되는 오픈소스 기반 하드웨어 월렛과 금속 시드 백업 체계로 전환해야 합니다.</p><div class="sp-table-hint" aria-hidden="true" data-shell-i18n="tableSwipeHint">↔ 좌우로 스크롤</div><div class="gd-table-wrap table-wrap"><table class="gd-table is-cols-5"><thead><tr><th class="is-nowrap">보관 방식</th><th class="is-nowrap">개인키 통제권</th><th class="is-nowrap">인터넷 노출(공격 표면)</th><th class="is-nowrap">수탁·파산 리스크</th><th class="is-nowrap">복구·상속 난이도</th><th class="is-desc-col">권장 활용 용도</th></tr></thead><tbody><tr><td class="is-nowrap">중앙화 거래소 (CEX)</td><td class="is-nowrap">없음 (거래소 수탁)</td><td class="is-nowrap">상시 온라인 (계정·API)</td><td class="is-nowrap">높음 (파산·동결 위험)</td><td class="is-nowrap">낮음 (고객센터·법정 상속)</td><td class="is-desc-col">단기 매매, 정기 적립 대기 자금</td></tr><tr><td class="is-nowrap">모바일·PC 핫월렛</td><td class="is-nowrap">본인 보유 (단일키)</td><td class="is-nowrap">상시 온라인 (악성코드 주의)</td><td class="is-nowrap">없음 (자가 보관)</td><td class="is-nowrap">보통 (12/24단어 백업)</td><td class="is-desc-col">소액 결제, 라이트닝 채널, 학습용</td></tr><tr><td class="is-nowrap">하드웨어 콜드월렛</td><td class="is-nowrap">본인 보유 (보안칩 격리)</td><td class="is-nowrap">오프라인 서명 (극소화)</td><td class="is-nowrap">없음 (자가 보관)</td><td class="is-nowrap">보통 (시드+패스프레이즈)</td><td class="is-desc-col">중장기 핵심 보유 자산(1년 이상)</td></tr><tr><td class="is-nowrap">멀티시그 (2-of-3 등)</td><td class="is-nowrap">본인·분산 키 보유</td><td class="is-nowrap">완전 격리 + 지리적 분산</td><td class="is-nowrap">없음 (단일 실패 제거)</td><td class="is-nowrap">높음 (디스크립터 백업 필수)</td><td class="is-desc-col">고액 자산, 기업 재무, 세대 간 상속</td></tr></tbody></table></div><p class="gd-table-note">※ 하드웨어 월렛 선택 시 펌웨어 오픈소스 여부, 에어갭(QR/<wbr>microSD) 지원, 보안칩(SE) 구조를 함께 확인하세요.</p><div class="gd-diagram-box">
     <div class="gd-diagram-head">
       <h3 class="gd-diagram-title">포트폴리오 보관 비중별 권장 보안 등급 가이드</h3>
       <p class="gd-diagram-sub">장기 보유 비중이 높아질수록 오프라인 격리와 분산 백업 강도를 단계적으로 상향</p>
@@ -1054,21 +1074,21 @@
       </div>
     </section><section class="card gd-section" id="seed-backup-passphrase-and-anti-phishing" style="scroll-margin-top:84px;">
       <h2>3. 금속 시드 백업·패스프레이즈(25번째 단어)와 피싱·중고 기기 차단 수칙</h2>
-      <p>셀프 커스터디 사고의 대다수는 비트코인 암호 체계가 뚫려서 발생하는 것이 아니라, 시드 구문 유출(디지털 촬영·피싱 입력) 또는 물리적 훼손(화재·침수·종이 분실)에서 비롯됩니다. 종이에 연필로 적어 둔 시드 카드는 습기와 화재에 취약하므로, 장기 보관 시에는 스테인리스강이나 티타늄 소재의 금속 시드 플레이트에 타각·각인해 두는 것이 표준입니다.</p><p>보안을 한 단계 더 강화하고 싶다면 BIP-39 표준의 선택 기능인 패스프레이즈(Passphrase, 흔히 &quot;25번째 단어&quot;)를 활용할 수 있습니다. 기존 12/24단어 시드에 본인이 설정한 문자열을 추가하면 완전히 독립된 새로운 숨김 지갑(Hidden Wallet)이 생성됩니다. 만약 누군가 금속판에 적힌 24단어를 훔쳐보더라도 패스프레이즈를 모르면 숨김 지갑의 핵심 자산에는 접근할 수 없으며, 기본 지갑에 소액을 넣어두는 디코이(Decoy) 방어까지 가능합니다.</p><p>단, 패스프레이즈는 오타 한 글자나 대소문자·공백 차이만 있어도 전혀 다른 빈 지갑이 열립니다. 따라서 머릿속 암기에만 의존하지 말고 시드 금속판과 물리적으로 분리된 안전한 장소에 별도 기록해 두어야 합니다.</p><ul class="gd-bullets"><li>디지털 흔적 절대 금지: 시드 구문을 스마트폰 카메라로 촬영하거나 클라우드(iCloud·Google Drive), 메모 앱, 이메일, 프린터에 입력·출력하는 순간 콜드월렛의 오프라인 보안은 무력화됩니다.</li><li>공식 직구 및 봉인 확인: 하드웨어 월렛은 중고 거래나 비공식 오픈마켓을 피하고 반드시 제조사 공식 스토어에서 구매하세요. 개봉 시 이미 인쇄된 시드 카드가 동봉되어 있다면 100% 사전 세팅 사기(Pre-seeded Scam)입니다.</li><li>소액 테스트 출금과 화면 대조: 신규 지갑으로 거액을 보내기 전 반드시 최소 출금 단위로 테스트 송금을 완료하고, PC 모니터가 아닌 하드웨어 월렛 본체 액정에서 수신 주소 앞·뒤 6자리 이상을 직접 눈으로 확인하세요.</li><li>복구 리허설(Dry-Run): 소액 테스트 입금 후 의도적으로 지갑을 초기화하거나 호환 검증 기능을 사용해 본인이 백업한 시드로 동일한 주소가 정확히 복원되는지 확인한 뒤 본 물량을 이체하세요.</li></ul><div class="gd-callout is-warn">
+      <p>셀프 커스터디 사고의 대다수는 비트코인 암호 체계가 뚫려서 발생하는 것이 아니라, 시드 구문 유출(디지털 촬영·<wbr>피싱 입력) 또는 물리적 훼손(화재·<wbr>침수·<wbr>종이 분실)에서 비롯됩니다. 종이에 연필로 적어 둔 시드 카드는 습기와 화재에 취약하므로, 장기 보관 시에는 스테인리스강이나 티타늄 소재의 금속 시드 플레이트에 타각·<wbr>각인해 두는 것이 표준입니다.</p><p>보안을 한 단계 더 강화하고 싶다면 BIP-39 표준의 선택 기능인 패스프레이즈(Passphrase, 흔히 &quot;25번째 단어&quot;)를 활용할 수 있습니다. 기존 12/24단어 시드에 본인이 설정한 문자열을 추가하면 완전히 독립된 새로운 숨김 지갑(Hidden Wallet)이 생성됩니다. 만약 누군가 금속판에 적힌 24단어를 훔쳐보더라도 패스프레이즈를 모르면 숨김 지갑의 핵심 자산에는 접근할 수 없으며, 기본 지갑에 소액을 넣어두는 디코이(Decoy) 방어까지 가능합니다.</p><p>단, 패스프레이즈는 오타 한 글자나 대소문자·<wbr>공백 차이만 있어도 전혀 다른 빈 지갑이 열립니다. 따라서 머릿속 암기에만 의존하지 말고 시드 금속판과 물리적으로 분리된 안전한 장소에 별도 기록해 두어야 합니다.</p><ul class="gd-bullets"><li>디지털 흔적 절대 금지: 시드 구문을 스마트폰 카메라로 촬영하거나 클라우드(iCloud·<wbr>Google Drive), 메모 앱, 이메일, 프린터에 입력·<wbr>출력하는 순간 콜드월렛의 오프라인 보안은 무력화됩니다.</li><li>공식 직구 및 봉인 확인: 하드웨어 월렛은 중고 거래나 비공식 오픈마켓을 피하고 반드시 제조사 공식 스토어에서 구매하세요. 개봉 시 이미 인쇄된 시드 카드가 동봉되어 있다면 100% 사전 세팅 사기(Pre-seeded Scam)입니다.</li><li>소액 테스트 출금과 화면 대조: 신규 지갑으로 거액을 보내기 전 반드시 최소 출금 단위로 테스트 송금을 완료하고, PC 모니터가 아닌 하드웨어 월렛 본체 액정에서 수신 주소 앞·<wbr>뒤 6자리 이상을 직접 눈으로 확인하세요.</li><li>복구 리허설(Dry-Run): 소액 테스트 입금 후 의도적으로 지갑을 초기화하거나 호환 검증 기능을 사용해 본인이 백업한 시드로 동일한 주소가 정확히 복원되는지 확인한 뒤 본 물량을 이체하세요.</li></ul><div class="gd-callout is-warn">
           <div class="gd-callout-title">가짜 지갑 앱·고객센터 사칭 피싱 주의</div>
           <p>어떠한 하드웨어 월렛 제조사나 거래소 고객센터도 절대 12/24단어 시드 구문 입력을 요구하지 않습니다. &quot;펌웨어 긴급 동기화&quot; 또는 &quot;지갑 인증&quot; 명목으로 웹사이트나 앱에 시드 단어를 타이핑하도록 유도하는 페이지는 예외 없이 자산 탈취 피싱입니다.</p>
         </div>
     </section><section class="card gd-section" id="travel-rule-and-inheritance-planning" style="scroll-margin-top:84px;">
       <h2>4. 한국 트래블룰(Travel Rule) 개인 지갑 등록과 가족 상속 설계</h2>
-      <p>한국 원화 마켓 거래소(업비트·빗썸·코인원 등)에서 개인 지갑으로 100만 원 이상의 비트코인을 출금할 때는 특정금융정보법상 트래블룰(Travel Rule)에 따라 개인 지갑 소유주 본인 확인(화이트리스트 등록) 절차를 거쳐야 합니다. 거래소별로 지원하는 개인 지갑 앱과 서명 검증 방식(메시지 서명 또는 화면 캡처 심사)이 다르므로 출금 전 해당 거래소의 최신 지원 지갑 목록을 확인해야 합니다.</p><p>개인 지갑 출금을 반복할 때 소액으로 너무 자주 쪼개서 보내면 지갑 안에 수많은 소액 조각(UTXO)이 쌓여 향후 수수료 급등기에 출금 비용이 폭증할 수 있습니다. 거래소에서 일정 금액(예: 0.01 BTC 이상)이 모일 때마다 계획적으로 출금하고, 수수료가 저렴한 주말 시간대를 활용하는 습관이 장기 비용을 크게 줄여줍니다.</p><p>마지막으로 많은 장기 보유자가 간과하는 영역이 상속 및 비상 복구 계획(Inheritance Plan)입니다. 보유자 본인만 시드 보관 위치와 패스프레이즈 존재 여부를 알고 있다면, 예기치 못한 사고 발생 시 가족은 단 1사토시도 회수하지 못합니다. 시드 단어 자체를 유언장에 공개하는 대신, 신뢰할 수 있는 가족에게 &quot;지갑 기기 위치, 백업 금속판 위치, 복구 절차 안내서&quot;를 분리 전달하고 정기적으로 점검하는 거버넌스가 필요합니다.</p><div class="gd-callout is-tip">
+      <p>한국 원화 마켓 거래소(업비트·<wbr>빗썸·<wbr>코인원 등)에서 개인 지갑으로 100만 원 이상의 비트코인을 출금할 때는 특정금융정보법상 트래블룰(Travel Rule)에 따라 개인 지갑 소유주 본인 확인(화이트리스트 등록) 절차를 거쳐야 합니다. 거래소별로 지원하는 개인 지갑 앱과 서명 검증 방식(메시지 서명 또는 화면 캡처 심사)이 다르므로 출금 전 해당 거래소의 최신 지원 지갑 목록을 확인해야 합니다.</p><p>개인 지갑 출금을 반복할 때 소액으로 너무 자주 쪼개서 보내면 지갑 안에 수많은 소액 조각(UTXO)이 쌓여 향후 수수료 급등기에 출금 비용이 폭증할 수 있습니다. 거래소에서 일정 금액(예: 0.01 BTC 이상)이 모일 때마다 계획적으로 출금하고, 수수료가 저렴한 주말 시간대를 활용하는 습관이 장기 비용을 크게 줄여줍니다.</p><p>마지막으로 많은 장기 보유자가 간과하는 영역이 상속 및 비상 복구 계획(Inheritance Plan)입니다. 보유자 본인만 시드 보관 위치와 패스프레이즈 존재 여부를 알고 있다면, 예기치 못한 사고 발생 시 가족은 단 1사토시도 회수하지 못합니다. 시드 단어 자체를 유언장에 공개하는 대신, 신뢰할 수 있는 가족에게 &quot;지갑 기기 위치, 백업 금속판 위치, 복구 절차 안내서&quot;를 분리 전달하고 정기적으로 점검하는 거버넌스가 필요합니다.</p><div class="gd-callout is-tip">
           <div class="gd-callout-title">실전 셀프 커스터디 첫 걸음 체크리스트</div>
-          <p>① 공식 경로로 하드웨어 월렛 확보 → ② 오프라인에서 24단어 생성 및 금속판 각인 → ③ 소액 테스트 입금 후 지갑 초기화·복구 리허설 검증 → ④ 거래소 개인 지갑 화이트리스트 등록 → ⑤ 일정 UTXO 단위로 분할 이전 및 SatsPulse 사토시 변환기로 보유량 점검 순서를 따르세요.</p>
+          <p>① 공식 경로로 하드웨어 월렛 확보 → ② 오프라인에서 24단어 생성 및 금속판 각인 → ③ 소액 테스트 입금 후 지갑 초기화·<wbr>복구 리허설 검증 → ④ 거래소 개인 지갑 화이트리스트 등록 → ⑤ 일정 UTXO 단위로 분할 이전 및 SatsPulse 사토시 변환기로 보유량 점검 순서를 따르세요.</p>
         </div>
     </section></div>
         <aside class="gd-cta">
         <div class="gd-cta-text">
           <h2 class="gd-cta-title" id="gd-cta-title">출금 단위와 보유 사토시(Sats) 가치를 실시간으로 계산해 보세요</h2>
-          <p class="gd-cta-desc" id="gd-cta-desc">셀프 커스터디 출금 전 목표 UTXO 크기(예: 0.01 BTC = 1,000,000 sats)의 원화·달러 환산 가치를 SatsPulse 사토시 변환기에서 즉시 확인할 수 있습니다.</p>
+          <p class="gd-cta-desc" id="gd-cta-desc">셀프 커스터디 출금 전 목표 UTXO 크기(예: 0.01 BTC = 1,000,000 sats)의 원화·<wbr>달러 환산 가치를 SatsPulse 사토시 변환기에서 즉시 확인할 수 있습니다.</p>
         </div>
         <a class="gd-cta-btn" id="gd-cta-btn" href="/tools/sats/">사토시 변환기 열기 →</a>
       </aside>
@@ -1085,7 +1105,7 @@
           </div>
           <div class="kp-faq-item">
             <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>한국 거래소에서 하드웨어 월렛으로 바로 출금할 때 트래블룰은 어떻게 통과하나요?</span></div>
-            <p class="kp-faq-a">거래소가 지원하는 개인 지갑 등록 메뉴에서 본인 명의 개인 지갑 주소를 사전 등록해야 합니다. 거래소 정책에 따라 메타마스크·특정 하드웨어 월렛 연동 서명이나 100만 원 미만 소액 구간 규정이 수시로 업데이트되므로, 거액 이체 전 거래소 공지사항에서 개인 지갑 등록 절차를 먼저 완료하고 소액으로 테스트 출금하는 것이 안전합니다.</p>
+            <p class="kp-faq-a">거래소가 지원하는 개인 지갑 등록 메뉴에서 본인 명의 개인 지갑 주소를 사전 등록해야 합니다. 거래소 정책에 따라 메타마스크·<wbr>특정 하드웨어 월렛 연동 서명이나 100만 원 미만 소액 구간 규정이 수시로 업데이트되므로, 거액 이체 전 거래소 공지사항에서 개인 지갑 등록 절차를 먼저 완료하고 소액으로 테스트 출금하는 것이 안전합니다.</p>
           </div>
           <div class="kp-faq-item">
             <div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>멀티시그(2-of-3)는 일반 개인 투자자도 꼭 써야 하나요?</span></div>
@@ -1157,7 +1177,7 @@
         <div class="brand">
           <img class="brand-icon brand-icon-light" src="/brand-icon-light.png" width="24" height="24" alt="" decoding="async" /><img class="brand-icon brand-icon-dark" src="/brand-icon-dark.png" width="24" height="24" alt="" decoding="async" />
           <strong style="font-size: 14px;">Sats<span class="brand-accent">Pulse</span></strong>
-          <span style="font-size: 12px; color: var(--text-soft);">© 2026</span>
+          <span style="font-size: 12px; color: var(--text-soft);">© 2026–2027</span>
         </div>
         <div class="footer-links">
           <a href="/kimchi-premium/" data-shell-i18n="kimchi">김치프리미엄</a>
@@ -1181,10 +1201,10 @@
     let curLang = ['en', 'ko', 'ja', 'zh'].includes(safeGet('sp_lang', 'ko')) ? safeGet('sp_lang', 'ko') : 'ko';
 
     const SHELL_NAV_I18N = {
-      ko: { dashNav: '대시보드', fBp: '브리핑 아카이브', fAbout: '서비스 소개 · 데이터 기준', guide: '지표 가이드', guidesNav: '가이드', disclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.', kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브', wkRelH: '주간 리포트와 함께 읽는 심층 가이드', wkRelSub: '주간 거시경제·변동성 결산을 데이터 공식과 실전 프레임워크로 확장해 보세요.', wkRelG1T: '거시 유동성(M2)·금리·DXY와 BTC', wkRelG1D: '연준 실질 금리와 글로벌 M2 8~12주 시차 전이 경로 해석', wkRelG2T: '글로벌 크립토 세션과 CME 갭', wkRelG2D: '아시아·유럽·미국 24시간 변동성과 주말 CME 선물 갭 분석', wkRelG3T: '비트코인 역대 MDD와 리밸런싱 전략', wkRelG3D: '손실 비대칭성 공식과 포트폴리오 비중별 리스크 방어법', wkRelG4T: '심층 가이드 아카이브 (15편 전체)', wkRelG4D: '지표·심리, 밸류에이션·거시, 단위·전략, 보안·실전 전체 보기' },
-      en: { dashNav: 'Dashboard', fBp: 'Briefings Archive', fAbout: 'About & Data Standards', guide: 'Indicator Guides', guidesNav: 'Guides', disclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.', kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Reports', events: 'Events & Guide', about: 'Why SatsPulse', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points', wkRelH: 'Deep-Dive Guides for Weekly Macro Analysis', wkRelSub: 'Pair weekly market wraps with structured formulas and portfolio risk frameworks.', wkRelG1T: 'Global Liquidity (M2), Rates & BTC', wkRelG1D: 'Fed real yields, DXY, and the 8–12 week Global M2 transmission lag', wkRelG2T: 'Global Sessions & CME Gaps', wkRelG2D: '24/7 Asia-Europe-US liquidity relay and CME weekend gap reality', wkRelG3T: 'Bitcoin MDD & Rebalancing Strategy', wkRelG3D: 'Loss asymmetry math and calendar vs. band portfolio rebalancing', wkRelG4T: 'All 15 Deep-Dive Guides', wkRelG4D: 'Browse Indicators, Valuation & Macro, Strategy, and Security guides' },
-      ja: { dashNav: 'ダッシュボード', fBp: 'ブリーフィング一覧', fAbout: 'サービス紹介・データ基準', guide: '指標ガイド', guidesNav: 'ガイド', disclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。', kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング', wkRelH: '週間レポートと併せて読む深掘りガイド', wkRelSub: '週間マクロ総括を指標計算式とポートフォリオ戦略へ繋げて学べます。', wkRelG1T: 'マクロ流動性(M2)・金利・DXYとBTC', wkRelG1D: '米実質金利とグローバルM2の約8〜12週ラグ波及構造', wkRelG2T: 'グローバルセッションとCMEギャップ', wkRelG2D: 'アジア・欧米24時間流動性リレーと週末CME先物ギャップ解説', wkRelG3T: 'ビットコインMDDとリバランス戦略', wkRelG3D: '損失非対称性公式と比率別リバランス防御戦略', wkRelG4T: '深掘りガイド全15本一覧', wkRelG4D: '指標・バリュエーション・戦略・セキュリティ全ガイドを見る' },
-      zh: { dashNav: '总览', fBp: '简报归档', fAbout: '服务介绍 · 数据标准', guide: '指标指南', guidesNav: '指南', disclaimer: 'SatsPulse 综合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与财经媒体报道，仅为信息参考提供看板与市场简报，不构成任何投资建议。', kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档', wkRelH: '配合周报延伸阅读的深度指南', wkRelSub: '将每周宏观与波动复盘与核心公式、组合风控框架结合深化理解。', wkRelG1T: '宏观流动性(M2)、利率与 BTC', wkRelG1D: '解析美联储实际利率与全球 M2 约 8~12 周传导路径', wkRelG2T: '全球交易时段与 CME 缺口', wkRelG2D: '亚欧美 24 小时波动接力与 CME 期货周末缺口实战解读', wkRelG3T: '比特币 MDD 与再平衡策略', wkRelG3D: '亏损不对称回本公式与组合仓位定期/带宽再平衡风控', wkRelG4T: '全部 15 篇深度指南归档', wkRelG4D: '浏览指标情绪、估值宏观、单位策略与安全实务全套指南' }
+      ko: { dashNav: '대시보드', fBp: '브리핑 아카이브', fAbout: '서비스 소개 · 데이터 기준', guide: '지표 가이드', guidesNav: '가이드', tableSwipeHint: '↔ 좌우로 스크롤', disclaimer: 'SatsPulse는 Binance · CoinGecko · Upbit · Alternative.me 등 공개 시장 데이터와 글로벌 경제 매체 보도를 종합·정리하여 정보 제공 목적으로 시장 브리핑과 분석 도구를 제공합니다. 본 사이트의 모든 콘텐츠는 투자 권유나 재무적 조언이 아니며, 투자 판단의 책임은 이용자 본인에게 있습니다.', kimchi: '김치프리미엄', dash: '← 실시간 대시보드', mcap: '시총 순위', tools: '계산기', briefings: '브리핑', weekly: '주간 리포트', events: '일정 · 가이드', about: 'SatsPulse란?', dashPlain: '실시간 대시보드', privacy: '개인정보처리방침', read: '자세히 보기 →', prev: '← 이전', next: '다음 →', wkArchive: '주간 아카이브', allBp: '전체 브리핑', dashFwd: '실시간 대시보드 →', crumbWk: '주간 리포트 아카이브', crumbBp: '브리핑 아카이브', hubWkH1: '주간 비트코인·거시경제 심층 결산', hubWkSub: '매주 7일간의 6시간 시장 브리핑을 종합한 주간 심층 결산 리포트 아카이브', hubBpH1: '6시간 시장 브리핑 아카이브', hubBpSub: '공개 시장 데이터·지표와 글로벌 경제 매체 보도를 핵심 이벤트 → 거시경제 연결고리 → 관전 포인트 3단계 구조로 종합·정리한 시장 브리핑 아카이브', wkRelH: '주간 리포트와 함께 읽는 심층 가이드', wkRelSub: '주간 거시경제·변동성 결산을 데이터 공식과 실전 프레임워크로 확장해 보세요.', wkRelG1T: '거시 유동성(M2)·금리·DXY와 BTC', wkRelG1D: '연준 실질 금리와 글로벌 M2 8~12주 시차 전이 경로 해석', wkRelG2T: '글로벌 크립토 세션과 CME 갭', wkRelG2D: '아시아·유럽·미국 24시간 변동성과 주말 CME 선물 갭 분석', wkRelG3T: '비트코인 역대 MDD와 리밸런싱 전략', wkRelG3D: '손실 비대칭성 공식과 포트폴리오 비중별 리스크 방어법', wkRelG4T: '심층 가이드 아카이브 (15편 전체)', wkRelG4D: '지표·심리, 밸류에이션·거시, 단위·전략, 보안·실전 전체 보기' },
+      en: { dashNav: 'Dashboard', fBp: 'Briefings Archive', fAbout: 'About & Data Standards', guide: 'Indicator Guides', guidesNav: 'Guides', tableSwipeHint: '↔ Scroll horizontally', disclaimer: 'SatsPulse compiles public market data (Binance · CoinGecko · Upbit · Alternative.me) and verified financial news into dashboards, calculators, and market briefings for informational purposes only. Nothing on this site constitutes financial or investment advice.', kimchi: 'Kimchi Premium', dash: '← Live Dashboard', mcap: 'Market Cap', tools: 'Tools', briefings: 'Briefings', weekly: 'Weekly Reports', events: 'Events & Guide', about: 'Why SatsPulse', dashPlain: 'Live Dashboard', privacy: 'Privacy', read: 'Read →', prev: '← Previous', next: 'Next →', wkArchive: 'Weekly Archive', allBp: 'All Briefings', dashFwd: 'Live Dashboard →', crumbWk: 'Weekly Digest Archive', crumbBp: 'Briefings Archive', hubWkH1: 'Weekly Bitcoin & Macro Deep-Dive', hubWkSub: 'Weekly deep-dive archive synthesizing seven days of 6-hour market briefings', hubBpH1: '6-Hour Market Briefings Archive', hubBpSub: 'Market briefings synthesizing public market metrics and global financial media into Key Events → Macro Linkage → Watch Points', wkRelH: 'Deep-Dive Guides for Weekly Macro Analysis', wkRelSub: 'Pair weekly market wraps with structured formulas and portfolio risk frameworks.', wkRelG1T: 'Global Liquidity (M2), Rates & BTC', wkRelG1D: 'Fed real yields, DXY, and the 8–12 week Global M2 transmission lag', wkRelG2T: 'Global Sessions & CME Gaps', wkRelG2D: '24/7 Asia-Europe-US liquidity relay and CME weekend gap reality', wkRelG3T: 'Bitcoin MDD & Rebalancing Strategy', wkRelG3D: 'Loss asymmetry math and calendar vs. band portfolio rebalancing', wkRelG4T: 'All 15 Deep-Dive Guides', wkRelG4D: 'Browse Indicators, Valuation & Macro, Strategy, and Security guides' },
+      ja: { dashNav: 'ダッシュボード', fBp: 'ブリーフィング一覧', fAbout: 'サービス紹介・データ基準', guide: '指標ガイド', guidesNav: 'ガイド', tableSwipeHint: '↔ 横スクロール', disclaimer: 'SatsPulseはBinance・CoinGecko・Upbit・Alternative.me等の公開市場データと主要経済ニュースを整理し、情報提供のみを目的としてダッシュボードと市場ブリーフィングを提供しています。投資助言ではありません。', kimchi: 'キムプレ', dash: '← ダッシュボード', mcap: '時価総額', tools: '計算ツール', briefings: 'ブリーフィング', weekly: '週間レポート', events: '予定・ガイド', about: 'SatsPulseとは', dashPlain: 'ダッシュボード', privacy: 'プライバシー', read: '続きを読む →', prev: '← 前へ', next: '次へ →', wkArchive: '週間アーカイブ', allBp: 'すべてのブリーフィング', dashFwd: 'ダッシュボード →', crumbWk: '週間レポートアーカイブ', crumbBp: 'ブリーフィングアーカイブ', hubWkH1: '週間ビットコイン・マクロ総括', hubWkSub: '7日間の6時間市場ブリーフィングをまとめた週間レポートのアーカイブ', hubBpH1: '6時間市場ブリーフィング アーカイブ', hubBpSub: '公開市場データ・指標と世界の経済メディア報道を「主要イベント → マクロ連動 → 注目ポイント」の3段階構造で総合・整理した市場ブリーフィング', wkRelH: '週間レポートと併せて読む深掘りガイド', wkRelSub: '週間マクロ総括を指標計算式とポートフォリオ戦略へ繋げて学べます。', wkRelG1T: 'マクロ流動性(M2)・金利・DXYとBTC', wkRelG1D: '米実質金利とグローバルM2の約8〜12週ラグ波及構造', wkRelG2T: 'グローバルセッションとCMEギャップ', wkRelG2D: 'アジア・欧米24時間流動性リレーと週末CME先物ギャップ解説', wkRelG3T: 'ビットコインMDDとリバランス戦略', wkRelG3D: '損失非対称性公式と比率別リバランス防御戦略', wkRelG4T: '深掘りガイド全15本一覧', wkRelG4D: '指標・バリュエーション・戦略・セキュリティ全ガイドを見る' },
+      zh: { dashNav: '总览', fBp: '简报归档', fAbout: '服务介绍 · 数据标准', guide: '指标指南', guidesNav: '指南', tableSwipeHint: '↔ 左右滑动', disclaimer: 'SatsPulse 综合 Binance · CoinGecko · Upbit · Alternative.me 等公开市场数据与财经媒体报道，仅为信息参考提供看板与市场简报，不构成任何投资建议。', kimchi: '泡菜溢价', dash: '← 实时看板', mcap: '市值排行', tools: '工具', briefings: '市场简报', weekly: '每周深评', events: '日程·指南', about: '了解 SatsPulse', dashPlain: '实时看板', privacy: '隐私政策', read: '阅读 →', prev: '← 上一篇', next: '下一篇 →', wkArchive: '每周归档', allBp: '全部简报', dashFwd: '实时看板 →', crumbWk: '每周深评归档', crumbBp: '市场简报归档', hubWkH1: '每周比特币与宏观深度复盘', hubWkSub: '汇总七天6小时市场简报的每周深度报告归档', hubBpH1: '6小时市场简报归档', hubBpSub: '将公开市场数据指标与全球财经媒体报道按“核心事件 → 宏观联动 → 关注要点”三阶段结构综合整理的市场简报归档', wkRelH: '配合周报延伸阅读的深度指南', wkRelSub: '将每周宏观与波动复盘与核心公式、组合风控框架结合深化理解。', wkRelG1T: '宏观流动性(M2)、利率与 BTC', wkRelG1D: '解析美联储实际利率与全球 M2 约 8~12 周传导路径', wkRelG2T: '全球交易时段与 CME 缺口', wkRelG2D: '亚欧美 24 小时波动接力与 CME 期货周末缺口实战解读', wkRelG3T: '比特币 MDD 与再平衡策略', wkRelG3D: '亏损不对称回本公式与组合仓位定期/带宽再平衡风控', wkRelG4T: '全部 15 篇深度指南归档', wkRelG4D: '浏览指标情绪、估值宏观、单位策略与安全实务全套指南' }
     };
 
     const SHELL_SENT = { ko: { bullish: '강세', neutral: '중립', bearish: '약세' }, en: { bullish: 'BULLISH', neutral: 'NEUTRAL', bearish: 'BEARISH' }, ja: { bullish: '強気', neutral: '中立', bearish: '弱気' }, zh: { bullish: '看涨', neutral: '中性', bearish: '看跌' } };
@@ -4141,6 +4161,26 @@
       }[c]));
     }
 
+    function gdFormatWbr(raw) {
+      const str = String(raw == null ? '' : raw);
+      const parts = str.split(/(https?:\/\/[^\s]+)/g);
+      return parts.map((part, idx) => {
+        const escaped = gdEsc(part);
+        if (idx % 2 === 1) return escaped;
+        return escaped
+          .replace(/·(?=\S)/g, '·<wbr>')
+          .replace(/([^\s\d])\/(?=\S)/g, '$1/<wbr>')
+          .replace(/(\d)\/(?=[^\s\d])/g, '$1/<wbr>');
+      }).join('');
+    }
+
+    const GD_SWIPE_HINT = {
+      ko: '↔ 좌우로 스크롤',
+      en: '↔ Scroll horizontally',
+      ja: '↔ 横スクロール',
+      zh: '↔ 左右滑动',
+    };
+
     function gdClamp(n, min, max) {
       const v = Number(n);
       if (!Number.isFinite(v)) return min;
@@ -4381,7 +4421,8 @@
         setText('gd-eyebrow', loc.eyebrow);
         setText('gd-cat-pill', loc.categoryLabel);
         setText('gd-h1', loc.title);
-        setText('gd-sub', loc.description);
+        const subEl = document.getElementById('gd-sub');
+        if (subEl && loc.description != null) subEl.innerHTML = gdFormatWbr(loc.description);
         setText('gd-read-time', (ui.readMinTpl || '{m} min').replace('{m}', String(GD_PAYLOAD.readMinutes || 5)));
 
         const heroImg = document.getElementById('gd-hero-img');
@@ -4390,7 +4431,7 @@
 
         const sumList = document.getElementById('gd-summary-list');
         if (sumList && Array.isArray(loc.summaryBullets)) {
-          sumList.innerHTML = loc.summaryBullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('');
+          sumList.innerHTML = loc.summaryBullets.map((b) => '<li>' + gdFormatWbr(b) + '</li>').join('');
         }
 
         const tocList = document.getElementById('gd-toc-list');
@@ -4422,42 +4463,59 @@
         const simCfg = GD_PAYLOAD.simulator || null;
         const secWrap = document.getElementById('gd-sections');
         if (secWrap && Array.isArray(loc.sections)) {
+          const swipeHint = GD_SWIPE_HINT[lang] || GD_SWIPE_HINT.ko;
           secWrap.innerHTML = loc.sections.map((sec, idx) => {
-            const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdEsc(p) + '</p>').join('');
+            const pHtml = (sec.paragraphs || []).map((p) => '<p>' + gdFormatWbr(p) + '</p>').join('');
             const bHtml = Array.isArray(sec.bullets) && sec.bullets.length
-              ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdEsc(b) + '</li>').join('') + '</ul>'
+              ? '<ul class="gd-bullets">' + sec.bullets.map((b) => '<li>' + gdFormatWbr(b) + '</li>').join('') + '</ul>'
               : '';
             let tHtml = '';
             if (sec.table && Array.isArray(sec.table.headers) && Array.isArray(sec.table.rows)) {
               const cols = sec.table.headers.length;
-              const maxLen = cols <= 4 ? 14 : (cols === 5 ? 12 : 9);
-              const nowrapCols = sec.table.headers.map((_, ci) => {
-                if (ci >= cols - 1) return false;
-                return sec.table.rows.every((r) => {
+              const colsCls = cols >= 5 ? 'is-cols-5' : (cols === 4 ? 'is-cols-4' : (cols === 3 ? 'is-cols-3' : ''));
+              const colRoles = sec.table.headers.map((_, ci) => {
+                let maxCellLen = 0;
+                let hasNewline = false;
+                sec.table.rows.forEach((r) => {
                   const s = String(r[ci] == null ? '' : r[ci]);
-                  return s.indexOf('\n') === -1 && s.length <= maxLen;
+                  if (s.length > maxCellLen) maxCellLen = s.length;
+                  if (s.indexOf('\n') !== -1) hasNewline = true;
                 });
+                if ((ci === cols - 1 && cols >= 3) || maxCellLen >= 22) return 'is-desc-col';
+                if (!hasNewline && maxCellLen <= 16) return 'is-nowrap';
+                return 'is-mid-col';
               });
-              tHtml = '<div class="gd-table-wrap"><table class="gd-table"><thead><tr>'
+              tHtml = '<div class="sp-table-hint" aria-hidden="true" data-shell-i18n="tableSwipeHint">' + gdEsc(swipeHint) + '</div>'
+                + '<div class="gd-table-wrap table-wrap"><table class="gd-table' + (colsCls ? ' ' + colsCls : '') + '"><thead><tr>'
                 + sec.table.headers.map((h, ci) => {
                   const hs = String(h == null ? '' : h);
-                  const cls = hs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] && hs.length <= maxLen ? ' class="is-nowrap"' : '');
+                  const role = colRoles[ci];
+                  const clsList = [];
+                  if (hs.indexOf('\n') !== -1) clsList.push('is-preline');
+                  if (role === 'is-desc-col') clsList.push('is-desc-col');
+                  else if (role === 'is-mid-col') clsList.push('is-mid-col');
+                  else if (role === 'is-nowrap' && hs.indexOf('\n') === -1 && hs.length <= 16) clsList.push('is-nowrap');
+                  const cls = clsList.length ? ' class="' + clsList.join(' ') + '"' : '';
                   return '<th' + cls + '>' + gdEsc(hs) + '</th>';
                 }).join('')
                 + '</tr></thead><tbody>'
                 + sec.table.rows.map((r) => '<tr>' + r.map((c, ci) => {
                   const cs = String(c == null ? '' : c);
-                  const cls = cs.indexOf('\n') !== -1 ? ' class="is-preline"' : (nowrapCols[ci] ? ' class="is-nowrap"' : '');
+                  const role = colRoles[ci];
+                  const clsList = [];
+                  if (cs.indexOf('\n') !== -1) clsList.push('is-preline');
+                  else if (role) clsList.push(role);
+                  const cls = clsList.length ? ' class="' + clsList.join(' ') + '"' : '';
                   return '<td' + cls + '>' + gdEsc(cs) + '</td>';
                 }).join('') + '</tr>').join('')
                 + '</tbody></table></div>'
-                + (sec.table.note ? '<p class="gd-table-note">' + gdEsc(sec.table.note) + '</p>' : '');
+                + (sec.table.note ? '<p class="gd-table-note">' + gdFormatWbr(sec.table.note) + '</p>' : '');
             }
             const dHtml = sec.diagram ? gdRenderDiagram(sec.diagram) : '';
             const cHtml = sec.callout
               ? '<div class="gd-callout' + (sec.callout.tone === 'warn' ? ' is-warn' : (sec.callout.tone === 'tip' ? ' is-tip' : '')) + '">'
                 + '<div class="gd-callout-title">' + gdEsc(sec.callout.title) + '</div>'
-                + '<p>' + gdEsc(sec.callout.body) + '</p></div>'
+                + '<p>' + gdFormatWbr(sec.callout.body) + '</p></div>'
               : '';
             const secHtml = '<section class="card gd-section" id="' + gdEsc(sec.id) + '" style="scroll-margin-top:84px;">'
               + '<h2>' + gdEsc(sec.heading) + '</h2>' + pHtml + bHtml + tHtml + dHtml + cHtml + '</section>';
@@ -4474,7 +4532,8 @@
 
         if (loc.cta) {
           setText('gd-cta-title', loc.cta.title);
-          setText('gd-cta-desc', loc.cta.desc);
+          const ctaDescEl = document.getElementById('gd-cta-desc');
+          if (ctaDescEl && loc.cta.desc != null) ctaDescEl.innerHTML = gdFormatWbr(loc.cta.desc);
           setText('gd-cta-btn', loc.cta.btnLabel);
           setText('gd-aside-cta-title', loc.cta.title);
           setText('gd-aside-cta-btn', loc.cta.btnLabel);
@@ -4484,8 +4543,8 @@
         if (faqWrap && Array.isArray(loc.faqs)) {
           faqWrap.innerHTML = loc.faqs.map((f) => (
             '<div class="kp-faq-item">'
-            + '<div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>' + gdEsc(f.q) + '</span></div>'
-            + '<p class="kp-faq-a">' + gdEsc(f.a) + '</p>'
+            + '<div class="kp-faq-q"><span class="kp-qb" aria-hidden="true">Q.</span><span>' + gdFormatWbr(f.q) + '</span></div>'
+            + '<p class="kp-faq-a">' + gdFormatWbr(f.a) + '</p>'
             + '</div>'
           )).join('');
         }

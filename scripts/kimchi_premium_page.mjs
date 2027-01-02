@@ -42,17 +42,23 @@ const KP_CSS = `
   .kp-formula { padding:16px 18px; margin:14px 0; border-radius:var(--radius-md); background:var(--btc-tint); border-left:3px solid var(--btc); }
   .kp-formula small { display:block; font-size:12px; font-weight:800; color:var(--btc-deep); text-transform:uppercase; letter-spacing:0.04em; }
   .kp-formula code { display:block; margin-top:6px; font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--text); overflow-wrap:anywhere; }
-  .kp-table-wrap { overflow-x:auto; }
+  .kp-table-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border); border-radius:var(--radius-md); }
   .kp-table { width:100%; border-collapse:collapse; font-size:14px; }
-  .kp-table th, .kp-table td { padding:11px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); }
-  .kp-table th { font-size:12.5px; font-weight:700; color:var(--kp-th); text-transform:uppercase; letter-spacing:0.03em; }
-  .kp-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .kp-table.is-cols-3 { min-width:520px; }
+  .kp-table.is-cols-4 { min-width:680px; }
+  .kp-table.is-cols-5 { min-width:820px; }
+  .kp-table th, .kp-table td { padding:11px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); word-break:keep-all; overflow-wrap:break-word; }
+  :lang(en) .kp-table th, :lang(en) .kp-table td, :lang(ja) .kp-table th, :lang(ja) .kp-table td, :lang(zh) .kp-table th, :lang(zh) .kp-table td { word-break:normal; overflow-wrap:break-word; }
+  .kp-table tr:last-child td { border-bottom:0; }
+  .kp-table th { font-size:12.5px; font-weight:700; color:var(--kp-th); background:var(--bg-subtle); text-transform:uppercase; letter-spacing:0.03em; white-space:nowrap; }
+  .kp-table th:nth-child(3), .kp-table td:nth-child(3), .kp-table th:nth-child(4), .kp-table td:nth-child(4) { min-width:200px; }
+  .kp-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
   .kp-faq-item { padding:14px 0; border-bottom:1px solid var(--border); }
   .kp-faq-item:last-child { border-bottom:0; }
   .kp-faq-q { display:flex; align-items:baseline; gap:8px; margin:0 0 8px; font-size:15px; font-weight:700; line-height:1.5; color:var(--text); }
   .kp-qb { flex-shrink:0; font-weight:800; color:#F7931A; }
   .kp-faq-a { margin:0; padding-left:26px; }
-  .kp-links { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:6px; }
+  .kp-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:6px; }
   .kp-link { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--bg-subtle); transition:border-color 0.15s ease, background 0.15s ease; }
   .kp-link:hover { border-color:var(--btc-border); background:var(--btc-tint); }
   .kp-link-t { display:block; font-size:15px; font-weight:700; color:var(--text); }
@@ -62,14 +68,13 @@ const KP_CSS = `
   .kp-disc-box p { margin:0; font-size:13.5px; line-height:1.65; color:var(--text-muted); }
   @media (max-width:720px) {
     h1 { font-size:22px; }
-    .kp-kpi-grid { grid-template-columns:repeat(2,1fr); }
+    .kp-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .kp-kpi, .kp-kpi-grid.is-top .kp-kpi:nth-child(2), .kp-kpi-grid.is-top .kp-kpi:nth-child(3) { grid-column:span 1; }
     .kp-kpi.is-main { grid-column:span 2; }
     .kp-kpi-grid.is-top .kp-kpi:last-child { grid-column:span 2; }
     .kp-kpi-grid.is-sim .kp-kpi { grid-column:span 2; }
     .kp-kpi.is-main strong { font-size:28px; }
-    .kp-sim-grid, .kp-cards, .kp-links { grid-template-columns:1fr; }
-    .kp-table th:nth-child(4), .kp-table td:nth-child(4) { display:none; }
+    .kp-sim-grid, .kp-cards, .kp-links { grid-template-columns:minmax(0,1fr); }
   }
 `;
 
@@ -180,7 +185,8 @@ export function renderKimchiPremiumPage({ renderShell, esc, safeJsonForScript, S
     <section class="card kp-section" id="zones">
       ${tx('h2', 's2h')}
       ${tx('p', 's2p1')}
-      <div class="kp-table-wrap"><table class="kp-table">
+      <div class="sp-table-hint" aria-hidden="true" data-shell-i18n="tableSwipeHint">↔ 좌우로 스크롤</div>
+      <div class="kp-table-wrap"><table class="kp-table is-cols-4">
         <thead><tr><th data-i18n="thZone">${T('thZone')}</th><th data-i18n="thRange">${T('thRange')}</th><th data-i18n="thMood">${T('thMood')}</th><th data-i18n="thAct">${T('thAct')}</th></tr></thead>
         <tbody>${zoneRows}</tbody>
       </table></div>

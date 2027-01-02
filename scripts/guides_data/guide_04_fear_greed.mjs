@@ -65,7 +65,7 @@ export const guide04FearGreed = {
             title: '크립토 공포·탐욕 지수 심리 게이지 및 핵심 대응 영역',
             subtitle: '0(극단적 공포)에서 100(극단적 탐욕)까지 5단계 구간별 포지션 규율',
             value: 46,
-            valueLabel: '중립 구간 예시 (46)',
+            valueLabel: '중립 구간 예시',
             zones: [
               { range: '0 ~ 24', title: '극단적 공포 (Extreme Fear)', desc: '투매·강제청산이 집중되는 구간. 장기 분할 매수 비중을 점진 확대하되 추가 하락 여력을 반드시 남겨둡니다.', tone: 'red' },
               { range: '25 ~ 44', title: '공포 (Fear)', desc: '시장 경계심이 우세한 조정·횡보 구간. 정기 적립식(DCA)을 유지하며 저평가 매집을 이어갑니다.', tone: 'orange' },
@@ -197,7 +197,7 @@ export const guide04FearGreed = {
             title: 'Crypto Fear & Greed Sentiment Gauge & Action Zones',
             subtitle: 'Structured 5-zone risk discipline from 0 (Extreme Fear) to 100 (Extreme Greed)',
             value: 46,
-            valueLabel: 'Neutral Example (46)',
+            valueLabel: 'Neutral Example',
             zones: [
               { range: '0 – 24', title: 'Extreme Fear', desc: 'Forced liquidations and panic headlines dominate. Gradually weight DCA buys while keeping dry powder for deeper dips.', tone: 'red' },
               { range: '25 – 44', title: 'Fear', desc: 'Cautious consolidation and muted retail appetite. Maintain steady recurring accumulation.', tone: 'orange' },
@@ -328,7 +328,7 @@ export const guide04FearGreed = {
             title: '恐怖・強欲指数 心理ゲージと対応ゾーン',
             subtitle: '0（極端な恐怖）から100（極端な強欲）までの5段階規律ルール',
             value: 46,
-            valueLabel: '中立ゾーンの例（46）',
+            valueLabel: '中立ゾーンの例',
             zones: [
               { range: '0 〜 24', title: '極端な恐怖 (Extreme Fear)', desc: '強制ロスカットと悲観報道が集中。余力を残しつつ時間分散で買増しを検討します。', tone: 'red' },
               { range: '25 〜 44', title: '恐怖 (Fear)', desc: '警戒感が残る調整・保ち合い帯。通常のドルコスト平均法 (DCA) を淡々と継続します。', tone: 'orange' },
@@ -459,7 +459,7 @@ export const guide04FearGreed = {
             title: '恐惧与贪婪指数情绪仪表盘及应对区间',
             subtitle: '从 0（极端恐惧）到 100（极端贪婪）的五阶段仓位纪律框架',
             value: 46,
-            valueLabel: '中性区间示例 (46)',
+            valueLabel: '中性区间示例',
             zones: [
               { range: '0 ~ 24', title: '极端恐惧 (Extreme Fear)', desc: '爆仓与悲观头条集中。适合拉长周期分批加码定投，同时保留应对二次探底的现金。', tone: 'red' },
               { range: '25 ~ 44', title: '恐惧 (Fear)', desc: '市场谨慎观望与缩量盘整阶段。维持既定定投 (DCA) 买入节奏。', tone: 'orange' },

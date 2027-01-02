@@ -20,7 +20,7 @@ export function renderToolsHubPage({ renderShell, esc, safeJsonForScript, SITE_U
     { n: 1, href: '/tools/sats/', pill: 'pill-orange' },
     { n: 2, href: '/tools/marketcap/', pill: 'pill-blue' },
     { n: 3, href: '/kimchi-premium/', pill: 'pill-green' },
-    { n: 4, href: '/tools/dca/', pill: 'pill-gray' },
+    { n: 4, href: '/tools/dca/', pill: 'pill-purple' },
   ];
 
   const toolCardsHtml = toolItems.map(({ n, href, pill }) => `
